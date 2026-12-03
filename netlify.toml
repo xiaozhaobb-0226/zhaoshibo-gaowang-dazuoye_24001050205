@@ -1,0 +1,6 @@
+# Netlify 部署配置
+# 说明：Netlify 只托管前端静态页面，发布目录为 frontend/
+# 后端 Express + SQLite 服务需在支持 Node.js 的平台单独部署（阶段七处理）
+
+[build]
+  publish = "frontend"

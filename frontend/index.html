@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<!--
+  文件：index.html
+  功能：临时占位首页（Netlify 首次发布用，阶段三将替换为正式首页）
+  作者：zhaoshibo
+  学号：24001050205
+  创建时间：2026-12-03
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="大麦网移动端演出票务网站，课程作业开发中">
+  <title>大麦网移动端 · 开发中</title>
+  <style>
+    :root {
+      --zhao-primary: #ff1268;
+      --zhao-primary-dark: #d9004f;
+      --zhao-text: #1f1f1f;
+      --zhao-text-light: #8a8a8a;
+      --zhao-bg: #f5f6f8;
+      --zhao-radius: 16px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--zhao-bg);
+      color: var(--zhao-text);
+      font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .zhao-placeholder {
+      width: 100%;
+      max-width: 480px;
+      padding: 40px 28px 32px;
+      background: #ffffff;
+      border-radius: var(--zhao-radius);
+      box-shadow: 0 16px 40px rgba(31, 31, 31, 0.08);
+      text-align: center;
+      animation: zhaoFadeUp 0.6s ease-out both;
+    }
+
+    .zhao-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px;
+      height: 72px;
+      margin-bottom: 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--zhao-primary), #ff5c8f);
+      color: #ffffff;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .zhao-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .zhao-subtitle {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--zhao-text-light);
+    }
+
+    .zhao-badge {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(255, 18, 104, 0.1);
+      color: var(--zhao-primary);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .zhao-progress {
+      margin-top: 28px;
+      text-align: left;
+      border-top: 1px solid #f0f0f0;
+      padding-top: 20px;
+    }
+
+    .zhao-progress__item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      font-size: 14px;
+    }
+
+    .zhao-progress__name {
+      color: var(--zhao-text);
+    }
+
+    .zhao-progress__state {
+      color: var(--zhao-text-light);
+      font-size: 13px;
+    }
+
+    .zhao-progress__state--done {
+      color: var(--zhao-primary);
+      font-weight: 600;
+    }
+
+    .zhao-footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid #f0f0f0;
+      font-size: 12px;
+      line-height: 1.8;
+      color: var(--zhao-text-light);
+    }
+
+    .zhao-footer a {
+      color: var(--zhao-primary);
+      text-decoration: none;
+    }
+
+    @keyframes zhaoFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="zhao-placeholder">
+    <div class="zhao-logo">大麦</div>
+    <h1 class="zhao-title">大麦网移动端</h1>
+    <p class="zhao-subtitle">演出票务网站 · 课程大作业</p>
+    <span class="zhao-badge">项目开发中</span>
+
+    <section class="zhao-progress" aria-label="开发进度">
+      <div class="zhao-progress__item">
+        <span class="zhao-progress__name">阶段一　选题与规划</span>
+        <span class="zhao-progress__state zhao-progress__state--done">已完成</span>
+      </div>
+      <div class="zhao-progress__item">
+        <span class="zhao-progress__name">阶段二　需求与接口契约</span>
+        <span class="zhao-progress__state">进行中</span>
+      </div>
+      <div class="zhao-progress__item">
+        <span class="zhao-progress__name">阶段三　前端页面与交互</span>
+        <span class="zhao-progress__state">待开始</span>
+      </div>
+      <div class="zhao-progress__item">
+        <span class="zhao-progress__name">阶段四至七　后端、后台、AI、发布</span>
+        <span class="zhao-progress__state">待开始</span>
+      </div>
+    </section>
+
+    <footer class="zhao-footer">
+      <p>作者：zhaoshibo　学号：24001050205</p>
+      <p>
+        源码：
+        <a href="https://github.com/xiaozhaobb-0226/zhaoshibo-gaowang-dazuoye_24001050205">GitHub</a>
+        ·
+        <a href="https://gitee.com/xiaozhaobb/zhaoshibo-gaowang-dazuoye_24001050205">Gitee</a>
+      </p>
+    </footer>
+  </main>
+</body>
+</html>

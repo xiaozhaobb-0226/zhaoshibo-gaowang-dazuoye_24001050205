@@ -98,6 +98,13 @@ npm run dev
 
 详细接口见 `docs/接口契约.md`（阶段二产出）。
 
+## 部署（Netlify）
+
+- 线上地址：https://hilarious-tarsier-f9f4bd.netlify.app
+- 发布目录：`frontend/`（配置见 `netlify.toml`），无构建命令
+- 自动部署：Netlify 绑定 GitHub 仓库 `main` 分支，推送后自动发布
+- 说明：Netlify 仅托管前端静态页面；Express + SQLite 后端需在支持 Node.js 的平台单独部署（阶段七处理）。当前为临时占位首页，不依赖后端接口。
+
 ## 页面与规划
 
 完整的选题说明、页面清单、实体设计与接口清单见 [docs/01-选题与页面规划.md](docs/01-选题与页面规划.md)。
