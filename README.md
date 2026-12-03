@@ -1,0 +1,112 @@
+# 大麦网移动端（课程作业）
+
+> 作者：zhaoshibo　学号：24001050205　创建时间：2026-12-03
+
+## 项目概况
+
+本项目模仿大麦网移动端 H5，实现一个演出票务网站：用户可以浏览演出、按分类与城市筛选、搜索、查看详情、选择场次票档下单，并在个人中心管理订单与收藏；管理员可在后台管理演出、订单、用户、分类，并通过仪表盘查看经营数据。
+
+- 端：移动端（设计基准宽度 375px，容器最大 480px）
+- 后端路径：路径 A（Node.js + Express + SQLite 真实数据库）
+- 前台页面：9 页；后台管理：6 页（单独计算）
+
+## 技术架构
+
+| 层次 | 技术 |
+|---|---|
+| 表现层 | HTML5、CSS3（Flex/Grid、transition/animation）、原生 JavaScript（ES6+）、Canvas |
+| 数据交互 | fetch + JSON、RESTful 接口、JWT 鉴权、localStorage 登录态 |
+| 接口层 | Node.js 18+、Express 4 |
+| 数据层 | SQLite（better-sqlite3），bcryptjs 密码哈希，svg-captcha 图形验证码 |
+| 可视化 | ECharts（本地文件，后台仪表盘） |
+| 大模型 | 后端代理调用 OpenAI 兼容接口，实现智能推荐 |
+
+> 不使用 Vue / React / jQuery / Bootstrap / UI 组件库 / CSS 框架，不使用任何 CDN，图片、图标、字体全部本地化。
+
+## 目录结构
+
+```
+├── frontend/           # 前端页面与静态资源
+│   ├── index.html      # 首页
+│   ├── list.html       # 演出列表
+│   ├── detail.html     # 演出详情
+│   ├── search.html     # 搜索
+│   ├── order.html      # 确认订单
+│   ├── login.html      # 登录
+│   ├── register.html   # 注册
+│   ├── profile.html    # 个人中心
+│   ├── about.html      # 关于/帮助
+│   ├── admin/          # 后台管理页面
+│   └── assets/         # css、js、img、fonts、vendor
+├── backend/            # Express + SQLite 后端
+│   ├── src/            # 应用、路由、控制器、中间件、数据库脚本
+│   ├── data/           # SQLite 数据库文件（本地生成，不提交）
+│   └── uploads/        # 后台上传图片
+├── docs/               # 规划文档、原型截图、提示词记录
+├── agents.md           # 命名、目录、代码风格规则
+└── README.md
+```
+
+## 本地运行
+
+### 环境要求
+
+- Node.js 18 及以上
+- 现代浏览器（Chrome / Edge）
+
+### 启动步骤
+
+```bash
+# 1. 进入后端目录
+cd backend
+
+# 2. 安装依赖
+npm install
+
+# 3. 复制环境变量模板并填写（大模型 Key 可选）
+copy .env.example .env
+
+# 4. 初始化数据库并写入演示数据
+npm run db:init
+
+# 5. 启动服务（同时托管前端静态页面）
+npm run dev
+```
+
+浏览器访问 `http://localhost:3000`，后台访问 `http://localhost:3000/admin/login.html`。
+
+### 默认演示账号
+
+| 角色 | 账号 | 密码 |
+|---|---|---|
+| 普通用户 | 13800000000 | 123456 |
+| 管理员 | admin | 123456 |
+
+> 首次启动若数据库不存在，`npm run db:init` 会自动建表并写入演示数据。
+
+## 接口约定
+
+- 统一前缀：`/api`
+- 统一响应：`{ "code": 0, "message": "ok", "data": ... }`
+- 鉴权方式：请求头 `Authorization: Bearer <token>`
+- 未登录或 token 失效返回 `401`，前端统一跳转登录页并携带回跳地址。
+
+详细接口见 `docs/接口契约.md`（阶段二产出）。
+
+## 页面与规划
+
+完整的选题说明、页面清单、实体设计与接口清单见 [docs/01-选题与页面规划.md](docs/01-选题与页面规划.md)。
+
+## 开发进度
+
+- [x] 阶段一：选题、端与后端路径、页面规划、Git 仓库、agents.md、README.md
+- [ ] 阶段二：需求分析与接口契约
+- [ ] 阶段三：前端页面与交互
+- [ ] 阶段四：后端接口与数据库
+- [ ] 阶段五：登录鉴权与后台管理
+- [ ] 阶段六：大模型能力接入
+- [ ] 阶段七：测试、部署、项目报告与演示视频
+
+## 声明
+
+本项目仅用于课程学习与答辩，模仿大麦网的信息架构与视觉风格，所有素材均为本地自制或公开学习素材，不用于商业用途。
