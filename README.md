@@ -2,6 +2,11 @@
 
 > 作者：zhaoshibo　学号：24001050205　创建时间：2026-12-03
 
+## 仓库地址
+
+- Gitee：https://gitee.com/xiaozhaobb/zhaoshibo-gaowang-dazuoye_24001050205
+- GitHub：https://github.com/xiaozhaobb-0226/zhaoshibo-gaowang-dazuoye_24001050205
+
 ## 项目概况
 
 本项目模仿大麦网移动端 H5，实现一个演出票务网站：用户可以浏览演出、按分类与城市筛选、搜索、查看详情、选择场次票档下单，并在个人中心管理订单与收藏；管理员可在后台管理演出、订单、用户、分类，并通过仪表盘查看经营数据。
