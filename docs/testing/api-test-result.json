@@ -1,0 +1,1865 @@
+{
+  "summary": {
+    "total": 43,
+    "passed": 43,
+    "failed": 0
+  },
+  "startedAt": "2026-12-03 14:41:38",
+  "finishedAt": "2026-12-03 14:41:39",
+  "durationMs": 543,
+  "baseUrl": "http://127.0.0.1:61277",
+  "nodeVersion": "v26.13.1",
+  "results": [
+    {
+      "name": "获取图形验证码",
+      "method": "GET",
+      "url": "http://127.0.0.1:61277/api/auth/captcha",
+      "headers": {},
+      "body": null,
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "验证码获取成功",
+        "data": {
+          "captchaId": "2fa988cd-af32-4238-8ed8-5a248c24fac0",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"40\" viewBox=\"0,0,120,40\"><rect width=\"100%\" height=\"100%\" fill=\"#f5f6f8\"/><path d=\"M21 11 C70 6,76 16,115 28\" stroke=\"#e65ae6\" fill=\"none\"/><path d=\"M14 9 C53 23,78 38,100 34\" stroke=\"#58de58\" fill=\"none\"/><path fill=\"#5ce4e4\" d=\"M42.74 24.46L42.64 24.35L42.63 24.35Q42.76 24.48 45.42 24.45L45.34 24.37L45.33 24.35Q47.22 24.45 48.06 24.48L48.00 24.42L47.96 24.38Q47.25 22.23 45.34 17.81L45.33 17.80L45.27 17.74Q44.81 18.83 43.99 21.08L44.04 21.13L44.01 21.10Q43.20 23.36 42.75 24.47ZM48.86 26.35L48.91 26.41L48.84 26.34Q47.16 26.42 45.42 26.45L45.39 26.42L45.42 26.45Q43.68 26.50 41.88 26.65L41.87 26.63L41.80 26.57Q40.59 29.25 38.05 32.54L38.05 32.54L38.12 32.61Q35.95 32.95 34.88 33.34L34.93 33.39L34.99 33.45Q39.05 29.05 42.73 18.55L42.72 18.54L42.73 18.55Q43.61 15.75 44.68 13.21L44.69 13.21L44.59 13.12Q44.88 13.17 45.15 13.17L45.32 13.34L45.85 13.30L45.75 13.20Q46.46 14.38 50.25 23.53L50.15 23.43L50.13 23.41Q52.77 29.64 55.91 32.90L55.92 32.91L55.95 32.94Q55.44 32.73 52.39 32.04L52.51 32.16L52.48 32.13Q50.42 29.62 48.86 26.36ZM52.45 32.42L52.45 32.43L52.77 32.36L52.75 32.34Q53.05 32.46 53.29 32.55L53.18 32.44L53.26 32.52Q53.58 32.88 55.02 34.46L54.94 34.38L54.93 34.37Q57.80 35.09 59.69 35.90L59.61 35.82L59.60 35.81Q55.33 32.29 52.19 26.01L52.18 26.00L52.30 26.11Q50.87 23.37 49.73 20.26L49.84 20.36L47.62 14.41L47.68 14.47Q47.49 14.55 47.31 14.55L47.34 14.58L46.84 14.50L46.95 14.60Q46.50 13.92 45.93 12.84L46.05 12.96L46.09 13.00Q45.62 12.94 45.26 12.91L45.21 12.87L45.30 12.96Q44.99 12.97 44.57 12.97L44.45 12.85L44.53 12.93Q43.32 15.91 40.27 23.90L40.34 23.97L40.23 23.86Q37.79 30.13 34.14 33.89L34.28 34.03L34.24 33.99Q34.93 33.55 36.52 33.07L36.57 33.12L36.67 33.22Q35.94 33.77 34.71 35.18L34.78 35.25L34.73 35.20Q36.13 34.74 39.21 34.15L39.13 34.07L39.17 34.10Q41.96 30.80 43.19 28.25L43.14 28.21L43.11 28.18Q44.52 28.12 46.34 28.15L46.26 28.06L46.43 28.23Q48.37 28.05 49.45 28.11L49.63 28.29L49.47 28.13Q50.52 30.05 52.37 32.35ZM46.33 20.83L46.26 20.76L46.24 20.74Q46.89 22.36 47.49 24.00L47.54 24.05L45.08 24.19L44.96 24.07Q45.49 23.02 46.33 20.83Z\"/><path fill=\"#7ee45c\" d=\"M94.64 31.71L94.63 31.70L92.98 31.58L92.98 31.58Q92.28 31.63 91.53 31.72L91.57 31.75L91.66 31.84Q92.05 26.91 92.05 23.77L92.05 23.77L92.01 23.72Q88.93 18.52 82.92 11.70L82.97 11.75L82.99 11.78Q84.27 12.43 86.90 13.06L86.87 13.02L86.93 13.08Q90.97 17.54 93.33 21.64L93.23 21.54L93.20 21.51Q95.62 17.20 99.06 13.25L99.04 13.22L99.16 13.35Q100.88 12.85 102.85 12.22L102.95 12.33L103.00 12.38Q98.26 17.17 94.43 23.78L94.44 23.79L94.41 23.76Q94.33 29.21 94.57 31.64ZM101.65 13.83L103.88 11.70L103.77 11.59Q101.35 12.52 98.90 12.88L98.93 12.91L99.04 13.02Q95.62 16.63 93.40 20.64L93.46 20.69L93.49 20.72Q91.77 17.81 89.26 14.76L89.30 14.80L89.21 14.71Q89.01 14.72 88.62 14.66L88.60 14.63L88.65 14.68Q88.05 14.00 86.86 12.68L86.93 12.75L86.85 12.67Q84.27 12.16 81.94 10.94L81.92 10.92L81.94 10.94Q88.07 17.67 91.81 23.89L91.74 23.82L91.74 23.81Q91.63 28.76 91.15 32.02L91.21 32.08L91.25 32.12Q91.86 32.13 92.99 32.04L92.91 31.95L92.93 32.78L92.85 32.71Q92.89 33.10 92.83 33.52L92.90 33.59L92.94 33.63Q95.71 33.62 97.08 33.77L96.92 33.60L97.09 33.77Q96.01 30.00 95.92 25.30L95.99 25.38L95.85 25.24Q99.47 18.77 104.61 13.00L104.47 12.86L101.80 13.98Z\"/><path fill=\"#93e641\" d=\"M26.67 17.22L26.61 17.17L26.69 17.25Q25.45 16.24 24.16 15.94L24.10 15.88L24.04 15.82Q23.31 15.75 21.13 15.72L21.16 15.75L21.12 15.71Q17.01 15.64 15.40 17.23L15.46 17.29L15.41 17.24Q14.04 18.38 14.13 21.28L14.15 21.31L14.29 21.44Q14.36 24.38 14.48 25.13L14.47 25.12L14.31 24.96Q15.14 29.74 21.22 29.74L21.28 29.81L21.27 29.80Q24.98 29.83 26.62 27.94L26.57 27.89L26.68 28.00Q28.06 26.18 28.24 22.45L28.33 22.53L28.35 22.56Q28.52 18.74 26.69 17.25ZM21.19 32.08L21.37 32.26L21.36 32.26Q16.23 32.36 13.90 30.50L13.72 30.32L13.85 30.46Q12.18 28.73 12.09 24.75L12.02 24.68L12.19 24.85Q12.16 24.43 12.04 21.85L12.04 21.86L12.02 21.83Q11.78 19.65 11.81 18.81L11.90 18.90L11.80 18.80Q11.91 16.55 13.01 15.20L13.14 15.33L13.05 15.24Q15.06 13.45 18.89 13.33L19.01 13.45L19.00 13.44Q20.36 13.37 21.05 13.40L21.03 13.37L21.02 13.36Q28.80 13.40 30.18 16.81L30.28 16.91L30.15 16.79Q30.90 18.49 30.78 20.64L30.81 20.67L30.64 20.50Q30.62 21.83 30.47 24.40L30.65 24.58L30.62 24.55Q30.42 26.72 29.70 28.33L29.76 28.38L29.75 28.38Q28.14 32.09 21.35 32.24ZM30.92 32.09L31.08 32.25L31.07 32.24Q32.15 30.83 32.23 28.41L32.25 28.42L32.20 28.37Q32.20 27.51 32.17 26.25L32.26 26.35L32.11 26.20Q32.14 25.65 32.11 24.21L32.23 24.34L32.13 24.24Q32.01 18.55 30.48 16.61L30.52 16.64L30.54 16.67Q30.34 15.99 29.47 15.12L29.44 15.08L29.30 14.95Q26.85 13.13 20.99 13.01L21.04 13.05L20.93 12.94Q15.18 12.92 12.79 14.95L12.71 14.87L12.78 14.94Q11.59 16.35 11.59 18.65L11.55 18.62L11.56 18.63Q11.62 19.70 11.74 20.75L11.69 20.69L11.78 20.78Q11.73 21.58 11.76 22.72L11.75 22.70L11.80 22.75Q11.81 25.76 11.93 26.68L12.01 26.76L12.06 26.81Q12.22 28.98 13.27 30.38L13.34 30.45L13.35 30.46Q13.74 31.51 14.58 32.11L14.44 31.97L14.56 32.09Q17.16 33.98 23.26 34.13L23.17 34.03L23.08 33.94Q28.84 34.11 30.94 32.11ZM28.20 22.61L28.18 22.59L28.03 22.44Q27.91 26.06 26.42 27.71L26.35 27.64L26.45 27.74Q24.91 29.61 21.41 29.64L21.27 29.50L21.22 29.45Q17.94 29.61 16.26 28.11L16.20 28.04L16.30 28.15Q15.59 26.73 15.65 24.45L15.67 24.47L15.70 24.50Q15.85 20.94 17.43 19.23L17.38 19.18L17.37 19.16Q19.01 17.52 22.63 17.52L22.61 17.50L22.48 17.37Q25.81 17.41 27.46 18.88L27.50 18.91L27.53 18.95Q28.20 20.34 28.11 22.52Z\"/><path fill=\"#d14747\" d=\"M70.04 22.13L70.09 22.18L70.11 22.20Q67.35 22.13 66.48 24.76L66.43 24.71L66.43 24.71Q66.12 25.54 66.04 26.38L66.04 26.38L66.02 26.37Q65.82 27.93 66.60 28.98L66.68 29.06L66.64 29.02Q67.78 30.04 69.73 30.07L69.67 30.01L69.63 29.97Q71.06 30.00 72.17 29.10L72.27 29.21L72.26 29.19Q73.38 28.30 73.38 26.90L73.38 26.90L73.34 26.86Q73.22 26.47 73.16 26.17L73.30 26.31L73.21 26.22Q73.03 22.19 70.04 22.13ZM69.99 31.95L69.95 31.91L70.03 31.98Q66.90 32.03 65.49 30.44L65.56 30.51L65.67 30.62Q65.34 31.28 64.98 32.35L65.01 32.38L64.99 32.36Q63.43 32.93 62.44 33.37L62.46 33.39L62.41 33.34Q64.14 28.67 64.14 23.55L64.23 23.65L64.25 23.66Q64.33 17.23 61.64 11.06L61.63 11.06L61.61 11.03Q63.37 12.02 64.42 12.38L64.46 12.41L64.35 12.31Q65.96 17.48 66.08 22.06L66.17 22.14L66.14 22.12Q67.37 20.11 70.30 20.14L70.34 20.19L70.18 20.03Q72.84 20.17 74.01 21.64L73.95 21.58L74.05 21.68Q75.35 23.34 75.47 26.15L75.55 26.23L75.45 26.13Q75.58 27.12 75.52 28.38L75.42 28.29L75.47 28.34Q75.47 29.50 74.78 30.39L74.82 30.44L74.83 30.44Q73.35 31.68 69.94 31.89ZM74.23 33.85L74.31 33.94L74.19 33.81Q75.54 34.00 76.71 33.46L76.73 33.48L76.58 33.33Q77.60 32.47 77.63 30.94L77.45 30.76L77.45 30.76Q77.60 30.52 77.48 29.60L77.35 29.47L77.37 29.49Q77.45 29.09 77.36 28.37L77.32 28.33L77.30 28.31Q76.53 24.43 75.31 22.82L75.30 22.81L75.31 22.82Q75.39 22.87 74.76 22.18L74.86 22.28L74.73 22.15Q74.54 21.93 74.12 21.31L74.15 21.33L74.10 21.29Q72.89 19.80 70.26 19.83L70.36 19.93L70.31 19.89Q68.74 19.95 67.75 20.43L67.77 20.46L67.71 20.40Q67.34 16.74 66.86 14.22L67.02 14.38L66.89 14.25Q66.40 14.21 65.24 13.91L65.17 13.85L65.18 13.86Q65.02 13.22 64.67 12.09L64.63 12.05L64.79 12.21Q62.78 11.49 61.02 10.26L61.08 10.33L60.95 10.20Q64.04 16.76 64.04 23.66L64.00 23.62L63.91 23.53Q63.96 29.06 62.02 33.94L62.07 33.98L62.03 33.95Q62.53 33.64 63.58 33.19L63.60 33.21L63.56 33.18Q63.49 33.89 63.01 35.08L62.91 34.98L62.90 34.97Q64.44 34.23 66.62 33.81L66.66 33.85L67.09 32.54L66.92 32.38Q68.89 33.87 74.34 33.96ZM71.33 23.96L71.37 23.99L71.35 23.98Q72.18 24.00 72.60 24.30L72.50 24.19L72.56 24.25Q72.85 24.70 73.03 26.28L73.02 26.27L72.87 26.12Q73.09 27.66 72.10 28.69L72.16 28.74L72.24 28.83Q71.10 29.71 69.58 29.62L69.64 29.68L69.58 29.62Q68.95 29.83 67.79 29.45L67.79 29.45L67.82 29.48Q67.54 28.98 67.54 28.57L67.58 28.61L67.63 28.66Q67.61 26.22 68.84 24.96L68.84 24.96L68.75 24.90L68.85 25.01Q69.95 23.89 71.32 23.95Z\"/></svg>"
+        }
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "分类列表",
+      "method": "GET",
+      "url": "http://127.0.0.1:61277/api/categories",
+      "headers": {},
+      "body": null,
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "获取分类列表成功",
+        "data": [
+          {
+            "id": 1,
+            "name": "演唱会",
+            "icon": "icon-concert",
+            "sort": 1,
+            "createdAt": "2026-12-03 14:41:37"
+          },
+          {
+            "id": 2,
+            "name": "音乐节",
+            "icon": "icon-festival",
+            "sort": 2,
+            "createdAt": "2026-12-03 14:41:37"
+          },
+          {
+            "id": 3,
+            "name": "Livehouse",
+            "icon": "icon-livehouse",
+            "sort": 3,
+            "createdAt": "2026-12-03 14:41:37"
+          },
+          {
+            "id": 4,
+            "name": "话剧音乐剧",
+            "icon": "icon-drama",
+            "sort": 4,
+            "createdAt": "2026-12-03 14:41:37"
+          },
+          {
+            "id": 5,
+            "name": "脱口秀",
+            "icon": "icon-talk",
+            "sort": 5,
+            "createdAt": "2026-12-03 14:41:37"
+          },
+          {
+            "id": 6,
+            "name": "展览",
+            "icon": "icon-exhibition",
+            "sort": 6,
+            "createdAt": "2026-12-03 14:41:37"
+          },
+          {
+            "id": 7,
+            "name": "相声",
+            "icon": "icon-crosstalk",
+            "sort": 7,
+            "createdAt": "2026-12-03 14:41:37"
+          }
+        ]
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "演出列表分页",
+      "method": "GET",
+      "url": "http://127.0.0.1:61277/api/shows?page=1&size=5",
+      "headers": {},
+      "body": null,
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "获取演出列表成功",
+        "data": {
+          "total": 12,
+          "page": 1,
+          "size": 5,
+          "list": [
+            {
+              "id": 12,
+              "title": "德云社相声专场 · 北京",
+              "categoryId": 7,
+              "categoryName": "相声",
+              "city": "北京",
+              "venue": "北京展览馆剧场",
+              "showTime": "2027-02-06 19:30",
+              "priceMin": 180,
+              "priceMax": 680,
+              "cover": "/assets/img/covers/show-12.svg",
+              "description": "德云社相声专场北京站，经典段子与新活轮番上阵，捧哏逗哏配合默契。现场茶水瓜子齐备，感受最地道的京味幽默。",
+              "status": 1,
+              "views": 8640,
+              "createdAt": "2026-12-03 14:41:37"
+            },
+            {
+              "id": 11,
+              "title": "敦煌数字艺术展「文明的印记」· 杭州",
+              "categoryId": 6,
+              "categoryName": "展览",
+              "city": "杭州",
+              "venue": "杭州美术馆",
+              "showTime": "2026-12-05 10:00",
+              "priceMin": 68,
+              "priceMax": 128,
+              "cover": "/assets/img/covers/show-11.svg",
+              "description": "展览用数字投影与沉浸式光影重现敦煌壁画与飞天形象，配合讲解音频了解丝路文明。展期长达三个月，适合亲子与艺术爱好者参观。",
+              "status": 1,
+              "views": 3890,
+              "createdAt": "2026-12-03 14:41:37"
+            },
+            {
+              "id": 10,
+              "title": "「笑果脱口秀」城市漫游 · 深圳",
+              "categoryId": 5,
+              "categoryName": "脱口秀",
+              "city": "深圳",
+              "venue": "深圳保利剧院",
+              "showTime": "2027-03-13 20:00",
+              "priceMin": 160,
+              "priceMax": 480,
+              "cover": "/assets/img/covers/show-10.svg",
+              "description": "笑果脱口秀城市漫游深圳站，多位签约演员轮番登场。现场互动频繁，段子贴近本地生活，是周末放松的好去处。",
+              "status": 1,
+              "views": 4580,
+              "createdAt": "2026-12-03 14:41:37"
+            },
+            {
+              "id": 9,
+              "title": "脱口秀《脱口秀大会》冠军专场 · 广州",
+              "categoryId": 5,
+              "categoryName": "脱口秀",
+              "city": "广州",
+              "venue": "广州大剧院",
+              "showTime": "2027-01-16 19:30",
+              "priceMin": 180,
+              "priceMax": 580,
+              "cover": "/assets/img/covers/show-09.svg",
+              "description": "脱口秀大会人气冠军携全新段子登陆广州，聊聊职场、生活与情感的那些事。九十分钟高密度笑点，下班后的解压首选。",
+              "status": 1,
+              "views": 7320,
+              "createdAt": "2026-12-03 14:41:37"
+            },
+            {
+              "id": 8,
+              "title": "音乐剧《剧院魅影》中文版 · 上海",
+              "categoryId": 4,
+              "categoryName": "话剧音乐剧",
+              "city": "上海",
+              "venue": "上海文化广场",
+              "showTime": "2027-02-20 19:30",
+              "priceMin": 280,
+              "priceMax": 1280,
+              "cover": "/assets/img/covers/show-08.svg",
+              "description": "百老汇经典音乐剧《剧院魅影》中文版驻演上海，华丽布景与管弦乐团还原巴黎歌剧院的神秘传说。中文歌词经过精心打磨，适合首次接触音乐剧的观众。",
+              "status": 1,
+              "views": 11890,
+              "createdAt": "2026-12-03 14:41:37"
+            }
+          ]
+        }
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "演出列表按分类筛选并价格升序",
+      "method": "GET",
+      "url": "http://127.0.0.1:61277/api/shows?page=1&size=20&categoryId=1&sort=priceAsc",
+      "headers": {},
+      "body": null,
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "获取演出列表成功",
+        "data": {
+          "total": 2,
+          "page": 1,
+          "size": 20,
+          "list": [
+            {
+              "id": 2,
+              "title": "五月天「回到那一天」25 周年巡演 · 上海站",
+              "categoryId": 1,
+              "categoryName": "演唱会",
+              "city": "上海",
+              "venue": "上海体育场",
+              "showTime": "2027-01-09 19:00",
+              "priceMin": 355,
+              "priceMax": 1855,
+              "cover": "/assets/img/covers/show-02.svg",
+              "description": "五月天 25 周年巡回演唱会登陆上海，用一首首青春金曲带观众回到最初的感动。全场大合唱与烟火舞台，是值得铭记的摇滚之夜。",
+              "status": 1,
+              "views": 12480,
+              "createdAt": "2026-12-03 14:41:37"
+            },
+            {
+              "id": 1,
+              "title": "周深「深深的」巡回演唱会 · 北京站",
+              "categoryId": 1,
+              "categoryName": "演唱会",
+              "city": "北京",
+              "venue": "国家体育场（鸟巢）",
+              "showTime": "2026-12-19 19:30",
+              "priceMin": 380,
+              "priceMax": 1680,
+              "cover": "/assets/img/covers/show-01.svg",
+              "description": "周深出道十周年巡演北京站，以空灵嗓音演绎经典曲目与新专辑作品。舞台采用沉浸式声场设计，配合弦乐团现场伴奏，带来一场治愈系音乐盛宴。",
+              "status": 1,
+              "views": 8620,
+              "createdAt": "2026-12-03 14:41:37"
+            }
+          ]
+        }
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "演出列表按城市筛选",
+      "method": "GET",
+      "url": "http://127.0.0.1:61277/api/shows?page=1&size=20&city=%E4%B8%8A%E6%B5%B7",
+      "headers": {},
+      "body": null,
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "获取演出列表成功",
+        "data": {
+          "total": 3,
+          "page": 1,
+          "size": 20,
+          "list": [
+            {
+              "id": 8,
+              "title": "音乐剧《剧院魅影》中文版 · 上海",
+              "categoryId": 4,
+              "categoryName": "话剧音乐剧",
+              "city": "上海",
+              "venue": "上海文化广场",
+              "showTime": "2027-02-20 19:30",
+              "priceMin": 280,
+              "priceMax": 1280,
+              "cover": "/assets/img/covers/show-08.svg",
+              "description": "百老汇经典音乐剧《剧院魅影》中文版驻演上海，华丽布景与管弦乐团还原巴黎歌剧院的神秘传说。中文歌词经过精心打磨，适合首次接触音乐剧的观众。",
+              "status": 1,
+              "views": 11890,
+              "createdAt": "2026-12-03 14:41:37"
+            },
+            {
+              "id": 6,
+              "title": "落日飞车「Vanilla Villa」专场 · 上海",
+              "categoryId": 3,
+              "categoryName": "Livehouse",
+              "city": "上海",
+              "venue": "Modern Sky Lab 上海",
+              "showTime": "2027-03-06 20:00",
+              "priceMin": 220,
+              "priceMax": 360,
+              "cover": "/assets/img/covers/show-06.svg",
+              "description": "落日飞车以复古迷幻的曲风著称，本次专场将完整呈现新专辑曲目。适合喜欢 City Pop 与独立音乐的听众，一起在夜色中摇摆。",
+              "status": 1,
+              "views": 3180,
+              "createdAt": "2026-12-03 14:41:37"
+            },
+            {
+              "id": 2,
+              "title": "五月天「回到那一天」25 周年巡演 · 上海站",
+              "categoryId": 1,
+              "categoryName": "演唱会",
+              "city": "上海",
+              "venue": "上海体育场",
+              "showTime": "2027-01-09 19:00",
+              "priceMin": 355,
+              "priceMax": 1855,
+              "cover": "/assets/img/covers/show-02.svg",
+              "description": "五月天 25 周年巡回演唱会登陆上海，用一首首青春金曲带观众回到最初的感动。全场大合唱与烟火舞台，是值得铭记的摇滚之夜。",
+              "status": 1,
+              "views": 12480,
+              "createdAt": "2026-12-03 14:41:37"
+            }
+          ]
+        }
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "演出详情",
+      "method": "GET",
+      "url": "http://127.0.0.1:61277/api/shows/1",
+      "headers": {},
+      "body": null,
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "获取演出详情成功",
+        "data": {
+          "id": 1,
+          "title": "周深「深深的」巡回演唱会 · 北京站",
+          "categoryId": 1,
+          "categoryName": "演唱会",
+          "city": "北京",
+          "venue": "国家体育场（鸟巢）",
+          "showTime": "2026-12-19 19:30",
+          "priceMin": 380,
+          "priceMax": 1680,
+          "cover": "/assets/img/covers/show-01.svg",
+          "description": "周深出道十周年巡演北京站，以空灵嗓音演绎经典曲目与新专辑作品。舞台采用沉浸式声场设计，配合弦乐团现场伴奏，带来一场治愈系音乐盛宴。",
+          "status": 1,
+          "views": 8621,
+          "createdAt": "2026-12-03 14:41:37"
+        }
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "演出详情浏览量自增",
+      "method": "GET",
+      "url": "http://127.0.0.1:61277/api/shows/1",
+      "headers": {},
+      "body": null,
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "获取演出详情成功",
+        "data": {
+          "id": 1,
+          "title": "周深「深深的」巡回演唱会 · 北京站",
+          "categoryId": 1,
+          "categoryName": "演唱会",
+          "city": "北京",
+          "venue": "国家体育场（鸟巢）",
+          "showTime": "2026-12-19 19:30",
+          "priceMin": 380,
+          "priceMax": 1680,
+          "cover": "/assets/img/covers/show-01.svg",
+          "description": "周深出道十周年巡演北京站，以空灵嗓音演绎经典曲目与新专辑作品。舞台采用沉浸式声场设计，配合弦乐团现场伴奏，带来一场治愈系音乐盛宴。",
+          "status": 1,
+          "views": 8622,
+          "createdAt": "2026-12-03 14:41:37"
+        }
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "演出搜索",
+      "method": "GET",
+      "url": "http://127.0.0.1:61277/api/shows/search?kw=%E5%91%A8%E6%B7%B1&page=1&size=8",
+      "headers": {},
+      "body": null,
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "搜索成功",
+        "data": {
+          "total": 1,
+          "page": 1,
+          "size": 8,
+          "list": [
+            {
+              "id": 1,
+              "title": "周深「深深的」巡回演唱会 · 北京站",
+              "categoryId": 1,
+              "categoryName": "演唱会",
+              "city": "北京",
+              "venue": "国家体育场（鸟巢）",
+              "showTime": "2026-12-19 19:30",
+              "priceMin": 380,
+              "priceMax": 1680,
+              "cover": "/assets/img/covers/show-01.svg",
+              "description": "周深出道十周年巡演北京站，以空灵嗓音演绎经典曲目与新专辑作品。舞台采用沉浸式声场设计，配合弦乐团现场伴奏，带来一场治愈系音乐盛宴。",
+              "status": 1,
+              "views": 8622,
+              "createdAt": "2026-12-03 14:41:37"
+            }
+          ]
+        }
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "相关推荐",
+      "method": "GET",
+      "url": "http://127.0.0.1:61277/api/shows/1/related",
+      "headers": {},
+      "body": null,
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "获取相关推荐成功",
+        "data": [
+          {
+            "id": 2,
+            "title": "五月天「回到那一天」25 周年巡演 · 上海站",
+            "categoryId": 1,
+            "categoryName": "演唱会",
+            "city": "上海",
+            "venue": "上海体育场",
+            "showTime": "2027-01-09 19:00",
+            "priceMin": 355,
+            "priceMax": 1855,
+            "cover": "/assets/img/covers/show-02.svg",
+            "description": "五月天 25 周年巡回演唱会登陆上海，用一首首青春金曲带观众回到最初的感动。全场大合唱与烟火舞台，是值得铭记的摇滚之夜。",
+            "status": 1,
+            "views": 12480,
+            "createdAt": "2026-12-03 14:41:37"
+          },
+          {
+            "id": 12,
+            "title": "德云社相声专场 · 北京",
+            "categoryId": 7,
+            "categoryName": "相声",
+            "city": "北京",
+            "venue": "北京展览馆剧场",
+            "showTime": "2027-02-06 19:30",
+            "priceMin": 180,
+            "priceMax": 680,
+            "cover": "/assets/img/covers/show-12.svg",
+            "description": "德云社相声专场北京站，经典段子与新活轮番上阵，捧哏逗哏配合默契。现场茶水瓜子齐备，感受最地道的京味幽默。",
+            "status": 1,
+            "views": 8640,
+            "createdAt": "2026-12-03 14:41:37"
+          },
+          {
+            "id": 7,
+            "title": "话剧《暗恋桃花源》经典版 · 北京",
+            "categoryId": 4,
+            "categoryName": "话剧音乐剧",
+            "city": "北京",
+            "venue": "保利剧院",
+            "showTime": "2026-12-25 19:30",
+            "priceMin": 180,
+            "priceMax": 880,
+            "cover": "/assets/img/covers/show-07.svg",
+            "description": "赖声川经典话剧《暗恋桃花源》再度上演，悲喜两条线索交织成一出人生寓言。经典版原班主创打磨多年，台词与舞台调度值得细品。",
+            "status": 1,
+            "views": 6450,
+            "createdAt": "2026-12-03 14:41:37"
+          }
+        ]
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "不存在的接口返回 404",
+      "method": "GET",
+      "url": "http://127.0.0.1:61277/api/not-exists",
+      "headers": {},
+      "body": null,
+      "status": 404,
+      "response": {
+        "code": 404,
+        "message": "接口不存在：GET /api/not-exists",
+        "data": null
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "用户注册",
+      "method": "POST",
+      "url": "http://127.0.0.1:61277/api/auth/register",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "username": "zstest80098755",
+        "phone": "13880098755",
+        "password": "123456",
+        "nickname": "接口测试用户"
+      },
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "注册成功",
+        "data": {
+          "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NywidXNlcm5hbWUiOiJ6c3Rlc3Q4MDA5ODc1NSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk2MjgwMDk4LCJleHAiOjE3OTY4ODQ4OTh9.1RLY19FgCXE177mwTrmk69wDJSzpsiB1ayw34BYoLrw",
+          "user": {
+            "id": 7,
+            "username": "zstest80098755",
+            "nickname": "接口测试用户",
+            "phone": "13880098755",
+            "avatar": "",
+            "role": "user",
+            "status": 1,
+            "createdAt": "2026-12-03 14:41:38"
+          }
+        }
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "用户登录（账号为手机号，测试验证码）",
+      "method": "POST",
+      "url": "http://127.0.0.1:61277/api/auth/login",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "account": "13880098755",
+        "password": "123456",
+        "captchaId": "test-captcha-id",
+        "captchaCode": "1234"
+      },
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "登录成功",
+        "data": {
+          "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NywidXNlcm5hbWUiOiJ6c3Rlc3Q4MDA5ODc1NSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk2MjgwMDk5LCJleHAiOjE3OTY4ODQ4OTl9.wj43Hbv7_FlL_ZnpLcPFr4AUjz2QPvL65BGiAuE9WHQ",
+          "user": {
+            "id": 7,
+            "username": "zstest80098755",
+            "nickname": "接口测试用户",
+            "phone": "13880098755",
+            "avatar": "",
+            "role": "user",
+            "status": 1,
+            "createdAt": "2026-12-03 14:41:38"
+          }
+        }
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "获取当前登录用户",
+      "method": "GET",
+      "url": "http://127.0.0.1:61277/api/auth/me",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJI..."
+      },
+      "body": null,
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "获取当前用户成功",
+        "data": {
+          "id": 7,
+          "username": "zstest80098755",
+          "nickname": "接口测试用户",
+          "phone": "13880098755",
+          "avatar": "",
+          "role": "user",
+          "status": 1,
+          "createdAt": "2026-12-03 14:41:38"
+        }
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "创建订单",
+      "method": "POST",
+      "url": "http://127.0.0.1:61277/api/orders",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer eyJhbGciOiJI..."
+      },
+      "body": {
+        "showId": 1,
+        "sessionTime": "2026-12-19 19:30",
+        "ticketType": "看台 380 元",
+        "quantity": 2
+      },
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "下单成功",
+        "data": {
+          "id": 11,
+          "orderNo": "ZS1796280099023172",
+          "userId": 7,
+          "showId": 1,
+          "showTitle": "周深「深深的」巡回演唱会 · 北京站",
+          "cover": "/assets/img/covers/show-01.svg",
+          "city": "北京",
+          "venue": "国家体育场（鸟巢）",
+          "sessionTime": "2026-12-19 19:30",
+          "ticketType": "看台 380 元",
+          "quantity": 2,
+          "unitPrice": 380,
+          "amount": 760,
+          "status": "pending",
+          "createdAt": "2026-12-03 14:41:39"
+        }
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "我的订单列表",
+      "method": "GET",
+      "url": "http://127.0.0.1:61277/api/orders?page=1&size=10",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJI..."
+      },
+      "body": null,
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "获取我的订单成功",
+        "data": {
+          "total": 1,
+          "page": 1,
+          "size": 10,
+          "list": [
+            {
+              "id": 11,
+              "orderNo": "ZS1796280099023172",
+              "userId": 7,
+              "showId": 1,
+              "showTitle": "周深「深深的」巡回演唱会 · 北京站",
+              "cover": "/assets/img/covers/show-01.svg",
+              "city": "北京",
+              "venue": "国家体育场（鸟巢）",
+              "sessionTime": "2026-12-19 19:30",
+              "ticketType": "看台 380 元",
+              "quantity": 2,
+              "unitPrice": 380,
+              "amount": 760,
+              "status": "pending",
+              "createdAt": "2026-12-03 14:41:39"
+            }
+          ]
+        }
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "订单详情（本人）",
+      "method": "GET",
+      "url": "http://127.0.0.1:61277/api/orders/11",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJI..."
+      },
+      "body": null,
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "获取订单详情成功",
+        "data": {
+          "id": 11,
+          "orderNo": "ZS1796280099023172",
+          "userId": 7,
+          "showId": 1,
+          "showTitle": "周深「深深的」巡回演唱会 · 北京站",
+          "cover": "/assets/img/covers/show-01.svg",
+          "city": "北京",
+          "venue": "国家体育场（鸟巢）",
+          "sessionTime": "2026-12-19 19:30",
+          "ticketType": "看台 380 元",
+          "quantity": 2,
+          "unitPrice": 380,
+          "amount": 760,
+          "status": "pending",
+          "createdAt": "2026-12-03 14:41:39"
+        }
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "添加收藏",
+      "method": "POST",
+      "url": "http://127.0.0.1:61277/api/favorites",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer eyJhbGciOiJI..."
+      },
+      "body": {
+        "showId": 2
+      },
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "收藏成功",
+        "data": {
+          "id": 5,
+          "userId": 7,
+          "showId": 2,
+          "createdAt": "2026-12-03 14:41:39"
+        }
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "收藏列表",
+      "method": "GET",
+      "url": "http://127.0.0.1:61277/api/favorites",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJI..."
+      },
+      "body": null,
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "获取收藏列表成功",
+        "data": [
+          {
+            "id": 5,
+            "showId": 2,
+            "createdAt": "2026-12-03 14:41:39",
+            "title": "五月天「回到那一天」25 周年巡演 · 上海站",
+            "city": "上海",
+            "venue": "上海体育场",
+            "showTime": "2027-01-09 19:00",
+            "priceMin": 355,
+            "priceMax": 1855,
+            "cover": "/assets/img/covers/show-02.svg",
+            "showStatus": 1,
+            "categoryName": "演唱会"
+          }
+        ]
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "重复收藏返回 400",
+      "method": "POST",
+      "url": "http://127.0.0.1:61277/api/favorites",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer eyJhbGciOiJI..."
+      },
+      "body": {
+        "showId": 2
+      },
+      "status": 400,
+      "response": {
+        "code": 400,
+        "message": "该演出已在收藏列表中",
+        "data": null
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "取消收藏",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:61277/api/favorites/2",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJI..."
+      },
+      "body": null,
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "取消收藏成功",
+        "data": null
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "取消收藏后列表不含该演出",
+      "method": "GET",
+      "url": "http://127.0.0.1:61277/api/favorites",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJI..."
+      },
+      "body": null,
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "获取收藏列表成功",
+        "data": []
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "管理员登录",
+      "method": "POST",
+      "url": "http://127.0.0.1:61277/api/auth/login",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "account": "admin",
+        "password": "123456",
+        "captchaId": "test-captcha-id",
+        "captchaCode": "1234"
+      },
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "登录成功",
+        "data": {
+          "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJhZG1pbiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5NjI4MDA5OSwiZXhwIjoxNzk2ODg0ODk5fQ.bVI8BZEbdGl0FBFIZjT_qtpx5ua06zSJbwrXM9_BbG8",
+          "user": {
+            "id": 1,
+            "username": "admin",
+            "nickname": "管理员",
+            "phone": "13900000000",
+            "avatar": "",
+            "role": "admin",
+            "status": 1,
+            "createdAt": "2026-10-19 09:00:00"
+          }
+        }
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "未登录访问后台返回 401",
+      "method": "GET",
+      "url": "http://127.0.0.1:61277/api/admin/stats",
+      "headers": {},
+      "body": null,
+      "status": 401,
+      "response": {
+        "code": 401,
+        "message": "请先登录",
+        "data": null
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "普通用户访问后台返回 403",
+      "method": "GET",
+      "url": "http://127.0.0.1:61277/api/admin/stats",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJI..."
+      },
+      "body": null,
+      "status": 403,
+      "response": {
+        "code": 403,
+        "message": "无权限访问，仅管理员可操作",
+        "data": null
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "后台统计",
+      "method": "GET",
+      "url": "http://127.0.0.1:61277/api/admin/stats",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJI..."
+      },
+      "body": null,
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "获取统计数据成功",
+        "data": {
+          "totals": {
+            "users": 7,
+            "shows": 12,
+            "orders": 11,
+            "sales": 2119
+          },
+          "orderTrend": [
+            {
+              "date": "2026-11-27",
+              "count": 2,
+              "amount": 160
+            },
+            {
+              "date": "2026-11-28",
+              "count": 1,
+              "amount": 0
+            },
+            {
+              "date": "2026-11-29",
+              "count": 1,
+              "amount": 204
+            },
+            {
+              "date": "2026-11-30",
+              "count": 2,
+              "amount": 640
+            },
+            {
+              "date": "2026-12-01",
+              "count": 2,
+              "amount": 0
+            },
+            {
+              "date": "2026-12-02",
+              "count": 2,
+              "amount": 1115
+            },
+            {
+              "date": "2026-12-03",
+              "count": 1,
+              "amount": 0
+            }
+          ],
+          "categorySales": [
+            {
+              "name": "演唱会",
+              "count": 2,
+              "amount": 1115
+            },
+            {
+              "name": "脱口秀",
+              "count": 2,
+              "amount": 520
+            },
+            {
+              "name": "话剧音乐剧",
+              "count": 1,
+              "amount": 280
+            },
+            {
+              "name": "展览",
+              "count": 1,
+              "amount": 204
+            },
+            {
+              "name": "音乐节",
+              "count": 0,
+              "amount": 0
+            },
+            {
+              "name": "Livehouse",
+              "count": 0,
+              "amount": 0
+            },
+            {
+              "name": "相声",
+              "count": 0,
+              "amount": 0
+            }
+          ],
+          "userGrowth": [
+            {
+              "date": "2026-11-27",
+              "count": 1
+            },
+            {
+              "date": "2026-11-28",
+              "count": 1
+            },
+            {
+              "date": "2026-11-29",
+              "count": 0
+            },
+            {
+              "date": "2026-11-30",
+              "count": 1
+            },
+            {
+              "date": "2026-12-01",
+              "count": 1
+            },
+            {
+              "date": "2026-12-02",
+              "count": 1
+            },
+            {
+              "date": "2026-12-03",
+              "count": 1
+            }
+          ]
+        }
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "后台演出列表",
+      "method": "GET",
+      "url": "http://127.0.0.1:61277/api/admin/shows?page=1&size=20",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJI..."
+      },
+      "body": null,
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "获取演出列表成功",
+        "data": {
+          "total": 12,
+          "page": 1,
+          "size": 20,
+          "list": [
+            {
+              "id": 12,
+              "title": "德云社相声专场 · 北京",
+              "categoryId": 7,
+              "categoryName": "相声",
+              "city": "北京",
+              "venue": "北京展览馆剧场",
+              "showTime": "2027-02-06 19:30",
+              "priceMin": 180,
+              "priceMax": 680,
+              "cover": "/assets/img/covers/show-12.svg",
+              "description": "德云社相声专场北京站，经典段子与新活轮番上阵，捧哏逗哏配合默契。现场茶水瓜子齐备，感受最地道的京味幽默。",
+              "status": 1,
+              "views": 8640,
+              "createdAt": "2026-12-03 14:41:37"
+            },
+            {
+              "id": 11,
+              "title": "敦煌数字艺术展「文明的印记」· 杭州",
+              "categoryId": 6,
+              "categoryName": "展览",
+              "city": "杭州",
+              "venue": "杭州美术馆",
+              "showTime": "2026-12-05 10:00",
+              "priceMin": 68,
+              "priceMax": 128,
+              "cover": "/assets/img/covers/show-11.svg",
+              "description": "展览用数字投影与沉浸式光影重现敦煌壁画与飞天形象，配合讲解音频了解丝路文明。展期长达三个月，适合亲子与艺术爱好者参观。",
+              "status": 1,
+              "views": 3890,
+              "createdAt": "2026-12-03 14:41:37"
+            },
+            {
+              "id": 10,
+              "title": "「笑果脱口秀」城市漫游 · 深圳",
+              "categoryId": 5,
+              "categoryName": "脱口秀",
+              "city": "深圳",
+              "venue": "深圳保利剧院",
+              "showTime": "2027-03-13 20:00",
+              "priceMin": 160,
+              "priceMax": 480,
+              "cover": "/assets/img/covers/show-10.svg",
+              "description": "笑果脱口秀城市漫游深圳站，多位签约演员轮番登场。现场互动频繁，段子贴近本地生活，是周末放松的好去处。",
+              "status": 1,
+              "views": 4580,
+              "createdAt": "2026-12-03 14:41:37"
+            },
+            {
+              "id": 9,
+              "title": "脱口秀《脱口秀大会》冠军专场 · 广州",
+              "categoryId": 5,
+              "categoryName": "脱口秀",
+              "city": "广州",
+              "venue": "广州大剧院",
+              "showTime": "2027-01-16 19:30",
+              "priceMin": 180,
+              "priceMax": 580,
+              "cover": "/assets/img/covers/show-09.svg",
+              "description": "脱口秀大会人气冠军携全新段子登陆广州，聊聊职场、生活与情感的那些事。九十分钟高密度笑点，下班后的解压首选。",
+              "status": 1,
+              "views": 7320,
+              "createdAt": "2026-12-03 14:41:37"
+            },
+            {
+              "id": 8,
+              "title": "音乐剧《剧院魅影》中文版 · 上海",
+              "categoryId": 4,
+              "categoryName": "话剧音乐剧",
+              "city": "上海",
+              "venue": "上海文化广场",
+              "showTime": "2027-02-20 19:30",
+              "priceMin": 280,
+              "priceMax": 1280,
+              "cover": "/assets/img/covers/show-08.svg",
+              "description": "百老汇经典音乐剧《剧院魅影》中文版驻演上海，华丽布景与管弦乐团还原巴黎歌剧院的神秘传说。中文歌词经过精心打磨，适合首次接触音乐剧的观众。",
+              "status": 1,
+              "views": 11890,
+              "createdAt": "2026-12-03 14:41:37"
+            },
+            {
+              "id": 7,
+              "title": "话剧《暗恋桃花源》经典版 · 北京",
+              "categoryId": 4,
+              "categoryName": "话剧音乐剧",
+              "city": "北京",
+              "venue": "保利剧院",
+              "showTime": "2026-12-25 19:30",
+              "priceMin": 180,
+              "priceMax": 880,
+              "cover": "/assets/img/covers/show-07.svg",
+              "description": "赖声川经典话剧《暗恋桃花源》再度上演，悲喜两条线索交织成一出人生寓言。经典版原班主创打磨多年，台词与舞台调度值得细品。",
+              "status": 1,
+              "views": 6450,
+              "createdAt": "2026-12-03 14:41:37"
+            },
+            {
+              "id": 6,
+              "title": "落日飞车「Vanilla Villa」专场 · 上海",
+              "categoryId": 3,
+              "categoryName": "Livehouse",
+              "city": "上海",
+              "venue": "Modern Sky Lab 上海",
+              "showTime": "2027-03-06 20:00",
+              "priceMin": 220,
+              "priceMax": 360,
+              "cover": "/assets/img/covers/show-06.svg",
+              "description": "落日飞车以复古迷幻的曲风著称，本次专场将完整呈现新专辑曲目。适合喜欢 City Pop 与独立音乐的听众，一起在夜色中摇摆。",
+              "status": 1,
+              "views": 3180,
+              "createdAt": "2026-12-03 14:41:37"
+            },
+            {
+              "id": 5,
+              "title": "房东的猫「生活在别处」Livehouse 巡演 · 杭州",
+              "categoryId": 3,
+              "categoryName": "Livehouse",
+              "city": "杭州",
+              "venue": "MAO Livehouse 杭州",
+              "showTime": "2027-01-23 20:00",
+              "priceMin": 180,
+              "priceMax": 280,
+              "cover": "/assets/img/covers/show-05.svg",
+              "description": "房东的猫带着新专辑开启小场地巡演，近距离聆听温柔的民谣叙事。现场以木质舞台与暖光布置，营造安静而亲密的听歌氛围。",
+              "status": 1,
+              "views": 2760,
+              "createdAt": "2026-12-03 14:41:37"
+            },
+            {
+              "id": 4,
+              "title": "迷笛音乐节 · 深圳跨年",
+              "categoryId": 2,
+              "categoryName": "音乐节",
+              "city": "深圳",
+              "venue": "深圳湾体育中心",
+              "showTime": "2026-12-31 14:00",
+              "priceMin": 320,
+              "priceMax": 880,
+              "cover": "/assets/img/covers/show-04.svg",
+              "description": "迷笛跨年音乐节汇聚摇滚、民谣与电子多舞台，陪你从 2026 唱到 2027。午夜烟花与倒计时环节将现场气氛推向高潮。",
+              "status": 1,
+              "views": 9210,
+              "createdAt": "2026-12-03 14:41:37"
+            },
+            {
+              "id": 3,
+              "title": "2027 草莓音乐节 · 广州站",
+              "categoryId": 2,
+              "categoryName": "音乐节",
+              "city": "广州",
+              "venue": "广州长隆度假区",
+              "showTime": "2027-02-14 13:00",
+              "priceMin": 280,
+              "priceMax": 680,
+              "cover": "/assets/img/covers/show-03.svg",
+              "description": "草莓音乐节广州站集结多组独立乐队与流行歌手，连续两天户外狂欢。现场设有创意市集与美食街区，适合与朋友一起感受音乐与春天。",
+              "status": 1,
+              "views": 5380,
+              "createdAt": "2026-12-03 14:41:37"
+            },
+            {
+              "id": 2,
+              "title": "五月天「回到那一天」25 周年巡演 · 上海站",
+              "categoryId": 1,
+              "categoryName": "演唱会",
+              "city": "上海",
+              "venue": "上海体育场",
+              "showTime": "2027-01-09 19:00",
+              "priceMin": 355,
+              "priceMax": 1855,
+              "cover": "/assets/img/covers/show-02.svg",
+              "description": "五月天 25 周年巡回演唱会登陆上海，用一首首青春金曲带观众回到最初的感动。全场大合唱与烟火舞台，是值得铭记的摇滚之夜。",
+              "status": 1,
+              "views": 12480,
+              "createdAt": "2026-12-03 14:41:37"
+            },
+            {
+              "id": 1,
+              "title": "周深「深深的」巡回演唱会 · 北京站",
+              "categoryId": 1,
+              "categoryName": "演唱会",
+              "city": "北京",
+              "venue": "国家体育场（鸟巢）",
+              "showTime": "2026-12-19 19:30",
+              "priceMin": 380,
+              "priceMax": 1680,
+              "cover": "/assets/img/covers/show-01.svg",
+              "description": "周深出道十周年巡演北京站，以空灵嗓音演绎经典曲目与新专辑作品。舞台采用沉浸式声场设计，配合弦乐团现场伴奏，带来一场治愈系音乐盛宴。",
+              "status": 1,
+              "views": 8622,
+              "createdAt": "2026-12-03 14:41:37"
+            }
+          ]
+        }
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "后台新增演出",
+      "method": "POST",
+      "url": "http://127.0.0.1:61277/api/admin/shows",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer eyJhbGciOiJI..."
+      },
+      "body": {
+        "title": "自动化测试演出",
+        "categoryId": 1,
+        "city": "北京",
+        "venue": "自动化测试场馆",
+        "showTime": "2027-03-20 19:30",
+        "priceMin": 100,
+        "priceMax": 200,
+        "cover": "/assets/img/covers/show-01.svg",
+        "description": "该演出由接口测试脚本创建，用于验证后台新增、修改与删除流程。",
+        "status": 1
+      },
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "新增演出成功",
+        "data": {
+          "id": 13,
+          "title": "自动化测试演出",
+          "categoryId": 1,
+          "categoryName": "演唱会",
+          "city": "北京",
+          "venue": "自动化测试场馆",
+          "showTime": "2027-03-20 19:30",
+          "priceMin": 100,
+          "priceMax": 200,
+          "cover": "/assets/img/covers/show-01.svg",
+          "description": "该演出由接口测试脚本创建，用于验证后台新增、修改与删除流程。",
+          "status": 1,
+          "views": 0,
+          "createdAt": "2026-12-03 14:41:39"
+        }
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "后台修改演出",
+      "method": "PUT",
+      "url": "http://127.0.0.1:61277/api/admin/shows/13",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer eyJhbGciOiJI..."
+      },
+      "body": {
+        "title": "自动化测试演出（已修改）",
+        "priceMin": 120
+      },
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "修改演出成功",
+        "data": {
+          "id": 13,
+          "title": "自动化测试演出（已修改）",
+          "categoryId": 1,
+          "categoryName": "演唱会",
+          "city": "北京",
+          "venue": "自动化测试场馆",
+          "showTime": "2027-03-20 19:30",
+          "priceMin": 120,
+          "priceMax": 200,
+          "cover": "/assets/img/covers/show-01.svg",
+          "description": "该演出由接口测试脚本创建，用于验证后台新增、修改与删除流程。",
+          "status": 1,
+          "views": 0,
+          "createdAt": "2026-12-03 14:41:39"
+        }
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "后台删除演出",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:61277/api/admin/shows/13",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJI..."
+      },
+      "body": null,
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "删除演出成功",
+        "data": null
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "删除后演出详情返回 404",
+      "method": "GET",
+      "url": "http://127.0.0.1:61277/api/shows/13",
+      "headers": {},
+      "body": null,
+      "status": 404,
+      "response": {
+        "code": 404,
+        "message": "演出不存在或已下架",
+        "data": null
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "后台订单列表（按已支付筛选）",
+      "method": "GET",
+      "url": "http://127.0.0.1:61277/api/admin/orders?page=1&size=20&status=paid",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJI..."
+      },
+      "body": null,
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "获取订单列表成功",
+        "data": {
+          "total": 6,
+          "page": 1,
+          "size": 20,
+          "list": [
+            {
+              "id": 2,
+              "orderNo": "ZS20261203002",
+              "userId": 3,
+              "username": "damai01",
+              "nickname": "周深粉丝",
+              "showId": 2,
+              "showTitle": "五月天「回到那一天」25 周年巡演 · 上海站",
+              "sessionTime": "2027-01-09 19:00",
+              "ticketType": "内场 855 元",
+              "quantity": 1,
+              "unitPrice": 355,
+              "amount": 355,
+              "status": "paid",
+              "createdAt": "2026-12-02 11:00:00"
+            },
+            {
+              "id": 1,
+              "orderNo": "ZS20261203001",
+              "userId": 2,
+              "username": "zhaoxiao",
+              "nickname": "小赵",
+              "showId": 1,
+              "showTitle": "周深「深深的」巡回演唱会 · 北京站",
+              "sessionTime": "2026-12-19 19:30",
+              "ticketType": "看台 380 元",
+              "quantity": 2,
+              "unitPrice": 380,
+              "amount": 760,
+              "status": "paid",
+              "createdAt": "2026-12-02 10:00:00"
+            },
+            {
+              "id": 6,
+              "orderNo": "ZS20261203006",
+              "userId": 6,
+              "username": "damai04",
+              "nickname": "观演达人",
+              "showId": 9,
+              "showTitle": "脱口秀《脱口秀大会》冠军专场 · 广州",
+              "sessionTime": "2027-01-16 19:30",
+              "ticketType": "普通票 180 元",
+              "quantity": 2,
+              "unitPrice": 180,
+              "amount": 360,
+              "status": "paid",
+              "createdAt": "2026-11-30 15:00:00"
+            },
+            {
+              "id": 5,
+              "orderNo": "ZS20261203005",
+              "userId": 5,
+              "username": "damai03",
+              "nickname": "话剧爱好者",
+              "showId": 8,
+              "showTitle": "音乐剧《剧院魅影》中文版 · 上海",
+              "sessionTime": "2027-02-20 19:30",
+              "ticketType": "二楼 280 元",
+              "quantity": 1,
+              "unitPrice": 280,
+              "amount": 280,
+              "status": "paid",
+              "createdAt": "2026-11-30 14:00:00"
+            },
+            {
+              "id": 7,
+              "orderNo": "ZS20261203007",
+              "userId": 3,
+              "username": "damai01",
+              "nickname": "周深粉丝",
+              "showId": 11,
+              "showTitle": "敦煌数字艺术展「文明的印记」· 杭州",
+              "sessionTime": "2026-12-05 10:00",
+              "ticketType": "成人票 68 元",
+              "quantity": 3,
+              "unitPrice": 68,
+              "amount": 204,
+              "status": "paid",
+              "createdAt": "2026-11-29 16:00:00"
+            },
+            {
+              "id": 10,
+              "orderNo": "ZS20261203010",
+              "userId": 6,
+              "username": "damai04",
+              "nickname": "观演达人",
+              "showId": 10,
+              "showTitle": "「笑果脱口秀」城市漫游 · 深圳",
+              "sessionTime": "2027-03-13 20:00",
+              "ticketType": "普通票 160 元",
+              "quantity": 1,
+              "unitPrice": 160,
+              "amount": 160,
+              "status": "paid",
+              "createdAt": "2026-11-27 19:00:00"
+            }
+          ]
+        }
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "后台修改订单状态",
+      "method": "PUT",
+      "url": "http://127.0.0.1:61277/api/admin/orders/11",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer eyJhbGciOiJI..."
+      },
+      "body": {
+        "status": "paid"
+      },
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "修改订单状态成功",
+        "data": {
+          "id": 11,
+          "orderNo": "ZS1796280099023172",
+          "userId": 7,
+          "showId": 1,
+          "showTitle": "周深「深深的」巡回演唱会 · 北京站",
+          "sessionTime": "2026-12-19 19:30",
+          "ticketType": "看台 380 元",
+          "quantity": 2,
+          "unitPrice": 380,
+          "amount": 760,
+          "status": "paid",
+          "createdAt": "2026-12-03 14:41:39"
+        }
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "为用户创建待删除订单",
+      "method": "POST",
+      "url": "http://127.0.0.1:61277/api/orders",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer eyJhbGciOiJI..."
+      },
+      "body": {
+        "showId": 2,
+        "sessionTime": "2027-01-09 19:00",
+        "ticketType": "看台 355 元",
+        "quantity": 1
+      },
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "下单成功",
+        "data": {
+          "id": 12,
+          "orderNo": "ZS1796280099212732",
+          "userId": 7,
+          "showId": 2,
+          "showTitle": "五月天「回到那一天」25 周年巡演 · 上海站",
+          "cover": "/assets/img/covers/show-02.svg",
+          "city": "上海",
+          "venue": "上海体育场",
+          "sessionTime": "2027-01-09 19:00",
+          "ticketType": "看台 355 元",
+          "quantity": 1,
+          "unitPrice": 355,
+          "amount": 355,
+          "status": "pending",
+          "createdAt": "2026-12-03 14:41:39"
+        }
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "后台删除订单",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:61277/api/admin/orders/12",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJI..."
+      },
+      "body": null,
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "删除订单成功",
+        "data": null
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "后台用户列表",
+      "method": "GET",
+      "url": "http://127.0.0.1:61277/api/admin/users?page=1&size=20",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJI..."
+      },
+      "body": null,
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "获取用户列表成功",
+        "data": {
+          "total": 7,
+          "page": 1,
+          "size": 20,
+          "list": [
+            {
+              "id": 1,
+              "username": "admin",
+              "nickname": "管理员",
+              "phone": "13900000000",
+              "avatar": "",
+              "role": "admin",
+              "status": 1,
+              "createdAt": "2026-10-19 09:00:00"
+            },
+            {
+              "id": 2,
+              "username": "zhaoxiao",
+              "nickname": "小赵",
+              "phone": "13800000000",
+              "avatar": "",
+              "role": "user",
+              "status": 1,
+              "createdAt": "2026-11-27 10:00:00"
+            },
+            {
+              "id": 3,
+              "username": "damai01",
+              "nickname": "周深粉丝",
+              "phone": "13811110001",
+              "avatar": "",
+              "role": "user",
+              "status": 1,
+              "createdAt": "2026-11-28 14:00:00"
+            },
+            {
+              "id": 4,
+              "username": "damai02",
+              "nickname": "五月天迷",
+              "phone": "13811110002",
+              "avatar": "",
+              "role": "user",
+              "status": 1,
+              "createdAt": "2026-11-30 16:00:00"
+            },
+            {
+              "id": 5,
+              "username": "damai03",
+              "nickname": "话剧爱好者",
+              "phone": "13811110003",
+              "avatar": "",
+              "role": "user",
+              "status": 1,
+              "createdAt": "2026-12-01 11:00:00"
+            },
+            {
+              "id": 6,
+              "username": "damai04",
+              "nickname": "观演达人",
+              "phone": "13811110004",
+              "avatar": "",
+              "role": "user",
+              "status": 1,
+              "createdAt": "2026-12-02 20:00:00"
+            },
+            {
+              "id": 7,
+              "username": "zstest80098755",
+              "nickname": "接口测试用户",
+              "phone": "13880098755",
+              "avatar": "",
+              "role": "user",
+              "status": 1,
+              "createdAt": "2026-12-03 14:41:38"
+            }
+          ]
+        }
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "后台修改用户昵称",
+      "method": "PUT",
+      "url": "http://127.0.0.1:61277/api/admin/users/7",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer eyJhbGciOiJI..."
+      },
+      "body": {
+        "status": 1,
+        "nickname": "接口测试昵称"
+      },
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "修改用户成功",
+        "data": {
+          "id": 7,
+          "username": "zstest80098755",
+          "nickname": "接口测试昵称",
+          "phone": "13880098755",
+          "avatar": "",
+          "role": "user",
+          "status": 1,
+          "createdAt": "2026-12-03 14:41:38"
+        }
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "禁止修改用户角色返回 400",
+      "method": "PUT",
+      "url": "http://127.0.0.1:61277/api/admin/users/7",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer eyJhbGciOiJI..."
+      },
+      "body": {
+        "role": "admin"
+      },
+      "status": 400,
+      "response": {
+        "code": 400,
+        "message": "不允许修改用户角色",
+        "data": null
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "管理员不能删除自己",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:61277/api/admin/users/1",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJI..."
+      },
+      "body": null,
+      "status": 400,
+      "response": {
+        "code": 400,
+        "message": "不能删除当前登录的管理员自己",
+        "data": null
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "后台分类列表",
+      "method": "GET",
+      "url": "http://127.0.0.1:61277/api/admin/categories",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJI..."
+      },
+      "body": null,
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "获取分类列表成功",
+        "data": [
+          {
+            "id": 1,
+            "name": "演唱会",
+            "icon": "icon-concert",
+            "sort": 1,
+            "createdAt": "2026-12-03 14:41:37",
+            "showCount": 2
+          },
+          {
+            "id": 2,
+            "name": "音乐节",
+            "icon": "icon-festival",
+            "sort": 2,
+            "createdAt": "2026-12-03 14:41:37",
+            "showCount": 2
+          },
+          {
+            "id": 3,
+            "name": "Livehouse",
+            "icon": "icon-livehouse",
+            "sort": 3,
+            "createdAt": "2026-12-03 14:41:37",
+            "showCount": 2
+          },
+          {
+            "id": 4,
+            "name": "话剧音乐剧",
+            "icon": "icon-drama",
+            "sort": 4,
+            "createdAt": "2026-12-03 14:41:37",
+            "showCount": 2
+          },
+          {
+            "id": 5,
+            "name": "脱口秀",
+            "icon": "icon-talk",
+            "sort": 5,
+            "createdAt": "2026-12-03 14:41:37",
+            "showCount": 2
+          },
+          {
+            "id": 6,
+            "name": "展览",
+            "icon": "icon-exhibition",
+            "sort": 6,
+            "createdAt": "2026-12-03 14:41:37",
+            "showCount": 1
+          },
+          {
+            "id": 7,
+            "name": "相声",
+            "icon": "icon-crosstalk",
+            "sort": 7,
+            "createdAt": "2026-12-03 14:41:37",
+            "showCount": 1
+          }
+        ]
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "后台新增分类",
+      "method": "POST",
+      "url": "http://127.0.0.1:61277/api/admin/categories",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer eyJhbGciOiJI..."
+      },
+      "body": {
+        "name": "自动化测试分类",
+        "icon": "icon-test",
+        "sort": 99
+      },
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "新增分类成功",
+        "data": {
+          "id": 8,
+          "name": "自动化测试分类",
+          "icon": "icon-test",
+          "sort": 99,
+          "createdAt": "2026-12-03 14:41:39"
+        }
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "后台修改分类",
+      "method": "PUT",
+      "url": "http://127.0.0.1:61277/api/admin/categories/8",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer eyJhbGciOiJI..."
+      },
+      "body": {
+        "name": "自动化测试分类（已修改）",
+        "sort": 98
+      },
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "修改分类成功",
+        "data": {
+          "id": 8,
+          "name": "自动化测试分类（已修改）",
+          "icon": "icon-test",
+          "sort": 98,
+          "createdAt": "2026-12-03 14:41:39"
+        }
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "后台删除分类",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:61277/api/admin/categories/8",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJI..."
+      },
+      "body": null,
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "删除分类成功",
+        "data": null
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "退出登录",
+      "method": "POST",
+      "url": "http://127.0.0.1:61277/api/auth/logout",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJI..."
+      },
+      "body": null,
+      "status": 200,
+      "response": {
+        "code": 0,
+        "message": "退出登录成功",
+        "data": null
+      },
+      "passed": true,
+      "error": null
+    }
+  ]
+}

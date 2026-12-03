@@ -96,13 +96,13 @@ npm run dev
 - 鉴权方式：请求头 `Authorization: Bearer <token>`
 - 未登录或 token 失效返回 `401`，前端统一跳转登录页并携带回跳地址。
 
-详细接口见 `docs/接口契约.md`（阶段二产出）。
+详细接口见 [docs/03-接口文档.md](docs/03-接口文档.md)，数据库设计见 [docs/02-数据库设计.md](docs/02-数据库设计.md)，测试结果见 [docs/04-接口测试报告.md](docs/04-接口测试报告.md)。
 
 ## 部署（Netlify）
 
 - 线上地址：https://hilarious-tarsier-f9f4bd.netlify.app
 - 发布目录：`frontend/`（配置见 `netlify.toml`），无构建命令
-- 自动部署：Netlify 绑定 GitHub 仓库 `main` 分支，推送后自动发布
+- 部署方式：Netlify CLI 手动发布，命令 `npx netlify-cli deploy --prod --dir=frontend --site=288e2d22-b6dc-49d3-8c17-703d37c2fc36`
 - 说明：Netlify 仅托管前端静态页面；Express + SQLite 后端需在支持 Node.js 的平台单独部署（阶段七处理）。当前为临时占位首页，不依赖后端接口。
 
 ## 页面与规划
@@ -112,7 +112,7 @@ npm run dev
 ## 开发进度
 
 - [x] 阶段一：选题、端与后端路径、页面规划、Git 仓库、agents.md、README.md
-- [ ] 阶段二：需求分析与接口契约
+- [x] 阶段二：数据库设计、接口设计、后端实现与接口测试（43/43 通过）
 - [ ] 阶段三：前端页面与交互
 - [ ] 阶段四：后端接口与数据库
 - [ ] 阶段五：登录鉴权与后台管理
