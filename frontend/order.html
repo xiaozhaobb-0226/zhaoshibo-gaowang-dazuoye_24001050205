@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!--
+  文件：order.html
+  功能：确认订单页：演出信息、场次票档确认、数量步进、单价与总价实时计算、提交订单
+  作者：zhaoshibo
+  学号：24001050205
+  创建时间：2026-12-03
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ff2d55" />
+  <meta name="description" content="大麦网移动端确认订单：核对场次票档与数量，实时计算金额并提交订单。" />
+  <title>确认订单 · 大麦网移动端</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/zhaoshibo.css" />
+</head>
+<body class="zhao-body--paybar">
+  <div class="zhao-app">
+    <header class="zhao-header">
+      <a class="zhao-header__city" href="list.html">北京 <i class="ri-arrow-down-s-line"></i></a>
+      <a class="zhao-header__search" href="search.html" aria-label="搜索演出">
+        <i class="ri-search-line"></i><span>搜索演出、艺人、场馆</span>
+      </a>
+      <a class="zhao-header__icon" href="profile.html" aria-label="消息中心"><i class="ri-message-3-line"></i></a>
+      <a class="zhao-header__icon" href="about.html" aria-label="在线客服"><i class="ri-customer-service-line"></i></a>
+    </header>
+
+    <main class="zhao-main">
+      <div class="zhao-page-head">
+        <h1 class="zhao-page-head__title">确认订单</h1>
+        <span class="zhao-page-head__sub" id="zhaoOrderStep">请核对购票信息</span>
+      </div>
+
+      <!-- 未登录引导 -->
+      <section class="zhao-guest zhao-hidden" id="zhaoGuestBox">
+        <div class="zhao-guest__icon"><i class="ri-user-3-line"></i></div>
+        <h2>登录后才能下单</h2>
+        <p>登录后即可选择场次票档、提交订单，并在个人中心查看订单。</p>
+        <a class="zhao-btn zhao-btn--primary zhao-btn--block" id="zhaoOrderLogin" href="login.html">去登录</a>
+      </section>
+
+      <!-- 订单主体由 order.js 渲染 -->
+      <div id="zhaoOrderBox">
+        <div class="zhao-order-summary">
+          <div class="zhao-skeleton" style="width: 78px; height: 104px; border-radius: 10px"></div>
+          <div style="flex: 1">
+            <div class="zhao-skeleton zhao-skeleton--line" style="height: 14px; margin: 4px 0 10px"></div>
+            <div class="zhao-skeleton zhao-skeleton--line zhao-skeleton--short"></div>
+            <div class="zhao-skeleton zhao-skeleton--line zhao-skeleton--price"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="zhao-footer">
+      <p class="zhao-footer__brand">大麦网 · 移动端</p>
+      <p class="zhao-footer__slogan">发现好演出，见你所爱</p>
+      <nav class="zhao-footer__links" aria-label="页脚导航">
+        <a href="about.html">关于我们</a>
+        <a href="about.html#zhaoFaq">常见问题</a>
+        <a href="about.html#zhaoContact">联系方式</a>
+      </nav>
+      <p>© 2026 大麦网移动端 · 课程作业演示</p>
+      <p>作者：zhaoshibo　学号：24001050205</p>
+    </footer>
+
+    <!-- 固定提交栏 -->
+    <div class="zhao-paybar zhao-hidden" id="zhaoPayBar">
+      <div class="zhao-paybar__total">
+        <p class="zhao-paybar__label">应付金额（含服务费 ¥0）</p>
+        <p class="zhao-paybar__value" id="zhaoPayTotal">¥--</p>
+      </div>
+      <button class="zhao-btn zhao-btn--primary" id="zhaoSubmitOrder" type="button">
+        <i class="ri-shield-check-line"></i>提交订单
+      </button>
+    </div>
+
+    <button class="zhao-backtop" id="zhaoBackTop" type="button" aria-label="返回顶部">
+      <i class="ri-arrow-up-line"></i>
+    </button>
+  </div>
+
+  <script type="module" src="js/order.js"></script>
+</body>
+</html>

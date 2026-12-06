@@ -9,7 +9,7 @@
 - 前端：HTML5 + CSS3 + 原生 JavaScript（ES6+），使用 Flex / Grid 布局。
 - 后端：Node.js + Express + SQLite（路径 A：真实后端 + 真实数据库）。
 - 禁止使用 Vue、React、jQuery、Bootstrap、任何 UI 组件库与 CSS 框架。
-- 禁止任何 CDN 链接；图片、图标、字体必须存放在 `frontend/assets/` 本地目录。
+- 禁止任何 CDN 链接；图片、图标、字体必须存放在 `frontend/images/`、`frontend/fonts/` 本地目录。
 - 允许的第三方库（必须本地引入）：ECharts、Swiper、animate.css、iconfont 字体文件。
 - 禁止使用带文字的截图充当页面图片。
 - 每个文件头部必须包含作者、学号、创建时间注释。
@@ -54,18 +54,18 @@
 │   │   ├── orders.html
 │   │   ├── users.html
 │   │   └── categories.html
-│   └── assets/
-│       ├── css/              # base.css、components.css、pages/*.css
-│       ├── js/               # api.js、auth.js、common.js、pages/*.js
-│       ├── img/              # 页面图片、演出封面
-│       ├── fonts/            # iconfont 字体文件
-│       └── vendor/           # 本地第三方库（echarts、swiper、animate.css）
+│   └── 静态资源
+│       ├── css/zhaoshibo.css   # 全站唯一外部样式
+│       ├── js/                 # config、common 与各页面脚本
+│       ├── images/             # banners、covers、favicon
+│       ├── fonts/              # Remix iconfont（本地 woff2 + css）
+│       └── data/               # 路径 C 预留（本项目路径 A，不使用）
 ├── backend/                  # 后端（数据层 + 接口层）
 │   ├── src/
 │   │   ├── app.js            # Express 应用装配
 │   │   ├── server.js         # 启动入口
 │   │   ├── db/               # db.js、init.sql、seed.js
-│   │   ├── routes/           # auth.js、shows.js、orders.js、favorites.js、admin.js、ai.js
+│   │   ├── routes/           # auth.js、shows.js、orders.js、favorites.js、admin.js
 │   │   ├── controllers/      # 各路由处理函数
 │   │   ├── middleware/       # auth.js、admin.js、error.js
 │   │   └── utils/            # 响应封装、token、校验
@@ -75,9 +75,14 @@
 │   └── .env.example
 ├── docs/                     # 文档
 │   ├── 01-选题与页面规划.md
+│   ├── 02-数据库设计.md
+│   ├── 03-接口文档.md
+│   ├── 04-接口测试报告.md
+│   ├── 05-前台页面开发.md
+│   ├── frontend-screenshots/  # 页面与效果截图
 │   ├── reference/            # 模仿对象截图
 │   ├── prompts/              # AI 提示词记录
-│   └── 接口契约.md           # 阶段二产出
+│   └── testing/              # 接口测试结果与报告
 ├── agents.md                 # 本文件
 ├── README.md
 └── .gitignore
@@ -88,7 +93,7 @@
 ### 4.1 HTML
 
 - 使用 HTML5 语义标签：`header`、`nav`、`main`、`section`、`article`、`footer`。
-- 必须有 `<meta name="viewport" content="width=device-width, initial-scale=1.0">`。
+- 必须有 `<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">`。
 - 缩进 2 个空格；属性使用双引号；图片必须有 `alt`。
 - 每页结构完整：页头、主体、页脚。
 - 脚本统一使用 `<script type="module" src="...">`，禁止内联大段脚本。

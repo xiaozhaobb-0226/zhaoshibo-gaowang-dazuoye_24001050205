@@ -26,3 +26,6 @@ npm-debug.log*
 
 # Netlify 本地状态
 .netlify/
+
+# Trae 临时产物
+.trae-html-share-packages/

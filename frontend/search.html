@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!--
+  文件：search.html
+  功能：搜索页：关键词搜索、搜索历史（localStorage）、热门搜索、结果列表与空结果提示
+  作者：zhaoshibo
+  学号：24001050205
+  创建时间：2026-12-03
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ff2d55" />
+  <meta name="description" content="大麦网移动端搜索：搜索演出、艺人、场馆，查看搜索历史与热门搜索。" />
+  <title>搜索演出 · 大麦网移动端</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/zhaoshibo.css" />
+</head>
+<body>
+  <div class="zhao-app">
+    <header class="zhao-header">
+      <a class="zhao-header__city" href="list.html">北京 <i class="ri-arrow-down-s-line"></i></a>
+      <a class="zhao-header__search" href="search.html" aria-label="搜索演出">
+        <i class="ri-search-line"></i><span>搜索演出、艺人、场馆</span>
+      </a>
+      <a class="zhao-header__icon" href="profile.html" aria-label="消息中心"><i class="ri-message-3-line"></i></a>
+      <a class="zhao-header__icon" href="about.html" aria-label="在线客服"><i class="ri-customer-service-line"></i></a>
+    </header>
+
+    <main class="zhao-main">
+      <h1 class="zhao-hidden">搜索演出</h1>
+
+      <!-- J3：搜索表单 -->
+      <form class="zhao-search-bar" id="zhaoSearchForm" role="search">
+        <div class="zhao-search-bar__box">
+          <i class="ri-search-line"></i>
+          <input
+            class="zhao-search-bar__input"
+            id="zhaoSearchInput"
+            type="search"
+            name="kw"
+            placeholder="搜索演出、艺人、场馆"
+            autocomplete="off"
+            maxlength="30"
+            aria-label="搜索关键词"
+          />
+        </div>
+        <button class="zhao-btn zhao-btn--primary zhao-search-bar__btn" type="submit">搜索</button>
+      </form>
+
+      <!-- 搜索历史 -->
+      <section class="zhao-block" id="zhaoHistoryBlock" aria-labelledby="zhaoHistoryTitle">
+        <div class="zhao-history-head">
+          <h2 id="zhaoHistoryTitle"><i class="ri-history-line"></i>搜索历史</h2>
+          <button type="button" id="zhaoClearHistory"><i class="ri-delete-bin-line"></i>清空</button>
+        </div>
+        <div class="zhao-hot" id="zhaoHistoryList"></div>
+      </section>
+
+      <!-- 热门搜索 -->
+      <section class="zhao-block" id="zhaoHotBlock" aria-labelledby="zhaoHotWordsTitle">
+        <div class="zhao-history-head">
+          <h2 id="zhaoHotWordsTitle"><i class="ri-fire-line"></i>热门搜索</h2>
+          <a class="zhao-panel__more" href="list.html">全部演出 <i class="ri-arrow-right-s-line"></i></a>
+        </div>
+        <div class="zhao-hot" id="zhaoHotWords"></div>
+      </section>
+
+      <!-- 搜索结果 -->
+      <section class="zhao-hidden" id="zhaoResultBlock" aria-labelledby="zhaoResultTitle">
+        <div class="zhao-section__head">
+          <h2 class="zhao-section__title" id="zhaoResultTitle">搜索结果</h2>
+          <span class="zhao-panel__more" id="zhaoResultCount"></span>
+        </div>
+        <div id="zhaoResultList"></div>
+      </section>
+    </main>
+
+    <footer class="zhao-footer">
+      <p class="zhao-footer__brand">大麦网 · 移动端</p>
+      <p class="zhao-footer__slogan">发现好演出，见你所爱</p>
+      <nav class="zhao-footer__links" aria-label="页脚导航">
+        <a href="about.html">关于我们</a>
+        <a href="about.html#zhaoFaq">常见问题</a>
+        <a href="about.html#zhaoContact">联系方式</a>
+      </nav>
+      <p>© 2026 大麦网移动端 · 课程作业演示</p>
+      <p>作者：zhaoshibo　学号：24001050205</p>
+    </footer>
+
+    <button class="zhao-backtop" id="zhaoBackTop" type="button" aria-label="返回顶部">
+      <i class="ri-arrow-up-line"></i>
+    </button>
+  </div>
+
+  <script type="module" src="js/search.js"></script>
+</body>
+</html>

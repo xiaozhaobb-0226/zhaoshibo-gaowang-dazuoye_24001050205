@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!--
+  文件：register.html
+  功能：注册页：用户名、手机号、昵称、密码、确认密码、协议勾选与实时校验
+  作者：zhaoshibo
+  学号：24001050205
+  创建时间：2026-12-03
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ff2d55" />
+  <meta name="description" content="注册大麦网移动端账号，注册成功后可直接购票与收藏演出。" />
+  <title>注册 · 大麦网移动端</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/zhaoshibo.css" />
+</head>
+<body>
+  <div class="zhao-app">
+    <header class="zhao-header">
+      <a class="zhao-header__city" href="list.html">北京 <i class="ri-arrow-down-s-line"></i></a>
+      <a class="zhao-header__search" href="search.html" aria-label="搜索演出">
+        <i class="ri-search-line"></i><span>搜索演出、艺人、场馆</span>
+      </a>
+      <a class="zhao-header__icon" href="profile.html" aria-label="消息中心"><i class="ri-message-3-line"></i></a>
+      <a class="zhao-header__icon" href="about.html" aria-label="在线客服"><i class="ri-customer-service-line"></i></a>
+    </header>
+
+    <main class="zhao-main zhao-auth">
+      <div class="zhao-auth__brand">
+        <div class="zhao-auth__logo">大麦</div>
+        <h1 class="zhao-auth__title">创建账号</h1>
+        <p class="zhao-auth__sub">注册后即可购票、收藏演出、查看订单</p>
+      </div>
+
+      <form class="zhao-form" id="zhaoRegisterForm" novalidate>
+        <div class="zhao-form__alert" id="zhaoRegisterAlert" role="alert"></div>
+
+        <div class="zhao-field">
+          <label class="zhao-field__label" for="zhaoUsername">用户名</label>
+          <input
+            class="zhao-field__input"
+            id="zhaoUsername"
+            name="username"
+            type="text"
+            placeholder="3-20 位字母、数字或下划线"
+            autocomplete="username"
+            maxlength="20"
+          />
+          <p class="zhao-field__error" id="zhaoUsernameError"></p>
+        </div>
+
+        <div class="zhao-field">
+          <label class="zhao-field__label" for="zhaoPhone">手机号</label>
+          <input
+            class="zhao-field__input"
+            id="zhaoPhone"
+            name="phone"
+            type="tel"
+            inputmode="numeric"
+            placeholder="请输入 11 位手机号"
+            autocomplete="tel"
+            maxlength="11"
+          />
+          <p class="zhao-field__error" id="zhaoPhoneError"></p>
+        </div>
+
+        <div class="zhao-field">
+          <label class="zhao-field__label" for="zhaoNickname">昵称</label>
+          <input
+            class="zhao-field__input"
+            id="zhaoNickname"
+            name="nickname"
+            type="text"
+            placeholder="给自己取个好听的昵称"
+            maxlength="20"
+          />
+          <p class="zhao-field__error" id="zhaoNicknameError"></p>
+        </div>
+
+        <div class="zhao-field">
+          <label class="zhao-field__label" for="zhaoRegPassword">密码</label>
+          <input
+            class="zhao-field__input"
+            id="zhaoRegPassword"
+            name="password"
+            type="password"
+            placeholder="至少 6 位密码"
+            autocomplete="new-password"
+            maxlength="32"
+          />
+          <p class="zhao-field__error" id="zhaoRegPasswordError"></p>
+        </div>
+
+        <div class="zhao-field">
+          <label class="zhao-field__label" for="zhaoConfirmPassword">确认密码</label>
+          <input
+            class="zhao-field__input"
+            id="zhaoConfirmPassword"
+            name="confirmPassword"
+            type="password"
+            placeholder="请再次输入密码"
+            autocomplete="new-password"
+            maxlength="32"
+          />
+          <p class="zhao-field__error" id="zhaoConfirmPasswordError"></p>
+        </div>
+
+        <label class="zhao-check" for="zhaoAgree">
+          <input id="zhaoAgree" name="agree" type="checkbox" />
+          <span>
+            我已阅读并同意 <a href="about.html">《用户服务协议》</a> 与
+            <a href="about.html#zhaoFaq">《购票须知》</a>
+          </span>
+        </label>
+        <p class="zhao-field__error" id="zhaoAgreeError"></p>
+
+        <button class="zhao-btn zhao-btn--primary zhao-btn--block" id="zhaoRegisterBtn" type="submit">
+          <i class="ri-user-add-line"></i>注册并登录
+        </button>
+      </form>
+
+      <p class="zhao-auth__foot">
+        已有账号？<a class="zhao-auth__link" href="login.html">去登录</a>
+      </p>
+    </main>
+
+    <footer class="zhao-footer">
+      <p class="zhao-footer__brand">大麦网 · 移动端</p>
+      <p class="zhao-footer__slogan">发现好演出，见你所爱</p>
+      <nav class="zhao-footer__links" aria-label="页脚导航">
+        <a href="about.html">关于我们</a>
+        <a href="about.html#zhaoFaq">常见问题</a>
+        <a href="about.html#zhaoContact">联系方式</a>
+      </nav>
+      <p>© 2026 大麦网移动端 · 课程作业演示</p>
+      <p>作者：zhaoshibo　学号：24001050205</p>
+    </footer>
+  </div>
+
+  <script type="module" src="js/register.js"></script>
+</body>
+</html>

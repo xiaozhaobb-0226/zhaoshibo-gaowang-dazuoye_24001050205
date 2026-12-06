@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!--
+  文件：detail.html
+  功能：演出详情页：大图封面、场次票档选择、数量步进、收藏、立即购票、演出介绍与相关推荐
+  作者：zhaoshibo
+  学号：24001050205
+  创建时间：2026-12-03
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ff2d55" />
+  <meta name="description" content="大麦网移动端演出详情：查看场次、票档、票价与演出介绍，一键下单购票。" />
+  <title>演出详情 · 大麦网移动端</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/zhaoshibo.css" />
+</head>
+<body class="zhao-body--buybar">
+  <div class="zhao-app">
+    <header class="zhao-header">
+      <a class="zhao-header__city" href="list.html">北京 <i class="ri-arrow-down-s-line"></i></a>
+      <a class="zhao-header__search" href="search.html" aria-label="搜索演出">
+        <i class="ri-search-line"></i><span>搜索演出、艺人、场馆</span>
+      </a>
+      <a class="zhao-header__icon" href="profile.html" aria-label="消息中心"><i class="ri-message-3-line"></i></a>
+      <a class="zhao-header__icon" href="about.html" aria-label="在线客服"><i class="ri-customer-service-line"></i></a>
+    </header>
+
+    <main class="zhao-main">
+      <h1 class="zhao-hidden" id="zhaoPageTitle">演出详情</h1>
+      <!-- 详情主体由 detail.js 渲染 -->
+      <div id="zhaoDetailBox">
+        <div class="zhao-detail-cover">
+          <div class="zhao-skeleton" style="width: 100%; height: 100%"></div>
+        </div>
+        <div class="zhao-info">
+          <div class="zhao-skeleton zhao-skeleton--line" style="height: 20px; margin: 4px 0 14px"></div>
+          <div class="zhao-skeleton zhao-skeleton--line"></div>
+          <div class="zhao-skeleton zhao-skeleton--line zhao-skeleton--short"></div>
+        </div>
+        <div class="zhao-block">
+          <div class="zhao-skeleton zhao-skeleton--line" style="height: 14px"></div>
+          <div class="zhao-skeleton zhao-skeleton--line"></div>
+        </div>
+      </div>
+
+      <div id="zhaoRelatedBox"></div>
+    </main>
+
+    <footer class="zhao-footer">
+      <p class="zhao-footer__brand">大麦网 · 移动端</p>
+      <p class="zhao-footer__slogan">发现好演出，见你所爱</p>
+      <nav class="zhao-footer__links" aria-label="页脚导航">
+        <a href="about.html">关于我们</a>
+        <a href="about.html#zhaoFaq">常见问题</a>
+        <a href="about.html#zhaoContact">联系方式</a>
+      </nav>
+      <p>© 2026 大麦网移动端 · 课程作业演示</p>
+      <p>作者：zhaoshibo　学号：24001050205</p>
+    </footer>
+
+    <!-- 固定底部购票栏 -->
+    <div class="zhao-buybar">
+      <div class="zhao-buybar__price">
+        <p class="zhao-buybar__label">票面价格</p>
+        <p class="zhao-buybar__value" id="zhaoBuyPrice">¥--<small>起</small></p>
+      </div>
+      <div class="zhao-buybar__actions">
+        <button class="zhao-fav-btn" id="zhaoFavBtn" type="button" aria-label="收藏演出" aria-pressed="false">
+          <i class="ri-heart-line"></i>
+          <span id="zhaoFavText">收藏</span>
+        </button>
+        <button class="zhao-buybar__btn" id="zhaoBuyBtn" type="button" disabled>立即购票</button>
+      </div>
+    </div>
+
+    <button class="zhao-backtop" id="zhaoBackTop" type="button" aria-label="返回顶部">
+      <i class="ri-arrow-up-line"></i>
+    </button>
+  </div>
+
+  <script type="module" src="js/detail.js"></script>
+</body>
+</html>

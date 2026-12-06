@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!--
+  文件：list.html
+  功能：演出列表页：分类筛选 chips、排序 tab、双列卡片、加载更多、空状态
+  作者：zhaoshibo
+  学号：24001050205
+  创建时间：2026-12-03
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ff2d55" />
+  <meta name="description" content="大麦网移动端演出列表：按分类、城市与价格排序筛选演唱会、音乐节、话剧等演出。" />
+  <title>演出列表 · 大麦网移动端</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/zhaoshibo.css" />
+</head>
+<body class="zhao-body--tabbar">
+  <div class="zhao-app">
+    <header class="zhao-header">
+      <a class="zhao-header__city" href="list.html">北京 <i class="ri-arrow-down-s-line"></i></a>
+      <a class="zhao-header__search" href="search.html" aria-label="搜索演出">
+        <i class="ri-search-line"></i><span>搜索演出、艺人、场馆</span>
+      </a>
+      <a class="zhao-header__icon" href="profile.html" aria-label="消息中心"><i class="ri-message-3-line"></i></a>
+      <a class="zhao-header__icon" href="about.html" aria-label="在线客服"><i class="ri-customer-service-line"></i></a>
+    </header>
+
+    <main class="zhao-main">
+      <div class="zhao-page-head">
+        <h1 class="zhao-page-head__title" id="zhaoListTitle">全部演出</h1>
+        <span class="zhao-page-head__sub" id="zhaoListCount">加载中…</span>
+      </div>
+
+      <!-- J2：分类筛选 chips（来自分类接口） -->
+      <div class="zhao-chips" id="zhaoFilterChips" aria-label="按演出分类筛选"></div>
+
+      <!-- J2：排序选项卡 -->
+      <div class="zhao-sort" id="zhaoSortTabs" role="tablist" aria-label="排序方式">
+        <button class="zhao-sort__btn zhao-sort__btn--active" type="button" role="tab" data-zhao-sort="latest">综合推荐</button>
+        <button class="zhao-sort__btn" type="button" role="tab" data-zhao-sort="priceAsc">
+          <i class="ri-sort-asc"></i>价格从低到高
+        </button>
+        <button class="zhao-sort__btn" type="button" role="tab" data-zhao-sort="priceDesc">
+          <i class="ri-sort-desc"></i>价格从高到低
+        </button>
+      </div>
+
+      <div id="zhaoListBox" style="margin-top: 12px"></div>
+
+      <div id="zhaoLoadMoreWrap" class="zhao-hidden" style="margin-top: 14px">
+        <button class="zhao-btn zhao-btn--ghost zhao-btn--block" id="zhaoLoadMore" type="button">
+          <i class="ri-arrow-down-line"></i>加载更多
+        </button>
+      </div>
+      <p class="zhao-hint zhao-hidden" id="zhaoListEnd"></p>
+    </main>
+
+    <footer class="zhao-footer">
+      <p class="zhao-footer__brand">大麦网 · 移动端</p>
+      <p class="zhao-footer__slogan">发现好演出，见你所爱</p>
+      <nav class="zhao-footer__links" aria-label="页脚导航">
+        <a href="about.html">关于我们</a>
+        <a href="about.html#zhaoFaq">常见问题</a>
+        <a href="about.html#zhaoContact">联系方式</a>
+      </nav>
+      <p>© 2026 大麦网移动端 · 课程作业演示</p>
+      <p>作者：zhaoshibo　学号：24001050205</p>
+    </footer>
+
+    <nav class="zhao-tabbar" aria-label="底部导航">
+      <a class="zhao-tabbar__item" href="index.html"><i class="ri-home-5-line"></i><span>首页</span></a>
+      <a class="zhao-tabbar__item" href="list.html"><i class="ri-apps-2-line"></i><span>分类</span></a>
+      <a class="zhao-tabbar__item" href="profile.html"><i class="ri-user-3-line"></i><span>我的</span></a>
+      <a class="zhao-tabbar__item" href="about.html"><i class="ri-question-line"></i><span>帮助</span></a>
+    </nav>
+
+    <button class="zhao-backtop" id="zhaoBackTop" type="button" aria-label="返回顶部">
+      <i class="ri-arrow-up-line"></i>
+    </button>
+  </div>
+
+  <script type="module" src="js/list.js"></script>
+</body>
+</html>

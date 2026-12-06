@@ -1,184 +1,104 @@
 <!DOCTYPE html>
 <!--
   文件：index.html
-  功能：临时占位首页（Netlify 首次发布用，阶段三将替换为正式首页）
+  功能：大麦网移动端首页：轮播、金刚区分类、正在热卖、猜你喜欢、TabBar
   作者：zhaoshibo
   学号：24001050205
   创建时间：2026-12-03
 -->
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="大麦网移动端演出票务网站，课程作业开发中">
-  <title>大麦网移动端 · 开发中</title>
-  <style>
-    :root {
-      --zhao-primary: #ff1268;
-      --zhao-primary-dark: #d9004f;
-      --zhao-text: #1f1f1f;
-      --zhao-text-light: #8a8a8a;
-      --zhao-bg: #f5f6f8;
-      --zhao-radius: 16px;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      background: var(--zhao-bg);
-      color: var(--zhao-text);
-      font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .zhao-placeholder {
-      width: 100%;
-      max-width: 480px;
-      padding: 40px 28px 32px;
-      background: #ffffff;
-      border-radius: var(--zhao-radius);
-      box-shadow: 0 16px 40px rgba(31, 31, 31, 0.08);
-      text-align: center;
-      animation: zhaoFadeUp 0.6s ease-out both;
-    }
-
-    .zhao-logo {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 72px;
-      height: 72px;
-      margin-bottom: 20px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, var(--zhao-primary), #ff5c8f);
-      color: #ffffff;
-      font-size: 30px;
-      font-weight: 700;
-      letter-spacing: 2px;
-    }
-
-    .zhao-title {
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: 1px;
-    }
-
-    .zhao-subtitle {
-      margin-top: 8px;
-      font-size: 14px;
-      color: var(--zhao-text-light);
-    }
-
-    .zhao-badge {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 8px 18px;
-      border-radius: 999px;
-      background: rgba(255, 18, 104, 0.1);
-      color: var(--zhao-primary);
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .zhao-progress {
-      margin-top: 28px;
-      text-align: left;
-      border-top: 1px solid #f0f0f0;
-      padding-top: 20px;
-    }
-
-    .zhao-progress__item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 0;
-      font-size: 14px;
-    }
-
-    .zhao-progress__name {
-      color: var(--zhao-text);
-    }
-
-    .zhao-progress__state {
-      color: var(--zhao-text-light);
-      font-size: 13px;
-    }
-
-    .zhao-progress__state--done {
-      color: var(--zhao-primary);
-      font-weight: 600;
-    }
-
-    .zhao-footer {
-      margin-top: 28px;
-      padding-top: 18px;
-      border-top: 1px solid #f0f0f0;
-      font-size: 12px;
-      line-height: 1.8;
-      color: var(--zhao-text-light);
-    }
-
-    .zhao-footer a {
-      color: var(--zhao-primary);
-      text-decoration: none;
-    }
-
-    @keyframes zhaoFadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ff2d55" />
+  <meta name="description" content="大麦网移动端：发现演唱会、音乐节、话剧、展览等热门演出，在线选座购票。" />
+  <title>大麦网移动端 · 发现好演出</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/zhaoshibo.css" />
 </head>
-<body>
-  <main class="zhao-placeholder">
-    <div class="zhao-logo">大麦</div>
-    <h1 class="zhao-title">大麦网移动端</h1>
-    <p class="zhao-subtitle">演出票务网站 · 课程大作业</p>
-    <span class="zhao-badge">项目开发中</span>
+<body class="zhao-body--tabbar">
+  <div class="zhao-app">
+    <!-- 页头：城市、搜索、消息与客服 -->
+    <header class="zhao-header">
+      <a class="zhao-header__city" href="list.html">北京 <i class="ri-arrow-down-s-line"></i></a>
+      <a class="zhao-header__search" href="search.html" aria-label="搜索演出">
+        <i class="ri-search-line"></i><span>搜索演出、艺人、场馆</span>
+      </a>
+      <a class="zhao-header__icon" href="profile.html" aria-label="消息中心"><i class="ri-message-3-line"></i></a>
+      <a class="zhao-header__icon" href="about.html" aria-label="在线客服"><i class="ri-customer-service-line"></i></a>
+    </header>
 
-    <section class="zhao-progress" aria-label="开发进度">
-      <div class="zhao-progress__item">
-        <span class="zhao-progress__name">阶段一　选题与规划</span>
-        <span class="zhao-progress__state zhao-progress__state--done">已完成</span>
-      </div>
-      <div class="zhao-progress__item">
-        <span class="zhao-progress__name">阶段二　需求与接口契约</span>
-        <span class="zhao-progress__state">进行中</span>
-      </div>
-      <div class="zhao-progress__item">
-        <span class="zhao-progress__name">阶段三　前端页面与交互</span>
-        <span class="zhao-progress__state">待开始</span>
-      </div>
-      <div class="zhao-progress__item">
-        <span class="zhao-progress__name">阶段四至七　后端、后台、AI、发布</span>
-        <span class="zhao-progress__state">待开始</span>
+    <!-- 首页头图：深色渐变 + canvas 粒子 + 轮播 -->
+    <section class="zhao-hero" aria-label="精选推荐">
+      <canvas class="zhao-hero__canvas" id="zhaoParticles" aria-hidden="true"></canvas>
+      <div class="zhao-hero__content">
+        <span class="zhao-hero__eyebrow"><i class="ri-live-line"></i> LIVE · 演出季</span>
+        <h1 class="zhao-hero__title">今晚，见你所爱</h1>
+        <p class="zhao-hero__sub">精选 12 场演出 · 在线选座 · 安心购票</p>
+
+        <!-- J1：轮播图容器，由 index.js 渲染并绑定自动播放与滑动 -->
+        <div class="zhao-carousel" id="zhaoCarousel" aria-roledescription="轮播" aria-label="精选演出">
+          <div class="zhao-carousel__track" id="zhaoCarouselTrack"></div>
+          <div class="zhao-carousel__dots" id="zhaoCarouselDots"></div>
+        </div>
       </div>
     </section>
 
+    <main class="zhao-main">
+      <!-- 金刚区：接口 7 个分类 + 全部 -->
+      <section class="zhao-panel zhao-panel--overlap" aria-labelledby="zhaoCatsTitle">
+        <div class="zhao-panel__head">
+          <h2 class="zhao-panel__title" id="zhaoCatsTitle">演出分类</h2>
+          <a class="zhao-panel__more" href="list.html">全部分类 <i class="ri-arrow-right-s-line"></i></a>
+        </div>
+        <div class="zhao-cats" id="zhaoCats"></div>
+      </section>
+
+      <!-- 正在热卖：接口取 8 条，双列卡片 -->
+      <section class="zhao-section" aria-labelledby="zhaoHotTitle">
+        <div class="zhao-section__head">
+          <h2 class="zhao-section__title" id="zhaoHotTitle"><i class="ri-fire-fill"></i>正在热卖</h2>
+          <a class="zhao-section__more" href="list.html">更多演出 <i class="ri-arrow-right-s-line"></i></a>
+        </div>
+        <div id="zhaoHotList"></div>
+      </section>
+
+      <!-- 猜你喜欢：横向卡片列表 -->
+      <section class="zhao-section" aria-labelledby="zhaoLikeTitle">
+        <div class="zhao-section__head">
+          <h2 class="zhao-section__title" id="zhaoLikeTitle"><i class="ri-heart-3-line"></i>猜你喜欢</h2>
+          <a class="zhao-section__more" href="list.html">去逛逛 <i class="ri-arrow-right-s-line"></i></a>
+        </div>
+        <div class="zhao-hscroll" id="zhaoLikeList"></div>
+      </section>
+    </main>
+
+    <!-- 页脚 -->
     <footer class="zhao-footer">
+      <p class="zhao-footer__brand">大麦网 · 移动端</p>
+      <p class="zhao-footer__slogan">发现好演出，见你所爱</p>
+      <nav class="zhao-footer__links" aria-label="页脚导航">
+        <a href="about.html">关于我们</a>
+        <a href="about.html#zhaoFaq">常见问题</a>
+        <a href="about.html#zhaoContact">联系方式</a>
+      </nav>
+      <p>© 2026 大麦网移动端 · 课程作业演示</p>
       <p>作者：zhaoshibo　学号：24001050205</p>
-      <p>
-        源码：
-        <a href="https://github.com/xiaozhaobb-0226/zhaoshibo-gaowang-dazuoye_24001050205">GitHub</a>
-        ·
-        <a href="https://gitee.com/xiaozhaobb/zhaoshibo-gaowang-dazuoye_24001050205">Gitee</a>
-      </p>
     </footer>
-  </main>
+
+    <!-- 底部 TabBar：当前页由 common.js 高亮 -->
+    <nav class="zhao-tabbar" aria-label="底部导航">
+      <a class="zhao-tabbar__item" href="index.html"><i class="ri-home-5-line"></i><span>首页</span></a>
+      <a class="zhao-tabbar__item" href="list.html"><i class="ri-apps-2-line"></i><span>分类</span></a>
+      <a class="zhao-tabbar__item" href="profile.html"><i class="ri-user-3-line"></i><span>我的</span></a>
+      <a class="zhao-tabbar__item" href="about.html"><i class="ri-question-line"></i><span>帮助</span></a>
+    </nav>
+
+    <button class="zhao-backtop" id="zhaoBackTop" type="button" aria-label="返回顶部">
+      <i class="ri-arrow-up-line"></i>
+    </button>
+  </div>
+
+  <script type="module" src="js/index.js"></script>
 </body>
 </html>

@@ -21,8 +21,8 @@
 |---|---|
 | 表现层 | HTML5、CSS3（Flex/Grid、transition/animation）、原生 JavaScript（ES6+）、Canvas |
 | 数据交互 | fetch + JSON、RESTful 接口、JWT 鉴权、localStorage 登录态 |
-| 接口层 | Node.js 18+、Express 4 |
-| 数据层 | SQLite（better-sqlite3），bcryptjs 密码哈希，svg-captcha 图形验证码 |
+| 接口层 | Node.js 22+、Express 4 |
+| 数据层 | SQLite（Node 内置 `node:sqlite`），bcryptjs 密码哈希，svg-captcha 图形验证码 |
 | 可视化 | ECharts（本地文件，后台仪表盘） |
 | 大模型 | 后端代理调用 OpenAI 兼容接口，实现智能推荐 |
 
@@ -41,8 +41,12 @@
 │   ├── register.html   # 注册
 │   ├── profile.html    # 个人中心
 │   ├── about.html      # 关于/帮助
-│   ├── admin/          # 后台管理页面
-│   └── assets/         # css、js、img、fonts、vendor
+│   ├── css/            # zhaoshibo.css（全站统一样式）
+│   ├── js/             # config、common 与各页面脚本
+│   ├── images/         # banners、covers、favicon（全部本地）
+│   ├── fonts/          # Remix iconfont（本地 woff2 + css）
+│   ├── data/           # 路径 C 预留
+│   └── admin/          # 后台管理页面（阶段五）
 ├── backend/            # Express + SQLite 后端
 │   ├── src/            # 应用、路由、控制器、中间件、数据库脚本
 │   ├── data/           # SQLite 数据库文件（本地生成，不提交）
@@ -56,7 +60,7 @@
 
 ### 环境要求
 
-- Node.js 18 及以上
+- Node.js 22 及以上
 - 现代浏览器（Chrome / Edge）
 
 ### 启动步骤
@@ -113,7 +117,7 @@ npm run dev
 
 - [x] 阶段一：选题、端与后端路径、页面规划、Git 仓库、agents.md、README.md
 - [x] 阶段二：数据库设计、接口设计、后端实现与接口测试（43/43 通过）
-- [ ] 阶段三：前端页面与交互
+- [x] 阶段三：前台 9 个页面、7 个 JS 交互、3 处动画与页面截图
 - [ ] 阶段四：后端接口与数据库
 - [ ] 阶段五：登录鉴权与后台管理
 - [ ] 阶段六：大模型能力接入

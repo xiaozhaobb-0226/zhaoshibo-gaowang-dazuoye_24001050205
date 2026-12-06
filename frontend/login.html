@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!--
+  文件：login.html
+  功能：登录页：账号密码、图形验证码（点击刷新）、表单校验、登录后按 redirect 跳转
+  作者：zhaoshibo
+  学号：24001050205
+  创建时间：2026-12-03
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ff2d55" />
+  <meta name="description" content="大麦网移动端登录：使用手机号或用户名登录，查看订单与收藏。" />
+  <title>登录 · 大麦网移动端</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/zhaoshibo.css" />
+</head>
+<body>
+  <div class="zhao-app">
+    <header class="zhao-header">
+      <a class="zhao-header__city" href="list.html">北京 <i class="ri-arrow-down-s-line"></i></a>
+      <a class="zhao-header__search" href="search.html" aria-label="搜索演出">
+        <i class="ri-search-line"></i><span>搜索演出、艺人、场馆</span>
+      </a>
+      <a class="zhao-header__icon" href="profile.html" aria-label="消息中心"><i class="ri-message-3-line"></i></a>
+      <a class="zhao-header__icon" href="about.html" aria-label="在线客服"><i class="ri-customer-service-line"></i></a>
+    </header>
+
+    <main class="zhao-main zhao-auth">
+      <div class="zhao-auth__brand">
+        <div class="zhao-auth__logo">大麦</div>
+        <h1 class="zhao-auth__title">欢迎回来</h1>
+        <p class="zhao-auth__sub">登录后查看订单、收藏与专属推荐</p>
+      </div>
+
+      <form class="zhao-form" id="zhaoLoginForm" novalidate>
+        <div class="zhao-form__alert" id="zhaoLoginAlert" role="alert"></div>
+
+        <div class="zhao-field">
+          <label class="zhao-field__label" for="zhaoAccount">手机号 / 用户名</label>
+          <input
+            class="zhao-field__input"
+            id="zhaoAccount"
+            name="account"
+            type="text"
+            placeholder="请输入手机号或用户名"
+            autocomplete="username"
+            maxlength="20"
+          />
+          <p class="zhao-field__error" id="zhaoAccountError"></p>
+        </div>
+
+        <div class="zhao-field">
+          <label class="zhao-field__label" for="zhaoPassword">密码</label>
+          <input
+            class="zhao-field__input"
+            id="zhaoPassword"
+            name="password"
+            type="password"
+            placeholder="请输入密码（至少 6 位）"
+            autocomplete="current-password"
+            maxlength="32"
+          />
+          <p class="zhao-field__error" id="zhaoPasswordError"></p>
+        </div>
+
+        <div class="zhao-field">
+          <label class="zhao-field__label" for="zhaoCaptchaCode">图形验证码</label>
+          <div class="zhao-field__row">
+            <input
+              class="zhao-field__input"
+              id="zhaoCaptchaCode"
+              name="captchaCode"
+              type="text"
+              placeholder="请输入右侧验证码"
+              autocomplete="off"
+              maxlength="6"
+            />
+            <div class="zhao-captcha">
+              <img class="zhao-captcha__img" id="zhaoCaptchaImg" alt="图形验证码，点击刷新" title="点击刷新验证码" />
+              <button class="zhao-captcha__refresh" id="zhaoCaptchaRefresh" type="button" aria-label="刷新验证码">
+                <i class="ri-refresh-line"></i>
+              </button>
+            </div>
+          </div>
+          <p class="zhao-field__error" id="zhaoCaptchaError"></p>
+        </div>
+
+        <button class="zhao-btn zhao-btn--primary zhao-btn--block" id="zhaoLoginBtn" type="submit">
+          <i class="ri-login-box-line"></i>登录
+        </button>
+
+        <p class="zhao-auth__tip">
+          演示账号：zhaoxiao / 123456；验证码请按图片内容输入，点击图片可刷新。
+        </p>
+      </form>
+
+      <p class="zhao-auth__foot">
+        还没有账号？<a class="zhao-auth__link" href="register.html">立即注册</a>
+      </p>
+    </main>
+
+    <footer class="zhao-footer">
+      <p class="zhao-footer__brand">大麦网 · 移动端</p>
+      <p class="zhao-footer__slogan">发现好演出，见你所爱</p>
+      <nav class="zhao-footer__links" aria-label="页脚导航">
+        <a href="about.html">关于我们</a>
+        <a href="about.html#zhaoFaq">常见问题</a>
+        <a href="about.html#zhaoContact">联系方式</a>
+      </nav>
+      <p>© 2026 大麦网移动端 · 课程作业演示</p>
+      <p>作者：zhaoshibo　学号：24001050205</p>
+    </footer>
+  </div>
+
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<!--
+  文件：about.html
+  功能：关于与帮助页：项目介绍、使用说明、FAQ 手风琴（点击展开收起）、联系方式
+  作者：zhaoshibo
+  学号：24001050205
+  创建时间：2026-12-03
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ff2d55" />
+  <meta name="description" content="大麦网移动端关于与帮助：项目介绍、购票流程、常见问题与联系方式。" />
+  <title>关于与帮助 · 大麦网移动端</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/zhaoshibo.css" />
+</head>
+<body class="zhao-body--tabbar">
+  <div class="zhao-app">
+    <header class="zhao-header">
+      <a class="zhao-header__city" href="list.html">北京 <i class="ri-arrow-down-s-line"></i></a>
+      <a class="zhao-header__search" href="search.html" aria-label="搜索演出">
+        <i class="ri-search-line"></i><span>搜索演出、艺人、场馆</span>
+      </a>
+      <a class="zhao-header__icon" href="profile.html" aria-label="消息中心"><i class="ri-message-3-line"></i></a>
+      <a class="zhao-header__icon" href="about.html" aria-label="在线客服"><i class="ri-customer-service-line"></i></a>
+    </header>
+
+    <main class="zhao-main">
+      <div class="zhao-page-head">
+        <h1 class="zhao-page-head__title">关于与帮助</h1>
+        <span class="zhao-page-head__sub">大麦网移动端 · 课程项目</span>
+      </div>
+
+      <section class="zhao-about-hero" aria-labelledby="zhaoAboutTitle">
+        <div class="zhao-about-hero__logo">大麦</div>
+        <h2 class="zhao-about-hero__title" id="zhaoAboutTitle">大麦网 · 移动端</h2>
+        <p class="zhao-about-hero__desc">
+          一个使用 HTML5 + CSS3 + 原生 ES6+ 实现的大麦网移动端前台，覆盖发现演出、筛选搜索、查看详情、收藏与下单的完整流程。
+        </p>
+      </section>
+
+      <section class="zhao-block" aria-labelledby="zhaoProjectTitle">
+        <div class="zhao-block__head">
+          <h2 class="zhao-block__title" id="zhaoProjectTitle">项目介绍</h2>
+          <span class="zhao-block__hint">阶段三 · 前台实现</span>
+        </div>
+        <p class="zhao-intro">
+          本项目以 375px 为移动端设计基准，页面容器最大宽度 480px 居中，使用统一的红粉渐变主色与大麦风格的卡片化布局，所有文字均由 HTML/CSS 渲染。
+        </p>
+        <p class="zhao-intro">
+          前端不依赖任何框架与 CDN：交互使用原生 JavaScript 模块，图标来自本地 Remix Icon 字体文件，数据通过统一的 fetch 封装对接 Express + SQLite 后端接口。
+        </p>
+        <p class="zhao-intro">
+          作者：zhaoshibo　学号：24001050205　创建时间：2026-12-03。
+        </p>
+      </section>
+
+      <section class="zhao-block" aria-labelledby="zhaoGuideTitle">
+        <div class="zhao-block__head">
+          <h2 class="zhao-block__title" id="zhaoGuideTitle">使用说明</h2>
+        </div>
+        <ol class="zhao-steps">
+          <li class="zhao-steps__item">
+            <span class="zhao-steps__num">1</span>
+            <span>在首页浏览「正在热卖」与「猜你喜欢」，或通过金刚区进入对应分类。</span>
+          </li>
+          <li class="zhao-steps__item">
+            <span class="zhao-steps__num">2</span>
+            <span>在列表页使用分类 chips 与价格排序筛选，点击「加载更多」查看更多演出。</span>
+          </li>
+          <li class="zhao-steps__item">
+            <span class="zhao-steps__num">3</span>
+            <span>进入详情页选择场次、票档与数量，登录后可收藏喜欢的演出。</span>
+          </li>
+          <li class="zhao-steps__item">
+            <span class="zhao-steps__num">4</span>
+            <span>点击「立即购票」核对订单并提交，随后可在「我的 - 我的订单」查看订单状态。</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- FAQ 手风琴：about.js 控制展开与收起 -->
+      <section class="zhao-block" id="zhaoFaq" aria-labelledby="zhaoFaqTitle">
+        <div class="zhao-block__head">
+          <h2 class="zhao-block__title" id="zhaoFaqTitle">常见问题</h2>
+          <span class="zhao-block__hint">点击标题展开</span>
+        </div>
+        <div class="zhao-faq">
+          <div class="zhao-faq__item">
+            <button class="zhao-faq__q" type="button" aria-expanded="true" aria-controls="zhaoFaqA1">
+              <span>如何购买演出票？</span>
+              <i class="zhao-faq__icon ri-arrow-down-s-line"></i>
+            </button>
+            <div class="zhao-faq__a" id="zhaoFaqA1">
+              <p>登录后进入演出详情页，依次选择场次、票档与购买数量，点击「立即购票」核对信息并提交订单即可。</p>
+            </div>
+          </div>
+          <div class="zhao-faq__item">
+            <button class="zhao-faq__q" type="button" aria-expanded="false" aria-controls="zhaoFaqA2">
+              <span>支持哪些支付方式？</span>
+              <i class="zhao-faq__icon ri-arrow-down-s-line"></i>
+            </button>
+            <div class="zhao-faq__a" id="zhaoFaqA2">
+              <p>演示环境不会产生真实支付，提交订单后即生成一笔待支付订单，仅用于课程功能展示。</p>
+            </div>
+          </div>
+          <div class="zhao-faq__item">
+            <button class="zhao-faq__q" type="button" aria-expanded="false" aria-controls="zhaoFaqA3">
+              <span>演出票可以退换吗？</span>
+              <i class="zhao-faq__icon ri-arrow-down-s-line"></i>
+            </button>
+            <div class="zhao-faq__a" id="zhaoFaqA3">
+              <p>演出票具有时效性，一经售出不支持退换。如遇演出变更，请以官方通知与客服沟通结果为准。</p>
+            </div>
+          </div>
+          <div class="zhao-faq__item">
+            <button class="zhao-faq__q" type="button" aria-expanded="false" aria-controls="zhaoFaqA4">
+              <span>如何查看我的订单与收藏？</span>
+              <i class="zhao-faq__icon ri-arrow-down-s-line"></i>
+            </button>
+            <div class="zhao-faq__a" id="zhaoFaqA4">
+              <p>点击底部导航「我的」进入个人中心，在「我的订单」与「我的收藏」选项卡之间切换即可查看。</p>
+            </div>
+          </div>
+          <div class="zhao-faq__item">
+            <button class="zhao-faq__q" type="button" aria-expanded="false" aria-controls="zhaoFaqA5">
+              <span>忘记密码怎么办？</span>
+              <i class="zhao-faq__icon ri-arrow-down-s-line"></i>
+            </button>
+            <div class="zhao-faq__a" id="zhaoFaqA5">
+              <p>演示项目暂未开放密码找回功能，可重新注册一个账号体验完整流程，或联系客服协助处理。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="zhao-block" id="zhaoContact" aria-labelledby="zhaoContactTitle">
+        <div class="zhao-block__head">
+          <h2 class="zhao-block__title" id="zhaoContactTitle">联系方式</h2>
+        </div>
+        <div class="zhao-contact">
+          <div class="zhao-contact__row">
+            <span class="zhao-contact__icon"><i class="ri-phone-line"></i></span>
+            <div>
+              <p class="zhao-contact__label">客服热线</p>
+              <p class="zhao-contact__value">400-610-3721（每日 9:00-22:00）</p>
+            </div>
+          </div>
+          <div class="zhao-contact__row">
+            <span class="zhao-contact__icon"><i class="ri-mail-line"></i></span>
+            <div>
+              <p class="zhao-contact__label">客服邮箱</p>
+              <p class="zhao-contact__value">service@damai-demo.cn</p>
+            </div>
+          </div>
+          <div class="zhao-contact__row">
+            <span class="zhao-contact__icon"><i class="ri-wechat-line"></i></span>
+            <div>
+              <p class="zhao-contact__label">微信公众号</p>
+              <p class="zhao-contact__value">大麦网移动端 Demo</p>
+            </div>
+          </div>
+          <div class="zhao-contact__row">
+            <span class="zhao-contact__icon"><i class="ri-map-pin-line"></i></span>
+            <div>
+              <p class="zhao-contact__label">公司地址</p>
+              <p class="zhao-contact__value">北京市东城区东直门南大街 11 号</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="zhao-footer">
+      <p class="zhao-footer__brand">大麦网 · 移动端</p>
+      <p class="zhao-footer__slogan">发现好演出，见你所爱</p>
+      <nav class="zhao-footer__links" aria-label="页脚导航">
+        <a href="about.html">关于我们</a>
+        <a href="about.html#zhaoFaq">常见问题</a>
+        <a href="about.html#zhaoContact">联系方式</a>
+      </nav>
+      <p>© 2026 大麦网移动端 · 课程作业演示</p>
+      <p>作者：zhaoshibo　学号：24001050205</p>
+    </footer>
+
+    <nav class="zhao-tabbar" aria-label="底部导航">
+      <a class="zhao-tabbar__item" href="index.html"><i class="ri-home-5-line"></i><span>首页</span></a>
+      <a class="zhao-tabbar__item" href="list.html"><i class="ri-apps-2-line"></i><span>分类</span></a>
+      <a class="zhao-tabbar__item" href="profile.html"><i class="ri-user-3-line"></i><span>我的</span></a>
+      <a class="zhao-tabbar__item" href="about.html"><i class="ri-question-line"></i><span>帮助</span></a>
+    </nav>
+
+    <button class="zhao-backtop" id="zhaoBackTop" type="button" aria-label="返回顶部">
+      <i class="ri-arrow-up-line"></i>
+    </button>
+  </div>
+
+  <script type="module" src="js/about.js"></script>
+</body>
+</html>
