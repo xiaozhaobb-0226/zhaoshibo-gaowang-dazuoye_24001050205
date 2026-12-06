@@ -20,21 +20,21 @@ import {
 // 首页三张轮播，对应演出详情 id 1 / 2 / 8
 const ZHAO_BANNERS = [
   {
-    img: 'images/banners/banner-01.svg',
+    img: 'images/banners/banner-01.jpg',
     tag: '演唱会',
     title: '周深「深深的」巡回演唱会',
     desc: '12月19日 · 国家体育场（鸟巢）',
     link: 'detail.html?id=1'
   },
   {
-    img: 'images/banners/banner-02.svg',
+    img: 'images/banners/banner-02.jpg',
     tag: '热门巡演',
     title: '五月天「回到那一天」25 周年',
     desc: '2027年1月9日 · 上海体育场',
     link: 'detail.html?id=2'
   },
   {
-    img: 'images/banners/banner-03.svg',
+    img: 'images/banners/banner-03.jpg',
     tag: '音乐剧',
     title: '音乐剧《剧院魅影》中文版',
     desc: '2027年2月20日 · 上海文化广场',

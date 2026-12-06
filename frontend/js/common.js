@@ -215,14 +215,15 @@ function zhaoRenderSkeleton(zhaoContainer, zhaoCount = 4) {
 }
 
 /**
- * 封面地址映射：兼容后端旧路径 /assets/img/covers/show-xx.svg，统一指向本地 images/covers
+ * 封面地址映射：优先使用后端返回的本地封面路径，缺省时按演出 ID 回退到本地 JPG 封面
  */
 function zhaoCover(zhaoUrl, zhaoId) {
-  const zhaoMatched = String(zhaoUrl || '').match(/show-(\d{2})\.svg/i);
-  const zhaoNum = zhaoMatched
-    ? zhaoMatched[1]
-    : String(((Number(zhaoId) - 1 + 12) % 12) + 1).padStart(2, '0');
-  return `images/covers/show-${zhaoNum}.svg`;
+  const zhaoPath = String(zhaoUrl || '').trim();
+  if (zhaoPath) {
+    return zhaoPath.startsWith('/') ? zhaoPath : `/${zhaoPath}`;
+  }
+  const zhaoNum = String(((Number(zhaoId) - 1 + 12) % 12) + 1).padStart(2, '0');
+  return `/images/covers/damai/show-${zhaoNum}.jpg`;
 }
 
 /**
