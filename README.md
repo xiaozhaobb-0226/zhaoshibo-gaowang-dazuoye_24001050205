@@ -103,6 +103,17 @@ npm run dev
 
 详细接口见 [docs/03-接口文档.md](docs/03-接口文档.md)，数据库设计见 [docs/02-数据库设计.md](docs/02-数据库设计.md)，测试结果见 [docs/04-接口测试报告.md](docs/04-接口测试报告.md)，AI 大模型应用见 [docs/07-AI大模型应用.md](docs/07-AI大模型应用.md)，测试与发布见 [docs/08-测试与发布.md](docs/08-测试与发布.md)。
 
+## 提交物（根目录，按指导书「学号-姓名」命名）
+
+> 学号 24001050205，姓名 赵士渤（拼音 zhaoshibo）。为避免「汉字文件名」扣分，提交物文件名采用学号 + 姓名拼音。
+
+| 文件 | 对应指导书要求 | 内容 |
+|---|---|---|
+| [24001050205-zhaoshibo-prompt.md](24001050205-zhaoshibo-prompt.md) | 提示词记录（≥10 条，含时间/模型/提示词） | 12 条，覆盖阶段二至阶段五 |
+| [24001050205-zhaoshibo-interface.md](24001050205-zhaoshibo-interface.md) | 接口文档（含请求/响应示例） | 全部前端与后台接口、AI 接口、错误码 |
+| [24001050205-zhaoshibo-database.md](24001050205-zhaoshibo-database.md) | 数据库文档 | 5 张表结构、关系、字段说明 |
+| [24001050205-zhaoshibo.sql](24001050205-zhaoshibo.sql) | 数据库导出（可重建 + 测试数据） | 建表脚本 + 6 用户/7 分类/22 演出/10 订单/4 收藏种子数据 |
+
 ## 部署（Netlify）
 
 - 线上地址：https://hilarious-tarsier-f9f4bd.netlify.app
