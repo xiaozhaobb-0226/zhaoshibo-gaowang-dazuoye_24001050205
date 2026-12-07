@@ -180,6 +180,30 @@ mark {
   transition: background 0.3s ease;
 }
 
+.zhao-header__search--form {
+  cursor: text;
+}
+
+.zhao-header__search--form:focus-within {
+  background: #ffffff;
+  box-shadow: 0 0 0 1px var(--zhao-primary) inset;
+}
+
+.zhao-header__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--zhao-text);
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.zhao-header__input::placeholder {
+  color: var(--zhao-text-2);
+}
+
 .zhao-header__search i {
   flex: 0 0 auto;
   font-size: 15px;

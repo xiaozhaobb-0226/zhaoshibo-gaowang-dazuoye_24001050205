@@ -312,7 +312,7 @@ async function zhaoLoadGuess() {
 
   zhaoBox.innerHTML = '<p class="zhao-loading"><i class="ri-loader-4-line"></i>正在加载推荐</p>';
   try {
-    const zhaoData = await zhaoApi('/api/shows?page=1&size=12');
+    const zhaoData = await zhaoApi('/api/shows?sort=hot&page=2&size=10');
     const zhaoList = (zhaoData && zhaoData.list) || [];
     if (!zhaoList.length) {
       zhaoBox.innerHTML = '<p class="zhao-hint">暂无推荐，去分类页逛逛吧</p>';

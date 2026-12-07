@@ -19,9 +19,11 @@ import {
   zhaoBuildRetry
 } from './common.js';
 
-const ZHAO_HOT_WORDS = ['周深', '五月天', '话剧', '音乐节', '脱口秀', '展览', '德云社', '草莓音乐节'];
+const ZHAO_HOT_WORDS = ['薛之谦', '单依纯', '周杰伦', '林俊杰', '五月天', '音乐节', '话剧', '脱口秀'];
 
 const zhaoFormEl = document.querySelector('#zhaoSearchForm');
+const zhaoTopFormEl = document.querySelector('#zhaoTopSearchForm');
+const zhaoTopInputEl = document.querySelector('#zhaoTopSearchInput');
 const zhaoInputEl = document.querySelector('#zhaoSearchInput');
 const zhaoHistoryBlock = document.querySelector('#zhaoHistoryBlock');
 const zhaoHistoryList = document.querySelector('#zhaoHistoryList');
@@ -33,6 +35,14 @@ const zhaoResultList = document.querySelector('#zhaoResultList');
 const zhaoResultCount = document.querySelector('#zhaoResultCount');
 
 let zhaoLastKeyword = '';
+
+/**
+ * 同步顶部与页面内两个搜索框的关键词
+ */
+function zhaoSyncKeyword(zhaoKeyword) {
+  if (zhaoInputEl) zhaoInputEl.value = zhaoKeyword;
+  if (zhaoTopInputEl) zhaoTopInputEl.value = zhaoKeyword;
+}
 
 /**
  * J5：读取搜索历史（最多 10 条）
@@ -79,7 +89,7 @@ function zhaoRenderHistory() {
   zhaoHistoryList.querySelectorAll('[data-zhao-history]').forEach((zhaoBtn) => {
     zhaoBtn.addEventListener('click', () => {
       const zhaoKeyword = zhaoBtn.getAttribute('data-zhao-history') || '';
-      if (zhaoInputEl) zhaoInputEl.value = zhaoKeyword;
+      zhaoSyncKeyword(zhaoKeyword);
       zhaoDoSearch(zhaoKeyword);
     });
   });
@@ -97,7 +107,7 @@ function zhaoRenderHotWords() {
   zhaoHotWordsBox.querySelectorAll('[data-zhao-hot]').forEach((zhaoBtn) => {
     zhaoBtn.addEventListener('click', () => {
       const zhaoWord = zhaoBtn.getAttribute('data-zhao-hot') || '';
-      if (zhaoInputEl) zhaoInputEl.value = zhaoWord;
+      zhaoSyncKeyword(zhaoWord);
       zhaoDoSearch(zhaoWord);
     });
   });
@@ -151,7 +161,7 @@ async function zhaoDoSearch(zhaoRawKeyword) {
   }
 
   zhaoLastKeyword = zhaoKeyword;
-  if (zhaoInputEl) zhaoInputEl.value = zhaoKeyword;
+  zhaoSyncKeyword(zhaoKeyword);
   zhaoPushHistory(zhaoKeyword);
 
   const zhaoParams = new URLSearchParams({ kw: zhaoKeyword });
@@ -206,6 +216,20 @@ function zhaoInit() {
     });
   }
 
+  // 顶部搜索框：回车或提交直接搜索
+  if (zhaoTopFormEl) {
+    zhaoTopFormEl.addEventListener('submit', (zhaoEvent) => {
+      zhaoEvent.preventDefault();
+      zhaoDoSearch(zhaoTopInputEl ? zhaoTopInputEl.value : '');
+    });
+  }
+
+  if (zhaoTopInputEl) {
+    zhaoTopInputEl.addEventListener('input', () => {
+      if (zhaoInputEl) zhaoInputEl.value = zhaoTopInputEl.value;
+    });
+  }
+
   if (zhaoClearBtn) {
     zhaoClearBtn.addEventListener('click', () => {
       localStorage.removeItem(ZHAO_SEARCH_HISTORY_KEY);
@@ -216,6 +240,7 @@ function zhaoInit() {
 
   if (zhaoInputEl) {
     zhaoInputEl.addEventListener('input', () => {
+      if (zhaoTopInputEl) zhaoTopInputEl.value = zhaoInputEl.value;
       if (!zhaoInputEl.value.trim()) {
         zhaoToggleDiscovery(true);
         if (zhaoResultList) zhaoResultList.innerHTML = '';

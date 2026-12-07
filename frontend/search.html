@@ -20,9 +20,18 @@
   <div class="zhao-app">
     <header class="zhao-header">
       <a class="zhao-header__city" href="list.html">北京 <i class="ri-arrow-down-s-line"></i></a>
-      <a class="zhao-header__search" href="search.html" aria-label="搜索演出">
-        <i class="ri-search-line"></i><span>搜索演出、艺人、场馆</span>
-      </a>
+      <form class="zhao-header__search zhao-header__search--form" id="zhaoTopSearchForm" role="search">
+        <i class="ri-search-line"></i>
+        <input
+          class="zhao-header__input"
+          id="zhaoTopSearchInput"
+          type="search"
+          placeholder="搜索演出、艺人、场馆"
+          autocomplete="off"
+          maxlength="30"
+          aria-label="顶部搜索关键词"
+        />
+      </form>
       <a class="zhao-header__icon" href="profile.html" aria-label="消息中心"><i class="ri-message-3-line"></i></a>
       <a class="zhao-header__icon" href="about.html" aria-label="在线客服"><i class="ri-customer-service-line"></i></a>
     </header>
