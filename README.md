@@ -13,7 +13,7 @@
 
 - 端：移动端（设计基准宽度 375px，容器最大 480px）
 - 后端路径：路径 A（Node.js + Express + SQLite 真实数据库）
-- 前台页面：9 页；后台管理：6 页（单独计算）
+- 前台页面：10 页；后台管理：6 页（单独计算）
 
 ## 技术架构
 
@@ -24,7 +24,7 @@
 | 接口层 | Node.js 22+、Express 4 |
 | 数据层 | SQLite（Node 内置 `node:sqlite`），bcryptjs 密码哈希，svg-captcha 图形验证码 |
 | 可视化 | ECharts（本地文件，后台仪表盘） |
-| 大模型 | 后端代理调用 OpenAI 兼容接口，实现智能推荐 |
+| 大模型 | 后端代理调用 OpenAI 兼容接口，实现 AI 智能客服（注入站点真实在售演出作 RAG 上下文；无 Key 时降级演示模式） |
 
 > 不使用 Vue / React / jQuery / Bootstrap / UI 组件库 / CSS 框架，不使用任何 CDN，图片、图标、字体全部本地化。
 
@@ -41,6 +41,7 @@
 │   ├── register.html   # 注册
 │   ├── profile.html    # 个人中心
 │   ├── about.html      # 关于/帮助
+│   ├── ai.html         # AI 智能客服（阶段五）
 │   ├── css/            # zhaoshibo.css（全站统一样式）
 │   ├── js/             # config、common 与各页面脚本
 │   ├── images/         # banners、covers、favicon（全部本地）
@@ -100,7 +101,7 @@ npm run dev
 - 鉴权方式：请求头 `Authorization: Bearer <token>`
 - 未登录或 token 失效返回 `401`，前端统一跳转登录页并携带回跳地址。
 
-详细接口见 [docs/03-接口文档.md](docs/03-接口文档.md)，数据库设计见 [docs/02-数据库设计.md](docs/02-数据库设计.md)，测试结果见 [docs/04-接口测试报告.md](docs/04-接口测试报告.md)。
+详细接口见 [docs/03-接口文档.md](docs/03-接口文档.md)，数据库设计见 [docs/02-数据库设计.md](docs/02-数据库设计.md)，测试结果见 [docs/04-接口测试报告.md](docs/04-接口测试报告.md)，AI 大模型应用见 [docs/07-AI大模型应用.md](docs/07-AI大模型应用.md)。
 
 ## 部署（Netlify）
 
@@ -120,7 +121,7 @@ npm run dev
 - [x] 阶段三：前台 9 个页面、7 个 JS 交互、3 处动画与页面截图
 - [ ] 阶段四：后端接口与数据库
 - [x] 阶段五：登录鉴权与后台管理（后台 6 页、ECharts 仪表盘、401/403 鉴权拦截、4 实体管理、12 张截图）
-- [ ] 阶段六：大模型能力接入
+- [x] 阶段六：大模型能力接入（AI 智能客服：后端代理 + 真实演出 RAG 上下文 + 无 Key 演示模式兜底，密钥不出前端，10 页含 ai.html）
 - [ ] 阶段七：测试、部署、项目报告与演示视频
 
 ## 声明

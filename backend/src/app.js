@@ -15,6 +15,7 @@ import zhaoCategoryRouter from './routes/categories.js';
 import zhaoOrderRouter from './routes/orders.js';
 import zhaoFavoriteRouter from './routes/favorites.js';
 import zhaoAdminRouter from './routes/admin.js';
+import zhaoAiRouter from './routes/ai.js';
 import { zhaoNotFound, zhaoErrorHandler } from './middleware/error.js';
 
 const zhaoDirname = zhaoPath.dirname(fileURLToPath(import.meta.url));
@@ -37,6 +38,7 @@ zhaoApp.use('/api/categories', zhaoCategoryRouter);
 zhaoApp.use('/api/orders', zhaoOrderRouter);
 zhaoApp.use('/api/favorites', zhaoFavoriteRouter);
 zhaoApp.use('/api/admin', zhaoAdminRouter);
+zhaoApp.use('/api/ai', zhaoAiRouter);
 
 // 上传文件静态托管
 zhaoApp.use('/uploads', zhaoExpress.static(ZHAO_UPLOADS_DIR));

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!--
+  文件：ai.html
+  功能：AI 智能客服页 —— 接入大模型能力，基于站点真实在售演出回答购票咨询
+  作者：zhaoshibo
+  学号：24001050205
+  创建时间：2026-12-07
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ff2d55" />
+  <meta name="description" content="大麦网 AI 智能客服，基于大模型与站点真实在售演出，解答购票、订单、退改等问题。" />
+  <title>AI 智能客服 · 大麦网移动端</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="fonts/remixicon.css" />
+  <link rel="stylesheet" href="css/zhaoshibo.css" />
+</head>
+<body class="zhao-body">
+  <div class="zhao-app">
+    <header class="zhao-ai-head">
+      <a class="zhao-ai-head__back" href="index.html" aria-label="返回首页"><i class="ri-arrow-left-line"></i></a>
+      <span class="zhao-ai-head__title">AI 智能客服</span>
+      <span class="zhao-ai-head__badge" id="zhaoAiBadge"><i class="ri-robot-line"></i> 检测中…</span>
+    </header>
+
+    <main class="zhao-main">
+      <div class="zhao-ai-chat" id="zhaoAiChat">
+        <!-- 消息由 ai.js 渲染 -->
+      </div>
+    </main>
+
+    <div class="zhao-ai-input">
+      <textarea
+        class="zhao-ai-input__field"
+        id="zhaoAiInput"
+        rows="1"
+        placeholder="问问购票、订单、退改，或“最近有什么演唱会”…"
+        maxlength="500"
+      ></textarea>
+      <button class="zhao-ai-input__send" id="zhaoAiSend" type="button" aria-label="发送"><i class="ri-send-plane-fill"></i></button>
+    </div>
+  </div>
+
+  <script type="module" src="js/ai.js"></script>
+</body>
+</html>
