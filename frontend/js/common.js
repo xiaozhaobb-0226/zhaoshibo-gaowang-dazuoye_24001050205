@@ -271,6 +271,24 @@ function zhaoBuildHCard(zhaoShow) {
 }
 
 /**
+ * 首页「必看演出」横向海报卡片模板
+ */
+function zhaoBuildPosterCard(zhaoShow) {
+  return `
+    <a class="zhao-poster" href="detail.html?id=${Number(zhaoShow.id) || 1}">
+      <div class="zhao-poster__cover">
+        <img class="zhao-poster__img" src="${zhaoCover(zhaoShow.cover, zhaoShow.id)}" alt="${zhaoEscapeHtml(
+    zhaoShow.title
+  )} 封面" loading="lazy" />
+        <span class="zhao-poster__tag">${zhaoEscapeHtml(zhaoShow.categoryName || '演出')}</span>
+      </div>
+      <h3 class="zhao-poster__title">${zhaoEscapeHtml(zhaoShow.title)}</h3>
+      <p class="zhao-poster__meta"><i class="ri-fire-line"></i>${Number(zhaoShow.views) || 0} 人想看</p>
+      <p class="zhao-poster__price">¥${zhaoFormatPrice(zhaoShow.priceMin)}<small>起</small></p>
+    </a>`;
+}
+
+/**
  * 空状态模板
  */
 function zhaoBuildEmpty(zhaoIcon, zhaoTitle, zhaoDesc) {
@@ -360,6 +378,7 @@ window.zhaoEscapeHtml = zhaoEscapeHtml;
 window.zhaoCover = zhaoCover;
 window.zhaoBuildShowCard = zhaoBuildShowCard;
 window.zhaoBuildHCard = zhaoBuildHCard;
+window.zhaoBuildPosterCard = zhaoBuildPosterCard;
 window.zhaoBuildEmpty = zhaoBuildEmpty;
 window.zhaoBuildRetry = zhaoBuildRetry;
 window.zhaoGetRedirect = zhaoGetRedirect;
@@ -386,6 +405,7 @@ export {
   zhaoCover,
   zhaoBuildShowCard,
   zhaoBuildHCard,
+  zhaoBuildPosterCard,
   zhaoBuildEmpty,
   zhaoBuildRetry,
   zhaoGetRedirect

@@ -10,8 +10,8 @@ import {
   zhaoApi,
   zhaoDebounce,
   zhaoRenderSkeleton,
-  zhaoBuildShowCard,
   zhaoBuildHCard,
+  zhaoBuildPosterCard,
   zhaoBuildEmpty,
   zhaoBuildRetry,
   zhaoEscapeHtml
@@ -46,11 +46,11 @@ const ZHAO_BANNERS = [
 const ZHAO_CAT_ICONS = {
   1: 'ri-mic-line',
   2: 'ri-music-line',
-  3: 'ri-live-line',
+  3: 'ri-headphone-line',
   4: 'ri-film-line',
-  5: 'ri-message-3-line',
+  5: 'ri-emotion-happy-line',
   6: 'ri-gallery-line',
-  7: 'ri-question-answer-line'
+  7: 'ri-group-line'
 };
 
 /* ============ J1：轮播图 ============ */
@@ -257,19 +257,22 @@ async function zhaoLoadCategories() {
     const zhaoList = await zhaoApi('/api/categories');
     const zhaoCats = (Array.isArray(zhaoList) ? zhaoList : [])
       .slice(0, 7)
-      .map((zhaoCat) => ({
+      .map((zhaoCat, zhaoIndex) => ({
         id: zhaoCat.id,
         name: zhaoCat.name,
         icon: ZHAO_CAT_ICONS[zhaoCat.id] || 'ri-star-line',
+        color: (zhaoIndex % 8) + 1,
         href: `list.html?categoryId=${zhaoCat.id}`
       }));
 
-    zhaoCats.push({ id: 0, name: '全部', icon: 'ri-apps-2-line', href: 'list.html' });
+    zhaoCats.push({ id: 0, name: '全部', icon: 'ri-apps-2-line', color: 8, href: 'list.html' });
+    zhaoCats.push({ id: 0, name: '我的订单', icon: 'ri-file-list-3-line', color: 9, href: 'profile.html' });
+    zhaoCats.push({ id: 0, name: '帮助中心', icon: 'ri-question-line', color: 10, href: 'about.html' });
 
     zhaoBox.innerHTML = zhaoCats
       .map(
         (zhaoCat) => `
-        <a class="zhao-cat" href="${zhaoCat.href}">
+        <a class="zhao-cat zhao-cat--${zhaoCat.color}" href="${zhaoCat.href}">
           <span class="zhao-cat__icon"><i class="${zhaoCat.icon}"></i></span>
           <span class="zhao-cat__name">${zhaoEscapeHtml(zhaoCat.name)}</span>
         </a>`
@@ -282,7 +285,7 @@ async function zhaoLoadCategories() {
   }
 }
 
-/* ============ 热卖 / 猜你喜欢 ============ */
+/* ============ 必看演出 / 猜你喜欢 ============ */
 async function zhaoLoadHot() {
   const zhaoBox = document.querySelector('#zhaoHotList');
   if (!zhaoBox) return;
@@ -292,10 +295,10 @@ async function zhaoLoadHot() {
     const zhaoData = await zhaoApi('/api/shows?page=1&size=8');
     const zhaoList = (zhaoData && zhaoData.list) || [];
     if (!zhaoList.length) {
-      zhaoBox.innerHTML = zhaoBuildEmpty('ri-ticket-line', '暂无热卖演出', '稍后再来看看吧');
+      zhaoBox.innerHTML = zhaoBuildEmpty('ri-ticket-line', '暂无推荐演出', '稍后再来看看吧');
       return;
     }
-    zhaoBox.innerHTML = `<div class="zhao-grid">${zhaoList.map(zhaoBuildShowCard).join('')}</div>`;
+    zhaoBox.innerHTML = zhaoList.map(zhaoBuildPosterCard).join('');
   } catch (zhaoError) {
     zhaoBox.innerHTML = zhaoBuildRetry(zhaoError.message);
     const zhaoRetry = zhaoBox.querySelector('[data-zhao-retry]');

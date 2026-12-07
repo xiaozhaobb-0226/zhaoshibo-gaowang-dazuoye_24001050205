@@ -18,23 +18,27 @@
 </head>
 <body class="zhao-body--tabbar">
   <div class="zhao-app">
-    <!-- 页头：城市、搜索、消息与客服 -->
-    <header class="zhao-header">
-      <a class="zhao-header__city" href="list.html">北京 <i class="ri-arrow-down-s-line"></i></a>
-      <a class="zhao-header__search" href="search.html" aria-label="搜索演出">
-        <i class="ri-search-line"></i><span>搜索演出、艺人、场馆</span>
+    <!-- 顶部搜索栏：头像、城市、搜索词、搜索按钮 -->
+    <header class="zhao-topbar">
+      <a class="zhao-topbar__avatar" href="profile.html" aria-label="个人中心">
+        <i class="ri-user-smile-line"></i>
       </a>
-      <a class="zhao-header__icon" href="profile.html" aria-label="消息中心"><i class="ri-message-3-line"></i></a>
-      <a class="zhao-header__icon" href="about.html" aria-label="在线客服"><i class="ri-customer-service-line"></i></a>
+      <a class="zhao-topbar__search" href="search.html" aria-label="搜索演出">
+        <span class="zhao-topbar__city">北京<i class="ri-arrow-down-s-line"></i></span>
+        <span class="zhao-topbar__divider"></span>
+        <span class="zhao-topbar__ph">周深「深深的」巡回演唱会</span>
+      </a>
+      <a class="zhao-topbar__btn" href="search.html">搜索</a>
     </header>
 
     <!-- 首页头图：深色渐变 + canvas 粒子 + 轮播 -->
-    <section class="zhao-hero" aria-label="精选推荐">
+    <section class="zhao-hero zhao-hero--compact" aria-label="精选推荐">
       <canvas class="zhao-hero__canvas" id="zhaoParticles" aria-hidden="true"></canvas>
       <div class="zhao-hero__content">
-        <span class="zhao-hero__eyebrow"><i class="ri-live-line"></i> LIVE · 演出季</span>
-        <h1 class="zhao-hero__title">今晚，见你所爱</h1>
-        <p class="zhao-hero__sub">精选 12 场演出 · 在线选座 · 安心购票</p>
+        <div class="zhao-hero__head">
+          <span class="zhao-hero__eyebrow"><i class="ri-live-line"></i> LIVE · 演出季</span>
+          <span class="zhao-hero__sub">精选 12 场 · 在线选座</span>
+        </div>
 
         <!-- J1：轮播图容器，由 index.js 渲染并绑定自动播放与滑动 -->
         <div class="zhao-carousel" id="zhaoCarousel" aria-roledescription="轮播" aria-label="精选演出">
@@ -45,28 +49,58 @@
     </section>
 
     <main class="zhao-main">
-      <!-- 金刚区：接口 7 个分类 + 全部 -->
-      <section class="zhao-panel zhao-panel--overlap" aria-labelledby="zhaoCatsTitle">
-        <div class="zhao-panel__head">
-          <h2 class="zhao-panel__title" id="zhaoCatsTitle">演出分类</h2>
-          <a class="zhao-panel__more" href="list.html">全部分类 <i class="ri-arrow-right-s-line"></i></a>
-        </div>
+      <!-- 金刚区：7 个分类 + 全部/订单/帮助，5 列 2 行 -->
+      <section class="zhao-panel zhao-panel--overlap" aria-label="快捷入口">
         <div class="zhao-cats" id="zhaoCats"></div>
       </section>
 
-      <!-- 正在热卖：接口取 8 条，双列卡片 -->
+      <!-- 活动位：抢票播报站 + 今日秒杀 -->
+      <section class="zhao-promo" aria-label="抢票与秒杀活动">
+        <a class="zhao-promo__card zhao-promo__card--book" href="detail.html?id=1">
+          <div class="zhao-promo__head">
+            <span class="zhao-promo__title">抢票播报站</span><i class="ri-arrow-right-s-line"></i>
+          </div>
+          <div class="zhao-promo__body">
+            <img class="zhao-promo__img" src="images/covers/damai/show-01.jpg" alt="周深巡回演唱会海报" loading="lazy" />
+            <div class="zhao-promo__info">
+              <p class="zhao-promo__name">周深「深深的」巡演 · 北京站</p>
+              <div class="zhao-promo__foot">
+                <span class="zhao-promo__status">预约中</span>
+                <span class="zhao-promo__action">预约</span>
+              </div>
+            </div>
+          </div>
+        </a>
+        <a class="zhao-promo__card zhao-promo__card--flash" href="detail.html?id=11">
+          <div class="zhao-promo__head">
+            <span class="zhao-promo__title">今日秒杀</span><i class="ri-arrow-right-s-line"></i>
+          </div>
+          <div class="zhao-promo__body">
+            <img class="zhao-promo__img" src="images/covers/damai/show-11.jpg" alt="敦煌数字艺术展海报" loading="lazy" />
+            <div class="zhao-promo__info">
+              <p class="zhao-promo__name">敦煌数字艺术展「文明的印记」</p>
+              <div class="zhao-promo__foot">
+                <span class="zhao-promo__price">¥68<small>起</small></span>
+                <span class="zhao-promo__action">秒</span>
+              </div>
+            </div>
+          </div>
+        </a>
+      </section>
+
+      <!-- 必看演出：横向海报卡片 -->
       <section class="zhao-section" aria-labelledby="zhaoHotTitle">
         <div class="zhao-section__head">
-          <h2 class="zhao-section__title" id="zhaoHotTitle"><i class="ri-fire-fill"></i>正在热卖</h2>
-          <a class="zhao-section__more" href="list.html">更多演出 <i class="ri-arrow-right-s-line"></i></a>
+          <h2 class="zhao-section__title" id="zhaoHotTitle">必看演出</h2>
+          <a class="zhao-section__more" href="list.html">全部 <i class="ri-arrow-right-s-line"></i></a>
         </div>
-        <div id="zhaoHotList"></div>
+        <div class="zhao-hscroll" id="zhaoHotList"></div>
       </section>
 
       <!-- 猜你喜欢：横向卡片列表 -->
       <section class="zhao-section" aria-labelledby="zhaoLikeTitle">
         <div class="zhao-section__head">
-          <h2 class="zhao-section__title" id="zhaoLikeTitle"><i class="ri-heart-3-line"></i>猜你喜欢</h2>
+          <h2 class="zhao-section__title" id="zhaoLikeTitle">猜你喜欢</h2>
           <a class="zhao-section__more" href="list.html">去逛逛 <i class="ri-arrow-right-s-line"></i></a>
         </div>
         <div class="zhao-hscroll" id="zhaoLikeList"></div>
