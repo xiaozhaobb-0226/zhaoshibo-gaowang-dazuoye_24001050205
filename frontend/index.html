@@ -26,7 +26,7 @@
       <a class="zhao-topbar__search" href="search.html" aria-label="搜索演出">
         <span class="zhao-topbar__city">北京<i class="ri-arrow-down-s-line"></i></span>
         <span class="zhao-topbar__divider"></span>
-        <span class="zhao-topbar__ph">周深「深深的」巡回演唱会</span>
+        <span class="zhao-topbar__ph">搜索演出、歌手、场馆</span>
       </a>
       <a class="zhao-topbar__btn" href="search.html">搜索</a>
     </header>
@@ -56,32 +56,33 @@
 
       <!-- 活动位：抢票播报站 + 今日秒杀 -->
       <section class="zhao-promo" aria-label="抢票与秒杀活动">
-        <a class="zhao-promo__card zhao-promo__card--book" href="detail.html?id=1">
+        <!-- 抢票播报站 & 今日秒杀：图片/标题/价格均由 index.js 从 /api/shows 真实数据动态填充 -->
+        <a class="zhao-promo__card zhao-promo__card--book" id="zhaoPromoBook" href="#">
           <div class="zhao-promo__head">
             <span class="zhao-promo__title">抢票播报站</span><i class="ri-arrow-right-s-line"></i>
           </div>
           <div class="zhao-promo__body">
-            <img class="zhao-promo__img" src="images/covers/damai/show-01.jpg" alt="周深巡回演唱会海报" loading="lazy" />
+            <img class="zhao-promo__img" id="zhaoPromoBookImg" src="" alt="" loading="lazy" />
             <div class="zhao-promo__info">
-              <p class="zhao-promo__name">周深「深深的」巡演 · 北京站</p>
+              <p class="zhao-promo__name" id="zhaoPromoBookName">加载中…</p>
               <div class="zhao-promo__foot">
-                <span class="zhao-promo__status">预约中</span>
-                <span class="zhao-promo__action">预约</span>
+                <span class="zhao-promo__status">热门在售</span>
+                <span class="zhao-promo__action">查看</span>
               </div>
             </div>
           </div>
         </a>
-        <a class="zhao-promo__card zhao-promo__card--flash" href="detail.html?id=11">
+        <a class="zhao-promo__card zhao-promo__card--flash" id="zhaoPromoFlash" href="#">
           <div class="zhao-promo__head">
-            <span class="zhao-promo__title">今日秒杀</span><i class="ri-arrow-right-s-line"></i>
+            <span class="zhao-promo__title">今日热门</span><i class="ri-arrow-right-s-line"></i>
           </div>
           <div class="zhao-promo__body">
-            <img class="zhao-promo__img" src="images/covers/damai/show-11.jpg" alt="敦煌数字艺术展海报" loading="lazy" />
+            <img class="zhao-promo__img" id="zhaoPromoFlashImg" src="" alt="" loading="lazy" />
             <div class="zhao-promo__info">
-              <p class="zhao-promo__name">敦煌数字艺术展「文明的印记」</p>
+              <p class="zhao-promo__name" id="zhaoPromoFlashName">加载中…</p>
               <div class="zhao-promo__foot">
-                <span class="zhao-promo__price">¥68<small>起</small></span>
-                <span class="zhao-promo__action">秒</span>
+                <span class="zhao-promo__price" id="zhaoPromoFlashPrice"></span>
+                <span class="zhao-promo__action">购票</span>
               </div>
             </div>
           </div>

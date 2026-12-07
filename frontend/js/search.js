@@ -19,7 +19,8 @@ import {
   zhaoBuildRetry
 } from './common.js';
 
-const ZHAO_HOT_WORDS = ['薛之谦', '单依纯', '周杰伦', '林俊杰', '五月天', '音乐节', '话剧', '脱口秀'];
+// 热搜词：全部来自大麦网当前真实在售演出（2026-12-07 抓取）的实际歌手/团体/类型关键词，禁止编造
+const ZHAO_HOT_WORDS = ['陈粒', '岳云鹏', '赵传', '黄霄雲', '德云社', '开心麻花', '脱口秀', '相声', '音乐节', 'Livehouse'];
 
 const zhaoFormEl = document.querySelector('#zhaoSearchForm');
 const zhaoTopFormEl = document.querySelector('#zhaoTopSearchForm');

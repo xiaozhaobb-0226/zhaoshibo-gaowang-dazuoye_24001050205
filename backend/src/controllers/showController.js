@@ -20,9 +20,10 @@ const ZHAO_SHOW_SELECT = `
 
 // 排序白名单，避免拼接用户输入造成 SQL 注入
 const ZHAO_SORT_MAP = {
-  latest: 's.created_at DESC, s.id DESC',
+  latest:   's.created_at DESC, s.id DESC',
+  hot:      's.views DESC, s.id DESC',   // 热门：按大麦 ipvuv 围观数
   priceAsc: 's.price_min ASC, s.id ASC',
-  priceDesc: 's.price_min DESC, s.id DESC'
+  priceDesc:'s.price_min DESC, s.id DESC'
 };
 
 /**

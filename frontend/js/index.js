@@ -14,33 +14,13 @@ import {
   zhaoBuildPosterCard,
   zhaoBuildEmpty,
   zhaoBuildRetry,
-  zhaoEscapeHtml
+  zhaoEscapeHtml,
+  zhaoFormatShowTime,
+  zhaoFormatPrice
 } from './common.js';
 
-// 首页三张轮播，对应演出详情 id 1 / 2 / 8
-const ZHAO_BANNERS = [
-  {
-    img: 'images/banners/banner-01.jpg',
-    tag: '演唱会',
-    title: '周深「深深的」巡回演唱会',
-    desc: '12月19日 · 国家体育场（鸟巢）',
-    link: 'detail.html?id=1'
-  },
-  {
-    img: 'images/banners/banner-02.jpg',
-    tag: '热门巡演',
-    title: '五月天「回到那一天」25 周年',
-    desc: '2027年1月9日 · 上海体育场',
-    link: 'detail.html?id=2'
-  },
-  {
-    img: 'images/banners/banner-03.jpg',
-    tag: '音乐剧',
-    title: '音乐剧《剧院魅影》中文版',
-    desc: '2027年2月20日 · 上海文化广场',
-    link: 'detail.html?id=8'
-  }
-];
+// 首页三张轮播（运行时从 /api/shows 真实数据动态生成，禁止编造）
+let ZHAO_BANNERS = [];
 
 // 分类图标映射，仅使用 remixicon.css 中真实存在的类名
 const ZHAO_CAT_ICONS = {
@@ -53,13 +33,13 @@ const ZHAO_CAT_ICONS = {
   7: 'ri-group-line'
 };
 
-/* ============ J1：轮播图 ============ */
+/* ============ J1：轮播图（数据由 zhaoLoadBanners 动态填充） ============ */
 const zhaoCarouselState = {
   index: 0,
   timer: null,
   startX: 0,
   moved: false,
-  total: ZHAO_BANNERS.length
+  total: 0
 };
 
 const zhaoCarouselEl = document.querySelector('#zhaoCarousel');
@@ -326,11 +306,66 @@ async function zhaoLoadGuess() {
   }
 }
 
+/* ============ 轮播 & promo：必须全部来自 /api/shows 真实大麦数据 ============ */
+async function zhaoLoadBanners() {
+  try {
+    // 取观看数最多的 3 场作为轮播（大麦真实 ipvuv）
+    const zhaoData = await zhaoApi('/api/shows?sort=hot&page=1&size=3');
+    const zhaoList = (zhaoData && zhaoData.list) || [];
+    ZHAO_BANNERS = zhaoList.map((zhaoS) => ({
+      img: zhaoS.cover,
+      tag: zhaoS.categoryName || '演出',
+      title: zhaoS.title,
+      desc: `${zhaoFormatShowTime(zhaoS.showTime)} · ${zhaoS.venue}`,
+      link: `detail.html?id=${zhaoS.id}`
+    }));
+    zhaoCarouselState.total = ZHAO_BANNERS.length;
+    if (ZHAO_BANNERS.length) {
+      zhaoRenderCarousel();
+      zhaoBindCarouselSwipe();
+      zhaoStartAuto();
+    }
+  } catch (zhaoErr) {
+    console.warn('[zhaoLoadBanners] 轮播加载失败：', zhaoErr.message);
+  }
+}
+
+async function zhaoLoadPromo() {
+  const zhaoBook = document.querySelector('#zhaoPromoBook');
+  const zhaoBookImg = document.querySelector('#zhaoPromoBookImg');
+  const zhaoBookName = document.querySelector('#zhaoPromoBookName');
+  const zhaoFlash = document.querySelector('#zhaoPromoFlash');
+  const zhaoFlashImg = document.querySelector('#zhaoPromoFlashImg');
+  const zhaoFlashName = document.querySelector('#zhaoPromoFlashName');
+  const zhaoFlashPrice = document.querySelector('#zhaoPromoFlashPrice');
+  if (!zhaoBook || !zhaoFlash) return;
+
+  try {
+    // 两场 promo 均来自真实大麦数据（views 最高 & 时间最近）
+    const zhaoData = await zhaoApi('/api/shows?sort=hot&page=1&size=2');
+    const zhaoList = (zhaoData && zhaoData.list) || [];
+    if (zhaoList[0]) {
+      zhaoBook.href = `detail.html?id=${zhaoList[0].id}`;
+      zhaoBookImg.src = zhaoList[0].cover;
+      zhaoBookImg.alt = zhaoList[0].title;
+      zhaoBookName.textContent = zhaoList[0].title;
+    }
+    if (zhaoList[1]) {
+      zhaoFlash.href = `detail.html?id=${zhaoList[1].id}`;
+      zhaoFlashImg.src = zhaoList[1].cover;
+      zhaoFlashImg.alt = zhaoList[1].title;
+      zhaoFlashName.textContent = zhaoList[1].title;
+      zhaoFlashPrice.innerHTML = `¥${zhaoFormatPrice(zhaoList[1].priceMin)}<small>起</small>`;
+    }
+  } catch (zhaoErr) {
+    console.warn('[zhaoLoadPromo] promo 加载失败：', zhaoErr.message);
+  }
+}
+
 /* ============ 初始化 ============ */
-zhaoRenderCarousel();
-zhaoBindCarouselSwipe();
-zhaoStartAuto();
 zhaoInitParticles();
+zhaoLoadBanners();
+zhaoLoadPromo();
 zhaoLoadCategories();
 zhaoLoadHot();
 zhaoLoadGuess();
