@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!--
+  文件：admin/login.html
+  功能：后台登录页：账号密码 + 图形验证码，登录成功校验管理员角色，按 redirect 回跳
+  作者：zhaoshibo
+  学号：24001050205
+  创建时间：2026-12-07
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1f2937" />
+  <meta name="description" content="大麦网后台管理登录" />
+  <title>后台登录 · 大麦网管理控制台</title>
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../fonts/remixicon.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <div class="zhao-admin-login">
+    <div class="zhao-admin-login__card">
+      <div class="zhao-admin-login__brand">
+        <span class="zhao-admin__logo">大麦</span>
+      </div>
+      <h1 class="zhao-admin-login__title">管理控制台</h1>
+      <p class="zhao-admin-login__sub">大麦网后台管理系统 · 请使用管理员账号登录</p>
+
+      <form id="zhaoAdminLoginForm" novalidate>
+        <div class="zhao-admin-login__alert" id="zhaoLoginAlert"></div>
+
+        <div class="zhao-form-row">
+          <label class="zhao-form-row__label" for="zhaoAccount">账号（用户名 / 手机号）<span class="zhao-required">*</span></label>
+          <input class="zhao-form-row__input" id="zhaoAccount" name="account" type="text" placeholder="请输入管理员账号" autocomplete="username" maxlength="20" />
+        </div>
+
+        <div class="zhao-form-row">
+          <label class="zhao-form-row__label" for="zhaoPassword">密码<span class="zhao-required">*</span></label>
+          <input class="zhao-form-row__input" id="zhaoPassword" name="password" type="password" placeholder="请输入密码（至少 6 位）" autocomplete="current-password" maxlength="32" />
+        </div>
+
+        <div class="zhao-form-row">
+          <label class="zhao-form-row__label" for="zhaoCaptchaCode">图形验证码<span class="zhao-required">*</span></label>
+          <div class="zhao-admin-login__captcha">
+            <input class="zhao-form-row__input" id="zhaoCaptchaCode" name="captchaCode" type="text" placeholder="请输入验证码" autocomplete="off" maxlength="6" />
+            <div class="zhao-captcha-img" id="zhaoCaptchaBox" title="点击刷新验证码" role="button" tabindex="0" aria-label="图形验证码，点击刷新"></div>
+          </div>
+        </div>
+
+        <button class="zhao-btn zhao-btn--primary zhao-btn--block" id="zhaoLoginBtn" type="submit" style="height:40px;margin-top:6px;">
+          <i class="ri-login-box-line"></i>登 录
+        </button>
+
+        <p class="zhao-admin-login__tip">
+          演示管理员账号：<b>admin</b> / 密码 <b>123456</b><br />
+          验证码按图片内容输入，点击图片可刷新；仅管理员角色可进入后台。
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>

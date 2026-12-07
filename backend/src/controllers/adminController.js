@@ -496,18 +496,36 @@ export function zhaoAdminDeleteUser(zhaoReq, zhaoRes) {
 }
 
 /**
- * GET /api/admin/categories 分类列表（带演出数量）
+ * GET /api/admin/categories 分类分页列表（带演出数量），支持关键词搜索
  */
 export function zhaoAdminListCategories(zhaoReq, zhaoRes) {
+  const { zhaoPage, zhaoSize, zhaoOffset } = zhaoGetPagination(zhaoReq.query, 10);
+
+  const zhaoWhere = [];
+  const zhaoParams = [];
+  if (zhaoIsNonEmptyString(zhaoReq.query.kw)) {
+    const zhaoLike = `%${zhaoReq.query.kw.trim()}%`;
+    zhaoWhere.push('(c.name LIKE ? OR c.icon LIKE ?)');
+    zhaoParams.push(zhaoLike, zhaoLike);
+  }
+  const zhaoWhereSql = zhaoWhere.length ? `WHERE ${zhaoWhere.join(' AND ')}` : '';
+
+  const zhaoTotal = zhaoDb
+    .prepare(`SELECT COUNT(*) AS total FROM shibo_categories c ${zhaoWhereSql}`)
+    .get(...zhaoParams).total;
+
   const zhaoList = zhaoDb
     .prepare(
       `SELECT c.id, c.name, c.icon, c.sort, c.created_at AS createdAt,
               (SELECT COUNT(*) FROM shibo_shows s WHERE s.category_id = c.id) AS showCount
        FROM shibo_categories c
-       ORDER BY c.sort ASC, c.id ASC`
+       ${zhaoWhereSql}
+       ORDER BY c.sort ASC, c.id ASC
+       LIMIT ? OFFSET ?`
     )
-    .all();
-  return zhaoSend(zhaoRes, zhaoList, '获取分类列表成功');
+    .all(...zhaoParams, zhaoSize, zhaoOffset);
+
+  return zhaoSend(zhaoRes, { total: zhaoTotal, page: zhaoPage, size: zhaoSize, list: zhaoList }, '获取分类列表成功');
 }
 
 /**
