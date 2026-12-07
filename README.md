@@ -101,7 +101,7 @@ npm run dev
 - 鉴权方式：请求头 `Authorization: Bearer <token>`
 - 未登录或 token 失效返回 `401`，前端统一跳转登录页并携带回跳地址。
 
-详细接口见 [docs/03-接口文档.md](docs/03-接口文档.md)，数据库设计见 [docs/02-数据库设计.md](docs/02-数据库设计.md)，测试结果见 [docs/04-接口测试报告.md](docs/04-接口测试报告.md)，AI 大模型应用见 [docs/07-AI大模型应用.md](docs/07-AI大模型应用.md)。
+详细接口见 [docs/03-接口文档.md](docs/03-接口文档.md)，数据库设计见 [docs/02-数据库设计.md](docs/02-数据库设计.md)，测试结果见 [docs/04-接口测试报告.md](docs/04-接口测试报告.md)，AI 大模型应用见 [docs/07-AI大模型应用.md](docs/07-AI大模型应用.md)，测试与发布见 [docs/08-测试与发布.md](docs/08-测试与发布.md)。
 
 ## 部署（Netlify）
 
