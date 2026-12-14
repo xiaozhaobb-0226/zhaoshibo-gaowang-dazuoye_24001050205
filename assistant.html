@@ -1,0 +1,38 @@
+<!-- 姓名：赵士渤；学号：24001050205；时间：2026-12-14 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff0e4">
+  <meta name="description" content="大麦课程项目AI观演助手，服务端模型问答、演出推荐与内容概括。">
+  <title>大麦 AI · 观演小助手</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/zhaoshibo.css">
+  <script src="assests/fonts/iconfont.js" defer></script>
+  <script src="js/zhao-common.js" defer></script>
+  <script src="js/zhao-assistant.js" defer></script>
+</head>
+<body>
+  <div class="zhao-app zhao-ai-app">
+    <header class="zhao-ai-header"><a href="index.html" aria-label="返回大麦首页">‹</a><div><h1>大麦 AI <span>观演小助手</span></h1><p>让每一次热爱，都有回响</p></div><button id="zhao-ai-clear" type="button">新会话</button></header>
+    <main class="zhao-ai-main">
+      <section class="zhao-ai-hero" aria-labelledby="zhao-ai-heading"><span class="zhao-ai-spark" aria-hidden="true">✦</span><p>HELLO, LIVE LOVER</p><h2 id="zhao-ai-heading">你的热爱，<br>我来搭把手。</h2><p>找一场好演出，读懂一段介绍，<br>或聊聊第一次观演的小困惑。</p><span class="zhao-ai-mascot" aria-hidden="true"><span class="zhao-assistant-bubble">Ai</span><span class="zhao-robot"><span class="zhao-robot-face"><i></i><i></i></span></span></span></section>
+      <section class="zhao-ai-mode" aria-label="模型连接状态"><span class="zhao-ai-mode-dot" aria-hidden="true"></span><div><strong id="zhao-ai-mode-title">正在检查服务端配置…</strong><p id="zhao-ai-mode-description">密钥只在服务器保存，不会由浏览器接触。</p></div><button id="zhao-ai-refresh" type="button">检查</button></section>
+      <section class="zhao-ai-suggestions" aria-labelledby="zhao-ai-suggestions-heading"><h2 id="zhao-ai-suggestions-heading">不妨这样问 <span>✧</span></h2><div id="zhao-ai-suggestions"></div></section>
+      <section id="zhao-ai-log" class="zhao-ai-log" role="log" aria-live="polite" aria-relevant="additions text" aria-label="与观演助手的对话"><article class="zhao-ai-message zhao-ai-message-assistant"><span class="zhao-ai-avatar" aria-hidden="true">Ai</span><div><h3>观演小助手</h3><p>你好呀！我可以根据本项目的公开演出资料帮你挑选现场、概括介绍和解答使用问题。请先查看模型连接状态；未配置时不会生成假的AI回答。</p><small>页面欢迎语 · 非模型生成</small></div></article></section>
+      <p class="zhao-ai-privacy">不上传账号资料或订单。问题和本会话最近4轮对话会随公开演出资料发送到已配置的模型服务；对话仅在当前页面内存中，刷新即清空。</p>
+      <footer class="zhao-footer"><span class="zhao-footer-brand">大麦<span>让热爱发生</span></span><p>赵士渤 · 24001050205 · AI回答可能出错，票价档期仅为教学数据</p><a href="list.html">浏览全部演出</a><span> · </span><a href="about.html">关于项目</a></footer>
+    </main>
+    <form id="zhao-ai-form" class="zhao-ai-composer">
+      <label class="zhao-ai-consent"><input id="zhao-ai-consent" type="checkbox" required>同意发送本次问题和最近对话到模型；不输入密码、身份证或其他敏感资料</label>
+      <label class="zhao-sr-only" for="zhao-ai-input">向AI观演助手提问</label>
+      <div class="zhao-ai-input-row"><textarea id="zhao-ai-input" maxlength="1000" rows="2" placeholder="想看什么？聊聊你的城市、预算和偏好…" required></textarea><button id="zhao-ai-send" type="submit" aria-label="发送问题">↑</button><button id="zhao-ai-stop" type="button" hidden>停止</button></div>
+      <div class="zhao-ai-composer-meta"><p id="zhao-ai-status" role="status" aria-live="polite">等待配置检查</p><span id="zhao-ai-count">0 / 1000</span></div>
+    </form>
+  </div>
+  <dialog class="zhao-dialog" id="zhao-common-dialog" aria-labelledby="zhao-common-dialog-title"><div class="zhao-dialog-header"><h2 id="zhao-common-dialog-title"></h2><button class="zhao-dialog-close" type="button" aria-label="关闭弹窗">×</button></div><div id="zhao-common-dialog-body"></div></dialog>
+  <div id="zhao-common-toast" class="zhao-toast" role="status" hidden></div>
+  <noscript><p>请启用JavaScript，并通过本地Node.js服务使用AI助手。</p></noscript>
+</body>
+</html>

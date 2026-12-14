@@ -10,7 +10,7 @@ const zhaoTypes = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; char
 
 function zhaoCreateServer(zhaoOptions = {}) {
   const zhaoDb = zhaoOptions.zhaoDb || zhaoOpenDatabase(zhaoOptions.zhaoDatabasePath);
-  const zhaoApi = zhaoCreateApi(zhaoDb);
+  const zhaoApi = zhaoCreateApi(zhaoDb, zhaoOptions);
   const zhaoServer = zhaoHttp.createServer(async (zhaoRequest, zhaoResponse) => {
   try {
     const zhaoUrl = new URL(zhaoRequest.url, 'http://localhost');
@@ -19,7 +19,7 @@ function zhaoCreateServer(zhaoOptions = {}) {
     if (!['GET', 'HEAD'].includes(zhaoRequest.method)) { zhaoSend(zhaoRequest, zhaoResponse, 405, null, '请求方法不支持'); return; }
     const zhaoRelativePath = zhaoPathname === '/' ? 'index.html' : zhaoPathname.replace(/^\/+/, '');
     const zhaoFilePath = zhaoPath.resolve(zhaoRoot, zhaoRelativePath);
-    const zhaoAllowed = ['index.html', 'venues.html', 'vip.html', 'live.html', 'profile.html', 'list.html', 'detail.html', 'login.html', 'register.html', 'search.html', 'about.html', 'admin/index.html', 'admin/events.html', 'admin/categories.html', 'admin/users.html', 'admin/venues.html'].includes(zhaoRelativePath) || /^(css|js|assests)\//.test(zhaoRelativePath);
+    const zhaoAllowed = ['index.html', 'venues.html', 'vip.html', 'live.html', 'profile.html', 'list.html', 'detail.html', 'login.html', 'register.html', 'search.html', 'about.html', 'assistant.html', 'admin/index.html', 'admin/events.html', 'admin/categories.html', 'admin/users.html', 'admin/venues.html'].includes(zhaoRelativePath) || /^(css|js|assests)\//.test(zhaoRelativePath);
     if (!zhaoAllowed || zhaoRelativePath.includes('\\') || zhaoRelativePath.split('/').includes('..') || !zhaoFilePath.startsWith(zhaoRoot + zhaoPath.sep)) {
       zhaoSend(zhaoRequest, zhaoResponse, 404, null, '资源不存在');
       return;

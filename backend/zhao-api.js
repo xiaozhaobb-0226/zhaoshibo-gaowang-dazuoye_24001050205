@@ -5,13 +5,15 @@ const { zhaoRequire, zhaoText, zhaoAllowedKeys, zhaoPassword, zhaoVerifyPassword
 const { zhaoAccountFields, zhaoId } = require('./zhao-validation');
 const { zhaoListEvents, zhaoListVenues, zhaoVenueOptions, zhaoHome, zhaoLive } = require('./zhao-repository');
 const { zhaoHandleAdmin, zhaoCategory } = require('./zhao-admin-api');
+const { zhaoCreateAi } = require('./zhao-ai');
 
 function zhaoSend(zhaoRequest, zhaoResponse, zhaoStatus, zhaoData = null, zhaoMessage = 'ok') {
   zhaoResponse.writeHead(zhaoStatus, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...(zhaoStatus === 405 ? { Allow: 'GET, HEAD, POST, PUT, DELETE' } : {}) });
   zhaoResponse.end(zhaoRequest.method === 'HEAD' ? undefined : JSON.stringify({ code: zhaoStatus < 400 ? 0 : zhaoStatus, message: zhaoMessage, data: zhaoData }));
 }
 
-function zhaoCreateApi(zhaoDb) {
+function zhaoCreateApi(zhaoDb, zhaoOptions = {}) {
+  const zhaoAi = zhaoCreateAi(zhaoDb, zhaoOptions.zhaoAiOptions);
   const zhaoAttempts = new Map();
   function zhaoRateLimit(zhaoRequest) {
     const zhaoKey = zhaoRequest.socket.remoteAddress || 'local';
@@ -26,6 +28,7 @@ function zhaoCreateApi(zhaoDb) {
   return async function zhaoHandleApi(zhaoRequest, zhaoResponse, zhaoUrl) {
     const zhaoPathname = decodeURIComponent(zhaoUrl.pathname);
     if (!zhaoPathname.startsWith('/api/')) return false;
+    if (await zhaoAi(zhaoRequest, zhaoResponse, zhaoUrl, zhaoSend)) return true;
     if (await zhaoHandleAdmin(zhaoDb, zhaoRequest, zhaoResponse, zhaoUrl, zhaoSend)) return true;
     const zhaoMethod = zhaoRequest.method === 'HEAD' ? 'GET' : zhaoRequest.method;
     if (zhaoPathname === '/api/auth/register' || zhaoPathname === '/api/auth/login') {

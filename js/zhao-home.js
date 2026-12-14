@@ -162,20 +162,7 @@ function zhaoShowCityPicker() {
 }
 
 function zhaoShowAssistant() {
-  const zhaoContent = zhaoElement('div');
-  zhaoContent.append(zhaoElement('p', '', '你好呀，今天想奔赴怎样的现场？选择一个偏好，为你筛选首页中的演出。'));
-  const zhaoOptions = zhaoElement('div', 'zhao-assistant-options');
-  [['演唱会', 'concert'], ['摇滚现场', 'live'], ['看场相声', 'crosstalk'], ['舞剧之夜', 'dance']].forEach((zhaoOption) => {
-    zhaoOptions.append(zhaoButton('zhao-assistant-option', zhaoOption[0], () => {
-      zhaoResetFilters();
-      zhaoState.zhaoCategory = zhaoOption[1];
-      zhaoRenderHome();
-      zhaoSelect('#zhao-dialog').close();
-      zhaoSelect('.zhao-shows').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }));
-  });
-  zhaoContent.append(zhaoOptions, zhaoElement('p', '', '本地观演指南：提前确认场次和场馆，携带有效证件，适当提前到场。本功能使用本地筛选规则，尚未接入 AI 大模型。'));
-  zhaoOpenDialog('观演小助手', zhaoContent);
+  location.href = 'assistant.html';
 }
 
 function zhaoHandleAction(zhaoAction) {
