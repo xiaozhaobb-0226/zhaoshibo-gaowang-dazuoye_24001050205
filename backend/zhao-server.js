@@ -2,47 +2,55 @@
 const zhaoHttp = require('node:http');
 const zhaoFs = require('node:fs/promises');
 const zhaoPath = require('node:path');
-const { zhaoHandleVenues } = require('./zhao-venues');
+const { zhaoOpenDatabase } = require('./zhao-database');
+const { zhaoCreateApi, zhaoSend } = require('./zhao-api');
 
 const zhaoRoot = zhaoPath.resolve(__dirname, '..');
-const zhaoPort = Number(process.env.PORT || 3000);
 const zhaoTypes = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff': 'font/woff', '.woff2': 'font/woff2', '.ttf': 'font/ttf' };
 
-async function zhaoHandleRequest(zhaoRequest, zhaoResponse) {
+function zhaoCreateServer(zhaoOptions = {}) {
+  const zhaoDb = zhaoOptions.zhaoDb || zhaoOpenDatabase(zhaoOptions.zhaoDatabasePath);
+  const zhaoApi = zhaoCreateApi(zhaoDb);
+  const zhaoServer = zhaoHttp.createServer(async (zhaoRequest, zhaoResponse) => {
   try {
     const zhaoUrl = new URL(zhaoRequest.url, 'http://localhost');
     const zhaoPathname = decodeURIComponent(zhaoUrl.pathname);
-    if (zhaoRequest.method !== 'GET' && zhaoRequest.method !== 'HEAD') {
-      zhaoResponse.writeHead(405, { 'Content-Type': 'application/json; charset=utf-8', Allow: 'GET, HEAD' });
-      zhaoResponse.end(JSON.stringify({ code: 405, message: '请求方法不支持', data: null }));
-      return;
-    }
-    if (['/api/home', '/api/vip', '/api/live', '/api/profile'].includes(zhaoPathname)) {
-      const zhaoDataFile = { '/api/home': 'zhao-home.json', '/api/vip': 'zhao-vip.json', '/api/live': 'zhao-live.json', '/api/profile': 'zhao-profile.json' }[zhaoPathname];
-      const zhaoData = JSON.parse(await zhaoFs.readFile(zhaoPath.join(__dirname, 'data', zhaoDataFile), 'utf8'));
-      zhaoResponse.writeHead(200, { 'Content-Type': zhaoTypes['.json'], 'Cache-Control': 'no-store' });
-      zhaoResponse.end(zhaoRequest.method === 'HEAD' ? undefined : JSON.stringify({ code: 0, message: 'ok', data: zhaoData }));
-      return;
-    }
-    if (await zhaoHandleVenues(zhaoRequest, zhaoResponse, zhaoUrl)) return;
+    if (await zhaoApi(zhaoRequest, zhaoResponse, zhaoUrl)) return;
+    if (!['GET', 'HEAD'].includes(zhaoRequest.method)) { zhaoSend(zhaoRequest, zhaoResponse, 405, null, '请求方法不支持'); return; }
     const zhaoRelativePath = zhaoPathname === '/' ? 'index.html' : zhaoPathname.replace(/^\/+/, '');
     const zhaoFilePath = zhaoPath.resolve(zhaoRoot, zhaoRelativePath);
     const zhaoAllowed = ['index.html', 'venues.html', 'vip.html', 'live.html', 'profile.html'].includes(zhaoRelativePath) || /^(css|js|assests)\//.test(zhaoRelativePath);
     if (!zhaoAllowed || zhaoRelativePath.includes('\\') || zhaoRelativePath.split('/').includes('..') || !zhaoFilePath.startsWith(zhaoRoot + zhaoPath.sep)) {
-      zhaoResponse.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-      zhaoResponse.end('资源不存在');
+      zhaoSend(zhaoRequest, zhaoResponse, 404, null, '资源不存在');
       return;
     }
     const zhaoFile = await zhaoFs.readFile(zhaoFilePath);
     zhaoResponse.writeHead(200, { 'Content-Type': zhaoTypes[zhaoPath.extname(zhaoFilePath)] || 'application/octet-stream', 'X-Content-Type-Options': 'nosniff' });
     zhaoResponse.end(zhaoRequest.method === 'HEAD' ? undefined : zhaoFile);
   } catch (zhaoError) {
-    const zhaoStatus = zhaoError.code === 'ENOENT' || zhaoError.code === 'EISDIR' ? 404 : zhaoError instanceof URIError ? 400 : 500;
-    zhaoResponse.writeHead(zhaoStatus, { 'Content-Type': 'application/json; charset=utf-8' });
-    zhaoResponse.end(JSON.stringify({ code: zhaoStatus, message: zhaoStatus === 404 ? '资源不存在' : zhaoStatus === 400 ? '请求路径无效' : '服务暂时不可用', data: null }));
+    let zhaoStatus = zhaoError.zhaoStatus || 500;
+    let zhaoMessage = zhaoError.zhaoStatus ? zhaoError.message : '服务暂时不可用';
+    if (['ENOENT', 'EISDIR'].includes(zhaoError.code)) { zhaoStatus = 404; zhaoMessage = '资源不存在'; }
+    else if (zhaoError instanceof URIError) { zhaoStatus = 400; zhaoMessage = '请求路径无效'; }
+    else if (/UNIQUE constraint failed/.test(zhaoError.message)) { zhaoStatus = 409; zhaoMessage = '用户名、邮箱、ID或名称已存在'; }
+    else if (/FOREIGN KEY constraint failed/.test(zhaoError.message)) { zhaoStatus = 409; zhaoMessage = '记录仍被引用，不能删除或修改关联'; }
+    else if (/CHECK constraint failed|NOT NULL constraint failed/.test(zhaoError.message)) { zhaoStatus = 400; zhaoMessage = '数据不符合字段约束'; }
+    if (!zhaoResponse.headersSent) zhaoSend(zhaoRequest, zhaoResponse, zhaoStatus, null, zhaoMessage);
+    else zhaoResponse.end();
   }
+  });
+  zhaoServer.requestTimeout = 15000;
+  zhaoServer.headersTimeout = 10000;
+  zhaoServer.on('close', () => { if (!zhaoOptions.zhaoDb) zhaoDb.close(); });
+  return zhaoServer;
 }
 
-const zhaoServer = zhaoHttp.createServer(zhaoHandleRequest);
-zhaoServer.on('error', (zhaoError) => { console.error(`服务启动失败：${zhaoError.message}`); process.exitCode = 1; });
-zhaoServer.listen(zhaoPort, '127.0.0.1', () => { console.log(`大麦项目已启动：http://127.0.0.1:${zhaoPort}`); });
+if (require.main === module) {
+  const zhaoServer = zhaoCreateServer();
+  zhaoServer.on('error', (zhaoError) => { console.error(`服务启动失败：${zhaoError.message}`); process.exitCode = 1; });
+  zhaoServer.listen(Number(process.env.PORT || 3000), '127.0.0.1', () => { console.log(`大麦项目已启动：http://127.0.0.1:${zhaoServer.address().port}（SQLite）`); });
+  process.once('SIGINT', () => zhaoServer.close());
+  process.once('SIGTERM', () => zhaoServer.close());
+}
+
+module.exports = { zhaoCreateServer };
