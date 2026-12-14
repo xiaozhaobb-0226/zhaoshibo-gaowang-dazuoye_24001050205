@@ -1,5 +1,5 @@
 <!-- 姓名：赵士渤；学号：24001050205；时间：2026-12-14 -->
-# 大麦网接口文档（阶段二设计，阶段四增量更新）
+# 大麦网接口文档（阶段二设计，阶段五增量更新）
 
 ## 1. 服务与统一响应
 
@@ -119,6 +119,19 @@ GET或HEAD `/api/admin/options`，无查询参数，仅管理员Bearer可用。�
 五个管理HTML允许访问页面壳，但初始工作区hidden，必须先通过/api/me校验admin后才请求管理数据。前端通用zhaoRequest统一拦截后台401、清会话并跳根登录；403提示无权限，API本身独立保护，不能靠静态页面壳保密。
 
 ## 5. 状态码与边界
+
+### 阶段五AI接口
+
+| 方法/路径 | 请求 | data与用途 |
+| --- | --- | --- |
+| GET/HEAD /api/ai/status | 无 | zhaoConfigured、zhaoMode=unconfigured/llm/test、可空zhaoModel、zhaoNotice、zhaoSuggestions；只表示已配置，不保证上游可调用；不返回密钥或基础地址 |
+| POST /api/ai/chat | JSON zhaoMessage(1–1000字符)、可选zhaoHistory(最多8条，每项zhaoRole=user/assistant和zhaoContent最多2000字符，总长度≤9000) | zhaoAnswer、zhaoEvents（已核验真实目录卡片，最多4个去重）、zhaoMode、zhaoModel、zhaoRequestId、zhaoDurationMs、zhaoUsage(zhaoInputTokens/zhaoOutputTokens，供应商未提供则null)、zhaoNotice |
+
+示例请求体：`{"zhaoMessage":"大连200元以内有什么演出？","zhaoHistory":[]}`。沿用统一{code,message,data}，正常200；字段不允许zhaoApiKey或system角色，拒绝可识别的疑似密钥/令牌文本。无配置503（本次没有模型调用），限额/并发/上游429为429，上游认证/网络/格式异常502，超时504。未知路径404，方法不符405。密钥只从服务端环境读，不接收前端配置，不返回供应商原始错误。
+
+上游为服务器配置的HTTPS兼容Chat Completions JSON接口：model/messages/response_format=json_object/max_tokens=900/stream=false。目录取SQLite最新最多30条公开演出，模型推荐ID须在该目录存在，忽略未知ID，不允许生成前端导航外链。每IP15分钟10次、进程100次、并发2、超时25秒、上游响应限128KiB；这是本地教学保护，不是分布式生产限流。聊天接口为公开教学服务，未接付费用户额度系统。
+
+本阶段用户选择稍后配置密钥，实际云端调用0次。stage-05-evidence中模式test是显式注入传输测试，不应写为真实模型调用；unconfigured状态与503是实际无密钥运行。案例详见docs/stage-05-summary.md、stage-05-evidence/zhao-results.json。
 
 | 状态 | 原因 |
 | --- | --- |

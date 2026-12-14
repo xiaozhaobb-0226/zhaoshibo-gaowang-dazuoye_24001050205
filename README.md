@@ -20,7 +20,7 @@
 6. 测试与发布。
 7. 开发过程记录、演示视频与项目报告。
 
-阶段一至四已按实际进度增量交付，阶段五至七仍是后续安排，不是完成声明。已有实现如实记录为开发基线，不补造过去的阶段记录。Git分支main跟踪origin/main，继续按功能验证、提交、推送。
+阶段一至四已按实际进度交付；阶段五已完成可接入真实模型的AI助手界面/代理/验证，用户选择稍后本机配置密钥，真实云端LLM尚未验证。阶段六至七仍待完成。Git分支main跟踪origin/main，按真实功能验证、提交、推送，不补造记录。
 
 ## 阶段一交付入口
 
@@ -38,7 +38,25 @@
 
 ## 当前进度
 
-**阶段四已完成登录注册与后台管理**：保留11个前台页面，新增五个后台页面；四实体全部支持列表/搜索/分页/新增/编辑/删除。后台逐页校验服务端会话与管理员角色，统一拦截401；统计图来自真实SQL接口，原生SVG绘制，不使用CDN。阶段三76项前台检查已复测通过，阶段四验证及截图见下方交付。
+**阶段五AI助手代码已完成，真实模型待用户配置**：首页左上角Ai进入assistant.html，支持演出推荐/摘要/观演问答、多轮、停止/重试与清会话。服务端代理保护密钥、限流/超时、SQLite上下文和ID核验；未配置返回明确503，不伪造答案。专项42项检查通过、9张截图，真实云端调用0次；test回复不能当模型效果。原11个前台页与5个后台页保留。
+
+### 阶段五交付与配置
+
+- `docs/stage-05-summary.md`：要求对照、目的/实现/安全/证据边界、用户稍后本机配置步骤。
+- `assistant.html`、`js/zhao-assistant.js`：独立移动端聊天页，入口为首页左上角Ai；公开资料问答，不读取用户/订单。
+- `backend/zhao-ai.js`：HTTPS兼容Chat Completions代理；GET /api/ai/status、POST /api/ai/chat。密钥只在服务端，浏览器不直接请求供应商。
+- `scripts/zhao-start-ai.ps1`：隐藏输入模型密钥并临时启动后端；`.env.example`提供不含密钥的配置示例。
+- `docs/stage-05-evidence/index.html`：无配置真实运行+标为test的契约验证截图与HTTP记录；不是实际云端模型效果。
+- 验证：42项AI专项 + 76项前台回归 + 116项后台回归，共234项通过；AI新增9张真实界面/HTTP记录截图，实际云端调用仍为0。
+- `24001050205-zhaoshibo-prompt.md`：14条真实提示词/用户补充，时间和开发工具/未知底层版本如实记录，不补造。
+
+当前可直接体验界面：`http://127.0.0.1:3000/assistant.html`。准备好密钥后停止原服务，在项目根目录运行：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\zhao-start-ai.ps1
+```
+
+按提示填兼容基础地址、模型名和隐藏密钥，不要发到聊天或提交Git。也可将.env.example复制为本机.env，填写后运行`node --env-file=.env backend/zhao-server.js`。普通node命令不会自动加载.env；地址/模型按供应商控制台地域和业务空间配置，示例不保证免费额度。密钥后续是否有效必须以真实请求验证为准。
 
 ### 阶段四交付
 
@@ -101,6 +119,7 @@ profile.html                     我的、真实账号状态与数据库收藏
 list.html / detail.html          独立列表 / URL传id的详情页
 login.html / register.html       真实注册登录表单
 search.html / about.html         独立搜索 / 关于与帮助
+assistant.html                   AI观演助手（新增，合计12前台页）
 admin/index.html                 后台真实统计仪表盘
 admin/events.html                演出与电影CRUD
 admin/categories.html            分类CRUD
@@ -113,12 +132,14 @@ js/zhao-detail.js                单条详情、登录后数据库收藏
 js/zhao-auth.js / zhao-vip.js     登录注册 / 会员演示交互
 js/zhao-admin.js                 后台鉴权、表单、列表、统计绘图
 js/zhao-admin-fields.js          四实体字段与校验定义
+js/zhao-assistant.js              AI聊天、多轮、停止/重试、数据库推荐卡片
 js/zhao-home.js                   数据渲染与原生 JavaScript 交互
 js/zhao-venues.js                 影院·场馆筛选、分页、详情预览
 assests/fonts/                   用户提供的本地 iconfont SVG 图标库
 assests/images/                  用户提供的本地海报
 backend/zhao-server.js            Node.js 内置 HTTP 服务与首页接口
 backend/zhao-api.js               公开/认证/收藏接口及原页面兼容响应
+backend/zhao-ai.js                服务端AI代理、公开上下文、结构校验与限流
 backend/zhao-admin-api.js         管理员CRUD/搜索分页与统计接口
 backend/zhao-repository.js        SQL查询与实体映射
 backend/zhao-database.js          SQLite初始化、连接、配置和记录映射
@@ -130,6 +151,7 @@ backend/data/                    原型JSON迁移来源，不是运行查询数�
 scripts/                         阶段二接口、阶段三/四浏览器验证及安全管理员创建脚本
 docs/stage-03-evidence/           真实前台运行截图与结果
 docs/stage-04-evidence/           真实后台操作截图与结果
+docs/stage-05-evidence/           AI未配置运行与显式测试上游证据
 agents.md                        项目命名、目录和代码约定
 ```
 
@@ -148,7 +170,7 @@ agents.md                        项目命名、目录和代码约定
 - 卡片悬停过渡、列表进入动画、弹窗进入动画、提示消息动画；尊重减少动态效果偏好。
 - 数据加载失败时提供提示和重试，不暴露后端源码与原始数据文件。
 
-参考图含部分电影与艺人影像混排，页面沿用用户海报复现排版。票价、时间、上映信息均为演示，不提供真实购票、支付或实时票务。观演小助手为本地规则筛选，未调用大模型，不可作为指导书“实际 LLM 调用”完成项。
+参考图含部分电影与艺人影像混排，页面沿用用户海报复现排版。票价、时间、上映信息均为演示，不提供真实购票、支付或实时票务。阶段五已将观演小助手替换为可接入模型的独立聊天页，用户尚未配置密钥，不能宣称已完成真实LLM调用；旧本地规则筛选不再冒充AI功能。
 
 ## 影院·场馆功能
 
@@ -219,4 +241,4 @@ agents.md                        项目命名、目录和代码约定
 
 ## 交付待办
 
-尚需完成阶段五实际LLM调用、阶段六发布、阶段七报告与演示视频。阶段一至四已按实际进度记录，提示词累计12条，不补造记录。代码按功能持续提交Gitee；是否公开可匿名clone仍以平台权限核验为准，不把本机认证push成功当作已完成公开发布。
+阶段五可接入代码已交付，真实LLM需用户本机配置密钥后补验；阶段六发布、阶段七报告与演示视频仍待完成。提示词累计14条，不补造记录。代码按功能持续提交Gitee；是否公开可匿名clone仍以平台权限核验为准，不把本机认证push成功当作已完成公开发布。

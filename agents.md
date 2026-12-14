@@ -20,6 +20,7 @@
 - 页面规划为11个独立前台页面，后台独立计算；列表、详情、登录和注册必须真实独立实现，不能用弹窗或空页面充数。
 - 阶段三已补齐11页：独立列表/搜索由zhao-catalog.js驱动，详情通过id查询API，登录注册经真实接口和/api/me校验；真实收藏只走/api/me/favorites，不恢复旧首页本地收藏作为登录数据。VIP积分和profile足迹等仍是明确标示的课程演示。阶段三证据见docs/stage-03-summary.md及stage-03-evidence，后台UI留待阶段四。
 - 阶段四已完成admin/下五页、四实体CRUD和原生SVG统计图，统一使用共用CSS与zhao-admin.js/zhao-admin-fields.js；先/api/me验证admin，管理API独立鉴权，后台401统一清存储跳根登录，普通账号403。新增/api/admin/options只提供表单选项。无公开默认管理员密码，通过scripts/zhao-create-admin.ps1安全交互或原CLI创建；运行库不提交。阶段四证据见docs/stage-04-summary.md。后续不要恢复“后台待完成”旧状态或把SVG说成ECharts。
+- 阶段五新增assistant.html（合计12个前台页），首页左上Ai入口；backend/zhao-ai.js仅服务端HTTPS代理，公开演出目录上下文，密钥用环境变量或本机.env，禁止前端密钥/聊天索取。用户明确选择稍后本机配置密钥，当前实际云端调用0次，test回复不可作真实AI证据；不要误写“真实LLM已验证”。配置与证据见docs/stage-05-summary.md；继续保存真实提示词，底层模型版本未知不得补造。测试输出到临时目录，不覆盖旧阶段历史证据。
 
 - 使用 HTML5、CSS3 和原生 JavaScript，不使用前端框架、UI 库或 CDN。
 - 自有类名、变量、函数和数据表名以 `zhao` 开头；第三方 SVG symbol 名称和浏览器标准 API 保持原名。
