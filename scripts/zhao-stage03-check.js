@@ -10,7 +10,7 @@ const { zhaoCreateServer } = require('../backend/zhao-server');
 
 async function zhaoStage03Check() {
   const { chromium: zhaoChromium } = require(process.env.ZHAO_PLAYWRIGHT_MODULE || 'playwright');
-  const zhaoDirectory = zhaoPath.resolve(__dirname, '../docs/stage-03-evidence');
+  const zhaoDirectory = process.env.ZHAO_EVIDENCE_DIR ? zhaoPath.resolve(process.env.ZHAO_EVIDENCE_DIR) : zhaoPath.resolve(__dirname, '../docs/stage-03-evidence');
   zhaoFs.mkdirSync(zhaoDirectory, { recursive: true });
   const zhaoDb = zhaoOpenDatabase(':memory:');
   const zhaoServer = zhaoCreateServer({ zhaoDb });

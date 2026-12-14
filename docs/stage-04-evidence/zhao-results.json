@@ -1,0 +1,971 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-14",
+    "zhaoExecutedAt": "2026-12-14T13:06:05.770Z",
+    "zhaoTool": "Playwright + installed Edge + isolated in-memory SQLite",
+    "zhaoNotice": "真实管理操作与SQL断言、真实截图；不包含有效token、密码、密码哈希或个人运行库数据"
+  },
+  "zhaoChecks": [
+    {
+      "zhaoTitle": "anonymous denied GET events 401",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "anonymous denied GET events/test-id 401",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "anonymous denied POST events 401",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "anonymous denied PUT events/test-id 401",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "anonymous denied DELETE events/test-id 401",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "anonymous denied GET categories 401",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "anonymous denied GET categories/test-id 401",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "anonymous denied POST categories 401",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "anonymous denied PUT categories/test-id 401",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "anonymous denied DELETE categories/test-id 401",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "anonymous denied GET users 401",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "anonymous denied GET users/test-id 401",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "anonymous denied POST users 401",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "anonymous denied PUT users/test-id 401",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "anonymous denied DELETE users/test-id 401",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "anonymous denied GET venues 401",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "anonymous denied GET venues/test-id 401",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "anonymous denied POST venues 401",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "anonymous denied PUT venues/test-id 401",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "anonymous denied DELETE venues/test-id 401",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "anonymous denied stat/overview",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "anonymous denied options",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "ordinary user denied GET events 403",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "ordinary user denied GET events/test-id 403",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "ordinary user denied POST events 403",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "ordinary user denied PUT events/test-id 403",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "ordinary user denied DELETE events/test-id 403",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "ordinary user denied GET categories 403",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "ordinary user denied GET categories/test-id 403",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "ordinary user denied POST categories 403",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "ordinary user denied PUT categories/test-id 403",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "ordinary user denied DELETE categories/test-id 403",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "ordinary user denied GET users 403",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "ordinary user denied GET users/test-id 403",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "ordinary user denied POST users 403",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "ordinary user denied PUT users/test-id 403",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "ordinary user denied DELETE users/test-id 403",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "ordinary user denied GET venues 403",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "ordinary user denied GET venues/test-id 403",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "ordinary user denied POST venues 403",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "ordinary user denied PUT venues/test-id 403",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "ordinary user denied DELETE venues/test-id 403",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "ordinary user denied stat/overview",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "ordinary user denied options",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Public registration cannot set admin role",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Random salted scrypt hashes differ for same password; no plaintext storage",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Database stores token hash, not bearer token",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Anonymous admin page redirects to root login with safe return",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Ordinary account sees 403 and no protected data",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Username regular expression rejects non-letter start",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Explicit email regex rejects missing domain suffix",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Password regex enforces length, letters and digits",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Browser registration persists ordinary user in SQLite",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Login survives refresh and uses server me validation",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Dashboard cards and SVG bars match actual SQL statistics",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Remember login persists across tabs without storing password",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "index responsive width 320",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "index responsive width 390",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "index responsive width 768",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "index responsive width 1280",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "events real pagination and URL refresh",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "events responsive width 320",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "events responsive width 390",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "events responsive width 768",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "events responsive width 1280",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "categories real pagination and URL refresh",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "categories responsive width 320",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "categories responsive width 390",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "categories responsive width 768",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "categories responsive width 1280",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "users real pagination and URL refresh",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "users responsive width 320",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "users responsive width 390",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "users responsive width 768",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "users responsive width 1280",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "venues real pagination and URL refresh",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "venues responsive width 320",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "venues responsive width 390",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "venues responsive width 768",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "venues responsive width 1280",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "categories create and search persisted row",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Duplicate category 409 preserves editor and displays server error",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "categories edit saved to database",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Managed category is visible in front list filter",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "venues create and search persisted row",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "venues edit saved to database",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Venue editing updates front detail API with price and services",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "events create and search persisted row",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "events edit saved to database",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Managed event appears in independent front detail with updated price and description",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "users create and search persisted row",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Management API responses do not expose password hash or plaintext password",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "users edit saved to database",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Editing user with blank password preserves password hash",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Managed user nickname updates real me/profile data",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "users edit saved to database",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Disabling a user revokes sessions and blocks login",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "users edit saved to database",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Re-enabled user can log in with unchanged password",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "users edit saved to database",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Current admin nickname edit does not accidentally revoke own session",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Server blocks current admin self-delete/demotion/disable DELETEnull",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Server blocks current admin self-delete/demotion/disable PUT{\"zhaoRole\":\"user\"}",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Server blocks current admin self-delete/demotion/disable PUT{\"zhaoActive\":false}",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Real statistics and chart change after four-entity CRUD",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "categories referenced record deletion rejected with truthful message",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "venues referenced record deletion rejected with truthful message",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "events delete removes actual SQLite row",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "users delete removes actual SQLite row",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "venues delete removes actual SQLite row",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "categories delete removes actual SQLite row",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Deleted event no longer available to front API",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Admin list network failure retries without fake success",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Expired token 401 uniformly clears session and redirects safely",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Admin logout revokes server session",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Admin return path is same-origin and exact allowlisted",
+      "zhaoPassed": true
+    }
+  ],
+  "zhaoApiCases": [
+    {
+      "zhaoMethod": "POST",
+      "zhaoPath": "/api/auth/register",
+      "zhaoStatus": 201,
+      "zhaoCode": 0,
+      "zhaoMessage": "ok"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoPath": "/api/auth/login",
+      "zhaoStatus": 200,
+      "zhaoCode": 0,
+      "zhaoMessage": "ok"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoPath": "/api/auth/login",
+      "zhaoStatus": 200,
+      "zhaoCode": 0,
+      "zhaoMessage": "ok"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoPath": "/api/admin/events",
+      "zhaoStatus": 401,
+      "zhaoCode": 401,
+      "zhaoMessage": "未登录"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoPath": "/api/admin/events/test-id",
+      "zhaoStatus": 401,
+      "zhaoCode": 401,
+      "zhaoMessage": "未登录"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoPath": "/api/admin/events",
+      "zhaoStatus": 401,
+      "zhaoCode": 401,
+      "zhaoMessage": "未登录"
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoPath": "/api/admin/events/test-id",
+      "zhaoStatus": 401,
+      "zhaoCode": 401,
+      "zhaoMessage": "未登录"
+    },
+    {
+      "zhaoMethod": "DELETE",
+      "zhaoPath": "/api/admin/events/test-id",
+      "zhaoStatus": 401,
+      "zhaoCode": 401,
+      "zhaoMessage": "未登录"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoPath": "/api/admin/categories",
+      "zhaoStatus": 401,
+      "zhaoCode": 401,
+      "zhaoMessage": "未登录"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoPath": "/api/admin/categories/test-id",
+      "zhaoStatus": 401,
+      "zhaoCode": 401,
+      "zhaoMessage": "未登录"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoPath": "/api/admin/categories",
+      "zhaoStatus": 401,
+      "zhaoCode": 401,
+      "zhaoMessage": "未登录"
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoPath": "/api/admin/categories/test-id",
+      "zhaoStatus": 401,
+      "zhaoCode": 401,
+      "zhaoMessage": "未登录"
+    },
+    {
+      "zhaoMethod": "DELETE",
+      "zhaoPath": "/api/admin/categories/test-id",
+      "zhaoStatus": 401,
+      "zhaoCode": 401,
+      "zhaoMessage": "未登录"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoPath": "/api/admin/users",
+      "zhaoStatus": 401,
+      "zhaoCode": 401,
+      "zhaoMessage": "未登录"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoPath": "/api/admin/users/test-id",
+      "zhaoStatus": 401,
+      "zhaoCode": 401,
+      "zhaoMessage": "未登录"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoPath": "/api/admin/users",
+      "zhaoStatus": 401,
+      "zhaoCode": 401,
+      "zhaoMessage": "未登录"
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoPath": "/api/admin/users/test-id",
+      "zhaoStatus": 401,
+      "zhaoCode": 401,
+      "zhaoMessage": "未登录"
+    },
+    {
+      "zhaoMethod": "DELETE",
+      "zhaoPath": "/api/admin/users/test-id",
+      "zhaoStatus": 401,
+      "zhaoCode": 401,
+      "zhaoMessage": "未登录"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoPath": "/api/admin/venues",
+      "zhaoStatus": 401,
+      "zhaoCode": 401,
+      "zhaoMessage": "未登录"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoPath": "/api/admin/venues/test-id",
+      "zhaoStatus": 401,
+      "zhaoCode": 401,
+      "zhaoMessage": "未登录"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoPath": "/api/admin/venues",
+      "zhaoStatus": 401,
+      "zhaoCode": 401,
+      "zhaoMessage": "未登录"
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoPath": "/api/admin/venues/test-id",
+      "zhaoStatus": 401,
+      "zhaoCode": 401,
+      "zhaoMessage": "未登录"
+    },
+    {
+      "zhaoMethod": "DELETE",
+      "zhaoPath": "/api/admin/venues/test-id",
+      "zhaoStatus": 401,
+      "zhaoCode": 401,
+      "zhaoMessage": "未登录"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoPath": "/api/admin/stat/overview",
+      "zhaoStatus": 401,
+      "zhaoCode": 401,
+      "zhaoMessage": "未登录"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoPath": "/api/admin/options",
+      "zhaoStatus": 401,
+      "zhaoCode": 401,
+      "zhaoMessage": "未登录"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoPath": "/api/admin/events",
+      "zhaoStatus": 403,
+      "zhaoCode": 403,
+      "zhaoMessage": "需要管理员权限"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoPath": "/api/admin/events/test-id",
+      "zhaoStatus": 403,
+      "zhaoCode": 403,
+      "zhaoMessage": "需要管理员权限"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoPath": "/api/admin/events",
+      "zhaoStatus": 403,
+      "zhaoCode": 403,
+      "zhaoMessage": "需要管理员权限"
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoPath": "/api/admin/events/test-id",
+      "zhaoStatus": 403,
+      "zhaoCode": 403,
+      "zhaoMessage": "需要管理员权限"
+    },
+    {
+      "zhaoMethod": "DELETE",
+      "zhaoPath": "/api/admin/events/test-id",
+      "zhaoStatus": 403,
+      "zhaoCode": 403,
+      "zhaoMessage": "需要管理员权限"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoPath": "/api/admin/categories",
+      "zhaoStatus": 403,
+      "zhaoCode": 403,
+      "zhaoMessage": "需要管理员权限"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoPath": "/api/admin/categories/test-id",
+      "zhaoStatus": 403,
+      "zhaoCode": 403,
+      "zhaoMessage": "需要管理员权限"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoPath": "/api/admin/categories",
+      "zhaoStatus": 403,
+      "zhaoCode": 403,
+      "zhaoMessage": "需要管理员权限"
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoPath": "/api/admin/categories/test-id",
+      "zhaoStatus": 403,
+      "zhaoCode": 403,
+      "zhaoMessage": "需要管理员权限"
+    },
+    {
+      "zhaoMethod": "DELETE",
+      "zhaoPath": "/api/admin/categories/test-id",
+      "zhaoStatus": 403,
+      "zhaoCode": 403,
+      "zhaoMessage": "需要管理员权限"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoPath": "/api/admin/users",
+      "zhaoStatus": 403,
+      "zhaoCode": 403,
+      "zhaoMessage": "需要管理员权限"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoPath": "/api/admin/users/test-id",
+      "zhaoStatus": 403,
+      "zhaoCode": 403,
+      "zhaoMessage": "需要管理员权限"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoPath": "/api/admin/users",
+      "zhaoStatus": 403,
+      "zhaoCode": 403,
+      "zhaoMessage": "需要管理员权限"
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoPath": "/api/admin/users/test-id",
+      "zhaoStatus": 403,
+      "zhaoCode": 403,
+      "zhaoMessage": "需要管理员权限"
+    },
+    {
+      "zhaoMethod": "DELETE",
+      "zhaoPath": "/api/admin/users/test-id",
+      "zhaoStatus": 403,
+      "zhaoCode": 403,
+      "zhaoMessage": "需要管理员权限"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoPath": "/api/admin/venues",
+      "zhaoStatus": 403,
+      "zhaoCode": 403,
+      "zhaoMessage": "需要管理员权限"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoPath": "/api/admin/venues/test-id",
+      "zhaoStatus": 403,
+      "zhaoCode": 403,
+      "zhaoMessage": "需要管理员权限"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoPath": "/api/admin/venues",
+      "zhaoStatus": 403,
+      "zhaoCode": 403,
+      "zhaoMessage": "需要管理员权限"
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoPath": "/api/admin/venues/test-id",
+      "zhaoStatus": 403,
+      "zhaoCode": 403,
+      "zhaoMessage": "需要管理员权限"
+    },
+    {
+      "zhaoMethod": "DELETE",
+      "zhaoPath": "/api/admin/venues/test-id",
+      "zhaoStatus": 403,
+      "zhaoCode": 403,
+      "zhaoMessage": "需要管理员权限"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoPath": "/api/admin/stat/overview",
+      "zhaoStatus": 403,
+      "zhaoCode": 403,
+      "zhaoMessage": "需要管理员权限"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoPath": "/api/admin/options",
+      "zhaoStatus": 403,
+      "zhaoCode": 403,
+      "zhaoMessage": "需要管理员权限"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoPath": "/api/auth/register",
+      "zhaoStatus": 400,
+      "zhaoCode": 400,
+      "zhaoMessage": "请求包含不允许的字段"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoPath": "/api/admin/stat/overview",
+      "zhaoStatus": 200,
+      "zhaoCode": 0,
+      "zhaoMessage": "ok"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoPath": "/api/venues/zhao-stage4-venue-fa9d044d8a",
+      "zhaoStatus": 200,
+      "zhaoCode": 0,
+      "zhaoMessage": "ok"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoPath": "/api/admin/events?size=50",
+      "zhaoStatus": 200,
+      "zhaoCode": 0,
+      "zhaoMessage": "ok"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoPath": "/api/admin/categories?size=50",
+      "zhaoStatus": 200,
+      "zhaoCode": 0,
+      "zhaoMessage": "ok"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoPath": "/api/admin/users?size=50",
+      "zhaoStatus": 200,
+      "zhaoCode": 0,
+      "zhaoMessage": "ok"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoPath": "/api/admin/venues?size=50",
+      "zhaoStatus": 200,
+      "zhaoCode": 0,
+      "zhaoMessage": "ok"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoPath": "/api/auth/login",
+      "zhaoStatus": 200,
+      "zhaoCode": 0,
+      "zhaoMessage": "ok"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoPath": "/api/me",
+      "zhaoStatus": 200,
+      "zhaoCode": 0,
+      "zhaoMessage": "ok"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoPath": "/api/me",
+      "zhaoStatus": 401,
+      "zhaoCode": 401,
+      "zhaoMessage": "登录已失效"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoPath": "/api/auth/login",
+      "zhaoStatus": 401,
+      "zhaoCode": 401,
+      "zhaoMessage": "用户名或密码错误"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoPath": "/api/auth/login",
+      "zhaoStatus": 200,
+      "zhaoCode": 0,
+      "zhaoMessage": "ok"
+    },
+    {
+      "zhaoMethod": "DELETE",
+      "zhaoPath": "/api/admin/users/7c0a2a3f-a6c8-414e-83ac-7cd216788dbc",
+      "zhaoStatus": 403,
+      "zhaoCode": 403,
+      "zhaoMessage": "不能删除当前管理员"
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoPath": "/api/admin/users/7c0a2a3f-a6c8-414e-83ac-7cd216788dbc",
+      "zhaoStatus": 403,
+      "zhaoCode": 403,
+      "zhaoMessage": "不能禁用或降级当前管理员"
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoPath": "/api/admin/users/7c0a2a3f-a6c8-414e-83ac-7cd216788dbc",
+      "zhaoStatus": 403,
+      "zhaoCode": 403,
+      "zhaoMessage": "不能禁用或降级当前管理员"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoPath": "/api/admin/stat/overview",
+      "zhaoStatus": 200,
+      "zhaoCode": 0,
+      "zhaoMessage": "ok"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoPath": "/api/events/zhao-stage4-event-fa9d044d8a",
+      "zhaoStatus": 404,
+      "zhaoCode": 404,
+      "zhaoMessage": "演出不存在"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoPath": "/api/me",
+      "zhaoStatus": 401,
+      "zhaoCode": 401,
+      "zhaoMessage": "登录已失效"
+    }
+  ],
+  "zhaoErrors": [],
+  "zhaoResources": [],
+  "zhaoExternal": [],
+  "zhaoScreenshots": [
+    "zhao-auth-redirect.png",
+    "zhao-auth-forbidden.png",
+    "zhao-auth-validation.png",
+    "zhao-auth-refresh.png",
+    "zhao-dashboard.png",
+    "zhao-events-list.png",
+    "zhao-categories-list.png",
+    "zhao-users-list.png",
+    "zhao-venues-list.png",
+    "zhao-categories-create-form.png",
+    "zhao-categories-created.png",
+    "zhao-category-duplicate.png",
+    "zhao-categories-edited.png",
+    "zhao-venues-create-form.png",
+    "zhao-venues-created.png",
+    "zhao-venues-edited.png",
+    "zhao-events-create-form.png",
+    "zhao-events-created.png",
+    "zhao-events-edited.png",
+    "zhao-front-detail-updated.png",
+    "zhao-users-create-form.png",
+    "zhao-users-created.png",
+    "zhao-users-edited.png",
+    "zhao-dashboard-updated.png",
+    "zhao-categories-delete-restricted.png",
+    "zhao-venues-delete-restricted.png",
+    "zhao-delete-confirm.png",
+    "zhao-events-deleted.png",
+    "zhao-users-deleted.png",
+    "zhao-venues-deleted.png",
+    "zhao-categories-deleted.png",
+    "zhao-admin-network-error.png",
+    "zhao-auth-expired.png"
+  ]
+}
