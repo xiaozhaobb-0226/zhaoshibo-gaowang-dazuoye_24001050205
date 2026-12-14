@@ -1,5 +1,5 @@
 <!-- 姓名：赵士渤；学号：24001050205；时间：2026-12-14 -->
-# 阶段二接口文档：大麦网
+# 大麦网接口文档（阶段二设计，阶段四增量更新）
 
 ## 1. 服务与统一响应
 
@@ -26,7 +26,7 @@
 | GET `/api/home` | 无 | 保留zhaoMeta、zhaoCities、zhaoPromotions、zhaoEvents、zhaoMovies；演出电影主数据来自SQLite |
 | GET `/api/live` | 无 | 配置+SQLite图文/作者/演出JOIN，保留当前页面返回结构 |
 | GET `/api/profile` | 无 | 公开的课程演示资料配置，不是登录用户的私密档案 |
-| GET `/api/vip` | 无 | VIP草稿用的演示权益配置，不代表已完成VIP页面 |
+| GET `/api/vip` | 无 | 会员卡、权益、商城原型配置；VIP页阶段三已完成，仍不代表真实会员 |
 
 `services`为逗号分隔的服务名称，最多10项，要求每项全部匹配。影院sort为recommended/distance/price，拒绝未知排序。输入关键词中的SQL语法、%与_作为文本处理，不拼接SQL条件；minPrice不能大于maxPrice。
 
@@ -61,7 +61,7 @@
 
 安全用户字段：zhaoId、zhaoUsername、zhaoEmail、zhaoDisplayName、zhaoRole、zhaoActive、zhaoCreatedAt。该格式用于注册、me和管理员用户读取，不包含password/salt/token。
 
-收藏从会话确定用户，不接受用户ID，不允许读写他人收藏。当前页面localStorage收藏和演示资料保持旧兼容行为，真实登录界面与数据库收藏整合将在阶段三/四完成；不可把本阶段接口存在说成前台已完成登录鉴权。
+收藏从会话确定用户，不接受用户ID，不允许读写他人收藏。阶段三已接通独立详情/个人中心真实账号收藏，阶段四新增后台UI；公开profile配置仍为原型资料，不替代/api/me身份校验。
 
 ## 4. 管理接口（全部必须管理员登录）
 
@@ -97,6 +97,26 @@ POST必填zhaoUsername、zhaoEmail、zhaoPassword，可选zhaoDisplayName、zhao
 ### 4.5 统计响应
 
 `zhaoUsers`、`zhaoEvents`、`zhaoVenues`为总数；`zhaoCategoryCount`为分类总数；`zhaoTotals`内含四实体总数，其中zhaoCategories是数字；顶层 `zhaoCategories` 是分类统计数组，元素含zhaoId、zhaoName、zhaoCount。数量实时查库，新增测试演出后从16变17，删除后恢复；不是硬编码图表数据。
+
+### 4.6 阶段四管理表单选项
+
+GET或HEAD `/api/admin/options`，无查询参数，仅管理员Bearer可用。返回格式与其他接口一致：
+
+```json
+{
+  "code": 0,
+  "message": "ok",
+  "data": {
+    "zhaoCategories": [{ "zhaoId": "concert", "zhaoName": "演唱会", "zhaoSort": 1 }],
+    "zhaoVenues": [{ "zhaoId": "示例ID", "zhaoName": "示例场馆", "zhaoCity": "大连" }],
+    "zhaoImages": ["zhao-poster-concert-anpu-tide-zhuji.jpg"]
+  }
+}
+```
+
+上方只说明结构，不是完整实际响应；真实数量和内容由SQL分类/场馆及本地assests/images文件扫描生成。zhaoImages限zhao-poster命名且后缀jpg/png/webp/svg，不返回用户文件路径、账户、密码或令牌。无token401、普通用户403；读目录后再次鉴权避免异步期间角色状态变化。阶段四实际HTTP状态检查见docs/stage-04-evidence/zhao-results.json。
+
+五个管理HTML允许访问页面壳，但初始工作区hidden，必须先通过/api/me校验admin后才请求管理数据。前端通用zhaoRequest统一拦截后台401、清会话并跳根登录；403提示无权限，API本身独立保护，不能靠静态页面壳保密。
 
 ## 5. 状态码与边界
 

@@ -19,6 +19,7 @@
 - 阶段一规划见 docs/stage-01-plan.md 和 docs/stage-01-pages.md；参考图归档到 docs/references/，仅用于设计对照，不得作为运行页面素材。
 - 页面规划为11个独立前台页面，后台独立计算；列表、详情、登录和注册必须真实独立实现，不能用弹窗或空页面充数。
 - 阶段三已补齐11页：独立列表/搜索由zhao-catalog.js驱动，详情通过id查询API，登录注册经真实接口和/api/me校验；真实收藏只走/api/me/favorites，不恢复旧首页本地收藏作为登录数据。VIP积分和profile足迹等仍是明确标示的课程演示。阶段三证据见docs/stage-03-summary.md及stage-03-evidence，后台UI留待阶段四。
+- 阶段四已完成admin/下五页、四实体CRUD和原生SVG统计图，统一使用共用CSS与zhao-admin.js/zhao-admin-fields.js；先/api/me验证admin，管理API独立鉴权，后台401统一清存储跳根登录，普通账号403。新增/api/admin/options只提供表单选项。无公开默认管理员密码，通过scripts/zhao-create-admin.ps1安全交互或原CLI创建；运行库不提交。阶段四证据见docs/stage-04-summary.md。后续不要恢复“后台待完成”旧状态或把SVG说成ECharts。
 
 - 使用 HTML5、CSS3 和原生 JavaScript，不使用前端框架、UI 库或 CDN。
 - 自有类名、变量、函数和数据表名以 `zhao` 开头；第三方 SVG symbol 名称和浏览器标准 API 保持原名。

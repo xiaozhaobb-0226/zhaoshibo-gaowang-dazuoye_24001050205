@@ -20,7 +20,7 @@
 6. 测试与发布。
 7. 开发过程记录、演示视频与项目报告。
 
-阶段一至三已按实际进度增量交付，阶段四至七仍是后续安排，不是完成声明。已有实现如实记录为开发基线，不补造过去的阶段记录。Git分支main跟踪origin/main，继续按功能验证、提交、推送。
+阶段一至四已按实际进度增量交付，阶段五至七仍是后续安排，不是完成声明。已有实现如实记录为开发基线，不补造过去的阶段记录。Git分支main跟踪origin/main，继续按功能验证、提交、推送。
 
 ## 阶段一交付入口
 
@@ -32,13 +32,23 @@
 
 ## 技术路径与当前架构
 
-已落实路径A：在现有原生前端与Node.js HTTP服务基础上接入SQLite真实数据库，不另建项目。阶段二完成实体、迁移SQL、认证和管理API、真实查询统计；阶段三完成11个前台页面，阶段四继续完成后台管理UI。
+已落实路径A：在现有原生前端与Node.js HTTP服务基础上接入SQLite真实数据库，不另建项目。阶段二完成实体、迁移SQL、认证和管理API、真实查询统计；阶段三完成11个前台页面，阶段四完成后台管理UI和仪表盘。
 
 现有运行链路为：HTML/CSS/原生JavaScript -> fetch请求 -> Node.js参数校验/登录与角色鉴权 -> 参数化SQL查询SQLite -> 统一JSON响应。原页面和素材保留，公开原型数据与受保护账号接口明确分开。
 
 ## 当前进度
 
-**阶段三已完成前台开发**：11个独立页面、API列表/详情/搜索、注册登录、真实账号收藏、VIP原型权益与本地积分演示已经接通。76项浏览器检查通过，生成25张真实运行截图。后端沿用阶段二SQLite与受保护CRUD接口，管理UI仍待阶段四；原型资料与真实登录不混淆。下方早期JSON说明仅记录迁移来源，实际运行读取数据库。
+**阶段四已完成登录注册与后台管理**：保留11个前台页面，新增五个后台页面；四实体全部支持列表/搜索/分页/新增/编辑/删除。后台逐页校验服务端会话与管理员角色，统一拦截401；统计图来自真实SQL接口，原生SVG绘制，不使用CDN。阶段三76项前台检查已复测通过，阶段四验证及截图见下方交付。
+
+### 阶段四交付
+
+- `docs/stage-04-summary.md`：要求对照、字段覆盖、鉴权/哈希说明、管理矩阵、首次使用、实际验证与范围。
+- `docs/stage-04-plan.md`：在原项目上增量开发的后台页面与技术规划。
+- `admin/index.html`：真实总量卡片、各分类数量柱状图、可访问统计表与刷新。
+- `admin/events.html`、`categories.html`、`users.html`、`venues.html`：四实体完整CRUD工作台。
+- `docs/stage-04-evidence/index.html`：双击查看登录、权限拦截、四实体操作、仪表盘真实截图及脱敏JSON记录；116项阶段四检查通过、33张截图，另有76项前台回归通过。
+- `scripts/zhao-stage04-check.js`：随机账号+内存SQLite验证，不碰个人运行库；`scripts/zhao-create-admin.ps1`：安全交互创建管理员，无默认公开密码。
+- 图表使用原生SVG替代阶段一的ECharts计划，满足“ECharts等”统计图要求并维持原生JS约定，不声称使用ECharts。
 
 ### 阶段三交付
 
@@ -58,7 +68,7 @@
 - `docs/zhao-stage02.postman_collection.json`、`docs/stage-02-examples.md`：可导入集合与72项实际请求/响应示例。
 - `docs/stage-02-evidence/index.html`：双击查看真实脱敏Newman报告及8张截图；72请求、165断言和4项额外数据库检查通过。截图不是Postman/Apifox桌面窗口，若要求客户端界面可导入同一集合补截。
 
-《高级网页设计I》课程项目，按用户提供的五张页面参考图实现核心布局，未使用整页截图拼贴。阶段三完成11个前台页面及对应交互；不代表后台管理UI、LLM、发布和最终报告等后续阶段已经完成。
+《高级网页设计I》课程项目，按用户提供的五张页面参考图实现核心布局，未使用整页截图拼贴。阶段三完成11个前台页面，阶段四完成五个后台页面；不代表LLM、发布和最终报告等后续阶段已经完成。
 
 ## 本地运行
 
@@ -76,6 +86,8 @@ node backend/zhao-server.js
 
 影院·场馆页：`http://127.0.0.1:3000/venues.html`，也可从首页底部“影院 · 场馆”进入。修改服务端代码后需要重启 Node.js 服务。
 
+管理后台：`http://127.0.0.1:3000/admin/index.html`，未登录自动跳登录。首次在项目根目录另开PowerShell执行`powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\zhao-create-admin.ps1`，按提示输入自选用户名/演示邮箱和两次私有密码（不会回显）。使用与服务相同的ZHAO_DB_PATH；不会覆盖已有账号，不提供写死默认密码。管理员登录后，个人中心也会显示“管理后台”入口。
+
 如 3000 端口被占用，可在 PowerShell 中运行 `$env:PORT=3001; node backend/zhao-server.js`。按 Ctrl+C 停止服务。
 
 ## 结构与技术
@@ -89,11 +101,18 @@ profile.html                     我的、真实账号状态与数据库收藏
 list.html / detail.html          独立列表 / URL传id的详情页
 login.html / register.html       真实注册登录表单
 search.html / about.html         独立搜索 / 关于与帮助
+admin/index.html                 后台真实统计仪表盘
+admin/events.html                演出与电影CRUD
+admin/categories.html            分类CRUD
+admin/users.html                 用户CRUD与角色/状态管理
+admin/venues.html                影院场馆CRUD
 css/zhaoshibo.css                 共用外部 CSS、移动端布局、动画
 js/zhao-common.js                DOM、请求、会话与站内安全跳转
 js/zhao-catalog.js               列表/搜索、筛选、分页、历史
 js/zhao-detail.js                单条详情、登录后数据库收藏
 js/zhao-auth.js / zhao-vip.js     登录注册 / 会员演示交互
+js/zhao-admin.js                 后台鉴权、表单、列表、统计绘图
+js/zhao-admin-fields.js          四实体字段与校验定义
 js/zhao-home.js                   数据渲染与原生 JavaScript 交互
 js/zhao-venues.js                 影院·场馆筛选、分页、详情预览
 assests/fonts/                   用户提供的本地 iconfont SVG 图标库
@@ -108,8 +127,9 @@ backend/zhao-validation.js        业务字段与外键/本地图片校验
 backend/database/                schema、seed、完整SQL导出及管理员CLI
 backend/storage/                 本地运行SQLite（Git忽略）
 backend/data/                    原型JSON迁移来源，不是运行查询数据源
-scripts/                         阶段二接口与阶段三浏览器验证脚本
+scripts/                         阶段二接口、阶段三/四浏览器验证及安全管理员创建脚本
 docs/stage-03-evidence/           真实前台运行截图与结果
+docs/stage-04-evidence/           真实后台操作截图与结果
 agents.md                        项目命名、目录和代码约定
 ```
 
@@ -199,4 +219,4 @@ agents.md                        项目命名、目录和代码约定
 
 ## 交付待办
 
-尚需完成阶段四后台管理UI与角色路由、阶段五实际LLM调用、阶段六发布、阶段七报告与演示视频。阶段一至三已按实际进度记录，提示词累计11条，不补造记录。代码按功能持续提交Gitee；是否公开可匿名clone仍以平台权限核验为准，不把本机认证push成功当作已完成公开发布。
+尚需完成阶段五实际LLM调用、阶段六发布、阶段七报告与演示视频。阶段一至四已按实际进度记录，提示词累计12条，不补造记录。代码按功能持续提交Gitee；是否公开可匿名clone仍以平台权限核验为准，不把本机认证push成功当作已完成公开发布。

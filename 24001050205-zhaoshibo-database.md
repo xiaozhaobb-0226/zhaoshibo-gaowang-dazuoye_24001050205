@@ -203,6 +203,8 @@ zhao_config     站点静态配置与明确标注的演示资料
 
 在PowerShell中临时设置私有口令，再运行本地命令：
 
+阶段四新增双次隐藏密码的交互入口，可在根目录直接执行`powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\zhao-create-admin.ps1`。脚本仅临时传环境变量给原有CLI，finally恢复环境，不打印密码，也不覆盖现有账号。创建后在`/login.html?return=admin/index.html`登录。必须使用与运行服务相同的ZHAO_DB_PATH。下方手动命令仍有效。
+
 ```powershell
 $env:ZHAO_ADMIN_USERNAME='zhao_admin'
 $env:ZHAO_ADMIN_EMAIL='admin@example.invalid'
@@ -218,4 +220,4 @@ finally { Remove-Item Env:ZHAO_ADMIN_PASSWORD -ErrorAction SilentlyContinue }
 
 真实Newman测试记录见 `docs/stage-02-evidence/zhao-api-results.json`。72次HTTP请求、165条集合断言，以及SQL恢复、哈希/会话、重启持久化、过期/私有路径/请求限制等4项补充检查通过。现有四个已完成页面在SQLite服务下复测16种页面/屏宽组合，无资源或JS错误。
 
-数据库和接口已经实现，不代表登录注册页面、管理员页面、图表页面或全部11个前台页面已经完成；这些继续按阶段三、四推进。VIP草稿仍未完成，不纳入本阶段验收。
+以上测试结果为阶段二历史交付。阶段三已完成11个前台页面，阶段四已完成五个后台页面、四实体管理、登录鉴权和SVG统计图；没有修改原表结构或重置运行库。最新操作与SQL验证证据见docs/stage-04-summary.md及stage-04-evidence，不能将VIP演示配置当真实会员或票务数据。
