@@ -33,7 +33,7 @@ async function zhaoStage03Check() {
       ['index.html', '#zhao-show-track .zhao-card', 11], ['venues.html', '.zhao-place-card', 4], ['vip.html', '.zhao-vip-product', 4],
       ['live.html', '.zhao-live-post', 4], ['profile.html', '.zhao-profile-recommendation', 4], ['list.html', '.zhao-catalog-card', 6],
       ['detail.html?id=anpu', '#zhao-detail-favorite', 1], ['login.html', '#zhao-auth-form', 1], ['register.html', '#zhao-auth-form', 1],
-      ['search.html', '.zhao-catalog-card', 6], ['about.html', '.zhao-page-map a', 11]
+      ['search.html', '.zhao-catalog-card', 6], ['about.html', '.zhao-page-map a', 12]
     ];
     for (const [zhaoName, zhaoSelector, zhaoExpected] of zhaoPages) {
       await zhaoGoto(zhaoName);

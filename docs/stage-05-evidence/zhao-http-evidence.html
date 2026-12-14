@@ -1,0 +1,94 @@
+<!-- 姓名：赵士渤；学号：24001050205；时间：2026-12-14 -->
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>阶段五实际HTTP请求与响应记录</title><link rel="stylesheet" href="../../css/zhaoshibo.css"></head><body><div class="zhao-app"><header class="zhao-sub-header"><h1>实际HTTP契约验证</h1></header><main class="zhao-sub-main"><section class="zhao-surface"><h2>未配置真实运行 + 测试上游</h2><p>以下为测试程序实际发起请求所得响应，不是DevTools面板截图。test回答并非真实模型，实际云端调用次数为0；密钥未进入本页面。</p></section><section class="zhao-surface"><h2>POST /api/ai/chat → 503</h2><pre class="zhao-ai-evidence-code">{
+  &quot;zhaoMethod&quot;: &quot;POST&quot;,
+  &quot;zhaoPath&quot;: &quot;/api/ai/chat&quot;,
+  &quot;zhaoRequest&quot;: {
+    &quot;zhaoMessage&quot;: &quot;大连有演出吗？&quot;
+  },
+  &quot;zhaoStatus&quot;: 503,
+  &quot;zhaoResponse&quot;: {
+    &quot;code&quot;: 503,
+    &quot;message&quot;: &quot;AI尚未配置：请在服务器本机设置模型地址、名称和密钥；本次未调用模型&quot;,
+    &quot;data&quot;: null
+  },
+  &quot;zhaoEvidenceMode&quot;: &quot;state-or-error&quot;
+}</pre></section><section class="zhao-surface"><h2>POST /api/ai/chat → 200</h2><pre class="zhao-ai-evidence-code">{
+  &quot;zhaoMethod&quot;: &quot;POST&quot;,
+  &quot;zhaoPath&quot;: &quot;/api/ai/chat&quot;,
+  &quot;zhaoRequest&quot;: {
+    &quot;zhaoMessage&quot;: &quot;预算200元，推荐大连演出&quot;,
+    &quot;zhaoHistory&quot;: [
+      {
+        &quot;zhaoRole&quot;: &quot;user&quot;,
+        &quot;zhaoContent&quot;: &quot;想看摇滚&quot;
+      },
+      {
+        &quot;zhaoRole&quot;: &quot;assistant&quot;,
+        &quot;zhaoContent&quot;: &quot;请告诉我城市&quot;
+      }
+    ]
+  },
+  &quot;zhaoStatus&quot;: 200,
+  &quot;zhaoResponse&quot;: {
+    &quot;code&quot;: 0,
+    &quot;message&quot;: &quot;ok&quot;,
+    &quot;data&quot;: {
+      &quot;zhaoAnswer&quot;: &quot;【测试上游回答，非真实AI】可参考本项目大连演出资料，价格与场次仅作课程展示。&quot;,
+      &quot;zhaoEvents&quot;: [
+        {
+          &quot;zhaoId&quot;: &quot;music-moon&quot;,
+          &quot;zhaoCategory&quot;: &quot;concert&quot;,
+          &quot;zhaoVenueId&quot;: null,
+          &quot;zhaoKind&quot;: &quot;event&quot;,
+          &quot;zhaoTitle&quot;: &quot;【2027私奔月球计划】流行摇滚民谣跨年音乐现场&quot;,
+          &quot;zhaoTag&quot;: &quot;演唱会&quot;,
+          &quot;zhaoImage&quot;: &quot;zhao-poster-concert-music-and-moon-2027.jpg&quot;,
+          &quot;zhaoPrice&quot;: 49,
+          &quot;zhaoCity&quot;: &quot;大连&quot;,
+          &quot;zhaoVenue&quot;: &quot;城市音乐现场&quot;,
+          &quot;zhaoDate&quot;: &quot;2026-12-31&quot;,
+          &quot;zhaoDescription&quot;: &quot;把地球的烦恼暂时留在身后，和朋友一起奔赴充满想象力的跨年音乐现场。&quot;,
+          &quot;zhaoBadge&quot;: &quot;超值&quot;
+        },
+        {
+          &quot;zhaoId&quot;: &quot;samans&quot;,
+          &quot;zhaoCategory&quot;: &quot;live&quot;,
+          &quot;zhaoVenueId&quot;: &quot;dalian-hertz&quot;,
+          &quot;zhaoKind&quot;: &quot;event&quot;,
+          &quot;zhaoTitle&quot;: &quot;大连 · 萨满乐队20周年巡演第2季&quot;,
+          &quot;zhaoTag&quot;: &quot;Livehouse&quot;,
+          &quot;zhaoImage&quot;: &quot;zhao-poster-live-the-samans-resource-season-2.jpg&quot;,
+          &quot;zhaoPrice&quot;: 168,
+          &quot;zhaoCity&quot;: &quot;大连&quot;,
+          &quot;zhaoVenue&quot;: &quot;赫兹空间（佳兆业店）&quot;,
+          &quot;zhaoDate&quot;: &quot;2026-12-25&quot;,
+          &quot;zhaoDescription&quot;: &quot;萨满乐队二十周年 RE:SOURCE 复原巡演，与乐迷一起重返热烈现场。&quot;,
+          &quot;zhaoBadge&quot;: &quot;&quot;
+        }
+      ],
+      &quot;zhaoMode&quot;: &quot;test&quot;,
+      &quot;zhaoModel&quot;: &quot;zhao-test-json-model&quot;,
+      &quot;zhaoRequestId&quot;: &quot;3fd75b96-0d2f-45c8-b050-f4db4218bff6&quot;,
+      &quot;zhaoDurationMs&quot;: 14,
+      &quot;zhaoUsage&quot;: {
+        &quot;zhaoInputTokens&quot;: 120,
+        &quot;zhaoOutputTokens&quot;: 55
+      },
+      &quot;zhaoNotice&quot;: &quot;测试上游返回，用于验证链路，并非真实大模型调用&quot;
+    }
+  },
+  &quot;zhaoEvidenceMode&quot;: &quot;test&quot;
+}</pre></section><section class="zhao-surface"><h2>POST /api/ai/chat → 429</h2><pre class="zhao-ai-evidence-code">{
+  &quot;zhaoMethod&quot;: &quot;POST&quot;,
+  &quot;zhaoPath&quot;: &quot;/api/ai/chat&quot;,
+  &quot;zhaoRequest&quot;: {
+    &quot;zhaoMessage&quot;: &quot;测试异常：quota&quot;
+  },
+  &quot;zhaoStatus&quot;: 429,
+  &quot;zhaoResponse&quot;: {
+    &quot;code&quot;: 429,
+    &quot;message&quot;: &quot;模型服务商暂时限制请求，请稍后重试或检查额度&quot;,
+    &quot;data&quot;: null
+  },
+  &quot;zhaoEvidenceMode&quot;: &quot;state-or-error&quot;
+}</pre></section></main><footer class="zhao-footer">赵士渤 · 24001050205 · 2026-12-14</footer></div></body></html>
