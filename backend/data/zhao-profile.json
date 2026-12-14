@@ -1,0 +1,11 @@
+{
+  "zhaoMeta": {"zhaoAuthor":"赵士渤","zhaoStudentId":"24001050205","zhaoDate":"2026-12-14","zhaoNotice":"课程演示账号。足迹、纪念票、优惠券和动态为示例，不代表真实订单、会员资格或个人履历。"},
+  "zhaoUser": {"zhaoName":"赵士渤","zhaoLevel":"铂金会员","zhaoCity":"大连市","zhaoFans":0,"zhaoLikes":0},
+  "zhaoVipDescription":"电影 · 指定影院6元双人电影代金券",
+  "zhaoFootprints": [{"zhaoEventId":"la-la-land","zhaoDate":"2026-12-01","zhaoNote":"冬日的第一场浪漫旋律（示例）"},{"zhaoEventId":"music-moon","zhaoDate":"2026-11-28","zhaoNote":"把热爱写进歌里（示例）"}],
+  "zhaoSouvenirs": [{"zhaoEventId":"la-la-land","zhaoCode":"DEMO-001"},{"zhaoEventId":"music-moon","zhaoCode":"DEMO-002"}],
+  "zhaoCoupons": [{"zhaoId":"movie4","zhaoTitle":"电影立减4元","zhaoDescription":"电影权益样例，不能在真实影院核销，无实际兑换码。"},{"zhaoId":"popcorn","zhaoTitle":"观影爆米花体验券","zhaoDescription":"爆米花权益界面展示，不提供真实商品。"},{"zhaoId":"movie-double","zhaoTitle":"双人电影代金券","zhaoDescription":"指定影院优惠权益展示，具体权益请以真实官方规则为准。"}],
+  "zhaoMessages": [{"zhaoId":"notice","zhaoTitle":"欢迎来到大麦课程项目","zhaoBody":"这里是个人中心界面演示，没有真实交易或实名认证。"},{"zhaoId":"privacy","zhaoTitle":"本地数据说明","zhaoBody":"昵称、已读状态与演示地址仅保存在当前浏览器。请勿输入身份证、真实住址等敏感信息。"},{"zhaoId":"update","zhaoTitle":"现场页面已更新","zhaoBody":"可以在现场页浏览海报图文、点赞和关注示例作者。"}],
+  "zhaoRecommendations": ["hour25","music-moon","shanyichun","anpu"],
+  "zhaoActivities": [{"zhaoId":"activity1","zhaoTitle":"收藏这个冬天的旋律","zhaoEventId":"la-la-land"},{"zhaoId":"activity2","zhaoTitle":"下一场相见，私奔月球","zhaoEventId":"music-moon"},{"zhaoId":"activity3","zhaoTitle":"把热爱写进现场","zhaoEventId":"samans"},{"zhaoId":"activity4","zhaoTitle":"期待新年的第一首歌","zhaoEventId":"hour25"},{"zhaoId":"activity5","zhaoTitle":"让潮水一般的歌声响起","zhaoEventId":"anpu"},{"zhaoId":"activity6","zhaoTitle":"故事里的舞步与勇气","zhaoEventId":"notre-dame"}]
+}

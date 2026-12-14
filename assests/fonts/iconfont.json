@@ -1,0 +1,114 @@
+{
+  "id": "5261161",
+  "name": "20261214",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "1973185",
+      "name": "录像机",
+      "font_class": "video_camera_",
+      "unicode": "e600",
+      "unicode_decimal": 58880
+    },
+    {
+      "icon_id": "2076284",
+      "name": " 发现",
+      "font_class": "faxian",
+      "unicode": "e898",
+      "unicode_decimal": 59544
+    },
+    {
+      "icon_id": "2133633",
+      "name": "电吉他",
+      "font_class": "dianjita",
+      "unicode": "e609",
+      "unicode_decimal": 58889
+    },
+    {
+      "icon_id": "3853660",
+      "name": "景点",
+      "font_class": "jingdian",
+      "unicode": "eb55",
+      "unicode_decimal": 60245
+    },
+    {
+      "icon_id": "3879276",
+      "name": "2-电影院",
+      "font_class": "-dianyingyuan-",
+      "unicode": "e601",
+      "unicode_decimal": 58881
+    },
+    {
+      "icon_id": "7199857",
+      "name": "音乐",
+      "font_class": "yinle",
+      "unicode": "e630",
+      "unicode_decimal": 58928
+    },
+    {
+      "icon_id": "7459862",
+      "name": "奖杯",
+      "font_class": "weibiaoti-_huabanfuben",
+      "unicode": "e616",
+      "unicode_decimal": 58902
+    },
+    {
+      "icon_id": "9591219",
+      "name": "vip",
+      "font_class": "vip",
+      "unicode": "e602",
+      "unicode_decimal": 58882
+    },
+    {
+      "icon_id": "12974865",
+      "name": "定位",
+      "font_class": "dingwei",
+      "unicode": "e62d",
+      "unicode_decimal": 58925
+    },
+    {
+      "icon_id": "20340634",
+      "name": "1-3",
+      "font_class": "1-3",
+      "unicode": "e6ef",
+      "unicode_decimal": 59119
+    },
+    {
+      "icon_id": "22054865",
+      "name": "我的",
+      "font_class": "wode",
+      "unicode": "e617",
+      "unicode_decimal": 58903
+    },
+    {
+      "icon_id": "27204617",
+      "name": "2_相声2",
+      "font_class": "a-2_xiangsheng2",
+      "unicode": "e625",
+      "unicode_decimal": 58917
+    },
+    {
+      "icon_id": "38645089",
+      "name": "演唱会",
+      "font_class": "yanchanghui",
+      "unicode": "e693",
+      "unicode_decimal": 59027
+    },
+    {
+      "icon_id": "46920150",
+      "name": "跳舞-copy",
+      "font_class": "ycMenu-3",
+      "unicode": "e624",
+      "unicode_decimal": 58916
+    },
+    {
+      "icon_id": "48974816",
+      "name": "首页",
+      "font_class": "shouye",
+      "unicode": "e69e",
+      "unicode_decimal": 59038
+    }
+  ]
+}

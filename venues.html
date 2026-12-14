@@ -1,0 +1,65 @@
+<!-- 姓名：赵士渤；学号：24001050205；时间：2026-12-14 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fffaf6">
+  <meta name="description" content="大麦课程项目影院与场馆列表，支持城市、品牌、服务筛选及搜索。">
+  <title>影院 · 场馆 - 大麦</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/zhaoshibo.css">
+  <script src="assests/fonts/iconfont.js" defer></script>
+  <script src="js/zhao-venues.js" defer></script>
+</head>
+<body>
+  <div class="zhao-app zhao-venues-app">
+    <header class="zhao-venues-header">
+      <button class="zhao-venues-city" id="zhao-venues-city" type="button" aria-haspopup="dialog"><span id="zhao-venues-city-name">大连</span><span class="zhao-caret"></span></button>
+      <form class="zhao-venues-search" id="zhao-venues-search" role="search">
+        <label class="zhao-sr-only" for="zhao-venues-keyword">搜索影院或场馆</label>
+        <input id="zhao-venues-keyword" type="search" placeholder="搜影院或场馆" maxlength="60" autocomplete="off">
+        <button class="zhao-venues-search-button" type="submit" aria-label="搜索影院或场馆"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"></circle><path d="m16 16 5 5"></path></svg></button>
+      </form>
+    </header>
+
+    <main class="zhao-venues-main">
+      <section class="zhao-venues-promos" aria-label="影院权益与演出厂牌">
+        <button class="zhao-coupon-banner" id="zhao-coupon-banner" type="button" aria-label="查看影院卡券包说明">
+          <span class="zhao-coupon-headline">影院卡券包<br>看电影更便宜</span>
+          <span class="zhao-coupon-subtitle">一单回本 再赠爆米花券</span>
+          <span class="zhao-coupon-cta">去看看</span>
+          <span class="zhao-camera-mascot" aria-hidden="true"><span class="zhao-camera-eye zhao-camera-eye-left"></span><span class="zhao-camera-eye zhao-camera-eye-right"></span><span class="zhao-camera-smile"></span><span class="zhao-camera-ticket">DAMAI<br>MOVIE</span><span class="zhao-camera-hand"></span></span>
+          <span class="zhao-coupon-spark zhao-coupon-spark-one" aria-hidden="true">✦</span><span class="zhao-coupon-spark zhao-coupon-spark-two" aria-hidden="true">✦</span>
+        </button>
+        <section class="zhao-brand-panel" aria-labelledby="zhao-brand-heading"><div class="zhao-brand-heading"><h1 id="zhao-brand-heading">必看厂牌</h1><button id="zhao-brands-all" type="button" aria-label="查看全部厂牌"><span class="zhao-arrow-box" aria-hidden="true">→</span></button></div><div class="zhao-brand-list" id="zhao-brand-list"></div></section>
+      </section>
+
+      <section class="zhao-venue-results" aria-label="影院与场馆列表">
+        <div class="zhao-venue-tabs" role="tablist" aria-label="切换影院或场馆"><button class="zhao-venue-tab zhao-is-selected" id="zhao-cinema-tab" type="button" role="tab" aria-selected="true" aria-controls="zhao-venue-panel" data-zhao-kind="cinema">影院</button><button class="zhao-venue-tab" id="zhao-venue-tab" type="button" role="tab" aria-selected="false" aria-controls="zhao-venue-panel" tabindex="-1" data-zhao-kind="venue">场馆</button></div>
+        <div class="zhao-venue-filters" aria-label="筛选与排序"><button id="zhao-district-filter" type="button" data-zhao-filter="district" aria-haspopup="dialog"><span>大连全城</span><span class="zhao-caret"></span></button><button id="zhao-brand-filter" type="button" data-zhao-filter="brand" aria-haspopup="dialog"><span>影城品牌</span><span class="zhao-caret"></span></button><button id="zhao-service-filter" type="button" data-zhao-filter="service" aria-haspopup="dialog"><span>筛选</span><span class="zhao-caret"></span></button><button id="zhao-sort-filter" type="button" data-zhao-filter="sort" aria-haspopup="dialog"><span class="zhao-sort-hint" aria-hidden="true">!</span><span>综合排序</span><span class="zhao-caret"></span></button></div>
+        <div class="zhao-venue-active-filters" id="zhao-venue-active-filters" hidden><span id="zhao-venue-filter-text"></span><button id="zhao-venue-clear" type="button">清除筛选 ×</button></div>
+        <div id="zhao-venue-panel" role="tabpanel" aria-labelledby="zhao-cinema-tab" aria-busy="true">
+          <p class="zhao-venue-status" id="zhao-venue-status" role="status">正在加载附近好去处…</p>
+          <div class="zhao-venue-list" id="zhao-venue-list"></div>
+          <button class="zhao-venues-more" id="zhao-venues-more" type="button" hidden>加载更多</button>
+          <p class="zhao-venue-list-end" id="zhao-venue-list-end" hidden></p>
+        </div>
+      </section>
+      <footer class="zhao-footer zhao-venues-footer"><span class="zhao-footer-brand">大麦<span>让热爱发生</span></span><p>课程设计 · 价格、距离与位置均为演示数据</p></footer>
+    </main>
+
+    <button class="zhao-location-bar" id="zhao-location-bar" type="button" aria-label="查看当前位置说明"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 9a8 8 0 0 0-13.5-5L3 7m0-5v5h5M4 15a8 8 0 0 0 13.5 5L21 17m0 5v-5h-5"></path></svg><span>我在：<span id="zhao-location-text">辽宁省大连市甘井子区软件园路靠近大连东软信息学院</span></span></button>
+    <nav class="zhao-bottom-nav" aria-label="底部导航">
+      <a class="zhao-bottom-item" href="index.html"><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-shouye"></use></svg><span>首页</span></a>
+      <a class="zhao-bottom-item zhao-is-active" href="venues.html" aria-current="page"><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-dingwei"></use></svg><span>影院 · 场馆</span></a>
+      <a class="zhao-bottom-item" href="index.html?tab=vip"><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-vip"></use></svg><span>大麦 VIP</span></a>
+      <a class="zhao-bottom-item" href="live.html"><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-faxian"></use></svg><span>现场</span></a>
+      <a class="zhao-bottom-item zhao-profile-tab" href="profile.html"><span class="zhao-notification-dot"></span><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-wode"></use></svg><span>我的</span></a>
+    </nav>
+  </div>
+  <dialog class="zhao-dialog zhao-venue-dialog" id="zhao-venue-dialog" aria-labelledby="zhao-venue-dialog-title"><div class="zhao-dialog-header"><h2 id="zhao-venue-dialog-title"></h2><button class="zhao-dialog-close" id="zhao-venue-dialog-close" type="button" aria-label="关闭弹窗">×</button></div><div id="zhao-venue-dialog-body"></div></dialog>
+  <div class="zhao-toast" id="zhao-venue-toast" role="status" hidden></div>
+  <noscript><p class="zhao-noscript">请启用 JavaScript 以加载影院与场馆数据。</p></noscript>
+</body>
+</html>

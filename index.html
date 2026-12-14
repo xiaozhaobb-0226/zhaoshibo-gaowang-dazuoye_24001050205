@@ -1,0 +1,85 @@
+<!-- 姓名：赵士渤；学号：24001050205；时间：2026-12-14 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fffaf6">
+  <meta name="description" content="大麦演出首页课程项目：发现演唱会、音乐会、电影与同城演出。">
+  <title>大麦 · 发现好现场</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/zhaoshibo.css">
+  <script src="assests/fonts/iconfont.js" defer></script>
+  <script src="js/zhao-home.js" defer></script>
+</head>
+<body>
+  <div class="zhao-app">
+    <header class="zhao-header">
+      <button class="zhao-assistant" type="button" data-zhao-action="assistant" aria-label="打开观演小助手">
+        <span class="zhao-assistant-bubble">Ai</span>
+        <span class="zhao-robot"><span class="zhao-robot-face"><i></i><i></i></span></span>
+      </button>
+      <form class="zhao-search" id="zhao-search-form" role="search">
+        <button class="zhao-city" id="zhao-city-button" type="button" aria-haspopup="dialog"><span id="zhao-city-name">大连</span><span class="zhao-caret"></span></button>
+        <label class="zhao-sr-only" for="zhao-search-input">搜索演出、电影或艺人</label>
+        <input id="zhao-search-input" type="search" placeholder="李荣浩福州演唱会" autocomplete="off" maxlength="60">
+        <button class="zhao-scan" type="button" data-zhao-action="scan" aria-label="扫一扫"><span></span></button>
+        <button class="zhao-search-submit" type="submit">搜索</button>
+      </form>
+    </header>
+
+    <main class="zhao-main" id="zhao-main">
+      <nav class="zhao-categories" aria-label="演出分类">
+        <button class="zhao-category zhao-category-concert" type="button" data-zhao-category="concert"><span class="zhao-category-tip">张杰跨年</span><svg class="zhao-category-icon" aria-hidden="true"><use href="#icon-yanchanghui"></use></svg><span>演唱会</span></button>
+        <button class="zhao-category zhao-category-theater" type="button" data-zhao-category="theater"><span class="zhao-category-tip">开心麻花</span><svg class="zhao-category-icon" aria-hidden="true"><use href="#icon--dianyingyuan-"></use></svg><span>话剧音乐剧</span></button>
+        <button class="zhao-category zhao-category-movie" type="button" data-zhao-category="movie"><span class="zhao-category-tip">复联 5</span><svg class="zhao-category-icon" aria-hidden="true"><use href="#icon-video_camera_"></use></svg><span>电影</span></button>
+        <button class="zhao-category zhao-category-park" type="button" data-zhao-category="park"><svg class="zhao-category-icon" aria-hidden="true"><use href="#icon-jingdian"></use></svg><span>景点乐园</span></button>
+        <button class="zhao-category zhao-category-sport" type="button" data-zhao-category="sport"><svg class="zhao-category-icon" aria-hidden="true"><use href="#icon-weibiaoti-_huabanfuben"></use></svg><span>体育电竞</span></button>
+        <button class="zhao-category zhao-category-festival" type="button" data-zhao-category="festival"><svg class="zhao-category-icon" aria-hidden="true"><use href="#icon-yinle"></use></svg><span>音乐节</span></button>
+        <button class="zhao-category zhao-category-live" type="button" data-zhao-category="live"><span class="zhao-category-tip">李霖霖</span><svg class="zhao-category-icon" aria-hidden="true"><use href="#icon-dianjita"></use></svg><span>Livehouse</span></button>
+        <button class="zhao-category zhao-category-dance" type="button" data-zhao-category="dance"><svg class="zhao-category-icon" aria-hidden="true"><use href="#icon-ycMenu-3"></use></svg><span>舞蹈舞剧</span></button>
+        <button class="zhao-category zhao-category-comedy" type="button" data-zhao-category="comedy"><svg class="zhao-category-icon" aria-hidden="true"><use href="#icon-1-3"></use></svg><span>喜剧脱口秀</span></button>
+        <button class="zhao-category zhao-category-crosstalk" type="button" data-zhao-category="crosstalk"><svg class="zhao-category-icon" aria-hidden="true"><use href="#icon-a-2_xiangsheng2"></use></svg><span>相声曲艺</span></button>
+      </nav>
+      <div class="zhao-page-indicator" aria-hidden="true"><span></span><span></span></div>
+
+      <section class="zhao-promotions" aria-label="限时好票">
+        <button class="zhao-promotion zhao-promotion-ticket" type="button" id="zhao-ticket-promo">
+          <span class="zhao-promotion-heading">抢票播报站<span class="zhao-arrow-box" aria-hidden="true">→</span></span>
+          <span class="zhao-promotion-body"><img id="zhao-ticket-image" alt="" width="62" height="82"><span class="zhao-promotion-copy"><span class="zhao-promotion-title" id="zhao-ticket-title">好演出，即将开抢</span><span class="zhao-promotion-ribbon">火爆热抢<b>抢</b></span></span></span>
+        </button>
+        <button class="zhao-promotion zhao-promotion-sale" type="button" id="zhao-sale-promo">
+          <span class="zhao-promotion-heading">今日秒杀<span class="zhao-arrow-box" aria-hidden="true">→</span></span>
+          <span class="zhao-promotion-body"><img id="zhao-sale-image" alt="" width="62" height="82"><span class="zhao-promotion-copy"><span class="zhao-promotion-title" id="zhao-sale-title">发现今日超值现场</span><span class="zhao-promotion-ribbon zhao-sale-ribbon"><span><strong id="zhao-sale-price">¥49</strong><del>¥98</del></span><b>秒</b></span></span></span>
+        </button>
+      </section>
+
+      <div class="zhao-load-status" id="zhao-load-status" role="status">正在寻找值得奔赴的现场…</div>
+      <section class="zhao-section zhao-shows" aria-labelledby="zhao-shows-heading">
+        <div class="zhao-section-heading"><h1 id="zhao-shows-heading"><svg class="zhao-heading-icon" aria-hidden="true"><use href="#icon-yanchanghui"></use></svg><span>必看演出</span><i class="zhao-title-dot"></i></h1><button class="zhao-see-all" type="button" data-zhao-action="all-shows">全部<span aria-hidden="true">›</span></button></div>
+        <div class="zhao-filter-status" id="zhao-filter-status" hidden><span id="zhao-filter-label"></span><button type="button" id="zhao-reset-filter">查看全部 ×</button></div>
+        <div class="zhao-card-track" id="zhao-show-track" aria-label="必看演出列表" tabindex="0"></div>
+      </section>
+
+      <section class="zhao-section zhao-movies" aria-labelledby="zhao-movies-heading">
+        <div class="zhao-section-heading"><h2 id="zhao-movies-heading"><svg class="zhao-heading-icon" aria-hidden="true"><use href="#icon-video_camera_"></use></svg><span>热映电影</span></h2><span class="zhao-movie-offer">大麦观影 <strong>19.9</strong>元起</span><button class="zhao-see-all" type="button" data-zhao-action="all-movies">全部<span aria-hidden="true">›</span></button></div>
+        <div class="zhao-card-track zhao-movie-track" id="zhao-movie-track" aria-label="电影列表" tabindex="0"></div>
+      </section>
+
+      <footer class="zhao-footer"><span class="zhao-footer-brand">大麦<span>让热爱发生</span></span><p>课程设计 · 本地演示，非官方售票平台</p><button type="button" data-zhao-action="about">项目说明</button><span> · </span><button type="button" data-zhao-action="help">观演指南</button></footer>
+    </main>
+
+    <nav class="zhao-bottom-nav" aria-label="底部导航">
+      <button class="zhao-bottom-item zhao-is-active" type="button" data-zhao-tab="home" aria-current="page"><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-shouye"></use></svg><span>首页</span></button>
+      <a class="zhao-bottom-item" href="venues.html"><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-dingwei"></use></svg><span>影院 · 场馆</span></a>
+      <button class="zhao-bottom-item" type="button" data-zhao-tab="vip"><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-vip"></use></svg><span>大麦 VIP</span></button>
+      <a class="zhao-bottom-item" href="live.html"><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-faxian"></use></svg><span>现场</span></a>
+      <a class="zhao-bottom-item zhao-profile-tab" href="profile.html"><span class="zhao-notification-dot"></span><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-wode"></use></svg><span>我的</span></a>
+    </nav>
+  </div>
+  <button class="zhao-back-top" id="zhao-back-top" type="button" aria-label="返回顶部" hidden>↑</button>
+  <dialog class="zhao-dialog" id="zhao-dialog" aria-labelledby="zhao-dialog-title"><div class="zhao-dialog-header"><h2 id="zhao-dialog-title"></h2><button class="zhao-dialog-close" type="button" aria-label="关闭弹窗">×</button></div><div id="zhao-dialog-body"></div></dialog>
+  <div class="zhao-toast" id="zhao-toast" role="status" hidden></div>
+  <noscript><p class="zhao-noscript">请启用 JavaScript 以加载演出数据和首页交互。</p></noscript>
+</body>
+</html>

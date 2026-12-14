@@ -1,0 +1,75 @@
+@font-face {
+  font-family: "iconfont"; /* Project id 5261161 */
+  src: url('iconfont.woff2?t=1797234262544') format('woff2'),
+       url('iconfont.woff?t=1797234262544') format('woff'),
+       url('iconfont.ttf?t=1797234262544') format('truetype');
+}
+
+.iconfont {
+  font-family: "iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-video_camera_:before {
+  content: "\e600";
+}
+
+.icon-faxian:before {
+  content: "\e898";
+}
+
+.icon-dianjita:before {
+  content: "\e609";
+}
+
+.icon-jingdian:before {
+  content: "\eb55";
+}
+
+.icon--dianyingyuan-:before {
+  content: "\e601";
+}
+
+.icon-yinle:before {
+  content: "\e630";
+}
+
+.icon-weibiaoti-_huabanfuben:before {
+  content: "\e616";
+}
+
+.icon-vip:before {
+  content: "\e602";
+}
+
+.icon-dingwei:before {
+  content: "\e62d";
+}
+
+.icon-1-3:before {
+  content: "\e6ef";
+}
+
+.icon-wode:before {
+  content: "\e617";
+}
+
+.icon-a-2_xiangsheng2:before {
+  content: "\e625";
+}
+
+.icon-yanchanghui:before {
+  content: "\e693";
+}
+
+.icon-ycMenu-3:before {
+  content: "\e624";
+}
+
+.icon-shouye:before {
+  content: "\e69e";
+}
+
