@@ -1,0 +1,4964 @@
+<!-- 姓名：赵士渤；学号：24001050205；时间：2026-12-14 -->
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>阶段二 · Newman 接口测试证据</title><link rel="stylesheet" href="../../css/zhaoshibo.css"><style>
+body{background:#f3f5f8;color:#263046;font:15px/1.6 "Microsoft YaHei",sans-serif}.zhao-evidence-main{max-width:1120px;margin:30px auto;padding:0 24px}.zhao-evidence-hero{padding:28px;border-radius:18px;background:#fff}.zhao-evidence-hero h1{margin:0 0 8px;font-size:30px}.zhao-evidence-hero p{margin:5px 0;color:#637086}.zhao-evidence-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.zhao-evidence-stat{padding:16px 20px;background:#fff;border-radius:12px}.zhao-evidence-stat b{display:block;color:#138466;font-size:28px}.zhao-evidence-checks{padding:18px 26px;border-radius:12px;background:#e8f6ef;margin-bottom:20px}.zhao-evidence-case{margin:10px 0;border-radius:12px;background:#fff;overflow:hidden}.zhao-evidence-case summary{display:flex;align-items:center;gap:16px;padding:17px;cursor:pointer}.zhao-evidence-case summary>b{flex:1}.zhao-evidence-case summary>span:last-child{color:#748096;font-size:12px}.zhao-evidence-status{padding:2px 10px;border-radius:6px;color:#067956;background:#dcf6ea;font-size:12px}.zhao-evidence-detail{padding:0 22px 20px}.zhao-evidence-detail h3{font-size:15px;color:#47617e}pre{padding:18px;border-radius:9px;background:#f4f7fb;color:#2c3e55;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 Consolas,"Microsoft YaHei",monospace}.zhao-evidence-footer{margin:30px 0;color:#7c8796;font-size:12px}@media(max-width:700px){.zhao-evidence-stats{grid-template-columns:repeat(2,1fr)}.zhao-evidence-case summary{flex-wrap:wrap}}
+</style></head><body><main class="zhao-evidence-main"><header class="zhao-evidence-hero"><h1>阶段二 · 数据与接口测试</h1><p>赵士渤 · 24001050205 · 大麦网</p><p>Newman 6.2.3 / Postman collection v2.1 · SQLite 隔离测试库</p><p>实际运行时间（UTC）：2026-12-14T11:24:19.224Z</p><p>此页面由真实 Newman 执行结果生成；不是 Postman/Apifox 桌面窗口，密码、Authorization 与 token 均已脱敏。</p></header><section class="zhao-evidence-stats" aria-label="测试汇总"><div class="zhao-evidence-stat"><b>72</b>HTTP 请求</div><div class="zhao-evidence-stat"><b>165</b>通过的集合断言</div><div class="zhao-evidence-stat"><b>0</b>失败</div><div class="zhao-evidence-stat"><b>4</b>补充数据库检查</div></section><section class="zhao-evidence-checks"><strong>数据库与安全检查</strong><ul><li>✓ Exported SQL reconstructs 8 populated tables with valid foreign keys and integrity</li><li>✓ Passwords use salted scrypt hashes and sessions store token hashes</li><li>✓ HTTP writes and valid sessions survive server shutdown and SQLite reopening</li><li>✓ Expired sessions, private source/DB paths, invalid MIME and oversized bodies are rejected</li></ul></section><section aria-label="逐项请求与响应"><article class="zhao-evidence-case" id="zhao-case-0"><details><summary><span class="zhao-evidence-status">PASS</span><b>01 Event list</b><span>GET · HTTP 200 · 27 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/events?page=1&amp;size=2
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;fb4913e7-1c5a-4071-a84c-cac77e3b6a97&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoList&quot;: [
+      {
+        &quot;zhaoId&quot;: &quot;deyunshe&quot;,
+        &quot;zhaoCategory&quot;: &quot;crosstalk&quot;,
+        &quot;zhaoVenueId&quot;: &quot;dalian-sports&quot;,
+        &quot;zhaoKind&quot;: &quot;event&quot;,
+        &quot;zhaoTitle&quot;: &quot;“三十而立 岁月流金”2026德云社相声专场&quot;,
+        &quot;zhaoTag&quot;: &quot;相声&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-crosstalk-deyunshe-dalian.jpg&quot;,
+        &quot;zhaoPrice&quot;: 199,
+        &quot;zhaoCity&quot;: &quot;大连&quot;,
+        &quot;zhaoVenue&quot;: &quot;大连体育中心&quot;,
+        &quot;zhaoDate&quot;: &quot;2026-12-28&quot;,
+        &quot;zhaoDescription&quot;: &quot;熟悉的包袱，全新的欢笑。和喜爱的相声演员一起，在岁末收获一场轻松愉快的现场体验。&quot;,
+        &quot;zhaoBadge&quot;: &quot;&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;vienna&quot;,
+        &quot;zhaoCategory&quot;: &quot;music&quot;,
+        &quot;zhaoVenueId&quot;: &quot;dalian-theatre&quot;,
+        &quot;zhaoKind&quot;: &quot;event&quot;,
+        &quot;zhaoTitle&quot;: &quot;【限时早鸟折扣】奥地利维也纳新年之声交响音乐会&quot;,
+        &quot;zhaoTag&quot;: &quot;音乐会&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-music-vienna-new-year.jpg&quot;,
+        &quot;zhaoPrice&quot;: 100,
+        &quot;zhaoCity&quot;: &quot;大连&quot;,
+        &quot;zhaoVenue&quot;: &quot;大连国际会议中心大剧院&quot;,
+        &quot;zhaoDate&quot;: &quot;2027-01-01&quot;,
+        &quot;zhaoDescription&quot;: &quot;以悠扬的交响乐迎接新年，在经典旋律中感受音乐带来的温暖与力量。&quot;,
+        &quot;zhaoBadge&quot;: &quot;折起&quot;
+      }
+    ],
+    &quot;zhaoTotal&quot;: 11,
+    &quot;zhaoPage&quot;: 1,
+    &quot;zhaoSize&quot;: 2
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li><li>✓ Paged 11 event records</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-1"><details><summary><span class="zhao-evidence-status">PASS</span><b>02 Event detail</b><span>GET · HTTP 200 · 2 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/events/anpu
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;642fe569-84db-4c26-aa7a-0df3ffc71f20&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoId&quot;: &quot;anpu&quot;,
+    &quot;zhaoCategory&quot;: &quot;concert&quot;,
+    &quot;zhaoVenueId&quot;: null,
+    &quot;zhaoKind&quot;: &quot;event&quot;,
+    &quot;zhaoTitle&quot;: &quot;安溥 to ebb “潮水箴言”演唱会&quot;,
+    &quot;zhaoTag&quot;: &quot;演唱会&quot;,
+    &quot;zhaoImage&quot;: &quot;zhao-poster-concert-anpu-tide-zhuji.jpg&quot;,
+    &quot;zhaoPrice&quot;: 480,
+    &quot;zhaoCity&quot;: &quot;诸暨&quot;,
+    &quot;zhaoVenue&quot;: &quot;诸暨西施篮球中心&quot;,
+    &quot;zhaoDate&quot;: &quot;2027-01-02&quot;,
+    &quot;zhaoDescription&quot;: &quot;让声音像潮水一般涌来，与安溥相聚现场，听见那些与生活相互呼应的歌。&quot;,
+    &quot;zhaoBadge&quot;: &quot;&quot;
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li><li>✓ Correct detail and description</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-2"><details><summary><span class="zhao-evidence-status">PASS</span><b>03 Search</b><span>GET · HTTP 200 · 2 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/events/search?kw=%E5%8D%95%E4%BE%9D%E7%BA%AF&amp;page=1&amp;size=2
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;2631e25e-dab4-402a-b62b-c8f8f2cf6441&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoList&quot;: [
+      {
+        &quot;zhaoId&quot;: &quot;shanyichun&quot;,
+        &quot;zhaoCategory&quot;: &quot;concert&quot;,
+        &quot;zhaoVenueId&quot;: &quot;beijing-stadium&quot;,
+        &quot;zhaoKind&quot;: &quot;event&quot;,
+        &quot;zhaoTitle&quot;: &quot;单依纯「纯妹妹2.0」演唱会·北京站&quot;,
+        &quot;zhaoTag&quot;: &quot;演唱会&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-concert-shanyichun-chun-2-0-beijing.jpg&quot;,
+        &quot;zhaoPrice&quot;: 380,
+        &quot;zhaoCity&quot;: &quot;北京&quot;,
+        &quot;zhaoVenue&quot;: &quot;国家体育馆&quot;,
+        &quot;zhaoDate&quot;: &quot;2026-12-18&quot;,
+        &quot;zhaoDescription&quot;: &quot;在细腻的歌声里，收藏一次独属于现场的感动。&quot;,
+        &quot;zhaoBadge&quot;: &quot;&quot;
+      }
+    ],
+    &quot;zhaoTotal&quot;: 1,
+    &quot;zhaoPage&quot;: 1,
+    &quot;zhaoSize&quot;: 2
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li><li>✓ Search match</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-3"><details><summary><span class="zhao-evidence-status">PASS</span><b>04 Categories</b><span>GET · HTTP 200 · 3 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/categories
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;ce1432bb-924e-4282-84c2-a10ea70beb07&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoList&quot;: [
+      {
+        &quot;zhaoId&quot;: &quot;concert&quot;,
+        &quot;zhaoName&quot;: &quot;演唱会&quot;,
+        &quot;zhaoSort&quot;: 0
+      },
+      {
+        &quot;zhaoId&quot;: &quot;theater&quot;,
+        &quot;zhaoName&quot;: &quot;话剧音乐剧&quot;,
+        &quot;zhaoSort&quot;: 1
+      },
+      {
+        &quot;zhaoId&quot;: &quot;movie&quot;,
+        &quot;zhaoName&quot;: &quot;电影&quot;,
+        &quot;zhaoSort&quot;: 2
+      },
+      {
+        &quot;zhaoId&quot;: &quot;park&quot;,
+        &quot;zhaoName&quot;: &quot;景点乐园&quot;,
+        &quot;zhaoSort&quot;: 3
+      },
+      {
+        &quot;zhaoId&quot;: &quot;sport&quot;,
+        &quot;zhaoName&quot;: &quot;体育电竞&quot;,
+        &quot;zhaoSort&quot;: 4
+      },
+      {
+        &quot;zhaoId&quot;: &quot;festival&quot;,
+        &quot;zhaoName&quot;: &quot;音乐节&quot;,
+        &quot;zhaoSort&quot;: 5
+      },
+      {
+        &quot;zhaoId&quot;: &quot;live&quot;,
+        &quot;zhaoName&quot;: &quot;Livehouse&quot;,
+        &quot;zhaoSort&quot;: 6
+      },
+      {
+        &quot;zhaoId&quot;: &quot;dance&quot;,
+        &quot;zhaoName&quot;: &quot;舞蹈舞剧&quot;,
+        &quot;zhaoSort&quot;: 7
+      },
+      {
+        &quot;zhaoId&quot;: &quot;crosstalk&quot;,
+        &quot;zhaoName&quot;: &quot;相声曲艺&quot;,
+        &quot;zhaoSort&quot;: 8
+      },
+      {
+        &quot;zhaoId&quot;: &quot;music&quot;,
+        &quot;zhaoName&quot;: &quot;音乐会&quot;,
+        &quot;zhaoSort&quot;: 9
+      }
+    ]
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li><li>✓ 10 categories</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-4"><details><summary><span class="zhao-evidence-status">PASS</span><b>05 Home compatibility</b><span>GET · HTTP 200 · 2 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/home
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;871ccaed-8141-4d45-a4f0-fc622cfc9bd1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoMeta&quot;: {
+      &quot;zhaoAuthor&quot;: &quot;赵士渤&quot;,
+      &quot;zhaoStudentId&quot;: &quot;24001050205&quot;,
+      &quot;zhaoDate&quot;: &quot;2026-12-14&quot;,
+      &quot;zhaoNotice&quot;: &quot;课程演示数据，非实时票务信息&quot;
+    },
+    &quot;zhaoCities&quot;: [
+      &quot;大连&quot;,
+      &quot;北京&quot;,
+      &quot;上海&quot;,
+      &quot;广州&quot;,
+      &quot;深圳&quot;,
+      &quot;杭州&quot;,
+      &quot;成都&quot;,
+      &quot;福州&quot;
+    ],
+    &quot;zhaoPromotions&quot;: {
+      &quot;zhaoTicketId&quot;: &quot;samans&quot;,
+      &quot;zhaoSaleId&quot;: &quot;music-moon&quot;
+    },
+    &quot;zhaoEvents&quot;: [
+      {
+        &quot;zhaoId&quot;: &quot;deyunshe&quot;,
+        &quot;zhaoCategory&quot;: &quot;crosstalk&quot;,
+        &quot;zhaoVenueId&quot;: &quot;dalian-sports&quot;,
+        &quot;zhaoKind&quot;: &quot;event&quot;,
+        &quot;zhaoTitle&quot;: &quot;“三十而立 岁月流金”2026德云社相声专场&quot;,
+        &quot;zhaoTag&quot;: &quot;相声&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-crosstalk-deyunshe-dalian.jpg&quot;,
+        &quot;zhaoPrice&quot;: 199,
+        &quot;zhaoCity&quot;: &quot;大连&quot;,
+        &quot;zhaoVenue&quot;: &quot;大连体育中心&quot;,
+        &quot;zhaoDate&quot;: &quot;2026-12-28&quot;,
+        &quot;zhaoDescription&quot;: &quot;熟悉的包袱，全新的欢笑。和喜爱的相声演员一起，在岁末收获一场轻松愉快的现场体验。&quot;,
+        &quot;zhaoBadge&quot;: &quot;&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;vienna&quot;,
+        &quot;zhaoCategory&quot;: &quot;music&quot;,
+        &quot;zhaoVenueId&quot;: &quot;dalian-theatre&quot;,
+        &quot;zhaoKind&quot;: &quot;event&quot;,
+        &quot;zhaoTitle&quot;: &quot;【限时早鸟折扣】奥地利维也纳新年之声交响音乐会&quot;,
+        &quot;zhaoTag&quot;: &quot;音乐会&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-music-vienna-new-year.jpg&quot;,
+        &quot;zhaoPrice&quot;: 100,
+        &quot;zhaoCity&quot;: &quot;大连&quot;,
+        &quot;zhaoVenue&quot;: &quot;大连国际会议中心大剧院&quot;,
+        &quot;zhaoDate&quot;: &quot;2027-01-01&quot;,
+        &quot;zhaoDescription&quot;: &quot;以悠扬的交响乐迎接新年，在经典旋律中感受音乐带来的温暖与力量。&quot;,
+        &quot;zhaoBadge&quot;: &quot;折起&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;anpu&quot;,
+        &quot;zhaoCategory&quot;: &quot;concert&quot;,
+        &quot;zhaoVenueId&quot;: null,
+        &quot;zhaoKind&quot;: &quot;event&quot;,
+        &quot;zhaoTitle&quot;: &quot;安溥 to ebb “潮水箴言”演唱会&quot;,
+        &quot;zhaoTag&quot;: &quot;演唱会&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-concert-anpu-tide-zhuji.jpg&quot;,
+        &quot;zhaoPrice&quot;: 480,
+        &quot;zhaoCity&quot;: &quot;诸暨&quot;,
+        &quot;zhaoVenue&quot;: &quot;诸暨西施篮球中心&quot;,
+        &quot;zhaoDate&quot;: &quot;2027-01-02&quot;,
+        &quot;zhaoDescription&quot;: &quot;让声音像潮水一般涌来，与安溥相聚现场，听见那些与生活相互呼应的歌。&quot;,
+        &quot;zhaoBadge&quot;: &quot;&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;notre-dame&quot;,
+        &quot;zhaoCategory&quot;: &quot;dance&quot;,
+        &quot;zhaoVenueId&quot;: null,
+        &quot;zhaoKind&quot;: &quot;event&quot;,
+        &quot;zhaoTitle&quot;: &quot;西班牙弗拉明戈经典舞剧《巴黎圣母院》&quot;,
+        &quot;zhaoTag&quot;: &quot;舞剧&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-dance-notre-dame-de-paris.jpg&quot;,
+        &quot;zhaoPrice&quot;: 68,
+        &quot;zhaoCity&quot;: &quot;大连&quot;,
+        &quot;zhaoVenue&quot;: &quot;大连开发区大剧院&quot;,
+        &quot;zhaoDate&quot;: &quot;2026-12-26&quot;,
+        &quot;zhaoDescription&quot;: &quot;以充满张力的弗拉明戈舞步，演绎经典文学中的命运、爱与勇气。&quot;,
+        &quot;zhaoBadge&quot;: &quot;&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;music-moon&quot;,
+        &quot;zhaoCategory&quot;: &quot;concert&quot;,
+        &quot;zhaoVenueId&quot;: null,
+        &quot;zhaoKind&quot;: &quot;event&quot;,
+        &quot;zhaoTitle&quot;: &quot;【2027私奔月球计划】流行摇滚民谣跨年音乐现场&quot;,
+        &quot;zhaoTag&quot;: &quot;演唱会&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-concert-music-and-moon-2027.jpg&quot;,
+        &quot;zhaoPrice&quot;: 49,
+        &quot;zhaoCity&quot;: &quot;大连&quot;,
+        &quot;zhaoVenue&quot;: &quot;城市音乐现场&quot;,
+        &quot;zhaoDate&quot;: &quot;2026-12-31&quot;,
+        &quot;zhaoDescription&quot;: &quot;把地球的烦恼暂时留在身后，和朋友一起奔赴充满想象力的跨年音乐现场。&quot;,
+        &quot;zhaoBadge&quot;: &quot;超值&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;la-la-land&quot;,
+        &quot;zhaoCategory&quot;: &quot;music&quot;,
+        &quot;zhaoVenueId&quot;: null,
+        &quot;zhaoKind&quot;: &quot;event&quot;,
+        &quot;zhaoTitle&quot;: &quot;《爱乐之城》浪漫旋律金曲音乐会&quot;,
+        &quot;zhaoTag&quot;: &quot;音乐会&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-music-la-la-land.jpg&quot;,
+        &quot;zhaoPrice&quot;: 180,
+        &quot;zhaoCity&quot;: &quot;大连&quot;,
+        &quot;zhaoVenue&quot;: &quot;大连连艺剧院&quot;,
+        &quot;zhaoDate&quot;: &quot;2026-12-20&quot;,
+        &quot;zhaoDescription&quot;: &quot;重温电影中的动人旋律，让爵士与浪漫在这个冬夜相遇。&quot;,
+        &quot;zhaoBadge&quot;: &quot;&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;samans&quot;,
+        &quot;zhaoCategory&quot;: &quot;live&quot;,
+        &quot;zhaoVenueId&quot;: &quot;dalian-hertz&quot;,
+        &quot;zhaoKind&quot;: &quot;event&quot;,
+        &quot;zhaoTitle&quot;: &quot;大连 · 萨满乐队20周年巡演第2季&quot;,
+        &quot;zhaoTag&quot;: &quot;Livehouse&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-live-the-samans-resource-season-2.jpg&quot;,
+        &quot;zhaoPrice&quot;: 168,
+        &quot;zhaoCity&quot;: &quot;大连&quot;,
+        &quot;zhaoVenue&quot;: &quot;赫兹空间（佳兆业店）&quot;,
+        &quot;zhaoDate&quot;: &quot;2026-12-25&quot;,
+        &quot;zhaoDescription&quot;: &quot;萨满乐队二十周年 RE:SOURCE 复原巡演，与乐迷一起重返热烈现场。&quot;,
+        &quot;zhaoBadge&quot;: &quot;&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;shanyichun&quot;,
+        &quot;zhaoCategory&quot;: &quot;concert&quot;,
+        &quot;zhaoVenueId&quot;: &quot;beijing-stadium&quot;,
+        &quot;zhaoKind&quot;: &quot;event&quot;,
+        &quot;zhaoTitle&quot;: &quot;单依纯「纯妹妹2.0」演唱会·北京站&quot;,
+        &quot;zhaoTag&quot;: &quot;演唱会&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-concert-shanyichun-chun-2-0-beijing.jpg&quot;,
+        &quot;zhaoPrice&quot;: 380,
+        &quot;zhaoCity&quot;: &quot;北京&quot;,
+        &quot;zhaoVenue&quot;: &quot;国家体育馆&quot;,
+        &quot;zhaoDate&quot;: &quot;2026-12-18&quot;,
+        &quot;zhaoDescription&quot;: &quot;在细腻的歌声里，收藏一次独属于现场的感动。&quot;,
+        &quot;zhaoBadge&quot;: &quot;&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;hong-kong&quot;,
+        &quot;zhaoCategory&quot;: &quot;concert&quot;,
+        &quot;zhaoVenueId&quot;: &quot;dalian-club&quot;,
+        &quot;zhaoKind&quot;: &quot;event&quot;,
+        &quot;zhaoTitle&quot;: &quot;声声不息 · 港乐经典金曲演唱会&quot;,
+        &quot;zhaoTag&quot;: &quot;演唱会&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-music-hong-kong-classics.jpg&quot;,
+        &quot;zhaoPrice&quot;: 128,
+        &quot;zhaoCity&quot;: &quot;大连&quot;,
+        &quot;zhaoVenue&quot;: &quot;大连人民文化俱乐部&quot;,
+        &quot;zhaoDate&quot;: &quot;2026-12-27&quot;,
+        &quot;zhaoDescription&quot;: &quot;那些陪伴成长的粤语旋律，将在现场再度响起。&quot;,
+        &quot;zhaoBadge&quot;: &quot;&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;shallowend&quot;,
+        &quot;zhaoCategory&quot;: &quot;live&quot;,
+        &quot;zhaoVenueId&quot;: &quot;dalian-hertz&quot;,
+        &quot;zhaoKind&quot;: &quot;event&quot;,
+        &quot;zhaoTitle&quot;: &quot;浅水 SHALLOWEND「容器」巡演·大连站&quot;,
+        &quot;zhaoTag&quot;: &quot;Livehouse&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-live-shallowend-rongqi-dalian.jpg&quot;,
+        &quot;zhaoPrice&quot;: 120,
+        &quot;zhaoCity&quot;: &quot;大连&quot;,
+        &quot;zhaoVenue&quot;: &quot;赫兹空间（佳兆业店）&quot;,
+        &quot;zhaoDate&quot;: &quot;2026-12-18&quot;,
+        &quot;zhaoDescription&quot;: &quot;在器乐与人声交织的空间里，找到属于自己的共鸣。&quot;,
+        &quot;zhaoBadge&quot;: &quot;&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;hour25&quot;,
+        &quot;zhaoCategory&quot;: &quot;concert&quot;,
+        &quot;zhaoVenueId&quot;: null,
+        &quot;zhaoKind&quot;: &quot;event&quot;,
+        &quot;zhaoTitle&quot;: &quot;跨年演唱会 · 第25小时&quot;,
+        &quot;zhaoTag&quot;: &quot;演唱会&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-concert-kuanian-di25xiaoshi.jpg&quot;,
+        &quot;zhaoPrice&quot;: 99,
+        &quot;zhaoCity&quot;: &quot;大连&quot;,
+        &quot;zhaoVenue&quot;: &quot;城市音乐现场&quot;,
+        &quot;zhaoDate&quot;: &quot;2026-12-31&quot;,
+        &quot;zhaoDescription&quot;: &quot;在新旧交替的一刻，用一场音乐会延长相聚的时光。&quot;,
+        &quot;zhaoBadge&quot;: &quot;&quot;
+      }
+    ],
+    &quot;zhaoMovies&quot;: [
+      {
+        &quot;zhaoId&quot;: &quot;avengers&quot;,
+        &quot;zhaoCategory&quot;: &quot;movie&quot;,
+        &quot;zhaoVenueId&quot;: null,
+        &quot;zhaoKind&quot;: &quot;movie&quot;,
+        &quot;zhaoTitle&quot;: &quot;复仇者联盟 5&quot;,
+        &quot;zhaoTag&quot;: &quot;IMAX 2D&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-movie-avengers-5.jpg&quot;,
+        &quot;zhaoPrice&quot;: 0,
+        &quot;zhaoCity&quot;: &quot;&quot;,
+        &quot;zhaoVenue&quot;: &quot;&quot;,
+        &quot;zhaoDate&quot;: null,
+        &quot;zhaoDescription&quot;: &quot;超级英雄再次集结。该条目使用用户提供海报，仅作课程页面展示，不代表真实上映与预售信息。&quot;,
+        &quot;zhaoBadge&quot;: &quot;已领券&quot;,
+        &quot;zhaoAction&quot;: &quot;预售&quot;,
+        &quot;zhaoPresale&quot;: true,
+        &quot;zhaoWant&quot;: &quot;167.9 万想看&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;wangjunkai&quot;,
+        &quot;zhaoCategory&quot;: &quot;movie&quot;,
+        &quot;zhaoVenueId&quot;: null,
+        &quot;zhaoKind&quot;: &quot;movie&quot;,
+        &quot;zhaoTitle&quot;: &quot;王俊凯“当·潮”&quot;,
+        &quot;zhaoTag&quot;: &quot;CINITY&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-concert-wangjunkai-kuanian.jpg&quot;,
+        &quot;zhaoPrice&quot;: 0,
+        &quot;zhaoCity&quot;: &quot;&quot;,
+        &quot;zhaoVenue&quot;: &quot;&quot;,
+        &quot;zhaoDate&quot;: null,
+        &quot;zhaoDescription&quot;: &quot;王俊凯跨年现场特别影像展示。为对照参考图的电影区域排版使用此海报，不代表真实院线影片。&quot;,
+        &quot;zhaoBadge&quot;: &quot;特惠&quot;,
+        &quot;zhaoAction&quot;: &quot;购票&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;les-miserables&quot;,
+        &quot;zhaoCategory&quot;: &quot;movie&quot;,
+        &quot;zhaoVenueId&quot;: null,
+        &quot;zhaoKind&quot;: &quot;movie&quot;,
+        &quot;zhaoTitle&quot;: &quot;悲惨世界&quot;,
+        &quot;zhaoTag&quot;: &quot;铂金·买一赠一&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-movie-les-miserables.jpg&quot;,
+        &quot;zhaoPrice&quot;: 0,
+        &quot;zhaoCity&quot;: &quot;&quot;,
+        &quot;zhaoVenue&quot;: &quot;&quot;,
+        &quot;zhaoDate&quot;: null,
+        &quot;zhaoDescription&quot;: &quot;雨果经典故事的银幕呈现，在命运交织的故事里感受人性的微光。&quot;,
+        &quot;zhaoBadge&quot;: &quot;19.9元起&quot;,
+        &quot;zhaoAction&quot;: &quot;购票&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;hidden-love&quot;,
+        &quot;zhaoCategory&quot;: &quot;movie&quot;,
+        &quot;zhaoVenueId&quot;: null,
+        &quot;zhaoKind&quot;: &quot;movie&quot;,
+        &quot;zhaoTitle&quot;: &quot;偷偷藏不住&quot;,
+        &quot;zhaoTag&quot;: &quot;铂金·买一赠一&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-movie-hidden-love.jpg&quot;,
+        &quot;zhaoPrice&quot;: 0,
+        &quot;zhaoCity&quot;: &quot;&quot;,
+        &quot;zhaoVenue&quot;: &quot;&quot;,
+        &quot;zhaoDate&quot;: null,
+        &quot;zhaoDescription&quot;: &quot;关于青春与暗恋的温暖故事。海报与影片信息用于课程演示。&quot;,
+        &quot;zhaoBadge&quot;: &quot;特惠&quot;,
+        &quot;zhaoAction&quot;: &quot;购票&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;clayface&quot;,
+        &quot;zhaoCategory&quot;: &quot;movie&quot;,
+        &quot;zhaoVenueId&quot;: null,
+        &quot;zhaoKind&quot;: &quot;movie&quot;,
+        &quot;zhaoTitle&quot;: &quot;泥面人&quot;,
+        &quot;zhaoTag&quot;: &quot;特惠&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-movie-clayface.jpg&quot;,
+        &quot;zhaoPrice&quot;: 0,
+        &quot;zhaoCity&quot;: &quot;&quot;,
+        &quot;zhaoVenue&quot;: &quot;&quot;,
+        &quot;zhaoDate&quot;: null,
+        &quot;zhaoDescription&quot;: &quot;光影之下，真实与伪装的边界渐渐模糊。海报与影片信息用于课程演示。&quot;,
+        &quot;zhaoBadge&quot;: &quot;&quot;,
+        &quot;zhaoAction&quot;: &quot;购票&quot;
+      }
+    ]
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li><li>✓ Home data shapes</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-5"><details><summary><span class="zhao-evidence-status">PASS</span><b>06 Venue filtering</b><span>GET · HTTP 200 · 2 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/venues/search?kw=%E8%BD%AF%E4%BB%B6%E5%9B%AD&amp;sort=distance
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;a260cb67-450c-463f-91e2-eada6017e0e4&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoList&quot;: [
+      {
+        &quot;zhaoId&quot;: &quot;xingmei-software&quot;,
+        &quot;zhaoType&quot;: &quot;cinema&quot;,
+        &quot;zhaoName&quot;: &quot;大连中影星美国际影城（软件园店）&quot;,
+        &quot;zhaoCity&quot;: &quot;大连&quot;,
+        &quot;zhaoDistrict&quot;: &quot;甘井子区&quot;,
+        &quot;zhaoBrand&quot;: &quot;中影星美&quot;,
+        &quot;zhaoAddress&quot;: &quot;甘井子区高新园区软件园路1A-12（软景中心商业街）&quot;,
+        &quot;zhaoDistance&quot;: 0.6,
+        &quot;zhaoPrice&quot;: 25.9,
+        &quot;zhaoRecommended&quot;: false,
+        &quot;zhaoOffers&quot;: [
+          &quot;影城卡&quot;,
+          &quot;券包·5.3折起&quot;
+        ],
+        &quot;zhaoServices&quot;: [
+          &quot;退票&quot;,
+          &quot;改签&quot;,
+          &quot;观影小食&quot;,
+          &quot;艺术影厅&quot;
+        ],
+        &quot;zhaoDescription&quot;: &quot;软件园周边的便捷观影去处，可在下班或课余时间与朋友相聚。&quot;,
+        &quot;zhaoHours&quot;: &quot;10:00–23:30（演示）&quot;
+      }
+    ],
+    &quot;zhaoTotal&quot;: 1,
+    &quot;zhaoPage&quot;: 1,
+    &quot;zhaoSize&quot;: 4
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li><li>✓ Venue search match</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-6"><details><summary><span class="zhao-evidence-status">PASS</span><b>07 Venue services</b><span>GET · HTTP 200 · 2 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/venues?services=%E9%80%80%E7%A5%A8,%E5%8F%AF%E5%81%9C%E8%BD%A6&amp;page=1&amp;size=2
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;f17aa833-2ba7-4e84-8416-c2748a95b39f&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoList&quot;: [
+      {
+        &quot;zhaoId&quot;: &quot;huachen-heishijiao&quot;,
+        &quot;zhaoType&quot;: &quot;cinema&quot;,
+        &quot;zhaoName&quot;: &quot;中影华臣影城（黑石礁店）送免费停车&quot;,
+        &quot;zhaoCity&quot;: &quot;大连&quot;,
+        &quot;zhaoDistrict&quot;: &quot;沙河口区&quot;,
+        &quot;zhaoBrand&quot;: &quot;中影华臣&quot;,
+        &quot;zhaoAddress&quot;: &quot;沙河口区中山路673号辰熙天街（原富丽庭生活广场）&quot;,
+        &quot;zhaoDistance&quot;: 2.6,
+        &quot;zhaoPrice&quot;: 19.9,
+        &quot;zhaoRecommended&quot;: false,
+        &quot;zhaoOffers&quot;: [
+          &quot;特惠·最高减10.1元&quot;,
+          &quot;影城卡&quot;,
+          &quot;券包·5.3折起&quot;
+        ],
+        &quot;zhaoServices&quot;: [
+          &quot;退票&quot;,
+          &quot;改签&quot;,
+          &quot;观影小食&quot;,
+          &quot;艺术影厅&quot;,
+          &quot;可停车&quot;
+        ],
+        &quot;zhaoDescription&quot;: &quot;黑石礁商圈影院，支持多种观影配套服务。停车及退改服务以真实影院公示为准。&quot;,
+        &quot;zhaoHours&quot;: &quot;09:30–23:30（演示）&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;oscar-jinhui&quot;,
+        &quot;zhaoType&quot;: &quot;cinema&quot;,
+        &quot;zhaoName&quot;: &quot;奥斯卡国际影城（送2小时地下停车）（锦辉店）&quot;,
+        &quot;zhaoCity&quot;: &quot;大连&quot;,
+        &quot;zhaoDistrict&quot;: &quot;甘井子区&quot;,
+        &quot;zhaoBrand&quot;: &quot;奥斯卡&quot;,
+        &quot;zhaoAddress&quot;: &quot;甘井子区高新园区黄浦路517号锦辉购物广场5层&quot;,
+        &quot;zhaoDistance&quot;: 3.1,
+        &quot;zhaoPrice&quot;: 19.9,
+        &quot;zhaoRecommended&quot;: false,
+        &quot;zhaoOffers&quot;: [
+          &quot;影城卡&quot;,
+          &quot;券包·5.3折起&quot;
+        ],
+        &quot;zhaoServices&quot;: [
+          &quot;退票&quot;,
+          &quot;改签&quot;,
+          &quot;观影小食&quot;,
+          &quot;可停车&quot;
+        ],
+        &quot;zhaoDescription&quot;: &quot;购物与观影相结合的休闲空间。当前为本地演示，不提供实际停车券。&quot;,
+        &quot;zhaoHours&quot;: &quot;10:00–23:00（演示）&quot;
+      }
+    ],
+    &quot;zhaoTotal&quot;: 4,
+    &quot;zhaoPage&quot;: 1,
+    &quot;zhaoSize&quot;: 2
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li><li>✓ All service predicates</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-7"><details><summary><span class="zhao-evidence-status">PASS</span><b>08 Venue detail</b><span>GET · HTTP 200 · 2 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/venues/shangying-jinhui
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;e7d53a57-fa36-49a8-a28c-25536759ed3c&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoId&quot;: &quot;shangying-jinhui&quot;,
+    &quot;zhaoType&quot;: &quot;cinema&quot;,
+    &quot;zhaoName&quot;: &quot;大连上影国际影城（数码路锦辉店）&quot;,
+    &quot;zhaoCity&quot;: &quot;大连&quot;,
+    &quot;zhaoDistrict&quot;: &quot;沙河口区&quot;,
+    &quot;zhaoBrand&quot;: &quot;上影国际&quot;,
+    &quot;zhaoAddress&quot;: &quot;沙河口区辽宁省大连市沙河口区数码路南段13号-2 锦辉购物广场&quot;,
+    &quot;zhaoDistance&quot;: 1.8,
+    &quot;zhaoPrice&quot;: 14,
+    &quot;zhaoMemberPrice&quot;: 10,
+    &quot;zhaoRecommended&quot;: true,
+    &quot;zhaoOffers&quot;: [
+      &quot;铂金·买一赠一&quot;,
+      &quot;铂金·会员价&quot;,
+      &quot;特惠·最高减10.1元&quot;,
+      &quot;影城卡&quot;,
+      &quot;券包·3.3折起&quot;
+    ],
+    &quot;zhaoServices&quot;: [
+      &quot;退票&quot;,
+      &quot;改签&quot;,
+      &quot;观影小食&quot;
+    ],
+    &quot;zhaoDescription&quot;: &quot;位于数码路商圈的影院，适合与朋友相约观影。此处的地址、价格、距离与服务仅用于课程界面演示。&quot;,
+    &quot;zhaoHours&quot;: &quot;10:00–23:00（演示）&quot;
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-8"><details><summary><span class="zhao-evidence-status">PASS</span><b>09 Venue options</b><span>GET · HTTP 200 · 2 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/venues/options
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;8799cee4-056e-4c7f-a713-abe61dd6c13e&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoCities&quot;: [
+      &quot;大连&quot;,
+      &quot;北京&quot;,
+      &quot;上海&quot;,
+      &quot;广州&quot;,
+      &quot;深圳&quot;,
+      &quot;杭州&quot;,
+      &quot;成都&quot;,
+      &quot;福州&quot;
+    ],
+    &quot;zhaoDistricts&quot;: [
+      &quot;沙河口区&quot;,
+      &quot;甘井子区&quot;
+    ],
+    &quot;zhaoCinemaBrands&quot;: [
+      &quot;上影国际&quot;,
+      &quot;中影星美&quot;,
+      &quot;中影华臣&quot;,
+      &quot;奥斯卡&quot;,
+      &quot;万达影城&quot;,
+      &quot;博纳国际&quot;
+    ],
+    &quot;zhaoServices&quot;: [
+      &quot;退票&quot;,
+      &quot;改签&quot;,
+      &quot;观影小食&quot;,
+      &quot;艺术影厅&quot;,
+      &quot;可停车&quot;,
+      &quot;IMAX&quot;
+    ],
+    &quot;zhaoBrands&quot;: [
+      {
+        &quot;zhaoId&quot;: &quot;huixiao&quot;,
+        &quot;zhaoName&quot;: &quot;汇笑喜剧&quot;,
+        &quot;zhaoLogo&quot;: &quot;zhao-brand-huixiao.svg&quot;,
+        &quot;zhaoEvents&quot;: [
+          &quot;周末即兴喜剧&quot;,
+          &quot;城市脱口秀开放麦&quot;,
+          &quot;笑声满座专场&quot;,
+          &quot;新声喜剧之夜&quot;,
+          &quot;周五下班快乐&quot;,
+          &quot;双人即兴现场&quot;,
+          &quot;冬日喜剧小剧场&quot;,
+          &quot;跨年欢笑派对&quot;
+        ]
+      },
+      {
+        &quot;zhaoId&quot;: &quot;yinhe&quot;,
+        &quot;zhaoName&quot;: &quot;银河左岸&quot;,
+        &quot;zhaoLogo&quot;: &quot;zhao-brand-yinhe.svg&quot;,
+        &quot;zhaoEvents&quot;: [
+          &quot;银河左岸音乐现场&quot;
+        ]
+      }
+    ],
+    &quot;zhaoLocation&quot;: &quot;辽宁省大连市甘井子区软件园路靠近大连东软信息学院&quot;,
+    &quot;zhaoNotice&quot;: &quot;课程演示数据；价格、距离、服务权益及位置不代表实时营业信息&quot;
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-9"><details><summary><span class="zhao-evidence-status">PASS</span><b>10 Live compatibility</b><span>GET · HTTP 200 · 2 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/live
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;3b2b0ed5-2732-4a65-a8d8-c59c704b1d90&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoMeta&quot;: {
+      &quot;zhaoAuthor&quot;: &quot;赵士渤&quot;,
+      &quot;zhaoStudentId&quot;: &quot;24001050205&quot;,
+      &quot;zhaoDate&quot;: &quot;2026-12-14&quot;,
+      &quot;zhaoNotice&quot;: &quot;本地海报图文演示；热度、用户与活动为样例；无真实视频、抽奖、奖品或库存&quot;
+    },
+    &quot;zhaoCategories&quot;: [
+      {
+        &quot;zhaoId&quot;: &quot;all&quot;,
+        &quot;zhaoName&quot;: &quot;全部&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;concert&quot;,
+        &quot;zhaoName&quot;: &quot;演唱会&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;theater&quot;,
+        &quot;zhaoName&quot;: &quot;话剧音乐剧&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;festival&quot;,
+        &quot;zhaoName&quot;: &quot;音乐节&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;live&quot;,
+        &quot;zhaoName&quot;: &quot;Livehouse&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;dance&quot;,
+        &quot;zhaoName&quot;: &quot;舞蹈舞剧&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;crosstalk&quot;,
+        &quot;zhaoName&quot;: &quot;相声曲艺&quot;
+      }
+    ],
+    &quot;zhaoRanking&quot;: [
+      {
+        &quot;zhaoId&quot;: &quot;chun-first&quot;,
+        &quot;zhaoTitle&quot;: &quot;北京 · 单依纯「纯妹妹2.0」&quot;,
+        &quot;zhaoHeat&quot;: 1995000
+      },
+      {
+        &quot;zhaoId&quot;: &quot;anpu-night&quot;,
+        &quot;zhaoTitle&quot;: &quot;诸暨 · 安溥“潮水箴言”&quot;,
+        &quot;zhaoHeat&quot;: 1682000
+      },
+      {
+        &quot;zhaoId&quot;: &quot;moon-night&quot;,
+        &quot;zhaoTitle&quot;: &quot;大连 · 2027私奔月球计划&quot;,
+        &quot;zhaoHeat&quot;: 1436000
+      }
+    ],
+    &quot;zhaoActivities&quot;: [
+      {
+        &quot;zhaoTitle&quot;: &quot;炸裂舞台剧&quot;,
+        &quot;zhaoSubtitle&quot;: &quot;看完立刻想买票！&quot;,
+        &quot;zhaoCategory&quot;: &quot;dance&quot;,
+        &quot;zhaoDescription&quot;: &quot;从舞步到故事，在舞台的每一次转场里感受生命力。看看本地舞剧分享吧。&quot;
+      },
+      {
+        &quot;zhaoTitle&quot;: &quot;记录现场赢好礼&quot;,
+        &quot;zhaoSubtitle&quot;: &quot;分享属于你的热爱&quot;,
+        &quot;zhaoCategory&quot;: &quot;concert&quot;,
+        &quot;zhaoDescription&quot;: &quot;课程主题活动展示：记录演出时光。本项目不接收真实投稿、不进行真实评奖或发放奖品。&quot;
+      },
+      {
+        &quot;zhaoTitle&quot;: &quot;今晚去听乐队&quot;,
+        &quot;zhaoSubtitle&quot;: &quot;Livehouse见！&quot;,
+        &quot;zhaoCategory&quot;: &quot;live&quot;,
+        &quot;zhaoDescription&quot;: &quot;让旋律填满夜晚，发现本地示例中的乐队图文。&quot;
+      }
+    ],
+    &quot;zhaoPosts&quot;: [
+      {
+        &quot;zhaoEvent&quot;: &quot;单依纯「纯妹妹2.0」演唱会·北京站&quot;,
+        &quot;zhaoTopic&quot;: &quot;记录现场赢好礼&quot;,
+        &quot;zhaoDiscussion&quot;: &quot;14.3万讨论&quot;,
+        &quot;zhaoAvatarColor&quot;: &quot;#d8aa6e&quot;,
+        &quot;zhaoId&quot;: &quot;chun-first&quot;,
+        &quot;zhaoAuthorId&quot;: &quot;winwin&quot;,
+        &quot;zhaoAuthor&quot;: &quot;Let's Win Win&quot;,
+        &quot;zhaoCategory&quot;: &quot;concert&quot;,
+        &quot;zhaoEventId&quot;: &quot;shanyichun&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-concert-shanyichun-chun-2-0-beijing.jpg&quot;,
+        &quot;zhaoTitle&quot;: &quot;还有什么比纯妹妹更好的，一直都超期待这场演唱会，终于等到相见！&quot;,
+        &quot;zhaoBody&quot;: &quot;有些歌适合在耳机里反复听，有些感动只有在现场才能完整收藏。把期待留给相见的那天。当前配图为用户提供的演出海报，并非现场实拍或视频。&quot;,
+        &quot;zhaoLikes&quot;: 351,
+        &quot;zhaoTop&quot;: true
+      },
+      {
+        &quot;zhaoEvent&quot;: &quot;单依纯「纯妹妹2.0」演唱会·北京站&quot;,
+        &quot;zhaoAvatarColor&quot;: &quot;#b8a5e8&quot;,
+        &quot;zhaoId&quot;: &quot;chun-city&quot;,
+        &quot;zhaoAuthorId&quot;: &quot;maizi&quot;,
+        &quot;zhaoAuthor&quot;: &quot;麦子 ptbupt&quot;,
+        &quot;zhaoCategory&quot;: &quot;concert&quot;,
+        &quot;zhaoEventId&quot;: &quot;shanyichun&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-concert-shanyichun-chun-2-0-beijing.jpg&quot;,
+        &quot;zhaoTitle&quot;: &quot;把歌声装进这个冬天&quot;,
+        &quot;zhaoBody&quot;: &quot;城市很大，音乐让彼此靠近。每一次大合唱，都值得认真记录。这是海报图文预览，无视频素材。&quot;,
+        &quot;zhaoLikes&quot;: 23,
+        &quot;zhaoTop&quot;: false
+      },
+      {
+        &quot;zhaoEvent&quot;: &quot;安溥 to ebb “潮水箴言”演唱会&quot;,
+        &quot;zhaoTopic&quot;: &quot;那些让人难忘的歌&quot;,
+        &quot;zhaoDiscussion&quot;: &quot;3.2万讨论&quot;,
+        &quot;zhaoAvatarColor&quot;: &quot;#82b7b8&quot;,
+        &quot;zhaoId&quot;: &quot;anpu-night&quot;,
+        &quot;zhaoAuthorId&quot;: &quot;tide&quot;,
+        &quot;zhaoAuthor&quot;: &quot;听潮的人&quot;,
+        &quot;zhaoCategory&quot;: &quot;concert&quot;,
+        &quot;zhaoEventId&quot;: &quot;anpu&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-concert-anpu-tide-zhuji.jpg&quot;,
+        &quot;zhaoTitle&quot;: &quot;让潮水一样的歌声，带我们回到最初。&quot;,
+        &quot;zhaoBody&quot;: &quot;想象灯光暗下的瞬间，只剩下旋律在空气中缓缓流动。这里是课程观演分享样例，不代表真实用户评价。&quot;,
+        &quot;zhaoLikes&quot;: 198,
+        &quot;zhaoTop&quot;: true
+      },
+      {
+        &quot;zhaoEvent&quot;: &quot;跨年演唱会 · 第25小时&quot;,
+        &quot;zhaoAvatarColor&quot;: &quot;#b8a5e8&quot;,
+        &quot;zhaoId&quot;: &quot;wang-countdown&quot;,
+        &quot;zhaoAuthorId&quot;: &quot;maizi&quot;,
+        &quot;zhaoAuthor&quot;: &quot;麦子 ptbupt&quot;,
+        &quot;zhaoCategory&quot;: &quot;concert&quot;,
+        &quot;zhaoEventId&quot;: &quot;hour25&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-concert-wangjunkai-kuanian.jpg&quot;,
+        &quot;zhaoTitle&quot;: &quot;把热爱留在灯光亮起的那一秒&quot;,
+        &quot;zhaoBody&quot;: &quot;期待跨年的第一声欢呼。海报素材用于课程页面演示，暂无视频或真实演出档期核验。&quot;,
+        &quot;zhaoLikes&quot;: 286,
+        &quot;zhaoTop&quot;: true
+      },
+      {
+        &quot;zhaoEvent&quot;: &quot;大连 · 萨满乐队20周年巡演第2季&quot;,
+        &quot;zhaoAvatarColor&quot;: &quot;#df927a&quot;,
+        &quot;zhaoId&quot;: &quot;samans-live&quot;,
+        &quot;zhaoAuthorId&quot;: &quot;rock&quot;,
+        &quot;zhaoAuthor&quot;: &quot;不散场的摇滚&quot;,
+        &quot;zhaoCategory&quot;: &quot;live&quot;,
+        &quot;zhaoEventId&quot;: &quot;samans&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-live-the-samans-resource-season-2.jpg&quot;,
+        &quot;zhaoTitle&quot;: &quot;乐队的声音，还是要在现场听。&quot;,
+        &quot;zhaoBody&quot;: &quot;二十年的热爱，化作每一个节拍里的坚持。配图为原始海报，不是演出现场录像。&quot;,
+        &quot;zhaoLikes&quot;: 89,
+        &quot;zhaoTop&quot;: false
+      },
+      {
+        &quot;zhaoEvent&quot;: &quot;西班牙弗拉明戈经典舞剧《巴黎圣母院》&quot;,
+        &quot;zhaoAvatarColor&quot;: &quot;#bd9f74&quot;,
+        &quot;zhaoId&quot;: &quot;dance-paris&quot;,
+        &quot;zhaoAuthorId&quot;: &quot;stage&quot;,
+        &quot;zhaoAuthor&quot;: &quot;舞台收藏家&quot;,
+        &quot;zhaoCategory&quot;: &quot;dance&quot;,
+        &quot;zhaoEventId&quot;: &quot;notre-dame&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-dance-notre-dame-de-paris.jpg&quot;,
+        &quot;zhaoTitle&quot;: &quot;一场舞剧，读懂故事里的爱与勇气。&quot;,
+        &quot;zhaoBody&quot;: &quot;弗拉明戈的节奏与经典故事相遇，每一次旋转都是情感的表达。这是课程示例图文。&quot;,
+        &quot;zhaoLikes&quot;: 67,
+        &quot;zhaoTop&quot;: true
+      },
+      {
+        &quot;zhaoEvent&quot;: &quot;【2027私奔月球计划】流行摇滚民谣跨年音乐现场&quot;,
+        &quot;zhaoAvatarColor&quot;: &quot;#d8aa6e&quot;,
+        &quot;zhaoId&quot;: &quot;moon-night&quot;,
+        &quot;zhaoAuthorId&quot;: &quot;winwin&quot;,
+        &quot;zhaoAuthor&quot;: &quot;Let's Win Win&quot;,
+        &quot;zhaoCategory&quot;: &quot;concert&quot;,
+        &quot;zhaoEventId&quot;: &quot;music-moon&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-concert-music-and-moon-2027.jpg&quot;,
+        &quot;zhaoTitle&quot;: &quot;下一站，和你一起私奔月球。&quot;,
+        &quot;zhaoBody&quot;: &quot;把愿望写进歌里，向下一年的快乐出发。当前为本地海报展示，不是现场视频。&quot;,
+        &quot;zhaoLikes&quot;: 146,
+        &quot;zhaoTop&quot;: false
+      },
+      {
+        &quot;zhaoEvent&quot;: &quot;“三十而立 岁月流金”2026德云社相声专场&quot;,
+        &quot;zhaoAvatarColor&quot;: &quot;#bd9f74&quot;,
+        &quot;zhaoId&quot;: &quot;deyun-laugh&quot;,
+        &quot;zhaoAuthorId&quot;: &quot;stage&quot;,
+        &quot;zhaoAuthor&quot;: &quot;舞台收藏家&quot;,
+        &quot;zhaoCategory&quot;: &quot;crosstalk&quot;,
+        &quot;zhaoEventId&quot;: &quot;deyunshe&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-crosstalk-deyunshe-dalian.jpg&quot;,
+        &quot;zhaoTitle&quot;: &quot;今天的快乐，是一场笑到散场的相声。&quot;,
+        &quot;zhaoBody&quot;: &quot;在一问一答的节奏里，收藏这个冬天的轻松时刻。分享内容为课程样例。&quot;,
+        &quot;zhaoLikes&quot;: 52,
+        &quot;zhaoTop&quot;: false
+      }
+    ]
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li><li>✓ 8 joined posts</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-10"><details><summary><span class="zhao-evidence-status">PASS</span><b>11 Demo profile</b><span>GET · HTTP 200 · 2 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/profile
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;bca1e1c3-8750-4fbc-8dda-3bb93d56d128&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoMeta&quot;: {
+      &quot;zhaoAuthor&quot;: &quot;赵士渤&quot;,
+      &quot;zhaoStudentId&quot;: &quot;24001050205&quot;,
+      &quot;zhaoDate&quot;: &quot;2026-12-14&quot;,
+      &quot;zhaoNotice&quot;: &quot;课程演示账号。足迹、纪念票、优惠券和动态为示例，不代表真实订单、会员资格或个人履历。&quot;
+    },
+    &quot;zhaoUser&quot;: {
+      &quot;zhaoName&quot;: &quot;赵士渤&quot;,
+      &quot;zhaoLevel&quot;: &quot;铂金会员&quot;,
+      &quot;zhaoCity&quot;: &quot;大连市&quot;,
+      &quot;zhaoFans&quot;: 0,
+      &quot;zhaoLikes&quot;: 0
+    },
+    &quot;zhaoVipDescription&quot;: &quot;电影 · 指定影院6元双人电影代金券&quot;,
+    &quot;zhaoFootprints&quot;: [
+      {
+        &quot;zhaoEventId&quot;: &quot;la-la-land&quot;,
+        &quot;zhaoDate&quot;: &quot;2026-12-01&quot;,
+        &quot;zhaoNote&quot;: &quot;冬日的第一场浪漫旋律（示例）&quot;
+      },
+      {
+        &quot;zhaoEventId&quot;: &quot;music-moon&quot;,
+        &quot;zhaoDate&quot;: &quot;2026-11-28&quot;,
+        &quot;zhaoNote&quot;: &quot;把热爱写进歌里（示例）&quot;
+      }
+    ],
+    &quot;zhaoSouvenirs&quot;: [
+      {
+        &quot;zhaoEventId&quot;: &quot;la-la-land&quot;,
+        &quot;zhaoCode&quot;: &quot;DEMO-001&quot;
+      },
+      {
+        &quot;zhaoEventId&quot;: &quot;music-moon&quot;,
+        &quot;zhaoCode&quot;: &quot;DEMO-002&quot;
+      }
+    ],
+    &quot;zhaoCoupons&quot;: [
+      {
+        &quot;zhaoId&quot;: &quot;movie4&quot;,
+        &quot;zhaoTitle&quot;: &quot;电影立减4元&quot;,
+        &quot;zhaoDescription&quot;: &quot;电影权益样例，不能在真实影院核销，无实际兑换码。&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;popcorn&quot;,
+        &quot;zhaoTitle&quot;: &quot;观影爆米花体验券&quot;,
+        &quot;zhaoDescription&quot;: &quot;爆米花权益界面展示，不提供真实商品。&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;movie-double&quot;,
+        &quot;zhaoTitle&quot;: &quot;双人电影代金券&quot;,
+        &quot;zhaoDescription&quot;: &quot;指定影院优惠权益展示，具体权益请以真实官方规则为准。&quot;
+      }
+    ],
+    &quot;zhaoMessages&quot;: [
+      {
+        &quot;zhaoId&quot;: &quot;notice&quot;,
+        &quot;zhaoTitle&quot;: &quot;欢迎来到大麦课程项目&quot;,
+        &quot;zhaoBody&quot;: &quot;这里是个人中心界面演示，没有真实交易或实名认证。&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;privacy&quot;,
+        &quot;zhaoTitle&quot;: &quot;本地数据说明&quot;,
+        &quot;zhaoBody&quot;: &quot;昵称、已读状态与演示地址仅保存在当前浏览器。请勿输入身份证、真实住址等敏感信息。&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;update&quot;,
+        &quot;zhaoTitle&quot;: &quot;现场页面已更新&quot;,
+        &quot;zhaoBody&quot;: &quot;可以在现场页浏览海报图文、点赞和关注示例作者。&quot;
+      }
+    ],
+    &quot;zhaoRecommendations&quot;: [
+      &quot;hour25&quot;,
+      &quot;music-moon&quot;,
+      &quot;shanyichun&quot;,
+      &quot;anpu&quot;
+    ],
+    &quot;zhaoActivities&quot;: [
+      {
+        &quot;zhaoId&quot;: &quot;activity1&quot;,
+        &quot;zhaoTitle&quot;: &quot;收藏这个冬天的旋律&quot;,
+        &quot;zhaoEventId&quot;: &quot;la-la-land&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;activity2&quot;,
+        &quot;zhaoTitle&quot;: &quot;下一场相见，私奔月球&quot;,
+        &quot;zhaoEventId&quot;: &quot;music-moon&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;activity3&quot;,
+        &quot;zhaoTitle&quot;: &quot;把热爱写进现场&quot;,
+        &quot;zhaoEventId&quot;: &quot;samans&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;activity4&quot;,
+        &quot;zhaoTitle&quot;: &quot;期待新年的第一首歌&quot;,
+        &quot;zhaoEventId&quot;: &quot;hour25&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;activity5&quot;,
+        &quot;zhaoTitle&quot;: &quot;让潮水一般的歌声响起&quot;,
+        &quot;zhaoEventId&quot;: &quot;anpu&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;activity6&quot;,
+        &quot;zhaoTitle&quot;: &quot;故事里的舞步与勇气&quot;,
+        &quot;zhaoEventId&quot;: &quot;notre-dame&quot;
+      }
+    ]
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-11"><details><summary><span class="zhao-evidence-status">PASS</span><b>12 VIP data draft</b><span>GET · HTTP 200 · 1 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/vip
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;02854ae5-1216-48f1-8a5f-57aceab551a1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoMeta&quot;: {
+      &quot;zhaoAuthor&quot;: &quot;赵士渤&quot;,
+      &quot;zhaoStudentId&quot;: &quot;24001050205&quot;,
+      &quot;zhaoDate&quot;: &quot;2026-12-14&quot;,
+      &quot;zhaoNotice&quot;: &quot;本地课程演示账号，不代表真实会员、积分、库存或活动资格&quot;
+    },
+    &quot;zhaoMember&quot;: {
+      &quot;zhaoName&quot;: &quot;赵士渤&quot;,
+      &quot;zhaoLevel&quot;: &quot;铂金会员&quot;,
+      &quot;zhaoExpiry&quot;: &quot;2027.12.31&quot;,
+      &quot;zhaoGrowth&quot;: 346,
+      &quot;zhaoTarget&quot;: 800,
+      &quot;zhaoPoints&quot;: 630,
+      &quot;zhaoUpgradePrice&quot;: 388
+    },
+    &quot;zhaoBenefits&quot;: [
+      {
+        &quot;zhaoId&quot;: &quot;ticket&quot;,
+        &quot;zhaoTitle&quot;: &quot;电子纪念票&quot;,
+        &quot;zhaoIcon&quot;: &quot;zhao-ticket&quot;,
+        &quot;zhaoDescription&quot;: &quot;把每一次奔赴现场的热爱珍藏。本地演示暂未关联真实订单，暂无电子纪念票。&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;badge&quot;,
+        &quot;zhaoTitle&quot;: &quot;徽章&quot;,
+        &quot;zhaoIcon&quot;: &quot;zhao-medal&quot;,
+        &quot;zhaoDescription&quot;: &quot;解锁热爱徽章，记录你的观演足迹。当前展示铂金会员演示徽章，不关联真实会员等级。&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;price&quot;,
+        &quot;zhaoTitle&quot;: &quot;演出会员价&quot;,
+        &quot;zhaoIcon&quot;: &quot;zhao-vip-ticket&quot;,
+        &quot;zhaoDescription&quot;: &quot;精选演出会员专享价，具体范围以官方活动规则为准。本项目仅展示权益说明。&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;priority&quot;,
+        &quot;zhaoTitle&quot;: &quot;演出优先购&quot;,
+        &quot;zhaoIcon&quot;: &quot;zhao-cart&quot;,
+        &quot;zhaoDescription&quot;: &quot;部分活动可享优先购资格。本地页面不提供抢票通道或优先购买保证。&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;more&quot;,
+        &quot;zhaoTitle&quot;: &quot;更多权益&quot;,
+        &quot;zhaoIcon&quot;: &quot;zhao-gift&quot;,
+        &quot;zhaoDescription&quot;: &quot;电影优惠、专属活动、积分好礼等权益展示。会员权益以真实平台规则为准，本页不提供实际开通。&quot;
+      }
+    ],
+    &quot;zhaoMovie&quot;: {
+      &quot;zhaoTitle&quot;: &quot;复仇者联盟5&quot;,
+      &quot;zhaoImage&quot;: &quot;zhao-poster-movie-avengers-5.jpg&quot;
+    },
+    &quot;zhaoShow&quot;: {
+      &quot;zhaoTitle&quot;: &quot;《巴黎圣母院》经典弗拉明戈舞剧&quot;,
+      &quot;zhaoImage&quot;: &quot;zhao-poster-dance-notre-dame-de-paris.jpg&quot;,
+      &quot;zhaoProductId&quot;: &quot;show-ticket&quot;
+    },
+    &quot;zhaoSlides&quot;: [
+      {
+        &quot;zhaoTitle&quot;: &quot;黑钻包厢 直达现场&quot;,
+        &quot;zhaoSubtitle&quot;: &quot;周周更新&quot;,
+        &quot;zhaoDescription&quot;: &quot;黑钻包厢活动介绍：专属席位、现场体验。当前为课程活动预览，无真实报名或抽奖资格。&quot;
+      },
+      {
+        &quot;zhaoTitle&quot;: &quot;把热爱 兑换成惊喜&quot;,
+        &quot;zhaoSubtitle&quot;: &quot;会员专属 · 积分好礼&quot;,
+        &quot;zhaoDescription&quot;: &quot;在积分商城体验本地兑换流程。所有积分和兑换记录仅保存在当前浏览器，不产生真实订单。&quot;
+      }
+    ],
+    &quot;zhaoProducts&quot;: [
+      {
+        &quot;zhaoId&quot;: &quot;movie-discount&quot;,
+        &quot;zhaoCategory&quot;: &quot;points&quot;,
+        &quot;zhaoTitle&quot;: &quot;电影会员价 · 4元优惠券&quot;,
+        &quot;zhaoCost&quot;: 168,
+        &quot;zhaoLimit&quot;: 2,
+        &quot;zhaoTheme&quot;: &quot;orange&quot;,
+        &quot;zhaoArtTitle&quot;: &quot;大麦观影&quot;,
+        &quot;zhaoArtSubtitle&quot;: &quot;好电影，更尽兴&quot;,
+        &quot;zhaoDescription&quot;: &quot;电影立减4元优惠券演示，最多兑换2次。不会生成可在真实影院使用的券码。&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;show-ticket&quot;,
+        &quot;zhaoCategory&quot;: &quot;points&quot;,
+        &quot;zhaoTitle&quot;: &quot;经典舞剧 · 观演体验券&quot;,
+        &quot;zhaoCost&quot;: 480,
+        &quot;zhaoLimit&quot;: 1,
+        &quot;zhaoTheme&quot;: &quot;pink&quot;,
+        &quot;zhaoArtTitle&quot;: &quot;好戏登场&quot;,
+        &quot;zhaoArtSubtitle&quot;: &quot;让热爱如期发生&quot;,
+        &quot;zhaoDescription&quot;: &quot;演出体验券本地兑换演示，最多1次。不会生成真实门票，不保证实际席位。&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;music-gift&quot;,
+        &quot;zhaoCategory&quot;: &quot;points&quot;,
+        &quot;zhaoTitle&quot;: &quot;爱乐之城 · 音乐纪念卡&quot;,
+        &quot;zhaoCost&quot;: 120,
+        &quot;zhaoLimit&quot;: 2,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-music-la-la-land.jpg&quot;,
+        &quot;zhaoDescription&quot;: &quot;音乐主题虚拟纪念卡，作为积分兑换练习使用，不寄送实物。&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;moon-card&quot;,
+        &quot;zhaoCategory&quot;: &quot;points&quot;,
+        &quot;zhaoTitle&quot;: &quot;私奔月球 · 星球纪念卡&quot;,
+        &quot;zhaoCost&quot;: 200,
+        &quot;zhaoLimit&quot;: 1,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-concert-music-and-moon-2027.jpg&quot;,
+        &quot;zhaoDescription&quot;: &quot;星球主题虚拟纪念卡，仅用于本地演示，不关联演出入场资格。&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;fan-anpu&quot;,
+        &quot;zhaoCategory&quot;: &quot;fans&quot;,
+        &quot;zhaoTitle&quot;: &quot;安溥 · 潮水箴言定制纪念卡&quot;,
+        &quot;zhaoCost&quot;: 260,
+        &quot;zhaoLimit&quot;: 1,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-concert-anpu-tide-zhuji.jpg&quot;,
+        &quot;zhaoDescription&quot;: &quot;粉丝定制板块演示商品，不代表艺人授权的真实周边，不寄送实物。&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;fan-chun&quot;,
+        &quot;zhaoCategory&quot;: &quot;fans&quot;,
+        &quot;zhaoTitle&quot;: &quot;单依纯 · 纯妹妹定制纪念卡&quot;,
+        &quot;zhaoCost&quot;: 260,
+        &quot;zhaoLimit&quot;: 1,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-concert-shanyichun-chun-2-0-beijing.jpg&quot;,
+        &quot;zhaoDescription&quot;: &quot;粉丝定制板块演示商品，不代表艺人授权的真实周边，不寄送实物。&quot;
+      }
+    ]
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-12"><details><summary><span class="zhao-evidence-status">PASS</span><b>13 Anonymous admin GET</b><span>GET · HTTP 401 · 3 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/admin/events
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;8a0b05b0-83aa-4fb8-9613-7712dff101b1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 401,
+  &quot;message&quot;: &quot;未登录&quot;,
+  &quot;data&quot;: null
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 401</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-13"><details><summary><span class="zhao-evidence-status">PASS</span><b>13 Anonymous admin POST</b><span>POST · HTTP 401 · 1 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>POST http://127.0.0.1:50473/api/admin/events
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;31d78308-9456-4b5c-a1a5-6eda22b869c1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Length&quot;,
+    &quot;zhaoValue&quot;: &quot;0&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 401,
+  &quot;message&quot;: &quot;未登录&quot;,
+  &quot;data&quot;: null
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 401</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-14"><details><summary><span class="zhao-evidence-status">PASS</span><b>13 Anonymous admin PUT</b><span>PUT · HTTP 401 · 1 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>PUT http://127.0.0.1:50473/api/admin/events/anpu
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;4786959b-4fb2-4206-ac24-ca2d0ad51559&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Length&quot;,
+    &quot;zhaoValue&quot;: &quot;0&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 401,
+  &quot;message&quot;: &quot;未登录&quot;,
+  &quot;data&quot;: null
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 401</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-15"><details><summary><span class="zhao-evidence-status">PASS</span><b>13 Anonymous admin DELETE</b><span>DELETE · HTTP 401 · 2 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>DELETE http://127.0.0.1:50473/api/admin/events/anpu
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;df6f673f-06f7-442d-bb07-1452fc0a85bc&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 401,
+  &quot;message&quot;: &quot;未登录&quot;,
+  &quot;data&quot;: null
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 401</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-16"><details><summary><span class="zhao-evidence-status">PASS</span><b>14 Anonymous stats</b><span>GET · HTTP 401 · 1 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/admin/stat/overview
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;7a755d8d-7ec7-4fa1-929d-e43f06cb236c&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 401,
+  &quot;message&quot;: &quot;未登录&quot;,
+  &quot;data&quot;: null
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 401</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-17"><details><summary><span class="zhao-evidence-status">PASS</span><b>15 Register</b><span>POST · HTTP 201 · 34 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>POST http://127.0.0.1:50473/api/auth/register
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;7d522423-955c-4fb5-b73c-ff60a1475899&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Length&quot;,
+    &quot;zhaoValue&quot;: &quot;191&quot;
+  }
+]
+
+{
+  &quot;zhaoUsername&quot;: &quot;zhao_user_d7b650da71ad&quot;,
+  &quot;zhaoPassword&quot;: &quot;[REDACTED]&quot;,
+  &quot;zhaoEmail&quot;: &quot;zhao_user_d7b650da71ad@example.invalid&quot;,
+  &quot;zhaoDisplayName&quot;: &quot;阶段二测试用户&quot;
+}</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoId&quot;: &quot;0e2940c6-a746-46cc-aeb0-6db009faa6e9&quot;,
+    &quot;zhaoUsername&quot;: &quot;zhao_user_d7b650da71ad&quot;,
+    &quot;zhaoEmail&quot;: &quot;zhao_user_d7b650da71ad@example.invalid&quot;,
+    &quot;zhaoDisplayName&quot;: &quot;阶段二测试用户&quot;,
+    &quot;zhaoRole&quot;: &quot;user&quot;,
+    &quot;zhaoActive&quot;: true,
+    &quot;zhaoCreatedAt&quot;: &quot;2026-12-14T11:24:14.111Z&quot;
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 201</li><li>✓ Uniform envelope</li><li>✓ Registration cannot elevate role</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-18"><details><summary><span class="zhao-evidence-status">PASS</span><b>16 Duplicate registration</b><span>POST · HTTP 409 · 34 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>POST http://127.0.0.1:50473/api/auth/register
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;a67f1d1a-a5e7-4805-a0b5-e678f7ea5935&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Length&quot;,
+    &quot;zhaoValue&quot;: &quot;191&quot;
+  }
+]
+
+{
+  &quot;zhaoUsername&quot;: &quot;zhao_user_d7b650da71ad&quot;,
+  &quot;zhaoPassword&quot;: &quot;[REDACTED]&quot;,
+  &quot;zhaoEmail&quot;: &quot;zhao_user_d7b650da71ad@example.invalid&quot;,
+  &quot;zhaoDisplayName&quot;: &quot;阶段二测试用户&quot;
+}</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 409,
+  &quot;message&quot;: &quot;用户名、邮箱、ID或名称已存在&quot;,
+  &quot;data&quot;: null
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 409</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-19"><details><summary><span class="zhao-evidence-status">PASS</span><b>17 Reject role escalation</b><span>POST · HTTP 400 · 2 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>POST http://127.0.0.1:50473/api/auth/register
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;981b9859-53d1-4340-97be-4db01b2b4007&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Length&quot;,
+    &quot;zhaoValue&quot;: &quot;210&quot;
+  }
+]
+
+{
+  &quot;zhaoUsername&quot;: &quot;zhao_user_d7b650da71ad&quot;,
+  &quot;zhaoPassword&quot;: &quot;[REDACTED]&quot;,
+  &quot;zhaoEmail&quot;: &quot;zhao_user_d7b650da71ad@example.invalid&quot;,
+  &quot;zhaoDisplayName&quot;: &quot;阶段二测试用户&quot;,
+  &quot;zhaoRole&quot;: &quot;admin&quot;
+}</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 400,
+  &quot;message&quot;: &quot;请求包含不允许的字段&quot;,
+  &quot;data&quot;: null
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 400</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-20"><details><summary><span class="zhao-evidence-status">PASS</span><b>18 Wrong password</b><span>POST · HTTP 401 · 32 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>POST http://127.0.0.1:50473/api/auth/login
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;c030aaac-5278-4fe0-b131-84771b6a3a00&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Length&quot;,
+    &quot;zhaoValue&quot;: &quot;79&quot;
+  }
+]
+
+{
+  &quot;zhaoUsername&quot;: &quot;zhao_user_d7b650da71ad&quot;,
+  &quot;zhaoPassword&quot;: &quot;[REDACTED]&quot;
+}</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 401,
+  &quot;message&quot;: &quot;用户名或密码错误&quot;,
+  &quot;data&quot;: null
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 401</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-21"><details><summary><span class="zhao-evidence-status">PASS</span><b>19 User login</b><span>POST · HTTP 200 · 32 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>POST http://127.0.0.1:50473/api/auth/login
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;c2dbec88-bb0b-46fc-ba06-33925aab01cc&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Length&quot;,
+    &quot;zhaoValue&quot;: &quot;96&quot;
+  }
+]
+
+{
+  &quot;zhaoUsername&quot;: &quot;zhao_user_d7b650da71ad&quot;,
+  &quot;zhaoPassword&quot;: &quot;[REDACTED]&quot;
+}</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoToken&quot;: &quot;[REDACTED]&quot;,
+    &quot;zhaoExpiresAt&quot;: 1797276254566,
+    &quot;zhaoUser&quot;: {
+      &quot;zhaoId&quot;: &quot;0e2940c6-a746-46cc-aeb0-6db009faa6e9&quot;,
+      &quot;zhaoUsername&quot;: &quot;zhao_user_d7b650da71ad&quot;,
+      &quot;zhaoEmail&quot;: &quot;zhao_user_d7b650da71ad@example.invalid&quot;,
+      &quot;zhaoDisplayName&quot;: &quot;阶段二测试用户&quot;,
+      &quot;zhaoRole&quot;: &quot;user&quot;,
+      &quot;zhaoActive&quot;: true,
+      &quot;zhaoCreatedAt&quot;: &quot;2026-12-14T11:24:14.111Z&quot;
+    }
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li><li>✓ Opaque token</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-22"><details><summary><span class="zhao-evidence-status">PASS</span><b>20 Current user</b><span>GET · HTTP 200 · 1 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/me
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;d6a2f8c2-5d89-4c19-aed7-7d018adba15f&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoId&quot;: &quot;0e2940c6-a746-46cc-aeb0-6db009faa6e9&quot;,
+    &quot;zhaoUsername&quot;: &quot;zhao_user_d7b650da71ad&quot;,
+    &quot;zhaoEmail&quot;: &quot;zhao_user_d7b650da71ad@example.invalid&quot;,
+    &quot;zhaoDisplayName&quot;: &quot;阶段二测试用户&quot;,
+    &quot;zhaoRole&quot;: &quot;user&quot;,
+    &quot;zhaoActive&quot;: true,
+    &quot;zhaoCreatedAt&quot;: &quot;2026-12-14T11:24:14.111Z&quot;
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li><li>✓ No password fields</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-23"><details><summary><span class="zhao-evidence-status">PASS</span><b>21 User denied admin</b><span>GET · HTTP 403 · 2 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/admin/users
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;ceb1e53b-7275-4d79-9318-61f64e9e3729&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 403,
+  &quot;message&quot;: &quot;需要管理员权限&quot;,
+  &quot;data&quot;: null
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 403</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-24"><details><summary><span class="zhao-evidence-status">PASS</span><b>22 User denied write</b><span>POST · HTTP 403 · 1 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>POST http://127.0.0.1:50473/api/admin/events
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;0a240ead-fb49-4a48-9490-13cc6d91f064&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Length&quot;,
+    &quot;zhaoValue&quot;: &quot;2&quot;
+  }
+]
+
+{}</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 403,
+  &quot;message&quot;: &quot;需要管理员权限&quot;,
+  &quot;data&quot;: null
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 403</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-25"><details><summary><span class="zhao-evidence-status">PASS</span><b>23 Favorite</b><span>POST · HTTP 201 · 2 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>POST http://127.0.0.1:50473/api/me/favorites
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;f9b2c63c-71bd-4e29-ad5a-5dd85349678f&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Length&quot;,
+    &quot;zhaoValue&quot;: &quot;22&quot;
+  }
+]
+
+{
+  &quot;zhaoEventId&quot;: &quot;anpu&quot;
+}</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoEventId&quot;: &quot;anpu&quot;,
+    &quot;zhaoFavorited&quot;: true
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 201</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-26"><details><summary><span class="zhao-evidence-status">PASS</span><b>24 Favorite idempotent</b><span>POST · HTTP 200 · 2 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>POST http://127.0.0.1:50473/api/me/favorites
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;3305caba-ad76-4d01-828a-6687cf153fd0&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Length&quot;,
+    &quot;zhaoValue&quot;: &quot;22&quot;
+  }
+]
+
+{
+  &quot;zhaoEventId&quot;: &quot;anpu&quot;
+}</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoEventId&quot;: &quot;anpu&quot;,
+    &quot;zhaoFavorited&quot;: true
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-27"><details><summary><span class="zhao-evidence-status">PASS</span><b>25 Favorite list</b><span>GET · HTTP 200 · 1 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/me/favorites
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;b44668d6-8f37-48a9-8199-866ffcf367d0&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoList&quot;: [
+      {
+        &quot;zhaoId&quot;: &quot;anpu&quot;,
+        &quot;zhaoCategory&quot;: &quot;concert&quot;,
+        &quot;zhaoVenueId&quot;: null,
+        &quot;zhaoKind&quot;: &quot;event&quot;,
+        &quot;zhaoTitle&quot;: &quot;安溥 to ebb “潮水箴言”演唱会&quot;,
+        &quot;zhaoTag&quot;: &quot;演唱会&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-concert-anpu-tide-zhuji.jpg&quot;,
+        &quot;zhaoPrice&quot;: 480,
+        &quot;zhaoCity&quot;: &quot;诸暨&quot;,
+        &quot;zhaoVenue&quot;: &quot;诸暨西施篮球中心&quot;,
+        &quot;zhaoDate&quot;: &quot;2027-01-02&quot;,
+        &quot;zhaoDescription&quot;: &quot;让声音像潮水一般涌来，与安溥相聚现场，听见那些与生活相互呼应的歌。&quot;,
+        &quot;zhaoBadge&quot;: &quot;&quot;
+      }
+    ],
+    &quot;zhaoTotal&quot;: 1
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li><li>✓ One user scoped favorite</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-28"><details><summary><span class="zhao-evidence-status">PASS</span><b>26 Favorite delete</b><span>DELETE · HTTP 200 · 2 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>DELETE http://127.0.0.1:50473/api/me/favorites/anpu
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;f4a470e2-f33e-412c-8e04-1adf27bbd6fa&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoEventId&quot;: &quot;anpu&quot;,
+    &quot;zhaoFavorited&quot;: false
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-29"><details><summary><span class="zhao-evidence-status">PASS</span><b>27 Admin login</b><span>POST · HTTP 200 · 37 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>POST http://127.0.0.1:50473/api/auth/login
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;61286991-6141-4714-bf1c-452d8808613d&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Length&quot;,
+    &quot;zhaoValue&quot;: &quot;102&quot;
+  }
+]
+
+{
+  &quot;zhaoUsername&quot;: &quot;zhao_admin_d7b650da71ad&quot;,
+  &quot;zhaoPassword&quot;: &quot;[REDACTED]&quot;
+}</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoToken&quot;: &quot;[REDACTED]&quot;,
+    &quot;zhaoExpiresAt&quot;: 1797276255314,
+    &quot;zhaoUser&quot;: {
+      &quot;zhaoId&quot;: &quot;f5623196-458d-4227-bac2-e3ea1bb59312&quot;,
+      &quot;zhaoUsername&quot;: &quot;zhao_admin_d7b650da71ad&quot;,
+      &quot;zhaoEmail&quot;: &quot;zhao_admin_d7b650da71ad@example.invalid&quot;,
+      &quot;zhaoDisplayName&quot;: &quot;项目管理员&quot;,
+      &quot;zhaoRole&quot;: &quot;admin&quot;,
+      &quot;zhaoActive&quot;: true,
+      &quot;zhaoCreatedAt&quot;: &quot;2026-12-14T11:24:12.404Z&quot;
+    }
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-30"><details><summary><span class="zhao-evidence-status">PASS</span><b>28 Admin user list</b><span>GET · HTTP 200 · 2 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/admin/users?kw=%E9%98%B6%E6%AE%B5%E4%BA%8C&amp;page=1&amp;size=2
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;d348f525-7736-43d9-8797-d8fbfc601b1f&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoList&quot;: [
+      {
+        &quot;zhaoId&quot;: &quot;0e2940c6-a746-46cc-aeb0-6db009faa6e9&quot;,
+        &quot;zhaoUsername&quot;: &quot;zhao_user_d7b650da71ad&quot;,
+        &quot;zhaoEmail&quot;: &quot;zhao_user_d7b650da71ad@example.invalid&quot;,
+        &quot;zhaoDisplayName&quot;: &quot;阶段二测试用户&quot;,
+        &quot;zhaoRole&quot;: &quot;user&quot;,
+        &quot;zhaoActive&quot;: true,
+        &quot;zhaoCreatedAt&quot;: &quot;2026-12-14T11:24:14.111Z&quot;
+      }
+    ],
+    &quot;zhaoTotal&quot;: 1,
+    &quot;zhaoPage&quot;: 1,
+    &quot;zhaoSize&quot;: 2
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li><li>✓ No password leak in user list</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-31"><details><summary><span class="zhao-evidence-status">PASS</span><b>29 Category create</b><span>POST · HTTP 201 · 4 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>POST http://127.0.0.1:50473/api/admin/categories
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;a51c2d49-2c6d-4905-920d-e04bea1a1397&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Length&quot;,
+    &quot;zhaoValue&quot;: &quot;83&quot;
+  }
+]
+
+{
+  &quot;zhaoId&quot;: &quot;zhao-cat-d7b650da71ad&quot;,
+  &quot;zhaoName&quot;: &quot;zhao-cat-d7b650da71ad&quot;,
+  &quot;zhaoSort&quot;: 50
+}</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoId&quot;: &quot;zhao-cat-d7b650da71ad&quot;,
+    &quot;zhaoName&quot;: &quot;zhao-cat-d7b650da71ad&quot;,
+    &quot;zhaoSort&quot;: 50
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 201</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-32"><details><summary><span class="zhao-evidence-status">PASS</span><b>30 Category list search</b><span>GET · HTTP 200 · 2 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/admin/categories?kw=zhao-cat-d7b650da71ad&amp;page=1&amp;size=2
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;b88834fa-06f9-4c41-8461-0634c2f8e89d&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoList&quot;: [
+      {
+        &quot;zhaoId&quot;: &quot;zhao-cat-d7b650da71ad&quot;,
+        &quot;zhaoName&quot;: &quot;zhao-cat-d7b650da71ad&quot;,
+        &quot;zhaoSort&quot;: 50
+      }
+    ],
+    &quot;zhaoTotal&quot;: 1,
+    &quot;zhaoPage&quot;: 1,
+    &quot;zhaoSize&quot;: 2
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li><li>✓ Search hits created category</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-33"><details><summary><span class="zhao-evidence-status">PASS</span><b>31 Category update</b><span>PUT · HTTP 200 · 4 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>PUT http://127.0.0.1:50473/api/admin/categories/zhao-cat-d7b650da71ad
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;375591d8-30e8-4a05-88af-a92b9396fd9f&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Length&quot;,
+    &quot;zhaoValue&quot;: &quot;57&quot;
+  }
+]
+
+{
+  &quot;zhaoName&quot;: &quot;zhao-cat-d7b650da71ad_edited&quot;,
+  &quot;zhaoSort&quot;: 60
+}</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoId&quot;: &quot;zhao-cat-d7b650da71ad&quot;,
+    &quot;zhaoName&quot;: &quot;zhao-cat-d7b650da71ad_edited&quot;,
+    &quot;zhaoSort&quot;: 60
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-34"><details><summary><span class="zhao-evidence-status">PASS</span><b>32 Event create</b><span>POST · HTTP 201 · 4 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>POST http://127.0.0.1:50473/api/admin/events
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;f8492f71-5a35-4e15-9712-a8add1d2d106&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Length&quot;,
+    &quot;zhaoValue&quot;: &quot;418&quot;
+  }
+]
+
+{
+  &quot;zhaoId&quot;: &quot;zhao-event-d7b650da71ad&quot;,
+  &quot;zhaoCategory&quot;: &quot;zhao-cat-d7b650da71ad&quot;,
+  &quot;zhaoVenueId&quot;: null,
+  &quot;zhaoKind&quot;: &quot;event&quot;,
+  &quot;zhaoTitle&quot;: &quot;阶段二接口测试演出&quot;,
+  &quot;zhaoTag&quot;: &quot;测试演出&quot;,
+  &quot;zhaoImage&quot;: &quot;zhao-poster-concert-music-and-moon-2027.jpg&quot;,
+  &quot;zhaoPrice&quot;: 123,
+  &quot;zhaoCity&quot;: &quot;大连&quot;,
+  &quot;zhaoVenue&quot;: &quot;虚构测试场馆&quot;,
+  &quot;zhaoDate&quot;: &quot;2027-01-01&quot;,
+  &quot;zhaoDescription&quot;: &quot;这是数据库接口的隔离测试数据，不是真实演出。&quot;
+}</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoId&quot;: &quot;zhao-event-d7b650da71ad&quot;,
+    &quot;zhaoCategory&quot;: &quot;zhao-cat-d7b650da71ad&quot;,
+    &quot;zhaoVenueId&quot;: null,
+    &quot;zhaoKind&quot;: &quot;event&quot;,
+    &quot;zhaoTitle&quot;: &quot;阶段二接口测试演出&quot;,
+    &quot;zhaoTag&quot;: &quot;测试演出&quot;,
+    &quot;zhaoImage&quot;: &quot;zhao-poster-concert-music-and-moon-2027.jpg&quot;,
+    &quot;zhaoPrice&quot;: 123,
+    &quot;zhaoCity&quot;: &quot;大连&quot;,
+    &quot;zhaoVenue&quot;: &quot;虚构测试场馆&quot;,
+    &quot;zhaoDate&quot;: &quot;2027-01-01&quot;,
+    &quot;zhaoDescription&quot;: &quot;这是数据库接口的隔离测试数据，不是真实演出。&quot;,
+    &quot;zhaoBadge&quot;: &quot;&quot;
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 201</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-35"><details><summary><span class="zhao-evidence-status">PASS</span><b>33 Public reads created event</b><span>GET · HTTP 200 · 1 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/events/zhao-event-d7b650da71ad
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;20841ec3-78b4-49dc-8b2e-3f88918acec4&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoId&quot;: &quot;zhao-event-d7b650da71ad&quot;,
+    &quot;zhaoCategory&quot;: &quot;zhao-cat-d7b650da71ad&quot;,
+    &quot;zhaoVenueId&quot;: null,
+    &quot;zhaoKind&quot;: &quot;event&quot;,
+    &quot;zhaoTitle&quot;: &quot;阶段二接口测试演出&quot;,
+    &quot;zhaoTag&quot;: &quot;测试演出&quot;,
+    &quot;zhaoImage&quot;: &quot;zhao-poster-concert-music-and-moon-2027.jpg&quot;,
+    &quot;zhaoPrice&quot;: 123,
+    &quot;zhaoCity&quot;: &quot;大连&quot;,
+    &quot;zhaoVenue&quot;: &quot;虚构测试场馆&quot;,
+    &quot;zhaoDate&quot;: &quot;2027-01-01&quot;,
+    &quot;zhaoDescription&quot;: &quot;这是数据库接口的隔离测试数据，不是真实演出。&quot;,
+    &quot;zhaoBadge&quot;: &quot;&quot;
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li><li>✓ SQLite inserted price</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-36"><details><summary><span class="zhao-evidence-status">PASS</span><b>34 Home observes write</b><span>GET · HTTP 200 · 2 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/home
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;d8f10da9-26c8-4e34-aa8f-c5722520e7df&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoMeta&quot;: {
+      &quot;zhaoAuthor&quot;: &quot;赵士渤&quot;,
+      &quot;zhaoStudentId&quot;: &quot;24001050205&quot;,
+      &quot;zhaoDate&quot;: &quot;2026-12-14&quot;,
+      &quot;zhaoNotice&quot;: &quot;课程演示数据，非实时票务信息&quot;
+    },
+    &quot;zhaoCities&quot;: [
+      &quot;大连&quot;,
+      &quot;北京&quot;,
+      &quot;上海&quot;,
+      &quot;广州&quot;,
+      &quot;深圳&quot;,
+      &quot;杭州&quot;,
+      &quot;成都&quot;,
+      &quot;福州&quot;
+    ],
+    &quot;zhaoPromotions&quot;: {
+      &quot;zhaoTicketId&quot;: &quot;samans&quot;,
+      &quot;zhaoSaleId&quot;: &quot;music-moon&quot;
+    },
+    &quot;zhaoEvents&quot;: [
+      {
+        &quot;zhaoId&quot;: &quot;deyunshe&quot;,
+        &quot;zhaoCategory&quot;: &quot;crosstalk&quot;,
+        &quot;zhaoVenueId&quot;: &quot;dalian-sports&quot;,
+        &quot;zhaoKind&quot;: &quot;event&quot;,
+        &quot;zhaoTitle&quot;: &quot;“三十而立 岁月流金”2026德云社相声专场&quot;,
+        &quot;zhaoTag&quot;: &quot;相声&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-crosstalk-deyunshe-dalian.jpg&quot;,
+        &quot;zhaoPrice&quot;: 199,
+        &quot;zhaoCity&quot;: &quot;大连&quot;,
+        &quot;zhaoVenue&quot;: &quot;大连体育中心&quot;,
+        &quot;zhaoDate&quot;: &quot;2026-12-28&quot;,
+        &quot;zhaoDescription&quot;: &quot;熟悉的包袱，全新的欢笑。和喜爱的相声演员一起，在岁末收获一场轻松愉快的现场体验。&quot;,
+        &quot;zhaoBadge&quot;: &quot;&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;vienna&quot;,
+        &quot;zhaoCategory&quot;: &quot;music&quot;,
+        &quot;zhaoVenueId&quot;: &quot;dalian-theatre&quot;,
+        &quot;zhaoKind&quot;: &quot;event&quot;,
+        &quot;zhaoTitle&quot;: &quot;【限时早鸟折扣】奥地利维也纳新年之声交响音乐会&quot;,
+        &quot;zhaoTag&quot;: &quot;音乐会&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-music-vienna-new-year.jpg&quot;,
+        &quot;zhaoPrice&quot;: 100,
+        &quot;zhaoCity&quot;: &quot;大连&quot;,
+        &quot;zhaoVenue&quot;: &quot;大连国际会议中心大剧院&quot;,
+        &quot;zhaoDate&quot;: &quot;2027-01-01&quot;,
+        &quot;zhaoDescription&quot;: &quot;以悠扬的交响乐迎接新年，在经典旋律中感受音乐带来的温暖与力量。&quot;,
+        &quot;zhaoBadge&quot;: &quot;折起&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;anpu&quot;,
+        &quot;zhaoCategory&quot;: &quot;concert&quot;,
+        &quot;zhaoVenueId&quot;: null,
+        &quot;zhaoKind&quot;: &quot;event&quot;,
+        &quot;zhaoTitle&quot;: &quot;安溥 to ebb “潮水箴言”演唱会&quot;,
+        &quot;zhaoTag&quot;: &quot;演唱会&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-concert-anpu-tide-zhuji.jpg&quot;,
+        &quot;zhaoPrice&quot;: 480,
+        &quot;zhaoCity&quot;: &quot;诸暨&quot;,
+        &quot;zhaoVenue&quot;: &quot;诸暨西施篮球中心&quot;,
+        &quot;zhaoDate&quot;: &quot;2027-01-02&quot;,
+        &quot;zhaoDescription&quot;: &quot;让声音像潮水一般涌来，与安溥相聚现场，听见那些与生活相互呼应的歌。&quot;,
+        &quot;zhaoBadge&quot;: &quot;&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;notre-dame&quot;,
+        &quot;zhaoCategory&quot;: &quot;dance&quot;,
+        &quot;zhaoVenueId&quot;: null,
+        &quot;zhaoKind&quot;: &quot;event&quot;,
+        &quot;zhaoTitle&quot;: &quot;西班牙弗拉明戈经典舞剧《巴黎圣母院》&quot;,
+        &quot;zhaoTag&quot;: &quot;舞剧&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-dance-notre-dame-de-paris.jpg&quot;,
+        &quot;zhaoPrice&quot;: 68,
+        &quot;zhaoCity&quot;: &quot;大连&quot;,
+        &quot;zhaoVenue&quot;: &quot;大连开发区大剧院&quot;,
+        &quot;zhaoDate&quot;: &quot;2026-12-26&quot;,
+        &quot;zhaoDescription&quot;: &quot;以充满张力的弗拉明戈舞步，演绎经典文学中的命运、爱与勇气。&quot;,
+        &quot;zhaoBadge&quot;: &quot;&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;music-moon&quot;,
+        &quot;zhaoCategory&quot;: &quot;concert&quot;,
+        &quot;zhaoVenueId&quot;: null,
+        &quot;zhaoKind&quot;: &quot;event&quot;,
+        &quot;zhaoTitle&quot;: &quot;【2027私奔月球计划】流行摇滚民谣跨年音乐现场&quot;,
+        &quot;zhaoTag&quot;: &quot;演唱会&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-concert-music-and-moon-2027.jpg&quot;,
+        &quot;zhaoPrice&quot;: 49,
+        &quot;zhaoCity&quot;: &quot;大连&quot;,
+        &quot;zhaoVenue&quot;: &quot;城市音乐现场&quot;,
+        &quot;zhaoDate&quot;: &quot;2026-12-31&quot;,
+        &quot;zhaoDescription&quot;: &quot;把地球的烦恼暂时留在身后，和朋友一起奔赴充满想象力的跨年音乐现场。&quot;,
+        &quot;zhaoBadge&quot;: &quot;超值&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;la-la-land&quot;,
+        &quot;zhaoCategory&quot;: &quot;music&quot;,
+        &quot;zhaoVenueId&quot;: null,
+        &quot;zhaoKind&quot;: &quot;event&quot;,
+        &quot;zhaoTitle&quot;: &quot;《爱乐之城》浪漫旋律金曲音乐会&quot;,
+        &quot;zhaoTag&quot;: &quot;音乐会&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-music-la-la-land.jpg&quot;,
+        &quot;zhaoPrice&quot;: 180,
+        &quot;zhaoCity&quot;: &quot;大连&quot;,
+        &quot;zhaoVenue&quot;: &quot;大连连艺剧院&quot;,
+        &quot;zhaoDate&quot;: &quot;2026-12-20&quot;,
+        &quot;zhaoDescription&quot;: &quot;重温电影中的动人旋律，让爵士与浪漫在这个冬夜相遇。&quot;,
+        &quot;zhaoBadge&quot;: &quot;&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;samans&quot;,
+        &quot;zhaoCategory&quot;: &quot;live&quot;,
+        &quot;zhaoVenueId&quot;: &quot;dalian-hertz&quot;,
+        &quot;zhaoKind&quot;: &quot;event&quot;,
+        &quot;zhaoTitle&quot;: &quot;大连 · 萨满乐队20周年巡演第2季&quot;,
+        &quot;zhaoTag&quot;: &quot;Livehouse&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-live-the-samans-resource-season-2.jpg&quot;,
+        &quot;zhaoPrice&quot;: 168,
+        &quot;zhaoCity&quot;: &quot;大连&quot;,
+        &quot;zhaoVenue&quot;: &quot;赫兹空间（佳兆业店）&quot;,
+        &quot;zhaoDate&quot;: &quot;2026-12-25&quot;,
+        &quot;zhaoDescription&quot;: &quot;萨满乐队二十周年 RE:SOURCE 复原巡演，与乐迷一起重返热烈现场。&quot;,
+        &quot;zhaoBadge&quot;: &quot;&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;shanyichun&quot;,
+        &quot;zhaoCategory&quot;: &quot;concert&quot;,
+        &quot;zhaoVenueId&quot;: &quot;beijing-stadium&quot;,
+        &quot;zhaoKind&quot;: &quot;event&quot;,
+        &quot;zhaoTitle&quot;: &quot;单依纯「纯妹妹2.0」演唱会·北京站&quot;,
+        &quot;zhaoTag&quot;: &quot;演唱会&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-concert-shanyichun-chun-2-0-beijing.jpg&quot;,
+        &quot;zhaoPrice&quot;: 380,
+        &quot;zhaoCity&quot;: &quot;北京&quot;,
+        &quot;zhaoVenue&quot;: &quot;国家体育馆&quot;,
+        &quot;zhaoDate&quot;: &quot;2026-12-18&quot;,
+        &quot;zhaoDescription&quot;: &quot;在细腻的歌声里，收藏一次独属于现场的感动。&quot;,
+        &quot;zhaoBadge&quot;: &quot;&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;hong-kong&quot;,
+        &quot;zhaoCategory&quot;: &quot;concert&quot;,
+        &quot;zhaoVenueId&quot;: &quot;dalian-club&quot;,
+        &quot;zhaoKind&quot;: &quot;event&quot;,
+        &quot;zhaoTitle&quot;: &quot;声声不息 · 港乐经典金曲演唱会&quot;,
+        &quot;zhaoTag&quot;: &quot;演唱会&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-music-hong-kong-classics.jpg&quot;,
+        &quot;zhaoPrice&quot;: 128,
+        &quot;zhaoCity&quot;: &quot;大连&quot;,
+        &quot;zhaoVenue&quot;: &quot;大连人民文化俱乐部&quot;,
+        &quot;zhaoDate&quot;: &quot;2026-12-27&quot;,
+        &quot;zhaoDescription&quot;: &quot;那些陪伴成长的粤语旋律，将在现场再度响起。&quot;,
+        &quot;zhaoBadge&quot;: &quot;&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;shallowend&quot;,
+        &quot;zhaoCategory&quot;: &quot;live&quot;,
+        &quot;zhaoVenueId&quot;: &quot;dalian-hertz&quot;,
+        &quot;zhaoKind&quot;: &quot;event&quot;,
+        &quot;zhaoTitle&quot;: &quot;浅水 SHALLOWEND「容器」巡演·大连站&quot;,
+        &quot;zhaoTag&quot;: &quot;Livehouse&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-live-shallowend-rongqi-dalian.jpg&quot;,
+        &quot;zhaoPrice&quot;: 120,
+        &quot;zhaoCity&quot;: &quot;大连&quot;,
+        &quot;zhaoVenue&quot;: &quot;赫兹空间（佳兆业店）&quot;,
+        &quot;zhaoDate&quot;: &quot;2026-12-18&quot;,
+        &quot;zhaoDescription&quot;: &quot;在器乐与人声交织的空间里，找到属于自己的共鸣。&quot;,
+        &quot;zhaoBadge&quot;: &quot;&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;hour25&quot;,
+        &quot;zhaoCategory&quot;: &quot;concert&quot;,
+        &quot;zhaoVenueId&quot;: null,
+        &quot;zhaoKind&quot;: &quot;event&quot;,
+        &quot;zhaoTitle&quot;: &quot;跨年演唱会 · 第25小时&quot;,
+        &quot;zhaoTag&quot;: &quot;演唱会&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-concert-kuanian-di25xiaoshi.jpg&quot;,
+        &quot;zhaoPrice&quot;: 99,
+        &quot;zhaoCity&quot;: &quot;大连&quot;,
+        &quot;zhaoVenue&quot;: &quot;城市音乐现场&quot;,
+        &quot;zhaoDate&quot;: &quot;2026-12-31&quot;,
+        &quot;zhaoDescription&quot;: &quot;在新旧交替的一刻，用一场音乐会延长相聚的时光。&quot;,
+        &quot;zhaoBadge&quot;: &quot;&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;zhao-event-d7b650da71ad&quot;,
+        &quot;zhaoCategory&quot;: &quot;zhao-cat-d7b650da71ad&quot;,
+        &quot;zhaoVenueId&quot;: null,
+        &quot;zhaoKind&quot;: &quot;event&quot;,
+        &quot;zhaoTitle&quot;: &quot;阶段二接口测试演出&quot;,
+        &quot;zhaoTag&quot;: &quot;测试演出&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-concert-music-and-moon-2027.jpg&quot;,
+        &quot;zhaoPrice&quot;: 123,
+        &quot;zhaoCity&quot;: &quot;大连&quot;,
+        &quot;zhaoVenue&quot;: &quot;虚构测试场馆&quot;,
+        &quot;zhaoDate&quot;: &quot;2027-01-01&quot;,
+        &quot;zhaoDescription&quot;: &quot;这是数据库接口的隔离测试数据，不是真实演出。&quot;,
+        &quot;zhaoBadge&quot;: &quot;&quot;
+      }
+    ],
+    &quot;zhaoMovies&quot;: [
+      {
+        &quot;zhaoId&quot;: &quot;avengers&quot;,
+        &quot;zhaoCategory&quot;: &quot;movie&quot;,
+        &quot;zhaoVenueId&quot;: null,
+        &quot;zhaoKind&quot;: &quot;movie&quot;,
+        &quot;zhaoTitle&quot;: &quot;复仇者联盟 5&quot;,
+        &quot;zhaoTag&quot;: &quot;IMAX 2D&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-movie-avengers-5.jpg&quot;,
+        &quot;zhaoPrice&quot;: 0,
+        &quot;zhaoCity&quot;: &quot;&quot;,
+        &quot;zhaoVenue&quot;: &quot;&quot;,
+        &quot;zhaoDate&quot;: null,
+        &quot;zhaoDescription&quot;: &quot;超级英雄再次集结。该条目使用用户提供海报，仅作课程页面展示，不代表真实上映与预售信息。&quot;,
+        &quot;zhaoBadge&quot;: &quot;已领券&quot;,
+        &quot;zhaoAction&quot;: &quot;预售&quot;,
+        &quot;zhaoPresale&quot;: true,
+        &quot;zhaoWant&quot;: &quot;167.9 万想看&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;wangjunkai&quot;,
+        &quot;zhaoCategory&quot;: &quot;movie&quot;,
+        &quot;zhaoVenueId&quot;: null,
+        &quot;zhaoKind&quot;: &quot;movie&quot;,
+        &quot;zhaoTitle&quot;: &quot;王俊凯“当·潮”&quot;,
+        &quot;zhaoTag&quot;: &quot;CINITY&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-concert-wangjunkai-kuanian.jpg&quot;,
+        &quot;zhaoPrice&quot;: 0,
+        &quot;zhaoCity&quot;: &quot;&quot;,
+        &quot;zhaoVenue&quot;: &quot;&quot;,
+        &quot;zhaoDate&quot;: null,
+        &quot;zhaoDescription&quot;: &quot;王俊凯跨年现场特别影像展示。为对照参考图的电影区域排版使用此海报，不代表真实院线影片。&quot;,
+        &quot;zhaoBadge&quot;: &quot;特惠&quot;,
+        &quot;zhaoAction&quot;: &quot;购票&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;les-miserables&quot;,
+        &quot;zhaoCategory&quot;: &quot;movie&quot;,
+        &quot;zhaoVenueId&quot;: null,
+        &quot;zhaoKind&quot;: &quot;movie&quot;,
+        &quot;zhaoTitle&quot;: &quot;悲惨世界&quot;,
+        &quot;zhaoTag&quot;: &quot;铂金·买一赠一&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-movie-les-miserables.jpg&quot;,
+        &quot;zhaoPrice&quot;: 0,
+        &quot;zhaoCity&quot;: &quot;&quot;,
+        &quot;zhaoVenue&quot;: &quot;&quot;,
+        &quot;zhaoDate&quot;: null,
+        &quot;zhaoDescription&quot;: &quot;雨果经典故事的银幕呈现，在命运交织的故事里感受人性的微光。&quot;,
+        &quot;zhaoBadge&quot;: &quot;19.9元起&quot;,
+        &quot;zhaoAction&quot;: &quot;购票&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;hidden-love&quot;,
+        &quot;zhaoCategory&quot;: &quot;movie&quot;,
+        &quot;zhaoVenueId&quot;: null,
+        &quot;zhaoKind&quot;: &quot;movie&quot;,
+        &quot;zhaoTitle&quot;: &quot;偷偷藏不住&quot;,
+        &quot;zhaoTag&quot;: &quot;铂金·买一赠一&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-movie-hidden-love.jpg&quot;,
+        &quot;zhaoPrice&quot;: 0,
+        &quot;zhaoCity&quot;: &quot;&quot;,
+        &quot;zhaoVenue&quot;: &quot;&quot;,
+        &quot;zhaoDate&quot;: null,
+        &quot;zhaoDescription&quot;: &quot;关于青春与暗恋的温暖故事。海报与影片信息用于课程演示。&quot;,
+        &quot;zhaoBadge&quot;: &quot;特惠&quot;,
+        &quot;zhaoAction&quot;: &quot;购票&quot;
+      },
+      {
+        &quot;zhaoId&quot;: &quot;clayface&quot;,
+        &quot;zhaoCategory&quot;: &quot;movie&quot;,
+        &quot;zhaoVenueId&quot;: null,
+        &quot;zhaoKind&quot;: &quot;movie&quot;,
+        &quot;zhaoTitle&quot;: &quot;泥面人&quot;,
+        &quot;zhaoTag&quot;: &quot;特惠&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-movie-clayface.jpg&quot;,
+        &quot;zhaoPrice&quot;: 0,
+        &quot;zhaoCity&quot;: &quot;&quot;,
+        &quot;zhaoVenue&quot;: &quot;&quot;,
+        &quot;zhaoDate&quot;: null,
+        &quot;zhaoDescription&quot;: &quot;光影之下，真实与伪装的边界渐渐模糊。海报与影片信息用于课程演示。&quot;,
+        &quot;zhaoBadge&quot;: &quot;&quot;,
+        &quot;zhaoAction&quot;: &quot;购票&quot;
+      }
+    ]
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li><li>✓ Home uses same DB</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-37"><details><summary><span class="zhao-evidence-status">PASS</span><b>35 Event update</b><span>PUT · HTTP 200 · 4 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>PUT http://127.0.0.1:50473/api/admin/events/zhao-event-d7b650da71ad
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;36200939-8f6b-4ad5-b17f-95270d162759&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Length&quot;,
+    &quot;zhaoValue&quot;: &quot;419&quot;
+  }
+]
+
+{
+  &quot;zhaoId&quot;: &quot;zhao-event-d7b650da71ad&quot;,
+  &quot;zhaoCategory&quot;: &quot;zhao-cat-d7b650da71ad&quot;,
+  &quot;zhaoVenueId&quot;: null,
+  &quot;zhaoKind&quot;: &quot;event&quot;,
+  &quot;zhaoTitle&quot;: &quot;阶段二接口测试演出&quot;,
+  &quot;zhaoTag&quot;: &quot;测试演出&quot;,
+  &quot;zhaoImage&quot;: &quot;zhao-poster-concert-music-and-moon-2027.jpg&quot;,
+  &quot;zhaoPrice&quot;: 89.9,
+  &quot;zhaoCity&quot;: &quot;大连&quot;,
+  &quot;zhaoVenue&quot;: &quot;虚构测试场馆&quot;,
+  &quot;zhaoDate&quot;: &quot;2027-01-01&quot;,
+  &quot;zhaoDescription&quot;: &quot;这是数据库接口的隔离测试数据，不是真实演出。&quot;
+}</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoId&quot;: &quot;zhao-event-d7b650da71ad&quot;,
+    &quot;zhaoCategory&quot;: &quot;zhao-cat-d7b650da71ad&quot;,
+    &quot;zhaoVenueId&quot;: null,
+    &quot;zhaoKind&quot;: &quot;event&quot;,
+    &quot;zhaoTitle&quot;: &quot;阶段二接口测试演出&quot;,
+    &quot;zhaoTag&quot;: &quot;测试演出&quot;,
+    &quot;zhaoImage&quot;: &quot;zhao-poster-concert-music-and-moon-2027.jpg&quot;,
+    &quot;zhaoPrice&quot;: 89.9,
+    &quot;zhaoCity&quot;: &quot;大连&quot;,
+    &quot;zhaoVenue&quot;: &quot;虚构测试场馆&quot;,
+    &quot;zhaoDate&quot;: &quot;2027-01-01&quot;,
+    &quot;zhaoDescription&quot;: &quot;这是数据库接口的隔离测试数据，不是真实演出。&quot;,
+    &quot;zhaoBadge&quot;: &quot;&quot;
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-38"><details><summary><span class="zhao-evidence-status">PASS</span><b>36 Event list search</b><span>GET · HTTP 200 · 1 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/admin/events?kw=%E9%98%B6%E6%AE%B5%E4%BA%8C%E6%8E%A5%E5%8F%A3&amp;page=1&amp;size=2
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;be09c21c-de67-4857-89d5-19fead088b9f&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoList&quot;: [
+      {
+        &quot;zhaoId&quot;: &quot;zhao-event-d7b650da71ad&quot;,
+        &quot;zhaoCategory&quot;: &quot;zhao-cat-d7b650da71ad&quot;,
+        &quot;zhaoVenueId&quot;: null,
+        &quot;zhaoKind&quot;: &quot;event&quot;,
+        &quot;zhaoTitle&quot;: &quot;阶段二接口测试演出&quot;,
+        &quot;zhaoTag&quot;: &quot;测试演出&quot;,
+        &quot;zhaoImage&quot;: &quot;zhao-poster-concert-music-and-moon-2027.jpg&quot;,
+        &quot;zhaoPrice&quot;: 89.9,
+        &quot;zhaoCity&quot;: &quot;大连&quot;,
+        &quot;zhaoVenue&quot;: &quot;虚构测试场馆&quot;,
+        &quot;zhaoDate&quot;: &quot;2027-01-01&quot;,
+        &quot;zhaoDescription&quot;: &quot;这是数据库接口的隔离测试数据，不是真实演出。&quot;,
+        &quot;zhaoBadge&quot;: &quot;&quot;
+      }
+    ],
+    &quot;zhaoTotal&quot;: 1,
+    &quot;zhaoPage&quot;: 1,
+    &quot;zhaoSize&quot;: 2
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li><li>✓ Updated cents preserved</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-39"><details><summary><span class="zhao-evidence-status">PASS</span><b>37 FK prevents category delete</b><span>DELETE · HTTP 409 · 1 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>DELETE http://127.0.0.1:50473/api/admin/categories/zhao-cat-d7b650da71ad
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;6c8274d7-b993-4602-bdb9-c8ed621e6bb3&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 409,
+  &quot;message&quot;: &quot;记录仍被引用，不能删除或修改关联&quot;,
+  &quot;data&quot;: null
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 409</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-40"><details><summary><span class="zhao-evidence-status">PASS</span><b>38 Venue create</b><span>POST · HTTP 201 · 2 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>POST http://127.0.0.1:50473/api/admin/venues
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;17972e19-ef52-4100-8feb-b93875188c02&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Length&quot;,
+    &quot;zhaoValue&quot;: &quot;368&quot;
+  }
+]
+
+{
+  &quot;zhaoId&quot;: &quot;zhao-venue-d7b650da71ad&quot;,
+  &quot;zhaoType&quot;: &quot;venue&quot;,
+  &quot;zhaoName&quot;: &quot;阶段二虚构测试场馆&quot;,
+  &quot;zhaoCity&quot;: &quot;大连&quot;,
+  &quot;zhaoDistrict&quot;: &quot;中山区&quot;,
+  &quot;zhaoBrand&quot;: &quot;测试剧院&quot;,
+  &quot;zhaoAddress&quot;: &quot;虚构测试地址&quot;,
+  &quot;zhaoDistance&quot;: 1.2,
+  &quot;zhaoPrice&quot;: 10,
+  &quot;zhaoOffers&quot;: [],
+  &quot;zhaoServices&quot;: [
+    &quot;可停车&quot;
+  ],
+  &quot;zhaoDescription&quot;: &quot;仅用于阶段二隔离接口测试&quot;,
+  &quot;zhaoHours&quot;: &quot;演示时间&quot;
+}</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoId&quot;: &quot;zhao-venue-d7b650da71ad&quot;,
+    &quot;zhaoType&quot;: &quot;venue&quot;,
+    &quot;zhaoName&quot;: &quot;阶段二虚构测试场馆&quot;,
+    &quot;zhaoCity&quot;: &quot;大连&quot;,
+    &quot;zhaoDistrict&quot;: &quot;中山区&quot;,
+    &quot;zhaoBrand&quot;: &quot;测试剧院&quot;,
+    &quot;zhaoAddress&quot;: &quot;虚构测试地址&quot;,
+    &quot;zhaoDistance&quot;: 1.2,
+    &quot;zhaoPrice&quot;: 10,
+    &quot;zhaoRecommended&quot;: false,
+    &quot;zhaoOffers&quot;: [],
+    &quot;zhaoServices&quot;: [
+      &quot;可停车&quot;
+    ],
+    &quot;zhaoDescription&quot;: &quot;仅用于阶段二隔离接口测试&quot;,
+    &quot;zhaoHours&quot;: &quot;演示时间&quot;
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 201</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-41"><details><summary><span class="zhao-evidence-status">PASS</span><b>39 Venue update</b><span>PUT · HTTP 200 · 3 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>PUT http://127.0.0.1:50473/api/admin/venues/zhao-venue-d7b650da71ad
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;24ce43a9-253c-4f49-a268-a24b71723782&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Length&quot;,
+    &quot;zhaoValue&quot;: &quot;370&quot;
+  }
+]
+
+{
+  &quot;zhaoId&quot;: &quot;zhao-venue-d7b650da71ad&quot;,
+  &quot;zhaoType&quot;: &quot;venue&quot;,
+  &quot;zhaoName&quot;: &quot;阶段二虚构测试场馆&quot;,
+  &quot;zhaoCity&quot;: &quot;大连&quot;,
+  &quot;zhaoDistrict&quot;: &quot;中山区&quot;,
+  &quot;zhaoBrand&quot;: &quot;测试剧院&quot;,
+  &quot;zhaoAddress&quot;: &quot;虚构测试地址&quot;,
+  &quot;zhaoDistance&quot;: 1.2,
+  &quot;zhaoPrice&quot;: 15.5,
+  &quot;zhaoOffers&quot;: [],
+  &quot;zhaoServices&quot;: [
+    &quot;可停车&quot;
+  ],
+  &quot;zhaoDescription&quot;: &quot;仅用于阶段二隔离接口测试&quot;,
+  &quot;zhaoHours&quot;: &quot;演示时间&quot;
+}</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoId&quot;: &quot;zhao-venue-d7b650da71ad&quot;,
+    &quot;zhaoType&quot;: &quot;venue&quot;,
+    &quot;zhaoName&quot;: &quot;阶段二虚构测试场馆&quot;,
+    &quot;zhaoCity&quot;: &quot;大连&quot;,
+    &quot;zhaoDistrict&quot;: &quot;中山区&quot;,
+    &quot;zhaoBrand&quot;: &quot;测试剧院&quot;,
+    &quot;zhaoAddress&quot;: &quot;虚构测试地址&quot;,
+    &quot;zhaoDistance&quot;: 1.2,
+    &quot;zhaoPrice&quot;: 15.5,
+    &quot;zhaoRecommended&quot;: false,
+    &quot;zhaoOffers&quot;: [],
+    &quot;zhaoServices&quot;: [
+      &quot;可停车&quot;
+    ],
+    &quot;zhaoDescription&quot;: &quot;仅用于阶段二隔离接口测试&quot;,
+    &quot;zhaoHours&quot;: &quot;演示时间&quot;
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-42"><details><summary><span class="zhao-evidence-status">PASS</span><b>40 Venue list search</b><span>GET · HTTP 200 · 1 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/admin/venues?kw=%E9%98%B6%E6%AE%B5%E4%BA%8C%E8%99%9A%E6%9E%84&amp;page=1&amp;size=2
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;e3bc7c10-f3d4-4753-abd2-3c5fc1d8c4dc&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoList&quot;: [
+      {
+        &quot;zhaoId&quot;: &quot;zhao-venue-d7b650da71ad&quot;,
+        &quot;zhaoType&quot;: &quot;venue&quot;,
+        &quot;zhaoName&quot;: &quot;阶段二虚构测试场馆&quot;,
+        &quot;zhaoCity&quot;: &quot;大连&quot;,
+        &quot;zhaoDistrict&quot;: &quot;中山区&quot;,
+        &quot;zhaoBrand&quot;: &quot;测试剧院&quot;,
+        &quot;zhaoAddress&quot;: &quot;虚构测试地址&quot;,
+        &quot;zhaoDistance&quot;: 1.2,
+        &quot;zhaoPrice&quot;: 15.5,
+        &quot;zhaoRecommended&quot;: false,
+        &quot;zhaoOffers&quot;: [],
+        &quot;zhaoServices&quot;: [
+          &quot;可停车&quot;
+        ],
+        &quot;zhaoDescription&quot;: &quot;仅用于阶段二隔离接口测试&quot;,
+        &quot;zhaoHours&quot;: &quot;演示时间&quot;
+      }
+    ],
+    &quot;zhaoTotal&quot;: 1,
+    &quot;zhaoPage&quot;: 1,
+    &quot;zhaoSize&quot;: 2
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li><li>✓ Venue searchable</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-43"><details><summary><span class="zhao-evidence-status">PASS</span><b>41 Link event venue</b><span>PUT · HTTP 200 · 4 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>PUT http://127.0.0.1:50473/api/admin/events/zhao-event-d7b650da71ad
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;9a09c18b-248a-4886-9774-a830c8e2a358&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Length&quot;,
+    &quot;zhaoValue&quot;: &quot;439&quot;
+  }
+]
+
+{
+  &quot;zhaoId&quot;: &quot;zhao-event-d7b650da71ad&quot;,
+  &quot;zhaoCategory&quot;: &quot;zhao-cat-d7b650da71ad&quot;,
+  &quot;zhaoVenueId&quot;: &quot;zhao-venue-d7b650da71ad&quot;,
+  &quot;zhaoKind&quot;: &quot;event&quot;,
+  &quot;zhaoTitle&quot;: &quot;阶段二接口测试演出&quot;,
+  &quot;zhaoTag&quot;: &quot;测试演出&quot;,
+  &quot;zhaoImage&quot;: &quot;zhao-poster-concert-music-and-moon-2027.jpg&quot;,
+  &quot;zhaoPrice&quot;: 123,
+  &quot;zhaoCity&quot;: &quot;大连&quot;,
+  &quot;zhaoVenue&quot;: &quot;虚构测试场馆&quot;,
+  &quot;zhaoDate&quot;: &quot;2027-01-01&quot;,
+  &quot;zhaoDescription&quot;: &quot;这是数据库接口的隔离测试数据，不是真实演出。&quot;
+}</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoId&quot;: &quot;zhao-event-d7b650da71ad&quot;,
+    &quot;zhaoCategory&quot;: &quot;zhao-cat-d7b650da71ad&quot;,
+    &quot;zhaoVenueId&quot;: &quot;zhao-venue-d7b650da71ad&quot;,
+    &quot;zhaoKind&quot;: &quot;event&quot;,
+    &quot;zhaoTitle&quot;: &quot;阶段二接口测试演出&quot;,
+    &quot;zhaoTag&quot;: &quot;测试演出&quot;,
+    &quot;zhaoImage&quot;: &quot;zhao-poster-concert-music-and-moon-2027.jpg&quot;,
+    &quot;zhaoPrice&quot;: 123,
+    &quot;zhaoCity&quot;: &quot;大连&quot;,
+    &quot;zhaoVenue&quot;: &quot;虚构测试场馆&quot;,
+    &quot;zhaoDate&quot;: &quot;2027-01-01&quot;,
+    &quot;zhaoDescription&quot;: &quot;这是数据库接口的隔离测试数据，不是真实演出。&quot;,
+    &quot;zhaoBadge&quot;: &quot;&quot;
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-44"><details><summary><span class="zhao-evidence-status">PASS</span><b>42 FK prevents venue delete</b><span>DELETE · HTTP 409 · 1 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>DELETE http://127.0.0.1:50473/api/admin/venues/zhao-venue-d7b650da71ad
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;ef650574-6e83-4f5c-98e9-446896f268a6&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 409,
+  &quot;message&quot;: &quot;记录仍被引用，不能删除或修改关联&quot;,
+  &quot;data&quot;: null
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 409</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-45"><details><summary><span class="zhao-evidence-status">PASS</span><b>43 Unlink event venue</b><span>PUT · HTTP 200 · 3 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>PUT http://127.0.0.1:50473/api/admin/events/zhao-event-d7b650da71ad
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;3bc0d0ec-6b4f-4844-91b1-42120b1e4918&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Length&quot;,
+    &quot;zhaoValue&quot;: &quot;418&quot;
+  }
+]
+
+{
+  &quot;zhaoId&quot;: &quot;zhao-event-d7b650da71ad&quot;,
+  &quot;zhaoCategory&quot;: &quot;zhao-cat-d7b650da71ad&quot;,
+  &quot;zhaoVenueId&quot;: null,
+  &quot;zhaoKind&quot;: &quot;event&quot;,
+  &quot;zhaoTitle&quot;: &quot;阶段二接口测试演出&quot;,
+  &quot;zhaoTag&quot;: &quot;测试演出&quot;,
+  &quot;zhaoImage&quot;: &quot;zhao-poster-concert-music-and-moon-2027.jpg&quot;,
+  &quot;zhaoPrice&quot;: 123,
+  &quot;zhaoCity&quot;: &quot;大连&quot;,
+  &quot;zhaoVenue&quot;: &quot;虚构测试场馆&quot;,
+  &quot;zhaoDate&quot;: &quot;2027-01-01&quot;,
+  &quot;zhaoDescription&quot;: &quot;这是数据库接口的隔离测试数据，不是真实演出。&quot;
+}</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoId&quot;: &quot;zhao-event-d7b650da71ad&quot;,
+    &quot;zhaoCategory&quot;: &quot;zhao-cat-d7b650da71ad&quot;,
+    &quot;zhaoVenueId&quot;: null,
+    &quot;zhaoKind&quot;: &quot;event&quot;,
+    &quot;zhaoTitle&quot;: &quot;阶段二接口测试演出&quot;,
+    &quot;zhaoTag&quot;: &quot;测试演出&quot;,
+    &quot;zhaoImage&quot;: &quot;zhao-poster-concert-music-and-moon-2027.jpg&quot;,
+    &quot;zhaoPrice&quot;: 123,
+    &quot;zhaoCity&quot;: &quot;大连&quot;,
+    &quot;zhaoVenue&quot;: &quot;虚构测试场馆&quot;,
+    &quot;zhaoDate&quot;: &quot;2027-01-01&quot;,
+    &quot;zhaoDescription&quot;: &quot;这是数据库接口的隔离测试数据，不是真实演出。&quot;,
+    &quot;zhaoBadge&quot;: &quot;&quot;
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-46"><details><summary><span class="zhao-evidence-status">PASS</span><b>44 Venue delete</b><span>DELETE · HTTP 200 · 3 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>DELETE http://127.0.0.1:50473/api/admin/venues/zhao-venue-d7b650da71ad
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;0557d460-1aa4-40bb-be30-3bbce69e5c88&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoId&quot;: &quot;zhao-venue-d7b650da71ad&quot;,
+    &quot;zhaoDeleted&quot;: true
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-47"><details><summary><span class="zhao-evidence-status">PASS</span><b>45 User create</b><span>POST · HTTP 201 · 33 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>POST http://127.0.0.1:50473/api/admin/users
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;9544b94b-f368-4422-83f3-76f8ebd53037&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Length&quot;,
+    &quot;zhaoValue&quot;: &quot;215&quot;
+  }
+]
+
+{
+  &quot;zhaoUsername&quot;: &quot;zhao_managed_d7b650da71ad&quot;,
+  &quot;zhaoPassword&quot;: &quot;[REDACTED]&quot;,
+  &quot;zhaoEmail&quot;: &quot;zhao_managed_d7b650da71ad@example.invalid&quot;,
+  &quot;zhaoDisplayName&quot;: &quot;待管理测试用户&quot;,
+  &quot;zhaoRole&quot;: &quot;user&quot;
+}</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoId&quot;: &quot;e2f48904-da06-45eb-8260-890c86ad7851&quot;,
+    &quot;zhaoUsername&quot;: &quot;zhao_managed_d7b650da71ad&quot;,
+    &quot;zhaoEmail&quot;: &quot;zhao_managed_d7b650da71ad@example.invalid&quot;,
+    &quot;zhaoDisplayName&quot;: &quot;待管理测试用户&quot;,
+    &quot;zhaoRole&quot;: &quot;user&quot;,
+    &quot;zhaoActive&quot;: true,
+    &quot;zhaoCreatedAt&quot;: &quot;2026-12-14T11:24:16.935Z&quot;
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 201</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-48"><details><summary><span class="zhao-evidence-status">PASS</span><b>46 Managed user login</b><span>POST · HTTP 200 · 34 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>POST http://127.0.0.1:50473/api/auth/login
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;66823bbc-8dde-422f-82af-0564ab85eb77&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Length&quot;,
+    &quot;zhaoValue&quot;: &quot;99&quot;
+  }
+]
+
+{
+  &quot;zhaoUsername&quot;: &quot;zhao_managed_d7b650da71ad&quot;,
+  &quot;zhaoPassword&quot;: &quot;[REDACTED]&quot;
+}</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoToken&quot;: &quot;[REDACTED]&quot;,
+    &quot;zhaoExpiresAt&quot;: 1797276257057,
+    &quot;zhaoUser&quot;: {
+      &quot;zhaoId&quot;: &quot;e2f48904-da06-45eb-8260-890c86ad7851&quot;,
+      &quot;zhaoUsername&quot;: &quot;zhao_managed_d7b650da71ad&quot;,
+      &quot;zhaoEmail&quot;: &quot;zhao_managed_d7b650da71ad@example.invalid&quot;,
+      &quot;zhaoDisplayName&quot;: &quot;待管理测试用户&quot;,
+      &quot;zhaoRole&quot;: &quot;user&quot;,
+      &quot;zhaoActive&quot;: true,
+      &quot;zhaoCreatedAt&quot;: &quot;2026-12-14T11:24:16.935Z&quot;
+    }
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-49"><details><summary><span class="zhao-evidence-status">PASS</span><b>47 Disable managed user</b><span>PUT · HTTP 200 · 4 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>PUT http://127.0.0.1:50473/api/admin/users/e2f48904-da06-45eb-8260-890c86ad7851
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;4c7da766-1b83-4728-8f12-58e8e4f03f5e&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Length&quot;,
+    &quot;zhaoValue&quot;: &quot;62&quot;
+  }
+]
+
+{
+  &quot;zhaoDisplayName&quot;: &quot;已修改测试用户&quot;,
+  &quot;zhaoActive&quot;: false
+}</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoId&quot;: &quot;e2f48904-da06-45eb-8260-890c86ad7851&quot;,
+    &quot;zhaoUsername&quot;: &quot;zhao_managed_d7b650da71ad&quot;,
+    &quot;zhaoEmail&quot;: &quot;zhao_managed_d7b650da71ad@example.invalid&quot;,
+    &quot;zhaoDisplayName&quot;: &quot;已修改测试用户&quot;,
+    &quot;zhaoRole&quot;: &quot;user&quot;,
+    &quot;zhaoActive&quot;: false,
+    &quot;zhaoCreatedAt&quot;: &quot;2026-12-14T11:24:16.935Z&quot;
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-50"><details><summary><span class="zhao-evidence-status">PASS</span><b>48 Disabled session revoked</b><span>GET · HTTP 401 · 1 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/me
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;a277236c-065e-4499-888e-a3a727a87fab&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 401,
+  &quot;message&quot;: &quot;登录已失效&quot;,
+  &quot;data&quot;: null
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 401</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-51"><details><summary><span class="zhao-evidence-status">PASS</span><b>49 Disabled user login denied</b><span>POST · HTTP 401 · 31 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>POST http://127.0.0.1:50473/api/auth/login
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;9aa6b19c-c77e-49cb-b954-98a3c49c073f&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Length&quot;,
+    &quot;zhaoValue&quot;: &quot;99&quot;
+  }
+]
+
+{
+  &quot;zhaoUsername&quot;: &quot;zhao_managed_d7b650da71ad&quot;,
+  &quot;zhaoPassword&quot;: &quot;[REDACTED]&quot;
+}</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 401,
+  &quot;message&quot;: &quot;用户名或密码错误&quot;,
+  &quot;data&quot;: null
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 401</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-52"><details><summary><span class="zhao-evidence-status">PASS</span><b>50 User detail safe</b><span>GET · HTTP 200 · 1 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/admin/users/e2f48904-da06-45eb-8260-890c86ad7851
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;e8dac3a7-62f8-467e-9977-cad1c97d18b6&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoId&quot;: &quot;e2f48904-da06-45eb-8260-890c86ad7851&quot;,
+    &quot;zhaoUsername&quot;: &quot;zhao_managed_d7b650da71ad&quot;,
+    &quot;zhaoEmail&quot;: &quot;zhao_managed_d7b650da71ad@example.invalid&quot;,
+    &quot;zhaoDisplayName&quot;: &quot;已修改测试用户&quot;,
+    &quot;zhaoRole&quot;: &quot;user&quot;,
+    &quot;zhaoActive&quot;: false,
+    &quot;zhaoCreatedAt&quot;: &quot;2026-12-14T11:24:16.935Z&quot;
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li><li>✓ User update reflected</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-53"><details><summary><span class="zhao-evidence-status">PASS</span><b>51 User delete</b><span>DELETE · HTTP 200 · 3 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>DELETE http://127.0.0.1:50473/api/admin/users/e2f48904-da06-45eb-8260-890c86ad7851
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;30583232-9f0d-4053-a330-b67cb408c609&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoId&quot;: &quot;e2f48904-da06-45eb-8260-890c86ad7851&quot;,
+    &quot;zhaoDeleted&quot;: true
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-54"><details><summary><span class="zhao-evidence-status">PASS</span><b>52 Deleted user missing</b><span>GET · HTTP 404 · 1 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/admin/users/e2f48904-da06-45eb-8260-890c86ad7851
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;019d4c4c-fc23-4a73-b506-4e186827283c&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 404,
+  &quot;message&quot;: &quot;记录不存在&quot;,
+  &quot;data&quot;: null
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 404</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-55"><details><summary><span class="zhao-evidence-status">PASS</span><b>53 Cannot demote self</b><span>PUT · HTTP 403 · 2 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>PUT http://127.0.0.1:50473/api/admin/users/f5623196-458d-4227-bac2-e3ea1bb59312
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;885bc458-f0c0-4cd8-9ce2-05c8908d94bf&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Length&quot;,
+    &quot;zhaoValue&quot;: &quot;19&quot;
+  }
+]
+
+{
+  &quot;zhaoRole&quot;: &quot;user&quot;
+}</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 403,
+  &quot;message&quot;: &quot;不能禁用或降级当前管理员&quot;,
+  &quot;data&quot;: null
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 403</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-56"><details><summary><span class="zhao-evidence-status">PASS</span><b>54 Cannot delete self</b><span>DELETE · HTTP 403 · 1 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>DELETE http://127.0.0.1:50473/api/admin/users/f5623196-458d-4227-bac2-e3ea1bb59312
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;b5503136-3288-4cd9-b9ac-d12d7969fcbc&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 403,
+  &quot;message&quot;: &quot;不能删除当前管理员&quot;,
+  &quot;data&quot;: null
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 403</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-57"><details><summary><span class="zhao-evidence-status">PASS</span><b>55 Real statistics</b><span>GET · HTTP 200 · 2 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/admin/stat/overview
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;24bf447f-d0f5-4243-bae5-e282fbd0c0db&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoUsers&quot;: 8,
+    &quot;zhaoCategories&quot;: [
+      {
+        &quot;zhaoId&quot;: &quot;concert&quot;,
+        &quot;zhaoName&quot;: &quot;演唱会&quot;,
+        &quot;zhaoCount&quot;: 5
+      },
+      {
+        &quot;zhaoId&quot;: &quot;theater&quot;,
+        &quot;zhaoName&quot;: &quot;话剧音乐剧&quot;,
+        &quot;zhaoCount&quot;: 0
+      },
+      {
+        &quot;zhaoId&quot;: &quot;movie&quot;,
+        &quot;zhaoName&quot;: &quot;电影&quot;,
+        &quot;zhaoCount&quot;: 5
+      },
+      {
+        &quot;zhaoId&quot;: &quot;park&quot;,
+        &quot;zhaoName&quot;: &quot;景点乐园&quot;,
+        &quot;zhaoCount&quot;: 0
+      },
+      {
+        &quot;zhaoId&quot;: &quot;sport&quot;,
+        &quot;zhaoName&quot;: &quot;体育电竞&quot;,
+        &quot;zhaoCount&quot;: 0
+      },
+      {
+        &quot;zhaoId&quot;: &quot;festival&quot;,
+        &quot;zhaoName&quot;: &quot;音乐节&quot;,
+        &quot;zhaoCount&quot;: 0
+      },
+      {
+        &quot;zhaoId&quot;: &quot;live&quot;,
+        &quot;zhaoName&quot;: &quot;Livehouse&quot;,
+        &quot;zhaoCount&quot;: 2
+      },
+      {
+        &quot;zhaoId&quot;: &quot;dance&quot;,
+        &quot;zhaoName&quot;: &quot;舞蹈舞剧&quot;,
+        &quot;zhaoCount&quot;: 1
+      },
+      {
+        &quot;zhaoId&quot;: &quot;crosstalk&quot;,
+        &quot;zhaoName&quot;: &quot;相声曲艺&quot;,
+        &quot;zhaoCount&quot;: 1
+      },
+      {
+        &quot;zhaoId&quot;: &quot;music&quot;,
+        &quot;zhaoName&quot;: &quot;音乐会&quot;,
+        &quot;zhaoCount&quot;: 2
+      },
+      {
+        &quot;zhaoId&quot;: &quot;zhao-cat-d7b650da71ad&quot;,
+        &quot;zhaoName&quot;: &quot;zhao-cat-d7b650da71ad_edited&quot;,
+        &quot;zhaoCount&quot;: 1
+      }
+    ],
+    &quot;zhaoEvents&quot;: 17,
+    &quot;zhaoVenues&quot;: 12,
+    &quot;zhaoCategoryCount&quot;: 11,
+    &quot;zhaoTotals&quot;: {
+      &quot;zhaoUsers&quot;: 8,
+      &quot;zhaoCategories&quot;: 11,
+      &quot;zhaoEvents&quot;: 17,
+      &quot;zhaoVenues&quot;: 12
+    }
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li><li>✓ Counts reflect inserts</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-58"><details><summary><span class="zhao-evidence-status">PASS</span><b>56 Event delete</b><span>DELETE · HTTP 200 · 4 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>DELETE http://127.0.0.1:50473/api/admin/events/zhao-event-d7b650da71ad
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;36bb10bd-461c-4804-a72a-6045f42a1a9d&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoId&quot;: &quot;zhao-event-d7b650da71ad&quot;,
+    &quot;zhaoDeleted&quot;: true
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-59"><details><summary><span class="zhao-evidence-status">PASS</span><b>57 Event now missing</b><span>GET · HTTP 404 · 1 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/events/zhao-event-d7b650da71ad
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;16baa9d2-7cd1-4ae0-82ce-5c9ed894b615&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 404,
+  &quot;message&quot;: &quot;演出不存在&quot;,
+  &quot;data&quot;: null
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 404</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-60"><details><summary><span class="zhao-evidence-status">PASS</span><b>58 Category delete</b><span>DELETE · HTTP 200 · 3 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>DELETE http://127.0.0.1:50473/api/admin/categories/zhao-cat-d7b650da71ad
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;d6336882-4a93-4acd-b7c0-ff5dd86ccdd9&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoId&quot;: &quot;zhao-cat-d7b650da71ad&quot;,
+    &quot;zhaoDeleted&quot;: true
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-61"><details><summary><span class="zhao-evidence-status">PASS</span><b>59 Bad pagination</b><span>GET · HTTP 400 · 1 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/events?page=0
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;5f73edcb-3eff-4839-8717-d9c21ca6affd&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 400,
+  &quot;message&quot;: &quot;page应为1–1000000，size应为1–50&quot;,
+  &quot;data&quot;: null
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 400</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-62"><details><summary><span class="zhao-evidence-status">PASS</span><b>60 Bad venue sort</b><span>GET · HTTP 400 · 3 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/venues?sort=unsafe
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;201126e9-5220-4ffd-9aaa-acd323c1cedc&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 400,
+  &quot;message&quot;: &quot;sort参数无效&quot;,
+  &quot;data&quot;: null
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 400</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-63"><details><summary><span class="zhao-evidence-status">PASS</span><b>61 SQL injection treated as text</b><span>GET · HTTP 200 · 1 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/events/search?kw=%27%20OR%201%3D1--
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;05a445cd-b3a6-4b44-81dd-4105f1f0481d&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoList&quot;: [],
+    &quot;zhaoTotal&quot;: 0,
+    &quot;zhaoPage&quot;: 1,
+    &quot;zhaoSize&quot;: 10
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li><li>✓ No injected rows</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-64"><details><summary><span class="zhao-evidence-status">PASS</span><b>62 Invalid foreign key</b><span>POST · HTTP 400 · 2 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>POST http://127.0.0.1:50473/api/admin/events
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;799ab8c4-a271-4160-89c2-17b5a8bdc86e&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Length&quot;,
+    &quot;zhaoValue&quot;: &quot;413&quot;
+  }
+]
+
+{
+  &quot;zhaoId&quot;: &quot;zhao-event-d7b650da71ad&quot;,
+  &quot;zhaoCategory&quot;: &quot;missing-category&quot;,
+  &quot;zhaoVenueId&quot;: null,
+  &quot;zhaoKind&quot;: &quot;event&quot;,
+  &quot;zhaoTitle&quot;: &quot;阶段二接口测试演出&quot;,
+  &quot;zhaoTag&quot;: &quot;测试演出&quot;,
+  &quot;zhaoImage&quot;: &quot;zhao-poster-concert-music-and-moon-2027.jpg&quot;,
+  &quot;zhaoPrice&quot;: 123,
+  &quot;zhaoCity&quot;: &quot;大连&quot;,
+  &quot;zhaoVenue&quot;: &quot;虚构测试场馆&quot;,
+  &quot;zhaoDate&quot;: &quot;2027-01-01&quot;,
+  &quot;zhaoDescription&quot;: &quot;这是数据库接口的隔离测试数据，不是真实演出。&quot;
+}</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 400,
+  &quot;message&quot;: &quot;分类不存在&quot;,
+  &quot;data&quot;: null
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 400</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-65"><details><summary><span class="zhao-evidence-status">PASS</span><b>63 Bad date</b><span>POST · HTTP 400 · 2 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>POST http://127.0.0.1:50473/api/admin/events
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;dcb9f0c3-605e-42c7-8b48-81a6fa231e1a&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Length&quot;,
+    &quot;zhaoValue&quot;: &quot;404&quot;
+  }
+]
+
+{
+  &quot;zhaoId&quot;: &quot;zhao-event-d7b650da71ad&quot;,
+  &quot;zhaoCategory&quot;: &quot;concert&quot;,
+  &quot;zhaoVenueId&quot;: null,
+  &quot;zhaoKind&quot;: &quot;event&quot;,
+  &quot;zhaoTitle&quot;: &quot;阶段二接口测试演出&quot;,
+  &quot;zhaoTag&quot;: &quot;测试演出&quot;,
+  &quot;zhaoImage&quot;: &quot;zhao-poster-concert-music-and-moon-2027.jpg&quot;,
+  &quot;zhaoPrice&quot;: 123,
+  &quot;zhaoCity&quot;: &quot;大连&quot;,
+  &quot;zhaoVenue&quot;: &quot;虚构测试场馆&quot;,
+  &quot;zhaoDate&quot;: &quot;2026-02-30&quot;,
+  &quot;zhaoDescription&quot;: &quot;这是数据库接口的隔离测试数据，不是真实演出。&quot;
+}</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 400,
+  &quot;message&quot;: &quot;日期须为有效YYYY-MM-DD或null&quot;,
+  &quot;data&quot;: null
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 400</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-66"><details><summary><span class="zhao-evidence-status">PASS</span><b>64 Bad local image</b><span>POST · HTTP 400 · 1 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>POST http://127.0.0.1:50473/api/admin/events
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;f1adc587-7699-452f-b919-1b877ea43a34&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Length&quot;,
+    &quot;zhaoValue&quot;: &quot;374&quot;
+  }
+]
+
+{
+  &quot;zhaoId&quot;: &quot;zhao-event-d7b650da71ad&quot;,
+  &quot;zhaoCategory&quot;: &quot;concert&quot;,
+  &quot;zhaoVenueId&quot;: null,
+  &quot;zhaoKind&quot;: &quot;event&quot;,
+  &quot;zhaoTitle&quot;: &quot;阶段二接口测试演出&quot;,
+  &quot;zhaoTag&quot;: &quot;测试演出&quot;,
+  &quot;zhaoImage&quot;: &quot;../secret.png&quot;,
+  &quot;zhaoPrice&quot;: 123,
+  &quot;zhaoCity&quot;: &quot;大连&quot;,
+  &quot;zhaoVenue&quot;: &quot;虚构测试场馆&quot;,
+  &quot;zhaoDate&quot;: &quot;2027-01-01&quot;,
+  &quot;zhaoDescription&quot;: &quot;这是数据库接口的隔离测试数据，不是真实演出。&quot;
+}</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 400,
+  &quot;message&quot;: &quot;必须使用已存在的本地图片文件名&quot;,
+  &quot;data&quot;: null
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 400</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-67"><details><summary><span class="zhao-evidence-status">PASS</span><b>65 Malformed JSON</b><span>POST · HTTP 400 · 3 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>POST http://127.0.0.1:50473/api/auth/register
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;e5e31f8e-889f-4b41-a21f-240a8e10a077&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Length&quot;,
+    &quot;zhaoValue&quot;: &quot;1&quot;
+  }
+]
+
+&quot;{&quot;</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 400,
+  &quot;message&quot;: &quot;JSON格式错误&quot;,
+  &quot;data&quot;: null
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 400</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-68"><details><summary><span class="zhao-evidence-status">PASS</span><b>66 Anonymous account denied</b><span>GET · HTTP 401 · 1 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/me
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;405cc654-b913-4441-bb66-21f0c169cef2&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 401,
+  &quot;message&quot;: &quot;未登录&quot;,
+  &quot;data&quot;: null
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 401</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-69"><details><summary><span class="zhao-evidence-status">PASS</span><b>67 Logout</b><span>POST · HTTP 200 · 3 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>POST http://127.0.0.1:50473/api/auth/logout
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;3d12721b-cfe1-4830-9df8-26b0e484858a&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Length&quot;,
+    &quot;zhaoValue&quot;: &quot;0&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;data&quot;: {
+    &quot;zhaoLoggedOut&quot;: true
+  }
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 200</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-70"><details><summary><span class="zhao-evidence-status">PASS</span><b>68 Logged out session denied</b><span>GET · HTTP 401 · 1 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/me
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Authorization&quot;,
+    &quot;zhaoValue&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;c2033d62-cd21-4959-b13b-3ad8f6bd4299&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 401,
+  &quot;message&quot;: &quot;登录已失效&quot;,
+  &quot;data&quot;: null
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 401</li><li>✓ Uniform envelope</li></ul></div></details></article>
+<article class="zhao-evidence-case" id="zhao-case-71"><details><summary><span class="zhao-evidence-status">PASS</span><b>69 Unknown endpoint</b><span>GET · HTTP 404 · 2 ms</span></summary><div class="zhao-evidence-detail"><h3>Request · 真实请求（已脱敏）</h3><pre>GET http://127.0.0.1:50473/api/no-such-route
+[
+  {
+    &quot;zhaoKey&quot;: &quot;Content-Type&quot;,
+    &quot;zhaoValue&quot;: &quot;application/json&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;User-Agent&quot;,
+    &quot;zhaoValue&quot;: &quot;PostmanRuntime/7.39.1&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept&quot;,
+    &quot;zhaoValue&quot;: &quot;*/*&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Cache-Control&quot;,
+    &quot;zhaoValue&quot;: &quot;no-cache&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Postman-Token&quot;,
+    &quot;zhaoValue&quot;: &quot;aff29d76-ff20-4051-b2db-08d61386ee10&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Host&quot;,
+    &quot;zhaoValue&quot;: &quot;127.0.0.1:50473&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Accept-Encoding&quot;,
+    &quot;zhaoValue&quot;: &quot;gzip, deflate, br&quot;
+  },
+  {
+    &quot;zhaoKey&quot;: &quot;Connection&quot;,
+    &quot;zhaoValue&quot;: &quot;keep-alive&quot;
+  }
+]</pre><h3>Response · 真实响应（已脱敏）</h3><pre>{
+  &quot;code&quot;: 404,
+  &quot;message&quot;: &quot;接口不存在&quot;,
+  &quot;data&quot;: null
+}</pre><h3>Assertions · Postman 集合断言</h3><ul><li>✓ HTTP 404</li><li>✓ Uniform envelope</li></ul></div></details></article></section><footer class="zhao-evidence-footer">来源：zhao-api-results.json；集合：../zhao-stage02.postman_collection.json。测试库不包含用户实际运行数据，不发布有效账号口令或会话。</footer></main></body></html>

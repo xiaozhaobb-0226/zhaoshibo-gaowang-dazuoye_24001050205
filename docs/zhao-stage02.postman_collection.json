@@ -1,0 +1,2338 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-14",
+    "zhaoNotice": "仅在隔离测试库运行；密码与token由运行器动态提供，不存入集合"
+  },
+  "info": {
+    "name": "大麦网 · 阶段二接口验证",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Postman v2.1集合，可导入Postman/Apifox。执行完整集合会增删测试数据，仅使用独立测试库。先设置zhaoBaseUrl、管理员与测试用户变量。"
+  },
+  "variable": [
+    {
+      "key": "zhaoBaseUrl",
+      "value": "http://127.0.0.1:3000"
+    },
+    {
+      "key": "zhaoAdminUsername",
+      "value": ""
+    },
+    {
+      "key": "zhaoAdminPassword",
+      "value": ""
+    },
+    {
+      "key": "zhaoUsername",
+      "value": ""
+    },
+    {
+      "key": "zhaoPassword",
+      "value": ""
+    },
+    {
+      "key": "zhaoManagedUsername",
+      "value": ""
+    },
+    {
+      "key": "zhaoCategoryId",
+      "value": ""
+    },
+    {
+      "key": "zhaoEventId",
+      "value": ""
+    },
+    {
+      "key": "zhaoVenueId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Event list",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/events?page=1&size=2"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });",
+              "pm.test('Paged 11 event records', function () { pm.expect(zhaoBody.data.zhaoTotal).to.eql(11); pm.expect(zhaoBody.data.zhaoList).to.have.lengthOf(2); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Event detail",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/events/anpu"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });",
+              "pm.test('Correct detail and description', function () { pm.expect(zhaoBody.data.zhaoId).to.eql('anpu'); pm.expect(zhaoBody.data.zhaoDescription.length).to.be.above(10); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Search",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/events/search?kw=单依纯&page=1&size=2"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });",
+              "pm.test('Search match', function () { pm.expect(zhaoBody.data.zhaoTotal).to.eql(1); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Categories",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/categories"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });",
+              "pm.test('10 categories', function () { pm.expect(zhaoBody.data.zhaoList).to.have.lengthOf(10); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Home compatibility",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/home"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });",
+              "pm.test('Home data shapes', function () { pm.expect(zhaoBody.data.zhaoEvents).to.have.lengthOf(11); pm.expect(zhaoBody.data.zhaoMovies).to.have.lengthOf(5); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Venue filtering",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/venues/search?kw=软件园&sort=distance"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });",
+              "pm.test('Venue search match', function () { pm.expect(zhaoBody.data.zhaoList[0].zhaoId).to.eql('xingmei-software'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Venue services",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/venues?services=退票,可停车&page=1&size=2"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });",
+              "pm.test('All service predicates', function () { pm.expect(zhaoBody.data.zhaoTotal).to.eql(4); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 Venue detail",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/venues/shangying-jinhui"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 Venue options",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/venues/options"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 Live compatibility",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/live"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });",
+              "pm.test('8 joined posts', function () { pm.expect(zhaoBody.data.zhaoPosts).to.have.lengthOf(8); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 Demo profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/profile"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 VIP data draft",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/vip"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 Anonymous admin GET",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/events"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', function () { pm.response.to.have.status(401); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(401); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 Anonymous admin POST",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/events"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', function () { pm.response.to.have.status(401); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(401); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 Anonymous admin PUT",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/events/anpu"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', function () { pm.response.to.have.status(401); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(401); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 Anonymous admin DELETE",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/events/anpu"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', function () { pm.response.to.have.status(401); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(401); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 Anonymous stats",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/stat/overview"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', function () { pm.response.to.have.status(401); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(401); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"zhaoUsername\":\"{{zhaoUsername}}\",\"zhaoPassword\":\"{{zhaoPassword}}\",\"zhaoEmail\":\"{{zhaoUsername}}@example.invalid\",\"zhaoDisplayName\":\"阶段二测试用户\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', function () { pm.response.to.have.status(201); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });",
+              "if (zhaoBody.code === 0) pm.environment.set('zhaoUserId', zhaoBody.data.zhaoId);",
+              "pm.test('Registration cannot elevate role', function () { pm.expect(zhaoBody.data.zhaoRole).to.eql('user'); pm.expect(JSON.stringify(zhaoBody.data)).not.to.match(/password|salt/i); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "16 Duplicate registration",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"zhaoUsername\":\"{{zhaoUsername}}\",\"zhaoPassword\":\"{{zhaoPassword}}\",\"zhaoEmail\":\"{{zhaoUsername}}@example.invalid\",\"zhaoDisplayName\":\"阶段二测试用户\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 409', function () { pm.response.to.have.status(409); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(409); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "17 Reject role escalation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"zhaoUsername\":\"{{zhaoUsername}}\",\"zhaoPassword\":\"{{zhaoPassword}}\",\"zhaoEmail\":\"{{zhaoUsername}}@example.invalid\",\"zhaoDisplayName\":\"阶段二测试用户\",\"zhaoRole\":\"admin\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', function () { pm.response.to.have.status(400); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "18 Wrong password",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"zhaoUsername\":\"{{zhaoUsername}}\",\"zhaoPassword\":\"not-the-password-123\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', function () { pm.response.to.have.status(401); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(401); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "19 User login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"zhaoUsername\":\"{{zhaoUsername}}\",\"zhaoPassword\":\"{{zhaoPassword}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });",
+              "if (zhaoBody.code === 0) pm.environment.set('zhaoToken', zhaoBody.data.zhaoToken);",
+              "pm.test('Opaque token', function () { pm.expect(zhaoBody.data.zhaoToken).to.match(/^[a-f0-9]{64}$/); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "20 Current user",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/me"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });",
+              "pm.test('No password fields', function () { pm.expect(JSON.stringify(zhaoBody.data)).not.to.match(/password|salt/i); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "21 User denied admin",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/users"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 403', function () { pm.response.to.have.status(403); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(403); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "22 User denied write",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 403', function () { pm.response.to.have.status(403); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(403); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "23 Favorite",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/me/favorites",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"zhaoEventId\":\"anpu\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', function () { pm.response.to.have.status(201); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "24 Favorite idempotent",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/me/favorites",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"zhaoEventId\":\"anpu\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "25 Favorite list",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/me/favorites"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });",
+              "pm.test('One user scoped favorite', function () { pm.expect(zhaoBody.data.zhaoTotal).to.eql(1); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "26 Favorite delete",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/me/favorites/anpu"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "27 Admin login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"zhaoUsername\":\"{{zhaoAdminUsername}}\",\"zhaoPassword\":\"{{zhaoAdminPassword}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });",
+              "if (zhaoBody.code === 0) pm.environment.set('zhaoAdminToken', zhaoBody.data.zhaoToken);",
+              "if (zhaoBody.code === 0) pm.environment.set('zhaoAdminId', zhaoBody.data.zhaoUser.zhaoId);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "28 Admin user list",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoAdminToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/users?kw=阶段二&page=1&size=2"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });",
+              "pm.test('No password leak in user list', function () { pm.expect(JSON.stringify(zhaoBody.data)).not.to.match(/password|salt/i); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "29 Category create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoAdminToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/categories",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"zhaoId\":\"{{zhaoCategoryId}}\",\"zhaoName\":\"{{zhaoCategoryId}}\",\"zhaoSort\":50}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', function () { pm.response.to.have.status(201); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "30 Category list search",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoAdminToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/categories?kw={{zhaoCategoryId}}&page=1&size=2"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });",
+              "pm.test('Search hits created category', function () { pm.expect(zhaoBody.data.zhaoTotal).to.eql(1); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "31 Category update",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoAdminToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/categories/{{zhaoCategoryId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"zhaoName\":\"{{zhaoCategoryId}}_edited\",\"zhaoSort\":60}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "32 Event create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoAdminToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"zhaoId\":\"{{zhaoEventId}}\",\"zhaoCategory\":\"{{zhaoCategoryId}}\",\"zhaoVenueId\":null,\"zhaoKind\":\"event\",\"zhaoTitle\":\"阶段二接口测试演出\",\"zhaoTag\":\"测试演出\",\"zhaoImage\":\"zhao-poster-concert-music-and-moon-2027.jpg\",\"zhaoPrice\":123,\"zhaoCity\":\"大连\",\"zhaoVenue\":\"虚构测试场馆\",\"zhaoDate\":\"2027-01-01\",\"zhaoDescription\":\"这是数据库接口的隔离测试数据，不是真实演出。\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', function () { pm.response.to.have.status(201); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "33 Public reads created event",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/events/{{zhaoEventId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });",
+              "pm.test('SQLite inserted price', function () { pm.expect(zhaoBody.data.zhaoPrice).to.eql(123); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "34 Home observes write",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/home"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });",
+              "pm.test('Home uses same DB', function () { pm.expect(zhaoBody.data.zhaoEvents.some(function(zhaoEvent){return zhaoEvent.zhaoId===pm.environment.get('zhaoEventId');})).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "35 Event update",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoAdminToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/events/{{zhaoEventId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"zhaoId\":\"{{zhaoEventId}}\",\"zhaoCategory\":\"{{zhaoCategoryId}}\",\"zhaoVenueId\":null,\"zhaoKind\":\"event\",\"zhaoTitle\":\"阶段二接口测试演出\",\"zhaoTag\":\"测试演出\",\"zhaoImage\":\"zhao-poster-concert-music-and-moon-2027.jpg\",\"zhaoPrice\":89.9,\"zhaoCity\":\"大连\",\"zhaoVenue\":\"虚构测试场馆\",\"zhaoDate\":\"2027-01-01\",\"zhaoDescription\":\"这是数据库接口的隔离测试数据，不是真实演出。\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "36 Event list search",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoAdminToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/events?kw=阶段二接口&page=1&size=2"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });",
+              "pm.test('Updated cents preserved', function () { pm.expect(zhaoBody.data.zhaoList[0].zhaoPrice).to.eql(89.9); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "37 FK prevents category delete",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoAdminToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/categories/{{zhaoCategoryId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 409', function () { pm.response.to.have.status(409); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(409); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "38 Venue create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoAdminToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/venues",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"zhaoId\":\"{{zhaoVenueId}}\",\"zhaoType\":\"venue\",\"zhaoName\":\"阶段二虚构测试场馆\",\"zhaoCity\":\"大连\",\"zhaoDistrict\":\"中山区\",\"zhaoBrand\":\"测试剧院\",\"zhaoAddress\":\"虚构测试地址\",\"zhaoDistance\":1.2,\"zhaoPrice\":10,\"zhaoOffers\":[],\"zhaoServices\":[\"可停车\"],\"zhaoDescription\":\"仅用于阶段二隔离接口测试\",\"zhaoHours\":\"演示时间\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', function () { pm.response.to.have.status(201); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "39 Venue update",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoAdminToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/venues/{{zhaoVenueId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"zhaoId\":\"{{zhaoVenueId}}\",\"zhaoType\":\"venue\",\"zhaoName\":\"阶段二虚构测试场馆\",\"zhaoCity\":\"大连\",\"zhaoDistrict\":\"中山区\",\"zhaoBrand\":\"测试剧院\",\"zhaoAddress\":\"虚构测试地址\",\"zhaoDistance\":1.2,\"zhaoPrice\":15.5,\"zhaoOffers\":[],\"zhaoServices\":[\"可停车\"],\"zhaoDescription\":\"仅用于阶段二隔离接口测试\",\"zhaoHours\":\"演示时间\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "40 Venue list search",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoAdminToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/venues?kw=阶段二虚构&page=1&size=2"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });",
+              "pm.test('Venue searchable', function () { pm.expect(zhaoBody.data.zhaoTotal).to.eql(1); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "41 Link event venue",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoAdminToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/events/{{zhaoEventId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"zhaoId\":\"{{zhaoEventId}}\",\"zhaoCategory\":\"{{zhaoCategoryId}}\",\"zhaoVenueId\":\"{{zhaoVenueId}}\",\"zhaoKind\":\"event\",\"zhaoTitle\":\"阶段二接口测试演出\",\"zhaoTag\":\"测试演出\",\"zhaoImage\":\"zhao-poster-concert-music-and-moon-2027.jpg\",\"zhaoPrice\":123,\"zhaoCity\":\"大连\",\"zhaoVenue\":\"虚构测试场馆\",\"zhaoDate\":\"2027-01-01\",\"zhaoDescription\":\"这是数据库接口的隔离测试数据，不是真实演出。\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "42 FK prevents venue delete",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoAdminToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/venues/{{zhaoVenueId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 409', function () { pm.response.to.have.status(409); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(409); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "43 Unlink event venue",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoAdminToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/events/{{zhaoEventId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"zhaoId\":\"{{zhaoEventId}}\",\"zhaoCategory\":\"{{zhaoCategoryId}}\",\"zhaoVenueId\":null,\"zhaoKind\":\"event\",\"zhaoTitle\":\"阶段二接口测试演出\",\"zhaoTag\":\"测试演出\",\"zhaoImage\":\"zhao-poster-concert-music-and-moon-2027.jpg\",\"zhaoPrice\":123,\"zhaoCity\":\"大连\",\"zhaoVenue\":\"虚构测试场馆\",\"zhaoDate\":\"2027-01-01\",\"zhaoDescription\":\"这是数据库接口的隔离测试数据，不是真实演出。\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "44 Venue delete",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoAdminToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/venues/{{zhaoVenueId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "45 User create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoAdminToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"zhaoUsername\":\"{{zhaoManagedUsername}}\",\"zhaoPassword\":\"{{zhaoPassword}}\",\"zhaoEmail\":\"{{zhaoManagedUsername}}@example.invalid\",\"zhaoDisplayName\":\"待管理测试用户\",\"zhaoRole\":\"user\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', function () { pm.response.to.have.status(201); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });",
+              "if (zhaoBody.code === 0) pm.environment.set('zhaoManagedId', zhaoBody.data.zhaoId);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "46 Managed user login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"zhaoUsername\":\"{{zhaoManagedUsername}}\",\"zhaoPassword\":\"{{zhaoPassword}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });",
+              "if (zhaoBody.code === 0) pm.environment.set('zhaoManagedToken', zhaoBody.data.zhaoToken);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "47 Disable managed user",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoAdminToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/users/{{zhaoManagedId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"zhaoDisplayName\":\"已修改测试用户\",\"zhaoActive\":false}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "48 Disabled session revoked",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoManagedToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/me"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', function () { pm.response.to.have.status(401); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(401); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "49 Disabled user login denied",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"zhaoUsername\":\"{{zhaoManagedUsername}}\",\"zhaoPassword\":\"{{zhaoPassword}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', function () { pm.response.to.have.status(401); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(401); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "50 User detail safe",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoAdminToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/users/{{zhaoManagedId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });",
+              "pm.test('User update reflected', function () { pm.expect(zhaoBody.data.zhaoDisplayName).to.eql('已修改测试用户'); pm.expect(JSON.stringify(zhaoBody.data)).not.to.match(/password|salt/i); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "51 User delete",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoAdminToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/users/{{zhaoManagedId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "52 Deleted user missing",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoAdminToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/users/{{zhaoManagedId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', function () { pm.response.to.have.status(404); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(404); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "53 Cannot demote self",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoAdminToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/users/{{zhaoAdminId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"zhaoRole\":\"user\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 403', function () { pm.response.to.have.status(403); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(403); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "54 Cannot delete self",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoAdminToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/users/{{zhaoAdminId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 403', function () { pm.response.to.have.status(403); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(403); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "55 Real statistics",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoAdminToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/stat/overview"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });",
+              "pm.test('Counts reflect inserts', function () { pm.expect(zhaoBody.data.zhaoEvents).to.eql(17); pm.expect(zhaoBody.data.zhaoCategories).to.be.an(\"array\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "56 Event delete",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoAdminToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/events/{{zhaoEventId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "57 Event now missing",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/events/{{zhaoEventId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', function () { pm.response.to.have.status(404); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(404); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "58 Category delete",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoAdminToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/categories/{{zhaoCategoryId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "59 Bad pagination",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/events?page=0"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', function () { pm.response.to.have.status(400); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "60 Bad venue sort",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/venues?sort=unsafe"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', function () { pm.response.to.have.status(400); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "61 SQL injection treated as text",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/events/search?kw=%27%20OR%201%3D1--"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });",
+              "pm.test('No injected rows', function () { pm.expect(zhaoBody.data.zhaoTotal).to.eql(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "62 Invalid foreign key",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoAdminToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"zhaoId\":\"{{zhaoEventId}}\",\"zhaoCategory\":\"missing-category\",\"zhaoVenueId\":null,\"zhaoKind\":\"event\",\"zhaoTitle\":\"阶段二接口测试演出\",\"zhaoTag\":\"测试演出\",\"zhaoImage\":\"zhao-poster-concert-music-and-moon-2027.jpg\",\"zhaoPrice\":123,\"zhaoCity\":\"大连\",\"zhaoVenue\":\"虚构测试场馆\",\"zhaoDate\":\"2027-01-01\",\"zhaoDescription\":\"这是数据库接口的隔离测试数据，不是真实演出。\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', function () { pm.response.to.have.status(400); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "63 Bad date",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoAdminToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"zhaoId\":\"{{zhaoEventId}}\",\"zhaoCategory\":\"concert\",\"zhaoVenueId\":null,\"zhaoKind\":\"event\",\"zhaoTitle\":\"阶段二接口测试演出\",\"zhaoTag\":\"测试演出\",\"zhaoImage\":\"zhao-poster-concert-music-and-moon-2027.jpg\",\"zhaoPrice\":123,\"zhaoCity\":\"大连\",\"zhaoVenue\":\"虚构测试场馆\",\"zhaoDate\":\"2026-02-30\",\"zhaoDescription\":\"这是数据库接口的隔离测试数据，不是真实演出。\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', function () { pm.response.to.have.status(400); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "64 Bad local image",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoAdminToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/admin/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"zhaoId\":\"{{zhaoEventId}}\",\"zhaoCategory\":\"concert\",\"zhaoVenueId\":null,\"zhaoKind\":\"event\",\"zhaoTitle\":\"阶段二接口测试演出\",\"zhaoTag\":\"测试演出\",\"zhaoImage\":\"../secret.png\",\"zhaoPrice\":123,\"zhaoCity\":\"大连\",\"zhaoVenue\":\"虚构测试场馆\",\"zhaoDate\":\"2027-01-01\",\"zhaoDescription\":\"这是数据库接口的隔离测试数据，不是真实演出。\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', function () { pm.response.to.have.status(400); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "65 Malformed JSON",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', function () { pm.response.to.have.status(400); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "66 Anonymous account denied",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/me"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', function () { pm.response.to.have.status(401); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(401); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "67 Logout",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/auth/logout"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "68 Logged out session denied",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{zhaoToken}}"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/me"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', function () { pm.response.to.have.status(401); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(401); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "69 Unknown endpoint",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{zhaoBaseUrl}}/api/no-such-route"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', function () { pm.response.to.have.status(404); });",
+              "const zhaoBody = pm.response.json();",
+              "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(404); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

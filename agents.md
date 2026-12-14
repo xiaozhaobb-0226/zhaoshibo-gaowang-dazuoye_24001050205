@@ -14,7 +14,8 @@
 
 ## 技术与资源约定
 
-- 最终目标采用路径 A：现有 Node.js HTTP 服务 + SQLite 真实数据库；当前 JSON 原型仅作迁移输入，不能声称已经完成数据库接入。
+- 阶段二已接入路径 A：Node.js HTTP服务 + node:sqlite真实数据库。旧JSON保留为迁移来源，运行时读SQLite；修改后须保持现有页面字段兼容。目标运行环境Node.js26.x，运行库backend/storage不提交。
+- 阶段二接口/数据库文档位于根目录24001050205-zhaoshibo-interface.md与24001050205-zhaoshibo-database.md；SQL位于backend/database。管理员无默认公开密码，用CLI+环境变量创建，不在文档或测试输出中泄露有效token/口令。
 - 阶段一规划见 docs/stage-01-plan.md 和 docs/stage-01-pages.md；参考图归档到 docs/references/，仅用于设计对照，不得作为运行页面素材。
 - 页面规划为11个独立前台页面，后台独立计算；列表、详情、登录和注册必须真实独立实现，不能用弹窗或空页面充数。
 

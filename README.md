@@ -32,19 +32,32 @@
 
 ## 技术路径与当前架构
 
-最终确定路径A：在现有原生前端与Node.js HTTP服务基础上接入SQLite真实数据库，不另建项目。阶段二开始数据库实体、迁移SQL和接口设计，后续完成登录、后台CRUD与真实统计。当前运行仍读取本地JSON，不把JSON接口包装成已完成数据库。
+已落实路径A：在现有原生前端与Node.js HTTP服务基础上接入SQLite真实数据库，不另建项目。阶段二完成实体、迁移SQL、认证和管理API、真实查询统计；阶段三/四继续完成对应前台和后台UI。
 
-现有运行链路为：HTML/CSS/原生JavaScript -> fetch请求 -> Node.js HTTP接口 -> 本地JSON -> 统一JSON响应。目标链路将数据来源替换为SQLite，并添加参数校验、登录/角色鉴权与数据库访问层，尽量保留已有页面和素材。
+现有运行链路为：HTML/CSS/原生JavaScript -> fetch请求 -> Node.js参数校验/登录与角色鉴权 -> 参数化SQL查询SQLite -> 统一JSON响应。原页面和素材保留，公开原型数据与受保护账号接口明确分开。
 
 ## 当前进度
+
+**阶段二已接入真实SQLite**：运行接口不再逐请求读取原型JSON。当前后端具备演出列表/详情/搜索、分类、影院场馆查询、注册登录、用户会话、收藏、4实体管理员CRUD/搜索分页和统计接口。登录注册页、后台管理页、真实账号与原型UI整合仍待阶段三/四；VIP仍为草稿。下方早期页面说明中的“JSON原型”“本地数据”描述保留为历史背景，当前后端以本节和阶段二文档为准。
+
+### 阶段二交付
+
+- `docs/stage-02-summary.md`：阶段要求对照与实际完成边界。
+- `24001050205-zhaoshibo-database.md`：8张表字段、关系、种子与重建说明。
+- `24001050205-zhaoshibo-interface.md`：公开/认证/管理接口及请求响应契约。
+- `backend/database/zhao-schema.sql`、`zhao-seed.sql`、`zhao-export.sql`：结构、测试数据和完整SQL导出。
+- `docs/zhao-stage02.postman_collection.json`、`docs/stage-02-examples.md`：可导入集合与72项实际请求/响应示例。
+- `docs/stage-02-evidence/index.html`：双击查看真实脱敏Newman报告及8张截图；72请求、165断言和4项额外数据库检查通过。截图不是Postman/Apifox桌面窗口，若要求客户端界面可导入同一集合补截。
 
 《高级网页设计I》课程项目，按用户提供的页面参考图实现。当前完成首页、影院·场馆页、现场页与我的页，不代表指导书规定的完整八页面、登录注册、后台管理和 LLM 功能均已完成。VIP 页在切换任务前仅建立了结构和数据草稿，尚未完成，主导航暂保留原会员说明入口。
 
 ## 本地运行
 
-需要 Node.js 18 或以上版本，无需安装 npm 依赖。
+需要 Node.js 26.x（本机验证v26.13.1，内置node:sqlite），无需安装 npm 运行依赖。
 
-上述要求对应当前JSON原型。路径A后续开发以本机Node.js 26.x为目标，本机v26.13.1的内置 `node:sqlite` 已完成可用性验证；阶段一尚未接入真实业务数据库。首次获取项目可先执行 `git clone https://gitee.com/xiaozhaobb/zhaoshibo0205-gaowang.git`，再 `cd zhaoshibo0205-gaowang`，按下方命令启动。
+首次获取项目可先执行 `git clone https://gitee.com/xiaozhaobb/zhaoshibo0205-gaowang.git`，再 `cd zhaoshibo0205-gaowang`，按下方命令启动。首次启动在backend/storage中建库并导入SQL，后续启动保留修改；不要使用Live Server代替此后端。
+
+运行库为 `backend/storage/zhao-damai.sqlite`，已忽略提交。可用 `$env:ZHAO_DB_PATH='E:/temp/zhao-demo.sqlite'` 指定新的隔离库；不要覆盖个人运行库。管理员没有公开默认密码，按数据库文档使用环境变量和 `node backend/database/zhao-admin.js` 创建。SQL导出仅为种子演示库，不包含本机账号或有效会话。
 
 ```sh
 node backend/zhao-server.js
@@ -67,9 +80,16 @@ js/zhao-venues.js                 影院·场馆筛选、分页、详情预览
 assests/fonts/                   用户提供的本地 iconfont SVG 图标库
 assests/images/                  用户提供的本地海报
 backend/zhao-server.js            Node.js 内置 HTTP 服务与首页接口
-backend/data/zhao-home.json       首页演出、电影、城市、推广位演示数据
-backend/zhao-venues.js            影院·场馆接口、搜索、筛选、分页
-backend/data/zhao-venues.json     影院、场馆、厂牌和筛选选项演示数据
+backend/zhao-api.js               公开/认证/收藏接口及原页面兼容响应
+backend/zhao-admin-api.js         管理员CRUD/搜索分页与统计接口
+backend/zhao-repository.js        SQL查询与实体映射
+backend/zhao-database.js          SQLite初始化、连接、配置和记录映射
+backend/zhao-security.js          密码哈希、会话、请求校验
+backend/zhao-validation.js        业务字段与外键/本地图片校验
+backend/database/                schema、seed、完整SQL导出及管理员CLI
+backend/storage/                 本地运行SQLite（Git忽略）
+backend/data/                    原型JSON迁移来源，不是运行查询数据源
+scripts/                         阶段二集合、接口、报告及浏览器验证脚本
 agents.md                        项目命名、目录和代码约定
 ```
 
@@ -119,7 +139,7 @@ agents.md                        项目命名、目录和代码约定
 | `/api/venues/search` | 上述参数及 `kw` | 关键词搜索后的分页结果 |
 | `/api/venues/:id` | 路径中的影院或场馆 ID | 一条完整详情；不存在返回404 |
 
-`type` 为 `cinema` 或 `venue`，默认 `cinema`；`city` 默认大连；`services` 为逗号分隔的服务名称，要求全部匹配；`sort` 为 `recommended`、`distance`、`price`；`page` 默认1，`size` 默认4，上限20。无效城市、类型、分页、排序或过长搜索词返回400。
+`type` 为 `cinema` 或 `venue`，默认 `cinema`；`city` 默认大连；`services` 为逗号分隔的服务名称，要求全部匹配；`sort` 为 `recommended`、`distance`、`price`；`page` 默认1，`size` 默认4，上限50。无效城市、类型、分页、排序或过长搜索词返回400。
 
 请求示例：`GET /api/venues/search?city=大连&type=cinema&kw=软件园&page=1&size=4`。响应示例：
 
@@ -127,7 +147,7 @@ agents.md                        项目命名、目录和代码约定
 { "code": 0, "message": "ok", "data": { "zhaoList": [{ "zhaoId": "xingmei-software", "zhaoType": "cinema", "zhaoCity": "大连", "zhaoDistrict": "甘井子区", "zhaoBrand": "中影星美", "zhaoName": "大连中影星美国际影城（软件园店）", "zhaoAddress": "甘井子区高新园区软件园路1A-12（软景中心商业街）", "zhaoDistance": 0.6, "zhaoPrice": 25.9, "zhaoOffers": ["影城卡", "券包·5.3折起"], "zhaoServices": ["退票", "改签", "观影小食", "艺术影厅"], "zhaoDescription": "软件园周边的便捷观影去处，可在下班或课余时间与朋友相聚。", "zhaoHours": "10:00–23:30（演示）" }], "zhaoTotal": 1, "zhaoPage": 1, "zhaoSize": 4 } }
 ```
 
-目前包含五类接口路径，仍使用本地 JSON 样例而非真实数据库，不声称已完成推荐的数据库路径。数据中的 `zhaoVenues` 为影院/场馆主记录，`zhaoId` 唯一，`zhaoType` 区分两类条目，`zhaoOffers` 和 `zhaoServices` 为字符串数组；`zhaoBrands` 包含演出节目数组。首页和影院详情目前均为弹窗预览，不替代完整项目要求的独立详情页。
+上述为页面兼容接口。阶段二已迁移真实SQLite，并新增演出查询、认证、收藏和管理员接口，完整契约见根目录interface文档。首页和影院详情目前仍为弹窗预览，不替代完整项目要求的独立详情页。
 
 ## 现场页
 
@@ -159,4 +179,4 @@ agents.md                        项目命名、目录和代码约定
 
 ## 交付待办
 
-尚需完成完整站点其余页面、原型或参考截图归档、独立详情接口、数据库与后台 CRUD、登录注册、真实 LLM 功能、接口和数据库文档、至少十条真实提示词记录、项目报告、演示视频与公开发布。开发过程与提交记录需按实际发生记录，不补造历史。
+尚需完成完整站点其余页面、独立详情页、后台管理UI、登录注册UI与真实用户状态整合、LLM、项目报告和演示视频。参考图已归档，阶段二数据库、独立详情API、CRUD API、注册登录API及接口/数据库文档已完成；提示词按真实进度已累计10条，不补造记录。代码已持续推送Gitee，是否公开可匿名clone仍以平台权限核验为准，不把本机认证push成功当作已完成公开发布。

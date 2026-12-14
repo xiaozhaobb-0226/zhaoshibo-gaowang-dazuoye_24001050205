@@ -1,0 +1,109 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-14",
+    "zhaoExecutedAt": "2026-12-14T11:24:24.474Z",
+    "zhaoTool": "Playwright + installed Microsoft Edge (headless)",
+    "zhaoNotice": "SQLite真实HTTP服务回归和真实Newman结果页面截图；非Postman桌面窗口"
+  },
+  "zhaoChecks": [
+    {
+      "zhaoPage": "index.html",
+      "zhaoWidth": 320,
+      "zhaoPassed": true
+    },
+    {
+      "zhaoPage": "index.html",
+      "zhaoWidth": 390,
+      "zhaoPassed": true
+    },
+    {
+      "zhaoPage": "index.html",
+      "zhaoWidth": 500,
+      "zhaoPassed": true
+    },
+    {
+      "zhaoPage": "index.html",
+      "zhaoWidth": 1280,
+      "zhaoPassed": true
+    },
+    {
+      "zhaoPage": "venues.html",
+      "zhaoWidth": 320,
+      "zhaoPassed": true
+    },
+    {
+      "zhaoPage": "venues.html",
+      "zhaoWidth": 390,
+      "zhaoPassed": true
+    },
+    {
+      "zhaoPage": "venues.html",
+      "zhaoWidth": 500,
+      "zhaoPassed": true
+    },
+    {
+      "zhaoPage": "venues.html",
+      "zhaoWidth": 1280,
+      "zhaoPassed": true
+    },
+    {
+      "zhaoPage": "live.html",
+      "zhaoWidth": 320,
+      "zhaoPassed": true
+    },
+    {
+      "zhaoPage": "live.html",
+      "zhaoWidth": 390,
+      "zhaoPassed": true
+    },
+    {
+      "zhaoPage": "live.html",
+      "zhaoWidth": 500,
+      "zhaoPassed": true
+    },
+    {
+      "zhaoPage": "live.html",
+      "zhaoWidth": 1280,
+      "zhaoPassed": true
+    },
+    {
+      "zhaoPage": "profile.html",
+      "zhaoWidth": 320,
+      "zhaoPassed": true
+    },
+    {
+      "zhaoPage": "profile.html",
+      "zhaoWidth": 390,
+      "zhaoPassed": true
+    },
+    {
+      "zhaoPage": "profile.html",
+      "zhaoWidth": 500,
+      "zhaoPassed": true
+    },
+    {
+      "zhaoPage": "profile.html",
+      "zhaoWidth": 1280,
+      "zhaoPassed": true
+    },
+    {
+      "zhaoPage": "venues.html SQL search compatibility",
+      "zhaoPassed": true
+    }
+  ],
+  "zhaoErrors": [],
+  "zhaoResourceErrors": [],
+  "zhaoExternal": [],
+  "zhaoScreenshots": [
+    "zhao-overview.png",
+    "zhao-list.png",
+    "zhao-detail.png",
+    "zhao-search.png",
+    "zhao-admin-denied.png",
+    "zhao-login.png",
+    "zhao-admin-create.png",
+    "zhao-statistics.png"
+  ]
+}
