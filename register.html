@@ -19,7 +19,7 @@
 <form id="zhao-auth-form" class="zhao-auth-form">
   <label for="zhao-username">用户名</label><input id="zhao-username" name="zhaoUsername" required minlength="4" maxlength="32" autocomplete="username" pattern="[A-Za-z][A-Za-z0-9_]{3,31}" aria-describedby="zhao-username-hint"><small id="zhao-username-hint">4–32位，字母开头，可包含数字和下划线</small>
   <label for="zhao-display-name">昵称</label><input id="zhao-display-name" name="zhaoDisplayName" required minlength="2" maxlength="32" autocomplete="nickname">
-  <label for="zhao-email">演示邮箱</label><input id="zhao-email" name="zhaoEmail" type="email" required maxlength="254" autocomplete="email" placeholder="例如 demo@example.test（无需验证邮件）">
+  <label for="zhao-email">演示邮箱</label><input id="zhao-email" name="zhaoEmail" type="email" required maxlength="100" autocomplete="email" placeholder="例如 demo@example.test（无需验证邮件）">
   <label for="zhao-password">密码</label><div class="zhao-password-row"><input id="zhao-password" name="zhaoPassword" type="password" required minlength="8" maxlength="72" autocomplete="new-password" aria-describedby="zhao-password-hint"><button id="zhao-password-toggle" type="button" aria-pressed="false">显示</button></div><small id="zhao-password-hint">8–72位，至少包含一个字母和一个数字</small>
   <label for="zhao-confirm">确认密码</label><input id="zhao-confirm" type="password" required minlength="8" maxlength="72" autocomplete="new-password">
   <label class="zhao-checkbox-label"><input id="zhao-consent" type="checkbox" required>我了解这是课程演示，同意仅使用测试资料</label>

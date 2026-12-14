@@ -1,0 +1,31 @@
+<!-- 姓名：赵士渤；学号：24001050205；时间：2026-12-14 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff3eb">
+  <title>运营仪表盘 · 大麦管理后台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../css/zhaoshibo.css">
+  <script src="../js/zhao-common.js" defer></script>
+  <script src="../js/zhao-admin-fields.js" defer></script>
+  <script src="../js/zhao-admin.js" defer></script>
+</head>
+<body class="zhao-admin-body" data-zhao-admin="index">
+  <div class="zhao-admin-app">
+    <aside class="zhao-admin-sidebar" aria-label="管理导航"><a class="zhao-admin-brand" href="/admin/index.html">大麦<span>内容管理工作台</span></a><nav aria-label="后台功能"><a href="/admin/index.html" class="zhao-admin-current" aria-current="page"><span>总览</span>运营仪表盘</a><a href="/admin/events.html"><span>演出</span>演出管理</a><a href="/admin/categories.html"><span>分类</span>分类管理</a><a href="/admin/users.html"><span>用户</span>用户管理</a><a href="/admin/venues.html"><span>场馆</span>影院与场馆</a></nav><a class="zhao-admin-front-link" href="/index.html">‹ 返回前台首页</a><p>赵士渤 · 24001050205<br>高级网页设计I</p></aside>
+    <div class="zhao-admin-content">
+      <header class="zhao-admin-header"><span>工作台 / 运营仪表盘</span><div><span id="zhao-admin-account">验证登录中…</span><button id="zhao-admin-logout" type="button" hidden>退出登录</button></div></header>
+      <main class="zhao-admin-main"><section id="zhao-admin-status" class="zhao-admin-panel zhao-admin-auth-status" role="status" aria-live="polite"><h1>正在验证管理员身份</h1><p>完成服务端会话校验后加载管理数据。</p></section><div id="zhao-admin-workspace" hidden><section class="zhao-admin-intro"><div><p class="zhao-admin-eyebrow">OVERVIEW / 实时数据库统计</p><h1>把每一份热爱，认真管理。</h1><p>演出、分类、用户与场馆，尽在大麦内容工作台。</p></div><button class="zhao-primary-button" id="zhao-admin-refresh" type="button">刷新统计</button></section>
+<section id="zhao-admin-stats" class="zhao-admin-stats" aria-label="数据库总量"></section>
+<section class="zhao-admin-panel" aria-labelledby="zhao-admin-chart-heading"><div class="zhao-admin-section-heading"><div><h2 id="zhao-admin-chart-heading">各分类内容数量</h2><p>数据来自受保护统计接口，包含零内容分类。</p></div><span class="zhao-admin-chip">原生 SVG · 实时数据</span></div><p id="zhao-admin-chart-time" class="zhao-muted"></p><div id="zhao-admin-chart" class="zhao-admin-chart"></div><details><summary>查看图表数据表</summary><div id="zhao-admin-chart-table" class="zhao-admin-table-wrap"></div></details></section>
+<section class="zhao-admin-panel"><h2>工作台说明</h2><p>新增或修改演出后，独立列表和详情通过接口展示新数据；分类、用户、影院与场馆同样由 SQLite 持久保存。</p><p>本项目为课程设计，票价、档期、距离与会员权益均为教学数据，不提供真实售票、支付和视频上传。</p><a href="/about.html" class="zhao-secondary-button">查看项目说明 ›</a></section></div></main>
+      <footer class="zhao-admin-footer">大麦课程项目 · 非官方售票平台 · 赵士渤 / 24001050205 / 2026-12-14</footer>
+    </div>
+  </div>
+  <dialog id="zhao-common-dialog" class="zhao-dialog" aria-labelledby="zhao-common-dialog-title"><div class="zhao-dialog-header"><h2 id="zhao-common-dialog-title"></h2><button class="zhao-dialog-close" type="button" aria-label="关闭弹窗">×</button></div><div id="zhao-common-dialog-body"></div></dialog>
+  <div id="zhao-common-toast" class="zhao-toast" role="status" hidden></div>
+  <noscript><p>后台需要启用 JavaScript；所有管理API仍独立校验登录与管理员角色。</p></noscript>
+</body>
+</html>

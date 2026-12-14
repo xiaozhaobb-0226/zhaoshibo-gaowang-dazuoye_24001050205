@@ -1,0 +1,35 @@
+<!-- 姓名：赵士渤；学号：24001050205；时间：2026-12-14 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff3eb">
+  <title>用户管理 · 大麦管理后台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../css/zhaoshibo.css">
+  <script src="../js/zhao-common.js" defer></script>
+  <script src="../js/zhao-admin-fields.js" defer></script>
+  <script src="../js/zhao-admin.js" defer></script>
+</head>
+<body class="zhao-admin-body" data-zhao-admin="users">
+  <div class="zhao-admin-app">
+    <aside class="zhao-admin-sidebar" aria-label="管理导航"><a class="zhao-admin-brand" href="/admin/index.html">大麦<span>内容管理工作台</span></a><nav aria-label="后台功能"><a href="/admin/index.html"><span>总览</span>运营仪表盘</a><a href="/admin/events.html"><span>演出</span>演出管理</a><a href="/admin/categories.html"><span>分类</span>分类管理</a><a href="/admin/users.html" class="zhao-admin-current" aria-current="page"><span>用户</span>用户管理</a><a href="/admin/venues.html"><span>场馆</span>影院与场馆</a></nav><a class="zhao-admin-front-link" href="/index.html">‹ 返回前台首页</a><p>赵士渤 · 24001050205<br>高级网页设计I</p></aside>
+    <div class="zhao-admin-content">
+      <header class="zhao-admin-header"><span>工作台 / 用户管理</span><div><span id="zhao-admin-account">验证登录中…</span><button id="zhao-admin-logout" type="button" hidden>退出登录</button></div></header>
+      <main class="zhao-admin-main"><section id="zhao-admin-status" class="zhao-admin-panel zhao-admin-auth-status" role="status" aria-live="polite"><h1>正在验证管理员身份</h1><p>完成服务端会话校验后加载管理数据。</p></section><div id="zhao-admin-workspace" hidden><section class="zhao-admin-intro"><div><p class="zhao-admin-eyebrow">CONTENT / 数据管理</p><h1>用户管理</h1><p>真实数据库 · 搜索与分页 · 新增、编辑、删除</p></div><button class="zhao-primary-button" id="zhao-admin-add" type="button">新增用户</button></section>
+<section class="zhao-admin-panel">
+<form id="zhao-admin-search" class="zhao-admin-search" role="search"><label for="zhao-admin-keyword">搜索用户</label><input id="zhao-admin-keyword" name="kw" type="search" maxlength="60" placeholder="输入名称或相关关键词"><button type="submit" class="zhao-primary-button">搜索</button><button type="button" class="zhao-secondary-button" id="zhao-admin-reset">清除</button><label for="zhao-admin-size">每页</label><select id="zhao-admin-size" name="size"><option value="5">5条</option><option value="10">10条</option><option value="20">20条</option></select></form>
+<p id="zhao-admin-list-status" role="status" aria-live="polite">正在加载…</p>
+<div id="zhao-admin-table-wrap" class="zhao-admin-table-wrap" aria-busy="true"><table class="zhao-admin-table"><caption class="zhao-sr-only">用户管理数据列表</caption><thead id="zhao-admin-table-head"></thead><tbody id="zhao-admin-table-body"></tbody></table></div>
+<nav id="zhao-admin-pagination" class="zhao-admin-pagination" aria-label="管理列表分页"></nav>
+</section>
+<dialog id="zhao-admin-editor" class="zhao-dialog zhao-admin-editor" aria-labelledby="zhao-admin-editor-title"><div class="zhao-dialog-header"><h2 id="zhao-admin-editor-title">编辑用户</h2><button id="zhao-admin-editor-close" class="zhao-dialog-close" type="button" aria-label="关闭编辑表单">×</button></div><form id="zhao-admin-edit-form"><div id="zhao-admin-fields" class="zhao-admin-fields"></div><p id="zhao-admin-form-message" role="status" aria-live="polite"></p><div class="zhao-admin-form-actions"><button type="button" id="zhao-admin-cancel" class="zhao-secondary-button">取消</button><button type="submit" id="zhao-admin-save" class="zhao-primary-button">保存用户</button></div></form></dialog></div></main>
+      <footer class="zhao-admin-footer">大麦课程项目 · 非官方售票平台 · 赵士渤 / 24001050205 / 2026-12-14</footer>
+    </div>
+  </div>
+  <dialog id="zhao-common-dialog" class="zhao-dialog" aria-labelledby="zhao-common-dialog-title"><div class="zhao-dialog-header"><h2 id="zhao-common-dialog-title"></h2><button class="zhao-dialog-close" type="button" aria-label="关闭弹窗">×</button></div><div id="zhao-common-dialog-body"></div></dialog>
+  <div id="zhao-common-toast" class="zhao-toast" role="status" hidden></div>
+  <noscript><p>后台需要启用 JavaScript；所有管理API仍独立校验登录与管理员角色。</p></noscript>
+</body>
+</html>

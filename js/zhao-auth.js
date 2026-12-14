@@ -18,15 +18,18 @@ zhaoUI.zhaoSelect('#zhao-password-toggle').addEventListener('click', (zhaoEvent)
   zhaoEvent.currentTarget.setAttribute('aria-pressed', String(zhaoVisible));
 });
 zhaoAuthForm.addEventListener('input', () => {
-  zhaoAuthPassword.setCustomValidity('');
-  zhaoUI.zhaoSelect('#zhao-confirm')?.setCustomValidity('');
+  zhaoAuthForm.querySelectorAll('input').forEach((zhaoInput) => zhaoInput.setCustomValidity(''));
   zhaoAuthMessage.textContent = '';
 });
 zhaoAuthForm.addEventListener('submit', async (zhaoEvent) => {
   zhaoEvent.preventDefault();
   if (zhaoAuthSubmit.disabled) return;
+  const zhaoUsername = zhaoUI.zhaoSelect('#zhao-username');
+  if (!/^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(zhaoUsername.value)) zhaoUsername.setCustomValidity('用户名须为4–32位，字母开头，仅包含字母、数字、下划线');
+  if (!/^(?=[\s\S]{8,72}$)(?=[\s\S]*[A-Za-z])(?=[\s\S]*[0-9])[\s\S]*$/.test(zhaoAuthPassword.value)) zhaoAuthPassword.setCustomValidity('密码须为8–72位，至少包含一个字母和一个数字');
   if (zhaoAuthRegister) {
-    if (!/[A-Za-z]/.test(zhaoAuthPassword.value) || !/[0-9]/.test(zhaoAuthPassword.value)) zhaoAuthPassword.setCustomValidity('密码至少包含一个字母和一个数字');
+    const zhaoEmail = zhaoUI.zhaoSelect('#zhao-email');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(zhaoEmail.value) || zhaoEmail.value.length > 100) zhaoEmail.setCustomValidity('请输入不超过100字符的有效演示邮箱');
     if (zhaoUI.zhaoSelect('#zhao-confirm').value !== zhaoAuthPassword.value) zhaoUI.zhaoSelect('#zhao-confirm').setCustomValidity('两次输入的密码不一致');
   }
   if (!zhaoAuthForm.reportValidity()) return;

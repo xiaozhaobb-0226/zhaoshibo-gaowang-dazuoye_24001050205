@@ -26,7 +26,9 @@ const zhaoUI = {
     return zhaoSession && typeof zhaoSession.zhaoToken === 'string' ? zhaoSession : null;
   },
   zhaoClearSession() {
-    try { localStorage.removeItem('zhao-session'); sessionStorage.removeItem('zhao-session'); } catch { return; }
+    for (const zhaoStorage of [localStorage, sessionStorage]) {
+      try { zhaoStorage.removeItem('zhao-session'); } catch { continue; }
+    }
   },
   async zhaoRequest(zhaoPath, zhaoOptions = {}) {
     const zhaoHeaders = { ...zhaoOptions.headers };
@@ -36,7 +38,13 @@ const zhaoUI = {
     const zhaoResponse = await fetch(zhaoPath, { ...zhaoOptions, headers: zhaoHeaders });
     const zhaoPayload = await zhaoResponse.json();
     if (!zhaoResponse.ok || zhaoPayload.code !== 0) {
-      if (zhaoResponse.status === 401 && !zhaoPath.startsWith('/api/auth/login')) this.zhaoClearSession();
+      if (zhaoResponse.status === 401 && !zhaoPath.startsWith('/api/auth/login')) {
+        this.zhaoClearSession();
+        if (document.body.hasAttribute('data-zhao-admin')) {
+          document.dispatchEvent(new Event('zhao-auth-expired'));
+          this.zhaoLogin(true);
+        }
+      }
       const zhaoError = new Error(zhaoPayload.message || '接口请求失败');
       zhaoError.zhaoStatus = zhaoResponse.status;
       throw zhaoError;
@@ -45,13 +53,17 @@ const zhaoUI = {
   },
   zhaoSafeReturn(zhaoValue) {
     try {
-      const zhaoUrl = new URL(zhaoValue || 'profile.html', location.href);
-      const zhaoAllowed = ['index.html', 'venues.html', 'vip.html', 'live.html', 'profile.html', 'list.html', 'detail.html', 'search.html', 'about.html'];
+      const zhaoUrl = new URL(zhaoValue || 'profile.html', location.origin + '/');
+      const zhaoAllowed = ['index.html', 'venues.html', 'vip.html', 'live.html', 'profile.html', 'list.html', 'detail.html', 'search.html', 'about.html', 'admin/index.html', 'admin/events.html', 'admin/categories.html', 'admin/users.html', 'admin/venues.html'];
       if (zhaoUrl.origin === location.origin && zhaoAllowed.includes(zhaoUrl.pathname.slice(1))) return zhaoUrl.pathname.slice(1) + zhaoUrl.search;
     } catch { return 'profile.html'; }
     return 'profile.html';
   },
-  zhaoLogin() { location.href = 'login.html?return=' + encodeURIComponent(this.zhaoSafeReturn(location.href)); },
+  zhaoLogin(zhaoReplace = false) {
+    const zhaoTarget = '/login.html?return=' + encodeURIComponent(this.zhaoSafeReturn(location.href));
+    if (zhaoReplace) location.replace(zhaoTarget);
+    else location.href = zhaoTarget;
+  },
   zhaoImage(zhaoItem, zhaoClass = '') {
     const zhaoImage = this.zhaoNode('img', zhaoClass);
     zhaoImage.src = 'assests/images/' + zhaoItem.zhaoImage;

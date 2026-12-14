@@ -294,6 +294,9 @@ async function zhaoProfileAccountInit() {
         try { await zhaoUI.zhaoRequest('/api/auth/logout', { method: 'POST' }); zhaoUI.zhaoClearSession(); location.replace('profile.html'); }
         catch (zhaoError) { if (zhaoError.zhaoStatus === 401) location.replace('profile.html'); else { zhaoProfileToast('退出失败，请检查网络后重试。'); zhaoButton.disabled = false; } }
       }));
+      if (zhaoProfileState.zhaoUser.zhaoRole === 'admin') {
+        const zhaoAdminLink = zhaoProfileElement('a', '', '管理后台'); zhaoAdminLink.href = 'admin/index.html'; zhaoPanel.append(zhaoAdminLink);
+      }
       return;
     } catch (zhaoError) {
       zhaoProfileState.zhaoUser = null; zhaoProfileState.zhaoFavorites = [];

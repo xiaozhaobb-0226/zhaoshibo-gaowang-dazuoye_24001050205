@@ -1,5 +1,7 @@
 // 姓名：赵士渤；学号：24001050205；时间：2026-12-14
 const zhaoCrypto = require('node:crypto');
+const zhaoFs = require('node:fs/promises');
+const zhaoPath = require('node:path');
 const { zhaoEvent, zhaoVenue, zhaoPublicUser } = require('./zhao-database');
 const { zhaoRequire, zhaoPage, zhaoLike, zhaoAllowedKeys, zhaoPassword, zhaoAuthenticate, zhaoReadBody } = require('./zhao-security');
 const { zhaoId, zhaoBoolean, zhaoAccountFields, zhaoCategoryFields, zhaoEventFields, zhaoVenueFields } = require('./zhao-validation');
@@ -36,6 +38,17 @@ async function zhaoHandleAdmin(zhaoDb, zhaoRequest, zhaoResponse, zhaoUrl, zhaoS
   if (!/^\/api\/admin(?:\/|$)/.test(zhaoPathname)) return false;
   const zhaoActor = zhaoAuthenticate(zhaoDb, zhaoRequest, true);
   const zhaoMethod = zhaoRequest.method === 'HEAD' ? 'GET' : zhaoRequest.method;
+  if (zhaoPathname === '/api/admin/options') {
+    zhaoRequire(zhaoMethod === 'GET', '请求方法不支持', 405);
+    const zhaoFiles = await zhaoFs.readdir(zhaoPath.join(__dirname, '..', 'assests', 'images'));
+    zhaoAuthenticate(zhaoDb, zhaoRequest, true);
+    zhaoSend(zhaoRequest, zhaoResponse, 200, {
+      zhaoCategories: zhaoDb.prepare('SELECT * FROM zhao_categories ORDER BY zhao_sort, rowid').all().map(zhaoCategory),
+      zhaoVenues: zhaoDb.prepare('SELECT zhao_id AS zhaoId, zhao_name AS zhaoName, zhao_city AS zhaoCity FROM zhao_venues ORDER BY rowid').all(),
+      zhaoImages: zhaoFiles.filter((zhaoFile) => /^zhao-poster-[a-z0-9-]+\.(jpg|png|webp|svg)$/.test(zhaoFile)).sort()
+    });
+    return true;
+  }
   if (zhaoPathname === '/api/admin/stat/overview') {
     zhaoRequire(zhaoMethod === 'GET', '请求方法不支持', 405);
     const zhaoCounts = {};
