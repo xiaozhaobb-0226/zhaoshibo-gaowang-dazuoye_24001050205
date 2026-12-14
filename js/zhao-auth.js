@@ -1,0 +1,55 @@
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-14
+'use strict';
+
+const zhaoAuthForm = zhaoUI.zhaoSelect('#zhao-auth-form');
+const zhaoAuthRegister = document.body.dataset.zhaoPage === 'register';
+const zhaoAuthParams = new URLSearchParams(location.search);
+const zhaoAuthReturn = zhaoUI.zhaoSafeReturn(zhaoAuthParams.get('return'));
+const zhaoAuthMessage = zhaoUI.zhaoSelect('#zhao-auth-message');
+const zhaoAuthPassword = zhaoUI.zhaoSelect('#zhao-password');
+const zhaoAuthSubmit = zhaoUI.zhaoSelect('#zhao-auth-submit');
+
+zhaoUI.zhaoSelect('#zhao-auth-other').href = (zhaoAuthRegister ? 'login.html' : 'register.html') + '?return=' + encodeURIComponent(zhaoAuthReturn);
+if (zhaoAuthParams.get('registered') === '1') zhaoAuthMessage.textContent = '注册成功，请使用新账号登录。';
+zhaoUI.zhaoSelect('#zhao-password-toggle').addEventListener('click', (zhaoEvent) => {
+  const zhaoVisible = zhaoAuthPassword.type === 'password';
+  zhaoAuthPassword.type = zhaoVisible ? 'text' : 'password';
+  zhaoEvent.currentTarget.textContent = zhaoVisible ? '隐藏' : '显示';
+  zhaoEvent.currentTarget.setAttribute('aria-pressed', String(zhaoVisible));
+});
+zhaoAuthForm.addEventListener('input', () => {
+  zhaoAuthPassword.setCustomValidity('');
+  zhaoUI.zhaoSelect('#zhao-confirm')?.setCustomValidity('');
+  zhaoAuthMessage.textContent = '';
+});
+zhaoAuthForm.addEventListener('submit', async (zhaoEvent) => {
+  zhaoEvent.preventDefault();
+  if (zhaoAuthSubmit.disabled) return;
+  if (zhaoAuthRegister) {
+    if (!/[A-Za-z]/.test(zhaoAuthPassword.value) || !/[0-9]/.test(zhaoAuthPassword.value)) zhaoAuthPassword.setCustomValidity('密码至少包含一个字母和一个数字');
+    if (zhaoUI.zhaoSelect('#zhao-confirm').value !== zhaoAuthPassword.value) zhaoUI.zhaoSelect('#zhao-confirm').setCustomValidity('两次输入的密码不一致');
+  }
+  if (!zhaoAuthForm.reportValidity()) return;
+  const zhaoBody = Object.fromEntries(new FormData(zhaoAuthForm));
+  zhaoBody.zhaoUsername = zhaoBody.zhaoUsername.trim();
+  zhaoAuthSubmit.disabled = true; zhaoAuthMessage.textContent = '正在提交，请稍候…';
+  try {
+    const zhaoData = await zhaoUI.zhaoRequest('/api/auth/' + (zhaoAuthRegister ? 'register' : 'login'), { method: 'POST', body: JSON.stringify(zhaoBody) });
+    zhaoAuthPassword.value = '';
+    if (zhaoAuthRegister) { location.replace('login.html?registered=1&return=' + encodeURIComponent(zhaoAuthReturn)); return; }
+    zhaoUI.zhaoClearSession();
+    const zhaoStorage = zhaoUI.zhaoSelect('#zhao-remember').checked ? localStorage : sessionStorage;
+    if (!zhaoUI.zhaoWrite('zhao-session', { zhaoToken: zhaoData.zhaoToken, zhaoExpiresAt: zhaoData.zhaoExpiresAt }, zhaoStorage)) {
+      await fetch('/api/auth/logout', { method: 'POST', headers: { Authorization: 'Bearer ' + zhaoData.zhaoToken } });
+      throw new Error('浏览器禁用了存储，无法保持登录。请允许站点存储后重试。');
+    }
+    await zhaoUI.zhaoRequest('/api/me');
+    location.replace(zhaoAuthReturn);
+  } catch (zhaoError) {
+    zhaoAuthMessage.textContent = zhaoError.message || '网络异常，提交失败，请重试。';
+    zhaoAuthMessage.classList.remove('zhao-form-shake');
+    void zhaoAuthMessage.offsetWidth;
+    zhaoAuthMessage.classList.add('zhao-form-shake');
+    zhaoAuthSubmit.disabled = false;
+  }
+});

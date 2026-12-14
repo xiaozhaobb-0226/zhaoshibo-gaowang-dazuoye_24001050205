@@ -1,0 +1,33 @@
+<!-- 姓名：赵士渤；学号：24001050205；时间：2026-12-14 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff0e8">
+  <title>关于与观演指南 · 大麦</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/zhaoshibo.css">
+  <script src="assests/fonts/iconfont.js" defer></script>
+  <script src="js/zhao-common.js" defer></script>
+  <script src="js/zhao-about.js" defer></script>
+</head>
+<body data-zhao-page="about">
+  <div class="zhao-app zhao-sub-app">
+    <header class="zhao-sub-header"><a href="index.html" aria-label="返回首页">‹</a><h1>关于与观演指南</h1><a href="profile.html" aria-label="个人中心"><svg aria-hidden="true"><use href="#icon-wode"></use></svg></a></header>
+    <main class="zhao-sub-main"><section class="zhao-about-hero"><svg aria-hidden="true"><use href="#icon-yanchanghui"></use></svg><p>让热爱发生</p><h2>以热爱为名，<br>奔赴每一个现场。</h2><p>大麦移动端 · 高级网页设计I课程项目</p></section>
+<section class="zhao-surface"><h2>项目名片</h2><dl class="zhao-info-list"><dt>作者</dt><dd>赵士渤</dd><dt>学号</dt><dd>24001050205</dd><dt>选题</dt><dd>大麦网移动端</dd><dt>技术</dt><dd>HTML5 / CSS3 / 原生 JavaScript / Node.js / SQLite</dd></dl><p>参考用户提供的首页、影院·场馆、VIP、现场、我的五张原图；页面文字使用 HTML/CSS，图标来自本地 SVG symbol。未使用带文字的整页截图拼贴。</p></section>
+<section class="zhao-surface"><h2>观演小贴士</h2>
+<details open><summary>购票前需要核对什么？</summary><p>通过官方平台核实演出时间、城市、场馆、实名要求和退改规则。本项目演出、档期和价格均为教学展示。</p></details>
+<details><summary>如何登录与收藏？</summary><p>注册本项目测试账号，登录后在独立详情页点击“想看”。收藏由服务端保存，退出登录不删除账号收藏。游客模式只展示原型资料，不代表已登录。</p></details>
+<details><summary>这里能买票、支付或兑换权益吗？</summary><p>不能。选票不生成订单或真实库存；VIP积分仅为可重置的本地演示；没有支付服务，也没有调用真实AI模型。</p></details>
+<details><summary>打不开列表或图片怎么办？</summary><p>使用 Node.js 26.x 执行 node backend/zhao-server.js，通过 http://127.0.0.1:3000 访问。不要直接双击HTML或只使用Live Server。</p></details></section>
+<section class="zhao-surface"><h2>页面地图</h2><nav class="zhao-page-map" aria-label="全部前台页面"><a href="index.html">首页</a><a href="venues.html">影院·场馆</a><a href="vip.html">大麦VIP</a><a href="live.html">现场</a><a href="profile.html">我的</a><a href="list.html">演出列表</a><a href="detail.html?id=anpu">演出详情示例</a><a href="search.html">搜索</a><a href="login.html">登录</a><a href="register.html">注册</a><a href="about.html" aria-current="page">关于/帮助</a></nav></section></main>
+    <footer class="zhao-footer"><span class="zhao-footer-brand">大麦<span>让热爱发生</span></span><p>赵士渤 · 24001050205 · 课程演示，非官方售票平台</p><a href="about.html">项目说明与观演指南</a></footer>
+    <nav class="zhao-bottom-nav" aria-label="底部导航"><a class="zhao-bottom-item" href="index.html"><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-shouye"></use></svg><span>首页</span></a><a class="zhao-bottom-item" href="venues.html"><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-dingwei"></use></svg><span>影院 · 场馆</span></a><a class="zhao-bottom-item" href="vip.html"><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-vip"></use></svg><span>大麦 VIP</span></a><a class="zhao-bottom-item" href="live.html"><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-faxian"></use></svg><span>现场</span></a><a class="zhao-bottom-item" href="profile.html"><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-wode"></use></svg><span>我的</span></a></nav>
+  </div>
+  <dialog class="zhao-dialog" id="zhao-common-dialog" aria-labelledby="zhao-common-dialog-title"><div class="zhao-dialog-header"><h2 id="zhao-common-dialog-title"></h2><button class="zhao-dialog-close" type="button" aria-label="关闭弹窗">×</button></div><div id="zhao-common-dialog-body"></div></dialog>
+  <div id="zhao-common-toast" class="zhao-toast" role="status" hidden></div>
+  <noscript><p>请启用 JavaScript 并使用本地 Node.js 服务访问。</p></noscript>
+</body>
+</html>

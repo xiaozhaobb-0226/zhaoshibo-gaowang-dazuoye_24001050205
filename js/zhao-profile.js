@@ -2,7 +2,7 @@
 'use strict';
 
 const zhaoProfileSelect = (zhaoSelector) => document.querySelector(zhaoSelector);
-const zhaoProfileState = { zhaoData: null, zhaoEvents: [], zhaoPosts: [], zhaoTab: 'recommended', zhaoPreferences: {} };
+const zhaoProfileState = { zhaoData: null, zhaoEvents: [], zhaoPosts: [], zhaoTab: 'recommended', zhaoPreferences: {}, zhaoUser: null, zhaoFavorites: [] };
 let zhaoProfileToastTimer;
 
 function zhaoProfileElement(zhaoTag, zhaoClass = '', zhaoText = '') {
@@ -67,15 +67,15 @@ function zhaoProfileImage(zhaoEvent) {
 
 function zhaoProfileEvent(zhaoId) { return zhaoProfileState.zhaoEvents.find((zhaoEvent) => zhaoEvent.zhaoId === zhaoId); }
 
-function zhaoProfileFavorites() { return zhaoProfileIds('zhao-favorites', zhaoProfileState.zhaoEvents.map((zhaoEvent) => zhaoEvent.zhaoId)); }
+function zhaoProfileFavorites() { return zhaoProfileState.zhaoUser ? zhaoProfileState.zhaoFavorites : []; }
 function zhaoProfileFollowing() { return zhaoProfileIds('zhao-live-following', zhaoProfileState.zhaoPosts.map((zhaoPost) => zhaoPost.zhaoAuthorId)); }
 
 function zhaoProfileRender() {
   if (!zhaoProfileState.zhaoData) return;
   const zhaoData = zhaoProfileState.zhaoData;
   const zhaoName = zhaoProfileState.zhaoPreferences.zhaoName;
-  zhaoProfileSelect('#zhao-profile-name').textContent = typeof zhaoName === 'string' && zhaoName.trim() ? zhaoName.slice(0, 16) : zhaoData.zhaoUser.zhaoName;
-  zhaoProfileSelect('#zhao-profile-level').textContent = zhaoData.zhaoUser.zhaoLevel;
+  zhaoProfileSelect('#zhao-profile-name').textContent = zhaoProfileState.zhaoUser?.zhaoDisplayName || (typeof zhaoName === 'string' && zhaoName.trim() ? zhaoName.slice(0, 16) : zhaoData.zhaoUser.zhaoName);
+  zhaoProfileSelect('#zhao-profile-level').textContent = zhaoProfileState.zhaoUser ? '课程账号' : zhaoData.zhaoUser.zhaoLevel + ' · 示例';
   zhaoProfileSelect('#zhao-profile-following').textContent = String(zhaoProfileFollowing().length);
   zhaoProfileSelect('#zhao-profile-fans').textContent = String(zhaoData.zhaoUser.zhaoFans);
   zhaoProfileSelect('#zhao-profile-likes').textContent = String(zhaoData.zhaoUser.zhaoLikes);
@@ -102,7 +102,7 @@ function zhaoProfileRenderContent() {
   const zhaoCards = zhaoEntries.flatMap((zhaoEntry) => {
     const zhaoEvent = zhaoProfileEvent(zhaoEntry.zhaoEventId);
     if (!zhaoEvent) return [];
-    const zhaoCard = zhaoProfileButton('zhao-profile-recommendation', '', () => { location.href = `index.html?id=${encodeURIComponent(zhaoEvent.zhaoId)}`; });
+    const zhaoCard = zhaoProfileButton('zhao-profile-recommendation', '', () => { location.href = `detail.html?id=${encodeURIComponent(zhaoEvent.zhaoId)}`; });
     zhaoCard.setAttribute('aria-label', `查看${zhaoEvent.zhaoTitle}`);
     const zhaoCopy = zhaoProfileElement('span', '', zhaoEntry.zhaoTitle || zhaoEvent.zhaoTitle);
     zhaoCopy.append(zhaoProfileElement('small', '', zhaoProfileState.zhaoTab === 'activities' ? '课程动态示例 · 非真实观演记录' : `¥${zhaoEvent.zhaoPrice}起 · 演示推荐`));
@@ -121,21 +121,25 @@ function zhaoProfileRenderContent() {
 
 function zhaoProfileShowEvents(zhaoTitle, zhaoEntries, zhaoMode = '') {
   const zhaoContent = zhaoProfileElement('div', 'zhao-profile-dialog-list');
-  zhaoContent.append(zhaoProfileElement('p', 'zhao-profile-dialog-note', zhaoMode === 'favorites' ? '与首页的收藏数据同步，只保存在本机。' : '以下为课程演示记录，不代表真实订单、入场资格或观演履历。'));
+  zhaoContent.append(zhaoProfileElement('p', 'zhao-profile-dialog-note', zhaoMode === 'favorites' ? '以下收藏来自当前登录账号的数据库，与详情页想看同步。' : '以下为课程演示记录，不代表真实订单、入场资格或观演履历。'));
   zhaoEntries.forEach((zhaoEntry) => {
     const zhaoEvent = zhaoProfileEvent(zhaoEntry.zhaoEventId);
     if (!zhaoEvent) return;
     const zhaoRow = zhaoProfileElement('div');
     const zhaoLink = zhaoProfileElement('a', 'zhao-profile-list-item');
-    zhaoLink.href = `index.html?id=${encodeURIComponent(zhaoEvent.zhaoId)}`;
+    zhaoLink.href = `detail.html?id=${encodeURIComponent(zhaoEvent.zhaoId)}`;
     const zhaoText = zhaoProfileElement('span', '', zhaoEvent.zhaoTitle);
     zhaoText.append(zhaoProfileElement('small', '', zhaoEntry.zhaoNote || zhaoEntry.zhaoCode || zhaoEntry.zhaoDate || '查看演出详情'));
     zhaoLink.append(zhaoProfileImage(zhaoEvent), zhaoText);
     zhaoRow.append(zhaoLink);
-    if (zhaoMode === 'favorites') zhaoRow.append(zhaoProfileButton('zhao-secondary-button', '取消收藏', () => {
-      zhaoProfileStore('zhao-favorites', zhaoProfileFavorites().filter((zhaoId) => zhaoId !== zhaoEvent.zhaoId));
-      zhaoProfileRender();
-      zhaoProfileShowEvents('想看 · 我的收藏', zhaoProfileFavorites().map((zhaoId) => ({ zhaoEventId: zhaoId })), 'favorites');
+    if (zhaoMode === 'favorites') zhaoRow.append(zhaoProfileButton('zhao-secondary-button', '取消收藏', async (zhaoClick) => {
+      zhaoClick.currentTarget.disabled = true;
+      try {
+        await zhaoUI.zhaoRequest('/api/me/favorites/' + encodeURIComponent(zhaoEvent.zhaoId), { method: 'DELETE' });
+        zhaoProfileState.zhaoFavorites = zhaoProfileFavorites().filter((zhaoId) => zhaoId !== zhaoEvent.zhaoId);
+        zhaoProfileRender();
+        zhaoProfileShowEvents('想看 · 我的收藏', zhaoProfileFavorites().map((zhaoId) => ({ zhaoEventId: zhaoId })), 'favorites');
+      } catch (zhaoError) { if (zhaoError.zhaoStatus === 401) zhaoUI.zhaoLogin(); else zhaoProfileToast('取消失败，请关闭弹窗后重试。'); }
     }));
     zhaoContent.append(zhaoRow);
   });
@@ -206,7 +210,7 @@ function zhaoProfileAction(zhaoAction) {
   const zhaoData = zhaoProfileState.zhaoData;
   if (zhaoAction === 'edit' || zhaoAction === 'address') { zhaoProfileForm(zhaoAction === 'address'); return; }
   if (zhaoAction === 'following') { zhaoProfileShowFollowing(); return; }
-  if (zhaoAction === 'favorites') { zhaoProfileShowEvents('想看 · 我的收藏', zhaoProfileFavorites().map((zhaoId) => ({ zhaoEventId: zhaoId })), 'favorites'); return; }
+  if (zhaoAction === 'favorites') { zhaoProfileAccountFavorites(); return; }
   if (zhaoAction === 'footprints') { zhaoProfileShowEvents('现场足迹 · 示例', zhaoData.zhaoFootprints); return; }
   if (zhaoAction === 'souvenirs') { zhaoProfileShowEvents('电子纪念票 · 示例', zhaoData.zhaoSouvenirs); return; }
   if (zhaoAction === 'messages') {
@@ -265,6 +269,43 @@ async function zhaoProfileRequest(zhaoPath) {
   return zhaoPayload.data;
 }
 
+async function zhaoProfileAccountFavorites() {
+  if (!zhaoUI.zhaoSession()) { zhaoUI.zhaoLogin(); return; }
+  try {
+    zhaoProfileState.zhaoUser = await zhaoUI.zhaoRequest('/api/me');
+    const zhaoData = await zhaoUI.zhaoRequest('/api/me/favorites');
+    zhaoProfileState.zhaoFavorites = zhaoData.zhaoList.map((zhaoItem) => zhaoItem.zhaoId);
+    for (const zhaoItem of zhaoData.zhaoList) if (!zhaoProfileEvent(zhaoItem.zhaoId)) zhaoProfileState.zhaoEvents.push(zhaoItem);
+    zhaoProfileRender();
+    zhaoProfileShowEvents('想看 · 我的收藏', zhaoProfileFavorites().map((zhaoId) => ({ zhaoEventId: zhaoId })), 'favorites');
+  } catch (zhaoError) { if (zhaoError.zhaoStatus === 401) zhaoUI.zhaoLogin(); else zhaoProfileToast('收藏暂时无法加载，请稍后重试。'); }
+}
+
+async function zhaoProfileAccountInit() {
+  const zhaoPanel = zhaoProfileSelect('#zhao-account-panel');
+  zhaoPanel.replaceChildren();
+  if (zhaoUI.zhaoSession()) {
+    try {
+      zhaoProfileState.zhaoUser = await zhaoUI.zhaoRequest('/api/me');
+      const zhaoFavorites = await zhaoUI.zhaoRequest('/api/me/favorites');
+      zhaoProfileState.zhaoFavorites = zhaoFavorites.zhaoList.map((zhaoItem) => zhaoItem.zhaoId);
+      zhaoPanel.append(zhaoProfileElement('span', '', '已登录 · ' + zhaoProfileState.zhaoUser.zhaoDisplayName + '（收藏为账号数据，其他为原型演示）'), zhaoProfileButton('', '退出登录', async (zhaoClick) => {
+        const zhaoButton = zhaoClick.currentTarget; zhaoButton.disabled = true;
+        try { await zhaoUI.zhaoRequest('/api/auth/logout', { method: 'POST' }); zhaoUI.zhaoClearSession(); location.replace('profile.html'); }
+        catch (zhaoError) { if (zhaoError.zhaoStatus === 401) location.replace('profile.html'); else { zhaoProfileToast('退出失败，请检查网络后重试。'); zhaoButton.disabled = false; } }
+      }));
+      return;
+    } catch (zhaoError) {
+      zhaoProfileState.zhaoUser = null; zhaoProfileState.zhaoFavorites = [];
+      if (zhaoError.zhaoStatus !== 401) {
+        zhaoPanel.append(zhaoProfileElement('span', '', '账号服务暂不可用，下方仅为演示资料'), zhaoProfileButton('', '重试', () => location.reload())); return;
+      }
+    }
+  }
+  const zhaoLoginLink = zhaoProfileElement('a', '', '登录 / 注册'); zhaoLoginLink.href = 'login.html?return=profile.html';
+  zhaoPanel.append(zhaoProfileElement('span', '', '游客浏览 · 下方赵士渤资料为原型示例，并未登录'), zhaoLoginLink);
+}
+
 async function zhaoProfileInit() {
   document.querySelectorAll('[data-zhao-profile-action]').forEach((zhaoButton) => zhaoButton.addEventListener('click', () => zhaoProfileAction(zhaoButton.dataset.zhaoProfileAction)));
   const zhaoTabs = [...document.querySelectorAll('[data-zhao-profile-tab]')];
@@ -291,6 +332,7 @@ async function zhaoProfileInit() {
     zhaoProfileState.zhaoPosts = zhaoLive.zhaoPosts;
     const zhaoPreferences = zhaoProfileRead('zhao-profile-preferences', {});
     zhaoProfileState.zhaoPreferences = zhaoPreferences && typeof zhaoPreferences === 'object' && !Array.isArray(zhaoPreferences) ? zhaoPreferences : {};
+    await zhaoProfileAccountInit();
     zhaoProfileRender();
     zhaoProfileSelect('#zhao-profile-status').hidden = true;
     const zhaoInitialAction = new URLSearchParams(location.search).get('action');

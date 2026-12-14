@@ -2,7 +2,7 @@
 'use strict';
 
 const zhaoSelect = (zhaoSelector) => document.querySelector(zhaoSelector);
-const zhaoState = { zhaoData: null, zhaoCategory: '', zhaoKeyword: '', zhaoCity: '大连', zhaoCityFilter: false, zhaoFavorites: [], zhaoActiveItem: null };
+const zhaoState = { zhaoData: null, zhaoCategory: '', zhaoKeyword: '', zhaoCity: '大连', zhaoCityFilter: false, zhaoActiveItem: null };
 let zhaoToastTimer;
 
 function zhaoReadStorage(zhaoKey, zhaoFallback) {
@@ -68,36 +68,7 @@ function zhaoSetDetailUrl(zhaoId) {
 }
 
 function zhaoShowDetails(zhaoId) {
-  const zhaoItem = zhaoGetItems().find((zhaoEntry) => zhaoEntry.zhaoId === zhaoId);
-  if (!zhaoItem) { zhaoToast('该内容暂未加载，请稍后重试'); return; }
-  zhaoState.zhaoActiveItem = zhaoItem;
-  const zhaoContent = zhaoElement('div');
-  const zhaoSummary = zhaoElement('div', 'zhao-dialog-detail');
-  zhaoSummary.append(zhaoImage(zhaoItem, 'zhao-dialog-poster'));
-  const zhaoInfo = zhaoElement('div');
-  zhaoInfo.append(zhaoElement('h3', '', zhaoItem.zhaoTitle));
-  zhaoInfo.append(zhaoElement('div', 'zhao-detail-meta', zhaoItem.zhaoTag));
-  if (zhaoItem.zhaoCity) zhaoInfo.append(zhaoElement('div', 'zhao-detail-meta', `${zhaoItem.zhaoCity} · ${zhaoItem.zhaoVenue}`));
-  if (zhaoItem.zhaoDate) zhaoInfo.append(zhaoElement('div', 'zhao-detail-meta', zhaoItem.zhaoDate));
-  zhaoInfo.append(zhaoElement('div', 'zhao-dialog-price', zhaoItem.zhaoPrice ? `¥${zhaoItem.zhaoPrice} 起` : '19.9元起观影优惠'));
-  zhaoSummary.append(zhaoInfo);
-  zhaoContent.append(zhaoSummary, zhaoElement('p', '', zhaoItem.zhaoDescription));
-  const zhaoFavoriteButton = zhaoButton('zhao-secondary-button', '', () => {
-    const zhaoFavoriteIndex = zhaoState.zhaoFavorites.indexOf(zhaoId);
-    if (zhaoFavoriteIndex === -1) zhaoState.zhaoFavorites.push(zhaoId);
-    else zhaoState.zhaoFavorites.splice(zhaoFavoriteIndex, 1);
-    zhaoWriteStorage('zhao-favorites', zhaoState.zhaoFavorites);
-    zhaoFavoriteButton.textContent = zhaoState.zhaoFavorites.includes(zhaoId) ? '♥ 已收藏 · 点击取消' : '♡ 收藏这场热爱';
-    zhaoToast(zhaoState.zhaoFavorites.includes(zhaoId) ? '已加入我的收藏' : '已取消收藏');
-  });
-  zhaoFavoriteButton.textContent = zhaoState.zhaoFavorites.includes(zhaoId) ? '♥ 已收藏 · 点击取消' : '♡ 收藏这场热爱';
-  zhaoContent.append(zhaoFavoriteButton);
-  zhaoContent.append(zhaoButton('zhao-primary-button', zhaoItem.zhaoPresale ? '预售详情（演示）' : '选票体验（演示）', () => {
-    zhaoToast('这是课程演示，不提供真实售票，不产生订单或付款');
-  }));
-  zhaoContent.append(zhaoElement('p', '', '温馨提示：以上为课程演示信息，档期、票价与海报仅供页面展示，请以官方平台为准。'));
-  zhaoOpenDialog(zhaoItem.zhaoCategory === 'movie' ? '电影详情' : '演出详情', zhaoContent);
-  zhaoSetDetailUrl(zhaoId);
+  if (zhaoId) location.href = 'detail.html?id=' + encodeURIComponent(zhaoId);
 }
 
 function zhaoCreateCard(zhaoItem, zhaoIsMovie = false) {
@@ -190,19 +161,6 @@ function zhaoShowCityPicker() {
   zhaoOpenDialog('选择城市', zhaoContent);
 }
 
-function zhaoShowList(zhaoTitle, zhaoItems) {
-  const zhaoContent = zhaoElement('div', 'zhao-dialog-list');
-  zhaoItems.forEach((zhaoItem) => {
-    const zhaoRow = zhaoButton('zhao-list-button', '', () => zhaoShowDetails(zhaoItem.zhaoId));
-    const zhaoText = zhaoElement('span', '', zhaoItem.zhaoTitle);
-    zhaoText.append(zhaoElement('small', '', zhaoItem.zhaoPrice ? `¥${zhaoItem.zhaoPrice}起 · ${zhaoItem.zhaoCity}` : '查看电影详情'));
-    zhaoRow.append(zhaoImage(zhaoItem), zhaoText);
-    zhaoContent.append(zhaoRow);
-  });
-  if (!zhaoItems.length) zhaoContent.append(zhaoElement('p', '', '还没有收藏。打开感兴趣的演出或电影详情，点击收藏即可在这里找到它。'));
-  zhaoOpenDialog(zhaoTitle, zhaoContent);
-}
-
 function zhaoShowAssistant() {
   const zhaoContent = zhaoElement('div');
   zhaoContent.append(zhaoElement('p', '', '你好呀，今天想奔赴怎样的现场？选择一个偏好，为你筛选首页中的演出。'));
@@ -223,36 +181,26 @@ function zhaoShowAssistant() {
 function zhaoHandleAction(zhaoAction) {
   zhaoState.zhaoActiveItem = null;
   zhaoSetDetailUrl(null);
+  if (zhaoAction === 'about' || zhaoAction === 'help') { location.href = 'about.html'; return; }
   if (zhaoAction === 'assistant') { zhaoShowAssistant(); return; }
   if (zhaoAction === 'all-shows' || zhaoAction === 'all-movies') {
     if (!zhaoState.zhaoData) { zhaoToast('内容正在加载'); return; }
-    zhaoShowList(zhaoAction === 'all-shows' ? '全部演出' : '全部电影', zhaoAction === 'all-shows' ? zhaoState.zhaoData.zhaoEvents : zhaoState.zhaoData.zhaoMovies);
+    location.href = 'list.html?kind=' + (zhaoAction === 'all-movies' ? 'movie' : 'event');
     return;
   }
   const zhaoMessages = {
-    scan: ['扫一扫', '当前为本地课程演示，暂未接入摄像头扫码。你可以通过搜索框查找演出、艺人或场馆。'],
-    about: ['关于这个项目', '赵士渤 · 24001050205 ·《高级网页设计I》课程项目。当前实现范围为大麦移动端首页，使用原生 HTML、CSS、JavaScript，本地 SVG 图标和 JSON 接口驱动内容。非官方售票平台。'],
-    help: ['观演指南', '① 确认场次、日期与场馆。② 仔细阅读实名制与入场要求。③ 携带有效证件，提前规划交通。④ 理性购票，通过官方渠道核实票价与退改规则。']
+    scan: ['扫一扫', '当前为本地课程演示，暂未接入摄像头扫码。你可以通过搜索框查找演出、艺人或场馆。']
   };
   if (zhaoMessages[zhaoAction]) zhaoOpenDialog(zhaoMessages[zhaoAction][0], zhaoElement('p', '', zhaoMessages[zhaoAction][1]));
 }
 
 function zhaoHandleTab(zhaoTab) {
+  if (zhaoTab === 'vip') { location.href = 'vip.html'; return; }
   if (zhaoTab === 'profile') { location.replace('profile.html'); return; }
   if (zhaoTab === 'live') { location.replace('live.html'); return; }
   zhaoState.zhaoActiveItem = null;
   zhaoSetDetailUrl(null);
   if (zhaoTab === 'home') { zhaoResetFilters(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
-  if (!zhaoState.zhaoData) { zhaoToast('内容正在加载'); return; }
-  if (zhaoTab === 'profile') {
-    zhaoShowList('我的收藏', zhaoGetItems().filter((zhaoItem) => zhaoState.zhaoFavorites.includes(zhaoItem.zhaoId)));
-    return;
-  }
-  if (zhaoTab === 'live') {
-    zhaoShowList('发现现场', zhaoState.zhaoData.zhaoEvents.filter((zhaoItem) => zhaoItem.zhaoCategory === 'live'));
-    return;
-  }
-  zhaoOpenDialog('大麦 VIP', zhaoElement('p', '', '热爱不设限，每次相聚都值得珍藏。当前为会员权益展示入口，尚未接入会员账号与付费服务，不会产生扣款。'));
 }
 
 function zhaoBindEvents() {
@@ -260,12 +208,7 @@ function zhaoBindEvents() {
   zhaoSelect('#zhao-search-form').addEventListener('submit', (zhaoEvent) => {
     zhaoEvent.preventDefault();
     if (!zhaoState.zhaoData) { zhaoToast('内容正在加载'); return; }
-    zhaoState.zhaoKeyword = zhaoSelect('#zhao-search-input').value.trim();
-    zhaoState.zhaoCategory = '';
-    zhaoWriteStorage('zhao-last-search', zhaoState.zhaoKeyword);
-    zhaoRenderHome();
-    zhaoSelect('#zhao-search-input').blur();
-    zhaoSelect('.zhao-shows').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    location.href = 'search.html?kw=' + encodeURIComponent(zhaoSelect('#zhao-search-input').value.trim());
   });
   zhaoSelect('#zhao-search-input').addEventListener('input', () => {
     if (!zhaoSelect('#zhao-search-input').value && zhaoState.zhaoKeyword) {
@@ -282,11 +225,8 @@ function zhaoBindEvents() {
     zhaoButtonNode.setAttribute('aria-pressed', 'false');
     zhaoButtonNode.addEventListener('click', () => {
       if (!zhaoState.zhaoData) { zhaoToast('内容正在加载'); return; }
-      zhaoState.zhaoCategory = zhaoState.zhaoCategory === zhaoButtonNode.dataset.zhaoCategory ? '' : zhaoButtonNode.dataset.zhaoCategory;
-      zhaoState.zhaoKeyword = '';
-      zhaoSelect('#zhao-search-input').value = '';
-      zhaoRenderHome();
-      zhaoSelect(zhaoState.zhaoCategory === 'movie' ? '.zhao-movies' : '.zhao-shows').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const zhaoCategory = zhaoButtonNode.dataset.zhaoCategory;
+      location.href = 'list.html?kind=' + (zhaoCategory === 'movie' ? 'movie' : 'event') + '&category=' + encodeURIComponent(zhaoCategory);
     });
   });
   document.querySelectorAll('[data-zhao-action]').forEach((zhaoButtonNode) => zhaoButtonNode.addEventListener('click', () => zhaoHandleAction(zhaoButtonNode.dataset.zhaoAction)));
@@ -312,8 +252,6 @@ function zhaoBindEvents() {
 
 async function zhaoLoadHome() {
   zhaoBindEvents();
-  const zhaoSavedFavorites = zhaoReadStorage('zhao-favorites', []);
-  zhaoState.zhaoFavorites = Array.isArray(zhaoSavedFavorites) ? [...new Set(zhaoSavedFavorites.filter((zhaoId) => typeof zhaoId === 'string'))] : [];
   try {
     const zhaoResponse = await fetch('/api/home');
     if (!zhaoResponse.ok) throw new Error('接口请求失败');

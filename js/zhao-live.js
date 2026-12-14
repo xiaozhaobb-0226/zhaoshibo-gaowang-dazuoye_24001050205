@@ -89,7 +89,7 @@ function zhaoLiveShowPost(zhaoId) {
   zhaoAuthorRow.append(zhaoLiveAuthor(zhaoPost), zhaoFollow);
   zhaoContent.append(zhaoAuthorRow, zhaoLiveElement('h3', '', zhaoPost.zhaoTitle), zhaoLiveElement('p', '', zhaoPost.zhaoBody), zhaoLiveElement('p', 'zhao-live-dialog-note', '当前为海报图文预览，没有视频文件，不提供播放。作者、点赞、热度均为课程样例，关注和点赞只保存在本机。'));
   const zhaoLink = zhaoLiveElement('a', 'zhao-primary-button', '查看相关演出');
-  zhaoLink.href = `index.html?id=${encodeURIComponent(zhaoPost.zhaoEventId)}`;
+  zhaoLink.href = `detail.html?id=${encodeURIComponent(zhaoPost.zhaoEventId)}`;
   zhaoContent.append(zhaoLink);
   zhaoLiveOpen('现场图文', zhaoContent);
   zhaoLiveDetailUrl(zhaoId);

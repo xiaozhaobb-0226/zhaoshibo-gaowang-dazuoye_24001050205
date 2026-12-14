@@ -1,0 +1,97 @@
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-14
+'use strict';
+
+const zhaoUI = {
+  zhaoSelect(zhaoSelector) { return document.querySelector(zhaoSelector); },
+  zhaoNode(zhaoTag, zhaoClass = '', zhaoText = '') {
+    const zhaoNode = document.createElement(zhaoTag);
+    zhaoNode.className = zhaoClass;
+    zhaoNode.textContent = zhaoText;
+    return zhaoNode;
+  },
+  zhaoButton(zhaoText, zhaoAction, zhaoClass = 'zhao-secondary-button') {
+    const zhaoButton = this.zhaoNode('button', zhaoClass, zhaoText);
+    zhaoButton.type = 'button';
+    zhaoButton.addEventListener('click', zhaoAction);
+    return zhaoButton;
+  },
+  zhaoRead(zhaoKey, zhaoFallback, zhaoStorage = localStorage) {
+    try { return JSON.parse(zhaoStorage.getItem(zhaoKey)) ?? zhaoFallback; } catch { return zhaoFallback; }
+  },
+  zhaoWrite(zhaoKey, zhaoValue, zhaoStorage = localStorage) {
+    try { zhaoStorage.setItem(zhaoKey, JSON.stringify(zhaoValue)); return true; } catch { return false; }
+  },
+  zhaoSession() {
+    const zhaoSession = this.zhaoRead('zhao-session', null, sessionStorage) || this.zhaoRead('zhao-session', null);
+    return zhaoSession && typeof zhaoSession.zhaoToken === 'string' ? zhaoSession : null;
+  },
+  zhaoClearSession() {
+    try { localStorage.removeItem('zhao-session'); sessionStorage.removeItem('zhao-session'); } catch { return; }
+  },
+  async zhaoRequest(zhaoPath, zhaoOptions = {}) {
+    const zhaoHeaders = { ...zhaoOptions.headers };
+    const zhaoSession = this.zhaoSession();
+    if (zhaoSession) zhaoHeaders.Authorization = 'Bearer ' + zhaoSession.zhaoToken;
+    if (zhaoOptions.body) zhaoHeaders['Content-Type'] = 'application/json';
+    const zhaoResponse = await fetch(zhaoPath, { ...zhaoOptions, headers: zhaoHeaders });
+    const zhaoPayload = await zhaoResponse.json();
+    if (!zhaoResponse.ok || zhaoPayload.code !== 0) {
+      if (zhaoResponse.status === 401 && !zhaoPath.startsWith('/api/auth/login')) this.zhaoClearSession();
+      const zhaoError = new Error(zhaoPayload.message || '接口请求失败');
+      zhaoError.zhaoStatus = zhaoResponse.status;
+      throw zhaoError;
+    }
+    return zhaoPayload.data;
+  },
+  zhaoSafeReturn(zhaoValue) {
+    try {
+      const zhaoUrl = new URL(zhaoValue || 'profile.html', location.href);
+      const zhaoAllowed = ['index.html', 'venues.html', 'vip.html', 'live.html', 'profile.html', 'list.html', 'detail.html', 'search.html', 'about.html'];
+      if (zhaoUrl.origin === location.origin && zhaoAllowed.includes(zhaoUrl.pathname.slice(1))) return zhaoUrl.pathname.slice(1) + zhaoUrl.search;
+    } catch { return 'profile.html'; }
+    return 'profile.html';
+  },
+  zhaoLogin() { location.href = 'login.html?return=' + encodeURIComponent(this.zhaoSafeReturn(location.href)); },
+  zhaoImage(zhaoItem, zhaoClass = '') {
+    const zhaoImage = this.zhaoNode('img', zhaoClass);
+    zhaoImage.src = 'assests/images/' + zhaoItem.zhaoImage;
+    zhaoImage.alt = zhaoItem.zhaoTitle + '海报';
+    zhaoImage.width = 180; zhaoImage.height = 240; zhaoImage.loading = 'lazy';
+    return zhaoImage;
+  },
+  zhaoCard(zhaoItem) {
+    const zhaoCard = this.zhaoNode('article', 'zhao-catalog-card');
+    const zhaoLink = this.zhaoNode('a');
+    zhaoLink.href = 'detail.html?id=' + encodeURIComponent(zhaoItem.zhaoId);
+    zhaoLink.append(this.zhaoImage(zhaoItem), this.zhaoNode('span', 'zhao-catalog-tag', zhaoItem.zhaoTag), this.zhaoNode('h2', '', zhaoItem.zhaoTitle));
+    zhaoCard.append(zhaoLink, this.zhaoNode('p', 'zhao-muted', [zhaoItem.zhaoCity, zhaoItem.zhaoDate || '档期以官方为准'].filter(Boolean).join(' · ')), this.zhaoNode('strong', 'zhao-catalog-price', '¥' + zhaoItem.zhaoPrice + ' 起'));
+    return zhaoCard;
+  },
+  zhaoError(zhaoTarget, zhaoError, zhaoRetry) {
+    zhaoTarget.hidden = false;
+    zhaoTarget.replaceChildren(this.zhaoNode('p', '', zhaoError.message || '网络异常，请稍后重试'), this.zhaoButton('重新加载', zhaoRetry));
+  },
+  zhaoDialog(zhaoTitle, zhaoBody) {
+    this.zhaoSelect('#zhao-common-dialog-title').textContent = zhaoTitle;
+    this.zhaoSelect('#zhao-common-dialog-body').replaceChildren(zhaoBody);
+    const zhaoDialog = this.zhaoSelect('#zhao-common-dialog');
+    if (!zhaoDialog.open) zhaoDialog.showModal();
+  },
+  zhaoToast(zhaoMessage) {
+    const zhaoToast = this.zhaoSelect('#zhao-common-toast');
+    zhaoToast.textContent = zhaoMessage; zhaoToast.hidden = false;
+    clearTimeout(this.zhaoToastTimer);
+    this.zhaoToastTimer = setTimeout(() => { zhaoToast.hidden = true; }, 3000);
+  }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  const zhaoDialog = zhaoUI.zhaoSelect('#zhao-common-dialog');
+  if (!zhaoDialog) return;
+  zhaoDialog.querySelector('button').addEventListener('click', () => zhaoDialog.close());
+  zhaoDialog.addEventListener('click', (zhaoEvent) => {
+    if (zhaoEvent.target !== zhaoDialog) return;
+    const zhaoRect = zhaoDialog.getBoundingClientRect();
+    if (zhaoEvent.clientX < zhaoRect.left || zhaoEvent.clientX > zhaoRect.right || zhaoEvent.clientY < zhaoRect.top || zhaoEvent.clientY > zhaoRect.bottom) zhaoDialog.close();
+  });
+});
