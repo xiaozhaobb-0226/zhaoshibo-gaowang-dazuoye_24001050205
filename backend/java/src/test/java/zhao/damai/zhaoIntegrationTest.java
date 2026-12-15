@@ -177,6 +177,7 @@ class zhaoIntegrationTest {
         Map<String,Object> zhaoEvidence = new LinkedHashMap<>(); zhaoEvidence.put("zhaoMeta", Map.of("zhaoAuthor", "赵士渤", "zhaoStudentId", "24001050205", "zhaoDate", LocalDate.now().toString()));
         zhaoEvidence.put("zhaoChecks", zhaoChecks); zhaoEvidence.put("zhaoPassed", true); zhaoEvidence.put("zhaoStorage", "actual MySQL + Redis + HTTP"); zhaoEvidence.put("zhaoCloudCalls", 0); zhaoEvidence.put("zhaoFixtureCleanup", true);
         zhaoEvidence.put("zhaoFinalBusinessCounts", zhaoFinalCounts);
-        Path zhaoEvidencePath = zhaoRoot.resolve("docs/java-evidence"); Files.createDirectories(zhaoEvidencePath); Files.writeString(zhaoEvidencePath.resolve("zhao-api-results.json"), zhaoJson.writerWithDefaultPrettyPrinter().writeValueAsString(zhaoEvidence), StandardCharsets.UTF_8);
+        Path zhaoEvidencePath = System.getenv("ZHAO_EVIDENCE_DIR") == null ? zhaoRoot.resolve("docs/java-evidence") : Path.of(System.getenv("ZHAO_EVIDENCE_DIR")).toAbsolutePath().normalize();
+        Files.createDirectories(zhaoEvidencePath); Files.writeString(zhaoEvidencePath.resolve("zhao-api-results.json"), zhaoJson.writerWithDefaultPrettyPrinter().writeValueAsString(zhaoEvidence), StandardCharsets.UTF_8);
     }
 }

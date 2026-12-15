@@ -46,7 +46,7 @@ async function zhaoDetailLoad() {
     const zhaoInfo = zhaoUI.zhaoNode('section', 'zhao-surface');
     zhaoInfo.append(zhaoUI.zhaoNode('h2', '', '场次与场馆'));
     const zhaoList = zhaoUI.zhaoNode('dl', 'zhao-info-list');
-    for (const [zhaoLabel, zhaoValue] of [['时间', zhaoItem.zhaoDate || '档期尚未确定，以官方公告为准'], ['城市', zhaoItem.zhaoCity || '以官方公告为准'], ['场馆', zhaoItem.zhaoVenue || '影院排片以官方为准']]) zhaoList.append(zhaoUI.zhaoNode('dt', '', zhaoLabel), zhaoUI.zhaoNode('dd', '', zhaoValue));
+    for (const [zhaoLabel, zhaoValue] of [['时间', zhaoItem.zhaoSchedule || zhaoItem.zhaoDate || '档期尚未确定，以官方公告为准'], ['城市', zhaoItem.zhaoCity || '以官方公告为准'], ['场馆', zhaoItem.zhaoVenue || '影院排片以官方为准']]) zhaoList.append(zhaoUI.zhaoNode('dt', '', zhaoLabel), zhaoUI.zhaoNode('dd', '', zhaoValue));
     zhaoInfo.append(zhaoList);
     if (zhaoItem.zhaoVenueId) {
       const zhaoVenueLink = zhaoUI.zhaoNode('a', 'zhao-secondary-button', '查看场馆及交通 ›'); zhaoVenueLink.href = 'venues.html?id=' + encodeURIComponent(zhaoItem.zhaoVenueId); zhaoInfo.append(zhaoVenueLink);

@@ -36,7 +36,7 @@ public final class zhaoEntities {
         @NotBlank @Size(max = 40) public String zhaoCity;
         @Size(max = 40) public String zhaoDistrict = "";
         @Size(max = 40) public String zhaoBrand = "";
-        @NotBlank @Size(max = 300) public String zhaoAddress;
+        @NotNull @Size(max = 300) public String zhaoAddress = "";
         @Size(max = 100) public String zhaoHours = "";
         @NotBlank @Size(max = 4000) public String zhaoDescription;
         @NotBlank @Size(max = 1000) @Pattern(regexp = "https://[^\\s]+") public String zhaoSourceUrl;
@@ -53,11 +53,13 @@ public final class zhaoEntities {
         @Size(max = 40) public String zhaoCity = "";
         @Size(max = 150) public String zhaoVenue = "";
         public LocalDate zhaoDate;
+        @Size(max = 200) public String zhaoSchedule = "";
         @NotBlank @Size(max = 8000) public String zhaoDescription;
         @Size(max = 30) public String zhaoBadge = "";
         @NotNull @Min(0) @Max(1000000) public Integer zhaoStock = 0;
         @NotNull public Boolean zhaoSaleEnabled = false;
         @NotBlank @Size(max = 1000) @Pattern(regexp = "https://[^\\s]+") public String zhaoSourceUrl;
+        @Size(max = 1000) @Pattern(regexp = "^$|https://[^\\s]+") public String zhaoOfficialUrl = "";
         @NotBlank @Size(max = 500) public String zhaoSourceNote;
         @JsonIgnore public LocalDateTime zhaoCreatedAt;
     }

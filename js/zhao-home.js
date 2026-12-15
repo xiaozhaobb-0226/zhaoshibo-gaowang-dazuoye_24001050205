@@ -114,7 +114,7 @@ function zhaoRenderDiscovery() {
     const zhaoArt = zhaoElement('div', 'zhao-discovery-art');
     zhaoArt.append(zhaoImage(zhaoItem), zhaoElement('span', '', zhaoItem.zhaoTag));
     const zhaoCopy = zhaoElement('div', 'zhao-discovery-copy');
-    zhaoCopy.append(zhaoElement('h3', '', zhaoItem.zhaoTitle), zhaoElement('p', '', [zhaoItem.zhaoCity, zhaoItem.zhaoDate || '档期待定'].filter(Boolean).join(' · ')), zhaoElement('strong', '', '¥' + zhaoItem.zhaoPrice + ' 起'));
+    zhaoCopy.append(zhaoElement('h3', '', zhaoItem.zhaoTitle), zhaoElement('p', '', [zhaoItem.zhaoCity, zhaoItem.zhaoSchedule || zhaoItem.zhaoDate || '档期待定'].filter(Boolean).join(' · ')), zhaoElement('strong', '', '¥' + zhaoItem.zhaoPrice + ' 起'));
     zhaoCard.append(zhaoArt, zhaoCopy);
     return zhaoCard;
   });
@@ -274,7 +274,7 @@ async function zhaoLoadHome() {
     zhaoState.zhaoData = zhaoPayload.data;
     if (zhaoPayload.data.zhaoPlatform === 'java') zhaoCommerceHome(zhaoPayload.data);
     const zhaoSavedCity = zhaoReadStorage('zhao-city', '大连');
-    zhaoState.zhaoCity = zhaoState.zhaoData.zhaoCities.includes(zhaoSavedCity) ? zhaoSavedCity : '大连';
+    zhaoState.zhaoCity = zhaoState.zhaoData.zhaoCities.includes(zhaoSavedCity) ? zhaoSavedCity : (zhaoState.zhaoData.zhaoCities[0] || '大连');
     zhaoState.zhaoCityFilter = zhaoReadStorage('zhao-city-filter', false) === true;
     zhaoSelect('#zhao-city-name').textContent = zhaoState.zhaoCity;
     const zhaoTicket = zhaoState.zhaoData.zhaoEvents.find((zhaoItem) => zhaoItem.zhaoId === zhaoState.zhaoData.zhaoPromotions.zhaoTicketId);

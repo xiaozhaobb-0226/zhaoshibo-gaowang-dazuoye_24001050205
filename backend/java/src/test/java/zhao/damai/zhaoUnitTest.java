@@ -56,4 +56,12 @@ class zhaoUnitTest {
             var zhaoEvent = new zhaoEvent(); assertFalse(zhaoFactory.getValidator().validate(zhaoEvent).isEmpty()); assertFalse(zhaoEvent.zhaoSaleEnabled); assertEquals(0, zhaoEvent.zhaoStock);
         }
     }
+    @Test void zhaoUnknownVenueAddressIsEmptyNotInvented() {
+        try (var zhaoFactory = Validation.buildDefaultValidatorFactory()) {
+            zhaoVenue zhaoVenue = new zhaoVenue(); zhaoVenue.zhaoName = "来源场馆"; zhaoVenue.zhaoCity = "北京";
+            zhaoVenue.zhaoDescription = "来源未提供街道地址"; zhaoVenue.zhaoSourceUrl = "https://www.damai.cn/";
+            assertTrue(zhaoFactory.getValidator().validate(zhaoVenue).isEmpty()); assertEquals("", zhaoVenue.zhaoAddress);
+            zhaoVenue.zhaoAddress = null; assertFalse(zhaoFactory.getValidator().validate(zhaoVenue).isEmpty());
+        }
+    }
 }

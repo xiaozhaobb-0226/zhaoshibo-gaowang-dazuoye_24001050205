@@ -81,7 +81,7 @@ const zhaoUI = {
     const zhaoLink = this.zhaoNode('a');
     zhaoLink.href = 'detail.html?id=' + encodeURIComponent(zhaoItem.zhaoId);
     zhaoLink.append(this.zhaoImage(zhaoItem), this.zhaoNode('span', 'zhao-catalog-tag', zhaoItem.zhaoTag), this.zhaoNode('h2', '', zhaoItem.zhaoTitle));
-    zhaoCard.append(zhaoLink, this.zhaoNode('p', 'zhao-muted', [zhaoItem.zhaoCity, zhaoItem.zhaoDate || '档期以官方为准'].filter(Boolean).join(' · ')), this.zhaoNode('strong', 'zhao-catalog-price', '¥' + zhaoItem.zhaoPrice + ' 起'));
+    zhaoCard.append(zhaoLink, this.zhaoNode('p', 'zhao-muted', [zhaoItem.zhaoCity, zhaoItem.zhaoSchedule || zhaoItem.zhaoDate || '档期以官方为准'].filter(Boolean).join(' · ')), this.zhaoNode('strong', 'zhao-catalog-price', '¥' + zhaoItem.zhaoPrice + ' 起'));
     return zhaoCard;
   },
   zhaoError(zhaoTarget, zhaoError, zhaoRetry) {

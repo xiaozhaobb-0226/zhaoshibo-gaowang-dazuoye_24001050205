@@ -26,7 +26,7 @@ async function zhaoCollect() {
   zhaoAssert.equal(zhaoOpenApi.paths['/api/me'].get.security[0].zhaoBearer.length, 0);
   zhaoAssert.ok(zhaoOpenApi.paths['/api/admin/options'].get.security);
   zhaoAssert.equal(zhaoOpenApi.paths['/api/auth/login'].post.security, undefined);
-  const zhaoDirectory = zhaoPath.join(zhaoRoot, 'docs/java-evidence'); zhaoFs.mkdirSync(zhaoDirectory, { recursive: true });
+  const zhaoDirectory = process.env.ZHAO_EVIDENCE_DIR ? zhaoPath.resolve(process.env.ZHAO_EVIDENCE_DIR) : zhaoPath.join(zhaoRoot, 'docs/java-evidence'); zhaoFs.mkdirSync(zhaoDirectory, { recursive: true });
   zhaoFs.writeFileSync(zhaoPath.join(zhaoDirectory, 'zhao-junit-results.json'), JSON.stringify({ zhaoMeta, zhaoSuites, zhaoPassed: true, zhaoBusinessPaths: zhaoPaths.length, zhaoBusinessOperations: zhaoOperations, zhaoAuthorizationDocsChecked: true, zhaoCloudCalls: 0 }, null, 2));
   console.log('JUnit evidence verified; business API operations: ' + zhaoOperations);
 }

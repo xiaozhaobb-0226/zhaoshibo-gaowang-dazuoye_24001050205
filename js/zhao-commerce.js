@@ -42,6 +42,15 @@ async function zhaoCommerceDetail(zhaoItem, zhaoContent, zhaoNotices, zhaoAction
   if (!Object.hasOwn(zhaoItem, 'zhaoSourceUrl')) return;
   zhaoNotices.replaceChildren();
   for (const zhaoText of ['资料来源：' + zhaoItem.zhaoSourceUrl, '来源说明：' + zhaoItem.zhaoSourceNote, '本系统仅记录预约；不提供官方门票、选座和资金结算。管理员只能为自己有权安排的活动开放预约。']) zhaoNotices.append(zhaoUI.zhaoNode('li', '', zhaoText));
+  if (zhaoItem.zhaoOfficialUrl) {
+    try {
+      const zhaoUrl = new URL(zhaoItem.zhaoOfficialUrl);
+      if (zhaoUrl.protocol === 'https:') {
+        const zhaoLink = zhaoUI.zhaoNode('a', 'zhao-secondary-button', '查看官方详情（原卡片链接）'); zhaoLink.href = zhaoUrl.href; zhaoLink.target = '_blank'; zhaoLink.rel = 'noopener noreferrer';
+        const zhaoEntry = zhaoUI.zhaoNode('li'); zhaoEntry.append(zhaoLink); zhaoNotices.append(zhaoEntry);
+      }
+    } catch { zhaoNotices.append(zhaoUI.zhaoNode('li', '', '官方详情链接格式异常，请自行前往来源网站核对。')); }
+  }
   const zhaoReserve = zhaoUI.zhaoButton(zhaoItem.zhaoSaleEnabled ? '提交预约' : '暂未开放预约', () => {
     if (!zhaoUI.zhaoSession()) { zhaoUI.zhaoLogin(); return; }
     const zhaoForm = zhaoUI.zhaoNode('form', 'zhao-web-form');

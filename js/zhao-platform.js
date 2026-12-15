@@ -80,7 +80,7 @@ async function zhaoPlatformVenues() {
       const zhaoData = await zhaoUI.zhaoRequest('/api/venues?' + new URLSearchParams({ kw: zhaoInput.value.trim(), page: String(zhaoPage), size: '6' }));
       zhaoResults.replaceChildren(zhaoUI.zhaoNode('p', 'zhao-muted', '共 ' + zhaoData.zhaoTotal + ' 个场馆 · 地址资料以来源网站为准，不展示虚构距离及票价。'));
       for (const zhaoVenue of zhaoData.zhaoList) {
-        const zhaoCard = zhaoUI.zhaoNode('article', 'zhao-surface'); zhaoCard.append(zhaoUI.zhaoNode('h2', '', zhaoVenue.zhaoName), zhaoUI.zhaoNode('p', '', zhaoVenue.zhaoCity + ' · ' + zhaoVenue.zhaoAddress), zhaoUI.zhaoNode('p', '', zhaoVenue.zhaoDescription), zhaoUI.zhaoNode('p', 'zhao-muted', '资料来源：' + zhaoVenue.zhaoSourceUrl)); zhaoResults.append(zhaoCard);
+        const zhaoCard = zhaoUI.zhaoNode('article', 'zhao-surface'); zhaoCard.append(zhaoUI.zhaoNode('h2', '', zhaoVenue.zhaoName), zhaoUI.zhaoNode('p', '', zhaoVenue.zhaoCity + ' · ' + (zhaoVenue.zhaoAddress || '详细地址待核实')), zhaoUI.zhaoNode('p', '', zhaoVenue.zhaoDescription), zhaoUI.zhaoNode('p', 'zhao-muted', '资料来源：' + zhaoVenue.zhaoSourceUrl)); zhaoResults.append(zhaoCard);
       }
       const zhaoPrev = zhaoUI.zhaoButton('上一页', () => { zhaoPage -= 1; zhaoLoad(); }); zhaoPrev.disabled = zhaoPage === 1;
       const zhaoNext = zhaoUI.zhaoButton('下一页', () => { zhaoPage += 1; zhaoLoad(); }); zhaoNext.disabled = zhaoPage * 6 >= zhaoData.zhaoTotal;

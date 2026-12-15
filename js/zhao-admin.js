@@ -106,7 +106,7 @@ function zhaoAdminRow(zhaoItem) {
     const zhaoCell = zhaoUI.zhaoNode('td'), zhaoSummary = zhaoUI.zhaoNode('div', 'zhao-admin-event-cell');
     const zhaoImage = zhaoUI.zhaoImage(zhaoItem); zhaoImage.src = '/assests/images/' + zhaoItem.zhaoImage;
     const zhaoCopy = zhaoUI.zhaoNode('div'); zhaoCopy.append(zhaoAdminLink(zhaoItem.zhaoTitle, '/detail.html?id=' + encodeURIComponent(zhaoItem.zhaoId)), zhaoUI.zhaoNode('small', '', zhaoItem.zhaoId)); zhaoSummary.append(zhaoImage, zhaoCopy); zhaoCell.append(zhaoSummary);
-    zhaoRow.append(zhaoCell, zhaoAdminCell(zhaoItem.zhaoTag, zhaoItem.zhaoKind === 'movie' ? '电影' : '演出'), zhaoAdminCell('¥' + zhaoItem.zhaoPrice, zhaoItem.zhaoCity), zhaoAdminCell(zhaoItem.zhaoVenue || '未指定', zhaoItem.zhaoDate || '日期待定'));
+    zhaoRow.append(zhaoCell, zhaoAdminCell(zhaoItem.zhaoTag, zhaoItem.zhaoKind === 'movie' ? '电影' : '演出'), zhaoAdminCell('¥' + zhaoItem.zhaoPrice, zhaoItem.zhaoCity), zhaoAdminCell(zhaoItem.zhaoVenue || '未指定', zhaoItem.zhaoSchedule || zhaoItem.zhaoDate || '日期待定'));
   } else if (zhaoAdminState.zhaoEntity === 'categories') {
     zhaoRow.append(zhaoAdminCell(zhaoItem.zhaoName), zhaoAdminCell(zhaoItem.zhaoId), zhaoAdminCell(zhaoItem.zhaoSort));
   } else if (zhaoAdminState.zhaoEntity === 'users') {
