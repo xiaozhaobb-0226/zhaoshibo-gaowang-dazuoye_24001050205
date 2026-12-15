@@ -1,4 +1,4 @@
-<!-- 姓名：赵士渤；学号：24001050205；时间：2026-12-14 -->
+<!-- 姓名：赵士渤；学号：24001050205；时间：2026-12-15 -->
 # 项目开发约定
 
 ## 项目信息与阶段工作
@@ -22,6 +22,7 @@
 - 阶段四已完成admin/下五页、四实体CRUD和原生SVG统计图，统一使用共用CSS与zhao-admin.js/zhao-admin-fields.js；先/api/me验证admin，管理API独立鉴权，后台401统一清存储跳根登录，普通账号403。新增/api/admin/options只提供表单选项。无公开默认管理员密码，通过scripts/zhao-create-admin.ps1安全交互或原CLI创建；运行库不提交。阶段四证据见docs/stage-04-summary.md。后续不要恢复“后台待完成”旧状态或把SVG说成ECharts。
 - 阶段五新增assistant.html（合计12个前台页），首页左上Ai入口；backend/zhao-ai.js仅服务端HTTPS代理，公开演出目录上下文，密钥用环境变量或本机.env，禁止前端密钥/聊天索取。用户明确选择稍后本机配置密钥，当前实际云端调用0次，test回复不可作真实AI证据；不要误写“真实LLM已验证”。配置与证据见docs/stage-05-summary.md；继续保存真实提示词，底层模型版本未知不得补造。测试输出到临时目录，不覆盖旧阶段历史证据。
 
+- 阶段六完成Chrome/Edge真实浏览器、四宽度及隔离库回归，证据与复测命令见docs/stage-06-summary.md和stage-06-evidence。新增测试不得覆盖历史阶段证据或用户运行库；修复前证据保留。已验证无凭据匿名完整clone并运行main，采用公开Git发布，不等于公网部署。核验JSON为当时提交快照，不能冒称覆盖之后的提交。真实LLM仍待用户配置，阶段七报告/本人视频/答辩未完成。
 - 使用 HTML5、CSS3 和原生 JavaScript，不使用前端框架、UI 库或 CDN。
 - 自有类名、变量、函数和数据表名以 `zhao` 开头；第三方 SVG symbol 名称和浏览器标准 API 保持原名。
 - 所有页面共用 `css/zhaoshibo.css`，脚本放在 `js/`，接口服务和原始数据放在 `backend/`。
