@@ -1,0 +1,26 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-15",
+    "zhaoExecutedAt": "2026-12-15T01:30:26.684Z",
+    "zhaoNotice": "实际修复前复现；不含有效密码/token"
+  },
+  "zhaoBrowser": "153.0.8010.37",
+  "zhaoIssues": [
+    {
+      "zhaoId": "S6-01",
+      "zhaoInput": "/search.html?page=1.5",
+      "zhaoObservedQuery": "?kind=all&sort=recommended&page=1.5&size=6",
+      "zhaoExpectedCardCount": 6,
+      "zhaoActualCardCount": 0,
+      "zhaoObservedMessage": "page应为1–1000000，size应为1–50\n\n重新加载"
+    },
+    {
+      "zhaoId": "S6-02",
+      "zhaoInput": "sessionStorage token为数字，localStorage为服务端签发的有效会话",
+      "zhaoExpectedFallback": true,
+      "zhaoActualFallback": false
+    }
+  ]
+}

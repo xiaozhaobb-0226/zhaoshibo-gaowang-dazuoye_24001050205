@@ -1,0 +1,678 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-15",
+    "zhaoExecutedAt": "2026-12-15T01:33:36.181Z",
+    "zhaoNotice": "真实Chrome/Edge浏览器、隔离SQLite；未配置AI，不调用真实模型，不触碰个人运行库"
+  },
+  "zhaoBrowsers": [
+    {
+      "zhaoName": "chrome",
+      "zhaoVersion": "153.0.8010.37",
+      "zhaoEngine": "Chromium",
+      "zhaoRealInstalledBinary": true
+    },
+    {
+      "zhaoName": "edge",
+      "zhaoVersion": "159.0.4402.55",
+      "zhaoEngine": "Chromium",
+      "zhaoRealInstalledBinary": true
+    }
+  ],
+  "zhaoChecks": [
+    {
+      "zhaoTitle": "Tracked release contains no node_modules, secrets, runtime database or unrelated archive",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Runtime HTML/CSS has no CDN, every owned source has author header and pages share viewport/CSS/semantics",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Exported SQL restores eight populated tables with valid foreign keys and integrity",
+      "zhaoPassed": true,
+      "zhaoCounts": {
+        "categories": 10,
+        "users": 6,
+        "venues": 12,
+        "events": 16,
+        "live_posts": 8,
+        "favorites": 1,
+        "sessions": 1,
+        "config": 6
+      }
+    },
+    {
+      "zhaoTitle": "chrome anonymous admin redirects to login",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome index.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome index.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome index.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome index.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome venues.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome venues.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome venues.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome venues.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome vip.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome vip.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome vip.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome vip.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome live.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome live.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome live.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome live.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome profile.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome profile.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome profile.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome profile.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome list.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome list.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome list.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome list.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome detail.html?id=anpu 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome detail.html?id=anpu 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome detail.html?id=anpu 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome detail.html?id=anpu 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome login.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome login.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome login.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome login.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome register.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome register.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome register.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome register.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome search.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome search.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome search.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome search.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome about.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome about.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome about.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome about.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome assistant.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome assistant.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome assistant.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome assistant.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome admin/index.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome admin/index.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome admin/index.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome admin/index.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome admin/events.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome admin/events.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome admin/events.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome admin/events.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome admin/categories.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome admin/categories.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome admin/categories.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome admin/categories.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome admin/users.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome admin/users.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome admin/users.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome admin/users.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome admin/venues.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome admin/venues.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome admin/venues.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome admin/venues.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome detail loads URL id with richer content than cards",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome detail missing id state",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome detail unknown id 404 state",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome chart sums match live SQLite event count",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome fractional URL page sanitized before API",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome malformed tab storage does not hide valid remembered session",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome forged local token cannot enter admin",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge anonymous admin redirects to login",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge index.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge index.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge index.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge index.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge venues.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge venues.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge venues.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge venues.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge vip.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge vip.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge vip.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge vip.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge live.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge live.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge live.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge live.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge profile.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge profile.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge profile.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge profile.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge list.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge list.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge list.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge list.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge detail.html?id=anpu 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge detail.html?id=anpu 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge detail.html?id=anpu 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge detail.html?id=anpu 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge login.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge login.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge login.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge login.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge register.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge register.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge register.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge register.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge search.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge search.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge search.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge search.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge about.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge about.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge about.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge about.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge assistant.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge assistant.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge assistant.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge assistant.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge admin/index.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge admin/index.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge admin/index.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge admin/index.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge admin/events.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge admin/events.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge admin/events.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge admin/events.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge admin/categories.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge admin/categories.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge admin/categories.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge admin/categories.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge admin/users.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge admin/users.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge admin/users.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge admin/users.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge admin/venues.html 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge admin/venues.html 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge admin/venues.html 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge admin/venues.html 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge detail loads URL id with richer content than cards",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge detail missing id state",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge detail unknown id 404 state",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge chart sums match live SQLite event count",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge fractional URL page sanitized before API",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge malformed tab storage does not hide valid remembered session",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge forged local token cannot enter admin",
+      "zhaoPassed": true
+    }
+  ],
+  "zhaoErrors": [],
+  "zhaoExternal": [],
+  "zhaoBadResponses": [],
+  "zhaoScreenshots": [
+    "chrome-index.png",
+    "chrome-venues.png",
+    "chrome-vip.png",
+    "chrome-live.png",
+    "chrome-profile.png",
+    "chrome-detail.png",
+    "chrome-assistant.png",
+    "chrome-admin-index.png",
+    "chrome-after-pagination.png",
+    "edge-index.png",
+    "edge-venues.png",
+    "edge-vip.png",
+    "edge-live.png",
+    "edge-profile.png",
+    "edge-detail.png",
+    "edge-assistant.png",
+    "edge-admin-index.png",
+    "edge-after-pagination.png"
+  ]
+}

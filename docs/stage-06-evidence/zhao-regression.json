@@ -1,0 +1,3189 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-15",
+    "zhaoExecutedAt": "2026-12-15T01:32:28.927Z",
+    "zhaoNotice": "Chrome/Edge执行现有完整前台/后台/AI测试；AI仅显式测试上游，真实云端调用0；原阶段证据不覆盖，临时截图不重复提交。"
+  },
+  "zhaoBrowserSuites": [
+    {
+      "zhaoBrowser": "chrome",
+      "zhaoSuite": "admin",
+      "zhaoExecutedAt": "2026-12-15T01:33:24.880Z",
+      "zhaoCheckCount": 116,
+      "zhaoChecks": [
+        {
+          "zhaoTitle": "anonymous denied GET events 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied GET events/test-id 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied POST events 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied PUT events/test-id 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied DELETE events/test-id 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied GET categories 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied GET categories/test-id 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied POST categories 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied PUT categories/test-id 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied DELETE categories/test-id 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied GET users 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied GET users/test-id 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied POST users 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied PUT users/test-id 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied DELETE users/test-id 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied GET venues 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied GET venues/test-id 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied POST venues 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied PUT venues/test-id 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied DELETE venues/test-id 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied stat/overview",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied options",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied GET events 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied GET events/test-id 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied POST events 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied PUT events/test-id 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied DELETE events/test-id 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied GET categories 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied GET categories/test-id 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied POST categories 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied PUT categories/test-id 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied DELETE categories/test-id 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied GET users 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied GET users/test-id 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied POST users 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied PUT users/test-id 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied DELETE users/test-id 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied GET venues 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied GET venues/test-id 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied POST venues 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied PUT venues/test-id 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied DELETE venues/test-id 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied stat/overview",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied options",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Public registration cannot set admin role",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Random salted scrypt hashes differ for same password; no plaintext storage",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Database stores token hash, not bearer token",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Anonymous admin page redirects to root login with safe return",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Ordinary account sees 403 and no protected data",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Username regular expression rejects non-letter start",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Explicit email regex rejects missing domain suffix",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Password regex enforces length, letters and digits",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Browser registration persists ordinary user in SQLite",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Login survives refresh and uses server me validation",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Dashboard cards and SVG bars match actual SQL statistics",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Remember login persists across tabs without storing password",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "index responsive width 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "index responsive width 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "index responsive width 768",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "index responsive width 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "events real pagination and URL refresh",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "events responsive width 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "events responsive width 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "events responsive width 768",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "events responsive width 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "categories real pagination and URL refresh",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "categories responsive width 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "categories responsive width 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "categories responsive width 768",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "categories responsive width 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "users real pagination and URL refresh",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "users responsive width 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "users responsive width 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "users responsive width 768",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "users responsive width 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "venues real pagination and URL refresh",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "venues responsive width 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "venues responsive width 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "venues responsive width 768",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "venues responsive width 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "categories create and search persisted row",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Duplicate category 409 preserves editor and displays server error",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "categories edit saved to database",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Managed category is visible in front list filter",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "venues create and search persisted row",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "venues edit saved to database",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Venue editing updates front detail API with price and services",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "events create and search persisted row",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "events edit saved to database",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Managed event appears in independent front detail with updated price and description",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "users create and search persisted row",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Management API responses do not expose password hash or plaintext password",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "users edit saved to database",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Editing user with blank password preserves password hash",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Managed user nickname updates real me/profile data",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "users edit saved to database",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Disabling a user revokes sessions and blocks login",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "users edit saved to database",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Re-enabled user can log in with unchanged password",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "users edit saved to database",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Current admin nickname edit does not accidentally revoke own session",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Server blocks current admin self-delete/demotion/disable DELETEnull",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Server blocks current admin self-delete/demotion/disable PUT{\"zhaoRole\":\"user\"}",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Server blocks current admin self-delete/demotion/disable PUT{\"zhaoActive\":false}",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Real statistics and chart change after four-entity CRUD",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "categories referenced record deletion rejected with truthful message",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "venues referenced record deletion rejected with truthful message",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "events delete removes actual SQLite row",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "users delete removes actual SQLite row",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "venues delete removes actual SQLite row",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "categories delete removes actual SQLite row",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Deleted event no longer available to front API",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Admin list network failure retries without fake success",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Expired token 401 uniformly clears session and redirects safely",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Admin logout revokes server session",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Admin return path is same-origin and exact allowlisted",
+          "zhaoPassed": true
+        }
+      ],
+      "zhaoErrors": [],
+      "zhaoExternal": []
+    },
+    {
+      "zhaoBrowser": "chrome",
+      "zhaoSuite": "ai-contract",
+      "zhaoExecutedAt": "2026-12-15T01:33:31.020Z",
+      "zhaoCheckCount": 42,
+      "zhaoChecks": [
+        {
+          "zhaoTitle": "Configuration requires private key and HTTPS URL without embedded credentials/query",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Real no-key status reports unconfigured, not AI success",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "No-key chat returns explicit 503 without fake answer",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Injected upstream unmistakably marked test in status",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Reject invalid input shape/length/role/extra fields #4",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Reject invalid input shape/length/role/extra fields #5",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Reject invalid input shape/length/role/extra fields #6",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Reject invalid input shape/length/role/extra fields #7",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Reject invalid input shape/length/role/extra fields #8",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Server blocks recognizable accidentally pasted API key",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Chat contract returns test metadata and only deduplicated real SQLite event IDs",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Server attaches public database context, limited history and safe system role",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Unexpected upstream key echo is redacted before reaching browser",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Upstream auth returns safe 502 without key/error body",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Upstream quota returns safe 429 without key/error body",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Upstream server returns safe 502 without key/error body",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Upstream network returns safe 502 without key/error body",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Upstream bad-json returns safe 502 without key/error body",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Upstream large returns safe 502 without key/error body",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Upstream bad-content returns safe 502 without key/error body",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Upstream bad-schema returns safe 502 without key/error body",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Upstream slow returns safe 504 without key/error body",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Per-IP ten requests per 15 minutes enforced",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Two concurrent model requests maximum; extra request rejected",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Process-wide 100 request hard ceiling enforced across rate-limit windows",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Home upper-left AI button opens independent assistant page",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Assistant responsive width 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Assistant responsive width 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Assistant responsive width 500",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Assistant responsive width 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Consent required before sending conversation to model",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "No-key browser displays truthful 503 with no fabricated reply",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Suggestion fills input without sending automatically",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Browser test answer and database recommendation cards visibly marked non-real AI",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Recommendation links use server-verified IDs, not model-generated URLs",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Request ID, mode and usage visible without secret headers",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Multi-turn context transmitted through backend and Ctrl+Enter sends",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Upstream failure shown safely, retry obtains marked test reply",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Cancel leaves truthful billing warning and no successful conversation history",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Model answer is textContent; executable HTML is never inserted",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Confirmed new conversation clears page memory only",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Chat is not persisted to browser storage; refresh resets consent and messages",
+          "zhaoPassed": true
+        }
+      ],
+      "zhaoErrors": [],
+      "zhaoExternal": []
+    },
+    {
+      "zhaoBrowser": "chrome",
+      "zhaoSuite": "front",
+      "zhaoExecutedAt": "2026-12-15T01:32:55.322Z",
+      "zhaoCheckCount": 76,
+      "zhaoChecks": [
+        {
+          "zhaoTitle": "index.html viewport 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "index.html viewport 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "index.html viewport 500",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "index.html viewport 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "venues.html viewport 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "venues.html viewport 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "venues.html viewport 500",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "venues.html viewport 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "vip.html viewport 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "vip.html viewport 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "vip.html viewport 500",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "vip.html viewport 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "live.html viewport 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "live.html viewport 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "live.html viewport 500",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "live.html viewport 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "profile.html viewport 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "profile.html viewport 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "profile.html viewport 500",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "profile.html viewport 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "list.html viewport 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "list.html viewport 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "list.html viewport 500",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "list.html viewport 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "detail.html?id=anpu viewport 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "detail.html?id=anpu viewport 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "detail.html?id=anpu viewport 500",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "detail.html?id=anpu viewport 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "login.html viewport 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "login.html viewport 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "login.html viewport 500",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "login.html viewport 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "register.html viewport 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "register.html viewport 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "register.html viewport 500",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "register.html viewport 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "search.html viewport 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "search.html viewport 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "search.html viewport 500",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "search.html viewport 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "about.html viewport 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "about.html viewport 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "about.html viewport 500",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "about.html viewport 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Home category links to independent filtered list",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "SQL pagination and URL state",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "SQL price sort",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Search keyword, history and debounce",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Search history persists and clears",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Empty search state",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Missing detail id",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Unknown detail id 404",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Network error and retry",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Anonymous favorite requires login with safe return",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Register password confirmation validation",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Real SQLite registration",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Invalid login rejected by server",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Real login, server me validation, safe return",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Default sessionStorage login, no plaintext password",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Account favorite persists in SQLite",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Profile reads same account favorites",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Profile removes account favorite",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Logout invalidates server session and restores guest demo",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "External and protocol-relative return blocked",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "VIP local demo redemption and persistence",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "VIP records dialog, Escape close and focus",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "VIP redemption limit enforced",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "VIP insufficient points does not deduct",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "VIP confirmed reset",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "VIP tab switching and keyboard navigation",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "VIP manual carousel and pause",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Scroll listener and back to top",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "CSS hover transition",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "CSS keyframes animation",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Automatic carousel advances",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Reduced-motion respects accessibility preference",
+          "zhaoPassed": true
+        }
+      ],
+      "zhaoErrors": [],
+      "zhaoExternal": []
+    },
+    {
+      "zhaoBrowser": "edge",
+      "zhaoSuite": "admin",
+      "zhaoExecutedAt": "2026-12-15T01:33:24.621Z",
+      "zhaoCheckCount": 116,
+      "zhaoChecks": [
+        {
+          "zhaoTitle": "anonymous denied GET events 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied GET events/test-id 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied POST events 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied PUT events/test-id 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied DELETE events/test-id 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied GET categories 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied GET categories/test-id 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied POST categories 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied PUT categories/test-id 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied DELETE categories/test-id 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied GET users 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied GET users/test-id 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied POST users 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied PUT users/test-id 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied DELETE users/test-id 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied GET venues 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied GET venues/test-id 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied POST venues 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied PUT venues/test-id 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied DELETE venues/test-id 401",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied stat/overview",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "anonymous denied options",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied GET events 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied GET events/test-id 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied POST events 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied PUT events/test-id 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied DELETE events/test-id 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied GET categories 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied GET categories/test-id 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied POST categories 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied PUT categories/test-id 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied DELETE categories/test-id 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied GET users 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied GET users/test-id 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied POST users 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied PUT users/test-id 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied DELETE users/test-id 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied GET venues 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied GET venues/test-id 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied POST venues 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied PUT venues/test-id 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied DELETE venues/test-id 403",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied stat/overview",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "ordinary user denied options",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Public registration cannot set admin role",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Random salted scrypt hashes differ for same password; no plaintext storage",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Database stores token hash, not bearer token",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Anonymous admin page redirects to root login with safe return",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Ordinary account sees 403 and no protected data",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Username regular expression rejects non-letter start",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Explicit email regex rejects missing domain suffix",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Password regex enforces length, letters and digits",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Browser registration persists ordinary user in SQLite",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Login survives refresh and uses server me validation",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Dashboard cards and SVG bars match actual SQL statistics",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Remember login persists across tabs without storing password",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "index responsive width 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "index responsive width 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "index responsive width 768",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "index responsive width 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "events real pagination and URL refresh",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "events responsive width 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "events responsive width 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "events responsive width 768",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "events responsive width 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "categories real pagination and URL refresh",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "categories responsive width 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "categories responsive width 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "categories responsive width 768",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "categories responsive width 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "users real pagination and URL refresh",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "users responsive width 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "users responsive width 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "users responsive width 768",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "users responsive width 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "venues real pagination and URL refresh",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "venues responsive width 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "venues responsive width 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "venues responsive width 768",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "venues responsive width 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "categories create and search persisted row",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Duplicate category 409 preserves editor and displays server error",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "categories edit saved to database",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Managed category is visible in front list filter",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "venues create and search persisted row",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "venues edit saved to database",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Venue editing updates front detail API with price and services",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "events create and search persisted row",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "events edit saved to database",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Managed event appears in independent front detail with updated price and description",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "users create and search persisted row",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Management API responses do not expose password hash or plaintext password",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "users edit saved to database",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Editing user with blank password preserves password hash",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Managed user nickname updates real me/profile data",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "users edit saved to database",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Disabling a user revokes sessions and blocks login",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "users edit saved to database",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Re-enabled user can log in with unchanged password",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "users edit saved to database",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Current admin nickname edit does not accidentally revoke own session",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Server blocks current admin self-delete/demotion/disable DELETEnull",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Server blocks current admin self-delete/demotion/disable PUT{\"zhaoRole\":\"user\"}",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Server blocks current admin self-delete/demotion/disable PUT{\"zhaoActive\":false}",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Real statistics and chart change after four-entity CRUD",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "categories referenced record deletion rejected with truthful message",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "venues referenced record deletion rejected with truthful message",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "events delete removes actual SQLite row",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "users delete removes actual SQLite row",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "venues delete removes actual SQLite row",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "categories delete removes actual SQLite row",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Deleted event no longer available to front API",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Admin list network failure retries without fake success",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Expired token 401 uniformly clears session and redirects safely",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Admin logout revokes server session",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Admin return path is same-origin and exact allowlisted",
+          "zhaoPassed": true
+        }
+      ],
+      "zhaoErrors": [],
+      "zhaoExternal": []
+    },
+    {
+      "zhaoBrowser": "edge",
+      "zhaoSuite": "ai-contract",
+      "zhaoExecutedAt": "2026-12-15T01:33:30.705Z",
+      "zhaoCheckCount": 42,
+      "zhaoChecks": [
+        {
+          "zhaoTitle": "Configuration requires private key and HTTPS URL without embedded credentials/query",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Real no-key status reports unconfigured, not AI success",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "No-key chat returns explicit 503 without fake answer",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Injected upstream unmistakably marked test in status",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Reject invalid input shape/length/role/extra fields #4",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Reject invalid input shape/length/role/extra fields #5",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Reject invalid input shape/length/role/extra fields #6",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Reject invalid input shape/length/role/extra fields #7",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Reject invalid input shape/length/role/extra fields #8",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Server blocks recognizable accidentally pasted API key",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Chat contract returns test metadata and only deduplicated real SQLite event IDs",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Server attaches public database context, limited history and safe system role",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Unexpected upstream key echo is redacted before reaching browser",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Upstream auth returns safe 502 without key/error body",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Upstream quota returns safe 429 without key/error body",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Upstream server returns safe 502 without key/error body",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Upstream network returns safe 502 without key/error body",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Upstream bad-json returns safe 502 without key/error body",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Upstream large returns safe 502 without key/error body",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Upstream bad-content returns safe 502 without key/error body",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Upstream bad-schema returns safe 502 without key/error body",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Upstream slow returns safe 504 without key/error body",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Per-IP ten requests per 15 minutes enforced",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Two concurrent model requests maximum; extra request rejected",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Process-wide 100 request hard ceiling enforced across rate-limit windows",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Home upper-left AI button opens independent assistant page",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Assistant responsive width 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Assistant responsive width 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Assistant responsive width 500",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Assistant responsive width 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Consent required before sending conversation to model",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "No-key browser displays truthful 503 with no fabricated reply",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Suggestion fills input without sending automatically",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Browser test answer and database recommendation cards visibly marked non-real AI",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Recommendation links use server-verified IDs, not model-generated URLs",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Request ID, mode and usage visible without secret headers",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Multi-turn context transmitted through backend and Ctrl+Enter sends",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Upstream failure shown safely, retry obtains marked test reply",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Cancel leaves truthful billing warning and no successful conversation history",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Model answer is textContent; executable HTML is never inserted",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Confirmed new conversation clears page memory only",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Chat is not persisted to browser storage; refresh resets consent and messages",
+          "zhaoPassed": true
+        }
+      ],
+      "zhaoErrors": [],
+      "zhaoExternal": []
+    },
+    {
+      "zhaoBrowser": "edge",
+      "zhaoSuite": "front",
+      "zhaoExecutedAt": "2026-12-15T01:32:54.886Z",
+      "zhaoCheckCount": 76,
+      "zhaoChecks": [
+        {
+          "zhaoTitle": "index.html viewport 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "index.html viewport 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "index.html viewport 500",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "index.html viewport 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "venues.html viewport 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "venues.html viewport 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "venues.html viewport 500",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "venues.html viewport 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "vip.html viewport 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "vip.html viewport 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "vip.html viewport 500",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "vip.html viewport 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "live.html viewport 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "live.html viewport 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "live.html viewport 500",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "live.html viewport 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "profile.html viewport 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "profile.html viewport 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "profile.html viewport 500",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "profile.html viewport 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "list.html viewport 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "list.html viewport 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "list.html viewport 500",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "list.html viewport 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "detail.html?id=anpu viewport 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "detail.html?id=anpu viewport 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "detail.html?id=anpu viewport 500",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "detail.html?id=anpu viewport 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "login.html viewport 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "login.html viewport 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "login.html viewport 500",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "login.html viewport 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "register.html viewport 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "register.html viewport 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "register.html viewport 500",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "register.html viewport 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "search.html viewport 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "search.html viewport 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "search.html viewport 500",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "search.html viewport 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "about.html viewport 320",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "about.html viewport 390",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "about.html viewport 500",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "about.html viewport 1280",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Home category links to independent filtered list",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "SQL pagination and URL state",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "SQL price sort",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Search keyword, history and debounce",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Search history persists and clears",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Empty search state",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Missing detail id",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Unknown detail id 404",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Network error and retry",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Anonymous favorite requires login with safe return",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Register password confirmation validation",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Real SQLite registration",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Invalid login rejected by server",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Real login, server me validation, safe return",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Default sessionStorage login, no plaintext password",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Account favorite persists in SQLite",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Profile reads same account favorites",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Profile removes account favorite",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Logout invalidates server session and restores guest demo",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "External and protocol-relative return blocked",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "VIP local demo redemption and persistence",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "VIP records dialog, Escape close and focus",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "VIP redemption limit enforced",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "VIP insufficient points does not deduct",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "VIP confirmed reset",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "VIP tab switching and keyboard navigation",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "VIP manual carousel and pause",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Scroll listener and back to top",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "CSS hover transition",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "CSS keyframes animation",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Automatic carousel advances",
+          "zhaoPassed": true
+        },
+        {
+          "zhaoTitle": "Reduced-motion respects accessibility preference",
+          "zhaoPassed": true
+        }
+      ],
+      "zhaoErrors": [],
+      "zhaoExternal": []
+    }
+  ],
+  "zhaoBrowserCheckTotal": 468,
+  "zhaoApiReport": {
+    "zhaoTool": "Newman 6.2.3",
+    "zhaoRequestCount": 72,
+    "zhaoAssertionCount": 165,
+    "zhaoFailureCount": 0,
+    "zhaoCases": [
+      {
+        "zhaoName": "01 Event list",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/events",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Paged 11 event records",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "02 Event detail",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/events/anpu",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Correct detail and description",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "03 Search",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/events/search",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Search match",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "04 Categories",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/categories",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "10 categories",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "05 Home compatibility",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/home",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Home data shapes",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "06 Venue filtering",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/venues/search",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Venue search match",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "07 Venue services",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/venues",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "All service predicates",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "08 Venue detail",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/venues/shangying-jinhui",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "09 Venue options",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/venues/options",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "10 Live compatibility",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/live",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "8 joined posts",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "11 Demo profile",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/profile",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "12 VIP data draft",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/vip",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "13 Anonymous admin GET",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/admin/events",
+        "zhaoHttpStatus": 401,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 401",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "13 Anonymous admin POST",
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/admin/events",
+        "zhaoHttpStatus": 401,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 401",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "13 Anonymous admin PUT",
+        "zhaoMethod": "PUT",
+        "zhaoPath": "/api/admin/events/anpu",
+        "zhaoHttpStatus": 401,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 401",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "13 Anonymous admin DELETE",
+        "zhaoMethod": "DELETE",
+        "zhaoPath": "/api/admin/events/anpu",
+        "zhaoHttpStatus": 401,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 401",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "14 Anonymous stats",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/admin/stat/overview",
+        "zhaoHttpStatus": 401,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 401",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "15 Register",
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/auth/register",
+        "zhaoHttpStatus": 201,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 201",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Registration cannot elevate role",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "16 Duplicate registration",
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/auth/register",
+        "zhaoHttpStatus": 409,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 409",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "17 Reject role escalation",
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/auth/register",
+        "zhaoHttpStatus": 400,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 400",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "18 Wrong password",
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/auth/login",
+        "zhaoHttpStatus": 401,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 401",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "19 User login",
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/auth/login",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Opaque token",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "20 Current user",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/me",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "No password fields",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "21 User denied admin",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/admin/users",
+        "zhaoHttpStatus": 403,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 403",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "22 User denied write",
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/admin/events",
+        "zhaoHttpStatus": 403,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 403",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "23 Favorite",
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/me/favorites",
+        "zhaoHttpStatus": 201,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 201",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "24 Favorite idempotent",
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/me/favorites",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "25 Favorite list",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/me/favorites",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "One user scoped favorite",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "26 Favorite delete",
+        "zhaoMethod": "DELETE",
+        "zhaoPath": "/api/me/favorites/anpu",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "27 Admin login",
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/auth/login",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "28 Admin user list",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/admin/users",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "No password leak in user list",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "29 Category create",
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/admin/categories",
+        "zhaoHttpStatus": 201,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 201",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "30 Category list search",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/admin/categories",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Search hits created category",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "31 Category update",
+        "zhaoMethod": "PUT",
+        "zhaoPath": "/api/admin/categories/zhao-cat6-7cb9736316",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "32 Event create",
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/admin/events",
+        "zhaoHttpStatus": 201,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 201",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "33 Public reads created event",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/events/zhao-event6-7cb9736316",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "SQLite inserted price",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "34 Home observes write",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/home",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Home uses same DB",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "35 Event update",
+        "zhaoMethod": "PUT",
+        "zhaoPath": "/api/admin/events/zhao-event6-7cb9736316",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "36 Event list search",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/admin/events",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Updated cents preserved",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "37 FK prevents category delete",
+        "zhaoMethod": "DELETE",
+        "zhaoPath": "/api/admin/categories/zhao-cat6-7cb9736316",
+        "zhaoHttpStatus": 409,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 409",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "38 Venue create",
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/admin/venues",
+        "zhaoHttpStatus": 201,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 201",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "39 Venue update",
+        "zhaoMethod": "PUT",
+        "zhaoPath": "/api/admin/venues/zhao-venue6-7cb9736316",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "40 Venue list search",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/admin/venues",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Venue searchable",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "41 Link event venue",
+        "zhaoMethod": "PUT",
+        "zhaoPath": "/api/admin/events/zhao-event6-7cb9736316",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "42 FK prevents venue delete",
+        "zhaoMethod": "DELETE",
+        "zhaoPath": "/api/admin/venues/zhao-venue6-7cb9736316",
+        "zhaoHttpStatus": 409,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 409",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "43 Unlink event venue",
+        "zhaoMethod": "PUT",
+        "zhaoPath": "/api/admin/events/zhao-event6-7cb9736316",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "44 Venue delete",
+        "zhaoMethod": "DELETE",
+        "zhaoPath": "/api/admin/venues/zhao-venue6-7cb9736316",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "45 User create",
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/admin/users",
+        "zhaoHttpStatus": 201,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 201",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "46 Managed user login",
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/auth/login",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "47 Disable managed user",
+        "zhaoMethod": "PUT",
+        "zhaoPath": "/api/admin/users/85ab5e4b-6c2e-48a8-b824-5c6a13591056",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "48 Disabled session revoked",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/me",
+        "zhaoHttpStatus": 401,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 401",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "49 Disabled user login denied",
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/auth/login",
+        "zhaoHttpStatus": 401,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 401",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "50 User detail safe",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/admin/users/85ab5e4b-6c2e-48a8-b824-5c6a13591056",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "User update reflected",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "51 User delete",
+        "zhaoMethod": "DELETE",
+        "zhaoPath": "/api/admin/users/85ab5e4b-6c2e-48a8-b824-5c6a13591056",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "52 Deleted user missing",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/admin/users/85ab5e4b-6c2e-48a8-b824-5c6a13591056",
+        "zhaoHttpStatus": 404,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 404",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "53 Cannot demote self",
+        "zhaoMethod": "PUT",
+        "zhaoPath": "/api/admin/users/afc3b843-2239-420c-92ec-35396b5462bd",
+        "zhaoHttpStatus": 403,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 403",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "54 Cannot delete self",
+        "zhaoMethod": "DELETE",
+        "zhaoPath": "/api/admin/users/afc3b843-2239-420c-92ec-35396b5462bd",
+        "zhaoHttpStatus": 403,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 403",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "55 Real statistics",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/admin/stat/overview",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Counts reflect inserts",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "56 Event delete",
+        "zhaoMethod": "DELETE",
+        "zhaoPath": "/api/admin/events/zhao-event6-7cb9736316",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "57 Event now missing",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/events/zhao-event6-7cb9736316",
+        "zhaoHttpStatus": 404,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 404",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "58 Category delete",
+        "zhaoMethod": "DELETE",
+        "zhaoPath": "/api/admin/categories/zhao-cat6-7cb9736316",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "59 Bad pagination",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/events",
+        "zhaoHttpStatus": 400,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 400",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "60 Bad venue sort",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/venues",
+        "zhaoHttpStatus": 400,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 400",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "61 SQL injection treated as text",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/events/search",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "No injected rows",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "62 Invalid foreign key",
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/admin/events",
+        "zhaoHttpStatus": 400,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 400",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "63 Bad date",
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/admin/events",
+        "zhaoHttpStatus": 400,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 400",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "64 Bad local image",
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/admin/events",
+        "zhaoHttpStatus": 400,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 400",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "65 Malformed JSON",
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/auth/register",
+        "zhaoHttpStatus": 400,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 400",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "66 Anonymous account denied",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/me",
+        "zhaoHttpStatus": 401,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 401",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "67 Logout",
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/auth/logout",
+        "zhaoHttpStatus": 200,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 200",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "68 Logged out session denied",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/me",
+        "zhaoHttpStatus": 401,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 401",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      },
+      {
+        "zhaoName": "69 Unknown endpoint",
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/no-such-route",
+        "zhaoHttpStatus": 404,
+        "zhaoAssertions": [
+          {
+            "zhaoName": "HTTP 404",
+            "zhaoPassed": true
+          },
+          {
+            "zhaoName": "Uniform envelope",
+            "zhaoPassed": true
+          }
+        ]
+      }
+    ]
+  },
+  "zhaoActualCloudCalls": 0
+}

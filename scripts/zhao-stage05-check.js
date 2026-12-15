@@ -1,4 +1,4 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-14
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
 'use strict';
 
 const zhaoFs = require('node:fs');
@@ -12,7 +12,7 @@ const { zhaoAiConfiguration } = require('../backend/zhao-ai');
 
 async function zhaoStage05Check() {
   const { chromium: zhaoChromium } = require(process.env.ZHAO_PLAYWRIGHT_MODULE || 'playwright');
-  const zhaoDirectory = zhaoPath.resolve(__dirname, '../docs/stage-05-evidence'); zhaoFs.mkdirSync(zhaoDirectory, { recursive: true });
+  const zhaoDirectory = process.env.ZHAO_EVIDENCE_DIR ? zhaoPath.resolve(process.env.ZHAO_EVIDENCE_DIR) : zhaoPath.resolve(__dirname, '../docs/stage-05-evidence'); zhaoFs.mkdirSync(zhaoDirectory, { recursive: true });
   const zhaoDb = zhaoOpenDatabase(':memory:');
   const zhaoChecks = [], zhaoCases = [], zhaoScreens = [], zhaoErrors = [], zhaoExternal = [], zhaoServers = [];
   const zhaoPrivateKey = 'zhao-test-' + zhaoCrypto.randomBytes(24).toString('hex');

@@ -1,0 +1,151 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-15",
+    "zhaoExecutedAt": "2026-12-15T01:39:04.746Z",
+    "zhaoNotice": "禁用Git凭据助手、全局/系统Git配置及交互提示的真实匿名clone；在临时目录运行克隆源码和内存库。不是公网部署网站。"
+  },
+  "zhaoReleaseType": "public-git",
+  "zhaoRepository": "https://gitee.com/xiaozhaobb/zhaoshibo0205-gaowang",
+  "zhaoCloneUrl": "https://gitee.com/xiaozhaobb/zhaoshibo0205-gaowang.git",
+  "zhaoVerifiedCommit": "bac6d85a195a694345b752df2190666515ab238a",
+  "zhaoCommitCount": 16,
+  "zhaoRecentCommits": [
+    "bac6d85 fix(frontend): normalize pagination and recover remembered sessions",
+    "7642157 docs: document AI assistant configuration prompt history and honest call status",
+    "da80457 test: verify AI proxy safety and UI without claiming live model calls",
+    "2aa8a8b feat: add private server-side AI assistant with homepage entry and chat UI",
+    "2f8b3ae docs: deliver stage 4 management matrix security guide and verified results",
+    "aa7f5a1 test: verify admin authorization CRUD and front regression with real evidence",
+    "282f78d feat: add protected admin CRUD workspaces and live SVG dashboard",
+    "8700c7a docs: deliver stage 3 page plans effects evidence and development record",
+    "af19a22 test: verify stage 3 flows with 76 browser checks and 25 screenshots",
+    "530a085 feat: complete 11 mobile front pages with API search auth and favorites",
+    "27fb7ed docs: deliver stage 2 database API contracts and verified test evidence",
+    "170fb46 feat: serve SQLite data with authenticated CRUD and REST endpoints",
+    "09857e9 feat: add SQLite schema seed migration and restorable SQL export",
+    "7647afe docs: complete stage 1 topic and implementation planning",
+    "cf8b1b7 docs: archive original Damai mobile reference screenshots",
+    "6817924 chore: snapshot existing Damai prototype as development baseline"
+  ],
+  "zhaoAnonymousClone": true,
+  "zhaoChecks": [
+    {
+      "zhaoTitle": "Gitee main refs are readable without credentials",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Full anonymous HTTPS clone succeeds and matches advertised main",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Published history has at least three granular conventional commits",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Anonymous checkout excludes runtime database, node_modules and private env files",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Anonymous clone runs index.html",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Anonymous clone runs venues.html",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Anonymous clone runs vip.html",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Anonymous clone runs live.html",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Anonymous clone runs profile.html",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Anonymous clone runs list.html",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Anonymous clone runs detail.html",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Anonymous clone runs login.html",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Anonymous clone runs register.html",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Anonymous clone runs search.html",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Anonymous clone runs about.html",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Anonymous clone runs assistant.html",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Anonymous clone runs admin/index.html",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Anonymous clone runs admin/events.html",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Anonymous clone runs admin/categories.html",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Anonymous clone runs admin/users.html",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Anonymous clone runs admin/venues.html",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Fresh clone initializes SQLite from committed SQL with 16 contents",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Fresh clone protects /api/admin/events",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Fresh clone protects /api/admin/stat/overview",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Fresh clone protects /.env",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Fresh clone protects /backend/zhao-server.js",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Fresh clone protects /backend/storage/zhao-damai.sqlite",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Fresh clone protects /docs/stage-06-evidence/index.html",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Fresh clone truthfully reports no configured AI key",
+      "zhaoPassed": true
+    }
+  ]
+}
