@@ -48,3 +48,4 @@ async function zhaoOrdersLoad() {
 }
 zhaoUI.zhaoSelect('#zhao-order-search').addEventListener('submit', (zhaoEvent) => { zhaoEvent.preventDefault(); zhaoOrderState.zhaoPage = 1; zhaoOrderState.zhaoKeyword = zhaoUI.zhaoSelect('#zhao-order-keyword').value.trim(); zhaoOrdersLoad(); });
 zhaoOrdersLoad();
+if (zhaoUI.zhaoSession()) zhaoShowcaseSamples(document.querySelector('main'), 'orders');

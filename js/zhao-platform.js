@@ -49,6 +49,7 @@ async function zhaoPlatformProfile() {
 
 async function zhaoPlatformLive() {
   const { zhaoMain, zhaoSection } = zhaoPlatformPanel('大麦现场 · 观演评价');
+  await zhaoShowcaseVideos(zhaoMain);
   zhaoSection.append(zhaoUI.zhaoNode('p', 'zhao-muted', '仅展示用户对本人已完成预约订单提交的评价，不生成虚构点赞、热度或中奖信息。'));
   try {
     const zhaoData = await zhaoUI.zhaoRequest('/api/reviews?size=20');
@@ -57,6 +58,7 @@ async function zhaoPlatformLive() {
       const zhaoArticle = zhaoUI.zhaoNode('article', 'zhao-surface'); zhaoArticle.append(zhaoUI.zhaoNode('h2', '', zhaoReview.zhaoTitle), zhaoUI.zhaoNode('p', '', '★'.repeat(zhaoReview.zhaoRating) + ' · ' + zhaoReview.zhaoAuthor), zhaoUI.zhaoNode('p', '', zhaoReview.zhaoContent), zhaoPlatformLink('查看内容', 'detail.html?id=' + encodeURIComponent(zhaoReview.zhaoEventId))); zhaoMain.append(zhaoArticle);
     }
   } catch (zhaoError) { zhaoSection.append(zhaoUI.zhaoNode('p', '', zhaoError.message)); }
+  await zhaoShowcaseSamples(zhaoMain, 'reviews');
 }
 
 async function zhaoPlatformVip() {

@@ -29,12 +29,17 @@ public class zhaoAdminController {
     private final zhaoUserMapper zhaoUsers;
     private final zhaoOrderMapper zhaoOrders;
     private final zhaoReviewMapper zhaoReviews;
+    private final zhaoVideoMapper zhaoVideos;
+    private final zhaoSampleOrderMapper zhaoSampleOrders;
+    private final zhaoSampleReviewMapper zhaoSampleReviews;
     private final zhaoOrders zhaoOrderService;
     private final zhaoSecurity zhaoSecurity;
     private final BCryptPasswordEncoder zhaoPasswords;
     private final zhaoFiles zhaoFiles;
-    public zhaoAdminController(zhaoCatalog zhaoCatalog, zhaoUserMapper zhaoUsers, zhaoOrderMapper zhaoOrders, zhaoReviewMapper zhaoReviews, zhaoOrders zhaoOrderService, zhaoSecurity zhaoSecurity, BCryptPasswordEncoder zhaoPasswords, zhaoFiles zhaoFiles) {
+    @org.springframework.beans.factory.annotation.Value("${zhao.root}") private String zhaoRoot;
+    public zhaoAdminController(zhaoCatalog zhaoCatalog, zhaoUserMapper zhaoUsers, zhaoOrderMapper zhaoOrders, zhaoReviewMapper zhaoReviews, zhaoVideoMapper zhaoVideos, zhaoSampleOrderMapper zhaoSampleOrders, zhaoSampleReviewMapper zhaoSampleReviews, zhaoOrders zhaoOrderService, zhaoSecurity zhaoSecurity, BCryptPasswordEncoder zhaoPasswords, zhaoFiles zhaoFiles) {
         this.zhaoCatalog = zhaoCatalog; this.zhaoUsers = zhaoUsers; this.zhaoOrders = zhaoOrders; this.zhaoReviews = zhaoReviews; this.zhaoOrderService = zhaoOrderService; this.zhaoSecurity = zhaoSecurity; this.zhaoPasswords = zhaoPasswords; this.zhaoFiles = zhaoFiles;
+        this.zhaoVideos = zhaoVideos; this.zhaoSampleOrders = zhaoSampleOrders; this.zhaoSampleReviews = zhaoSampleReviews;
     }
     private BaseMapper<?> zhaoMapper(String zhaoEntity) {
         return switch (zhaoEntity) {
@@ -45,6 +50,9 @@ public class zhaoAdminController {
             case "users" -> zhaoUsers;
             case "orders" -> zhaoOrders;
             case "reviews" -> zhaoReviews;
+            case "videos" -> zhaoVideos;
+            case "sample-orders" -> zhaoSampleOrders;
+            case "sample-reviews" -> zhaoSampleReviews;
             default -> throw new zhaoFailure(404, "管理实体不存在");
         };
     }
@@ -54,7 +62,7 @@ public class zhaoAdminController {
     public zhaoResult zhaoList(@PathVariable String zhaoEntity, @RequestParam Map<String,String> zhaoParams) {
         QueryWrapper zhaoQuery = new QueryWrapper(); String zhaoKeyword = zhaoCatalog.zhaoText(zhaoParams, "kw");
         if (!zhaoKeyword.isEmpty()) {
-            String zhaoColumn = switch(zhaoEntity) { case "events", "banners", "orders" -> "zhao_title"; case "users" -> "zhao_username"; case "reviews" -> "zhao_content"; default -> "zhao_name"; };
+            String zhaoColumn = switch(zhaoEntity) { case "events", "banners", "orders", "videos", "sample-orders" -> "zhao_title"; case "users" -> "zhao_username"; case "reviews", "sample-reviews" -> "zhao_content"; default -> "zhao_name"; };
             zhaoQuery.like(zhaoColumn, zhaoKeyword);
         }
         zhaoQuery.orderByAsc("zhao_id");
@@ -78,6 +86,29 @@ public class zhaoAdminController {
     }
     @Operation(summary = "新增有来源信息的演出内容")
     @PostMapping("/events") @Transactional public zhaoResult zhaoAddEvent(@Valid @RequestBody zhaoEvent zhaoItem) { zhaoEventCheck(zhaoItem); zhaoItem.zhaoCreatedAt = LocalDateTime.now(); return zhaoSave(zhaoCatalog.zhaoEvents, zhaoItem, null); }
+    private void zhaoVideoCheck(zhaoVideo zhaoItem) {
+        zhaoFiles.zhaoCheck(zhaoItem.zhaoPoster);
+        zhaoRequire(java.nio.file.Files.isRegularFile(java.nio.file.Path.of(zhaoRoot, "assests", "videos", zhaoItem.zhaoFilename)), 400, "本地视频文件不存在");
+    }
+    @Operation(summary = "新增具有来源与授权的本地视频")
+    @PostMapping("/videos") @Transactional public zhaoResult zhaoAddVideo(@Valid @RequestBody zhaoVideo zhaoItem) { zhaoVideoCheck(zhaoItem); return zhaoSave(zhaoVideos, zhaoItem, null); }
+    @Operation(summary = "编辑本地视频资料")
+    @PutMapping("/videos/{zhaoId}") @Transactional public zhaoResult zhaoEditVideo(@PathVariable String zhaoId, @Valid @RequestBody zhaoVideo zhaoItem) { zhaoVideoCheck(zhaoItem); return zhaoSave(zhaoVideos, zhaoItem, zhaoId); }
+    @Operation(summary = "新增独立课程订单样例，不写入真实订单")
+    @PostMapping("/sample-orders") @Transactional public zhaoResult zhaoAddSampleOrder(@Valid @RequestBody zhaoSampleOrder zhaoItem) { return zhaoSave(zhaoSampleOrders, zhaoItem, null); }
+    @Operation(summary = "编辑独立课程订单样例")
+    @PutMapping("/sample-orders/{zhaoId}") @Transactional public zhaoResult zhaoEditSampleOrder(@PathVariable String zhaoId, @Valid @RequestBody zhaoSampleOrder zhaoItem) {
+        zhaoRequire(zhaoItem.zhaoStatus.equals("completed") || zhaoSampleReviews.selectCount(new QueryWrapper<zhaoSampleReview>().eq("zhao_order_id", zhaoId)) == 0, 409, "已有样例评价的样例订单须保持已完成");
+        return zhaoSave(zhaoSampleOrders, zhaoItem, zhaoId);
+    }
+    private void zhaoSampleReviewCheck(zhaoSampleReview zhaoItem) {
+        zhaoSampleOrder zhaoOrder = zhaoSampleOrders.selectById(zhaoItem.zhaoOrderId);
+        zhaoRequire(zhaoOrder != null && zhaoOrder.zhaoStatus.equals("completed"), 400, "样例评价须关联已完成的样例订单，不得关联真实订单");
+    }
+    @Operation(summary = "新增明确标记的课程评价样例")
+    @PostMapping("/sample-reviews") @Transactional public zhaoResult zhaoAddSampleReview(@Valid @RequestBody zhaoSampleReview zhaoItem) { zhaoSampleReviewCheck(zhaoItem); return zhaoSave(zhaoSampleReviews, zhaoItem, null); }
+    @Operation(summary = "编辑课程评价样例")
+    @PutMapping("/sample-reviews/{zhaoId}") @Transactional public zhaoResult zhaoEditSampleReview(@PathVariable String zhaoId, @Valid @RequestBody zhaoSampleReview zhaoItem) { zhaoSampleReviewCheck(zhaoItem); return zhaoSave(zhaoSampleReviews, zhaoItem, zhaoId); }
     @Operation(summary = "编辑内容，按行锁与订单名额操作互斥")
     @PutMapping("/events/{zhaoId}") @Transactional public zhaoResult zhaoEditEvent(@PathVariable String zhaoId, @Valid @RequestBody zhaoEvent zhaoItem) {
         zhaoRequire(zhaoCatalog.zhaoEvents.zhaoLock(zhaoId) != null, 404, "内容不存在"); zhaoEventCheck(zhaoItem);

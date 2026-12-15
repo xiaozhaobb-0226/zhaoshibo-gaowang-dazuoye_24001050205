@@ -17,6 +17,23 @@ import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class zhaoUnitTest {
+    @Test void zhaoVideoRequiresLocalPathAndAttribution() {
+        try (var zhaoFactory = Validation.buildDefaultValidatorFactory()) {
+            var zhaoVideo = new zhaoVideo(); assertFalse(zhaoFactory.getValidator().validate(zhaoVideo).isEmpty());
+            zhaoVideo.zhaoTitle = "课程影像"; zhaoVideo.zhaoDescription = "独立影像"; zhaoVideo.zhaoFilename = "zhao-video.mp4"; zhaoVideo.zhaoPoster = "zhao-poster.jpg";
+            zhaoVideo.zhaoSourceUrl = "https://example.org/source"; zhaoVideo.zhaoCreator = "来源作者"; zhaoVideo.zhaoLicense = "授权说明"; zhaoVideo.zhaoLicenseUrl = "https://example.org/license";
+            assertTrue(zhaoFactory.getValidator().validate(zhaoVideo).isEmpty());
+            zhaoVideo.zhaoFilename = "../../secret.mp4"; assertFalse(zhaoFactory.getValidator().validate(zhaoVideo).isEmpty());
+        }
+    }
+    @Test void zhaoSamplesCannotRepresentPaidOrders() {
+        try (var zhaoFactory = Validation.buildDefaultValidatorFactory()) {
+            var zhaoOrder = new zhaoSampleOrder(); zhaoOrder.zhaoTitle = "课程订单样例"; zhaoOrder.zhaoParticipant = "样例观众";
+            zhaoOrder.zhaoQuantity = 1; zhaoOrder.zhaoUnitPrice = java.math.BigDecimal.ONE; zhaoOrder.zhaoStatus = "completed"; zhaoOrder.zhaoNote = "课程样例，非真实交易";
+            assertTrue(zhaoOrder.zhaoSample()); assertTrue(zhaoFactory.getValidator().validate(zhaoOrder).isEmpty());
+            zhaoOrder.zhaoStatus = "paid"; assertFalse(zhaoFactory.getValidator().validate(zhaoOrder).isEmpty());
+        }
+    }
     @Test void zhaoMalformedMultipartUsesUnified400() {
         var zhaoReply = new zhaoErrors().zhaoMultipart();
         assertEquals(400, zhaoReply.getStatusCode().value()); assertNotNull(zhaoReply.getBody());

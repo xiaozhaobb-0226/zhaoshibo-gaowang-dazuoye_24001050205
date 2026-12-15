@@ -1,0 +1,186 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-15",
+    "zhaoCollectedAt": "2026-12-15T09:52:04.591Z",
+    "zhaoSampleNotice": "订单和评价全部为用户明确要求生成的课程样例，独立存储，不是实际交易或用户口碑。"
+  },
+  "zhaoAssets": [
+    {
+      "zhaoPath": "assests/videos/zhao-dvids-668714.mp4",
+      "zhaoUrl": "https://d34w7g4gy10iej.cloudfront.net/video/1903/DOD_106586108/DOD_106586108-1024x576-1769k.mp4",
+      "zhaoSha256": "af15e398cca8229c259e6e29822ccadb755df1606c80f89659d3f46879fb306c",
+      "zhaoBytes": 12293637
+    },
+    {
+      "zhaoPath": "assests/images/zhao-dvids-668714.jpg",
+      "zhaoUrl": "https://d1ldvf68ux039x.cloudfront.net/thumbs/frames/video/1903/668714/604x340_q95.jpg",
+      "zhaoSha256": "91b45106d005078af74a36c1ffa80de419db459dc00b091ace38057ecb505ef0",
+      "zhaoBytes": 58872
+    }
+  ],
+  "zhaoVideos": [
+    {
+      "zhaoId": "zhao-video-dvids-668714",
+      "zhaoTitle": "真实影像｜圣迭戈管乐团演奏片段",
+      "zhaoDescription": "原作：Marine Band San Diego。原来源记录为2019年3月26日的管乐演奏，非大麦在售活动现场，不关联本项目票务。仅作非商业课程影像欣赏。The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.",
+      "zhaoFilename": "zhao-dvids-668714.mp4",
+      "zhaoPoster": "zhao-dvids-668714.jpg",
+      "zhaoSourceUrl": "https://www.dvidshub.net/video/668714/marine-band-san-diego",
+      "zhaoCreator": "Sgt Shekinah Lowe / Marine Band San Diego；来源：DVIDS",
+      "zhaoLicense": "原页标记Public Domain；遵守来源非商业使用及非背书限制",
+      "zhaoLicenseUrl": "https://www.dvidshub.net/about/copyright",
+      "zhaoActive": true,
+      "zhaoSort": 1
+    }
+  ],
+  "zhaoOrders": [
+    {
+      "zhaoId": "zhao-sample-order-01",
+      "zhaoTitle": "课程样例·舞台体验A",
+      "zhaoParticipant": "样例观众01",
+      "zhaoQuantity": 2,
+      "zhaoUnitPrice": 35,
+      "zhaoStatus": "completed",
+      "zhaoNote": "按用户要求生成的课程样例，非真实用户、交易、支付或官方票务；不占用任何真实活动库存。"
+    },
+    {
+      "zhaoId": "zhao-sample-order-02",
+      "zhaoTitle": "课程样例·舞台体验B",
+      "zhaoParticipant": "样例观众02",
+      "zhaoQuantity": 3,
+      "zhaoUnitPrice": 40,
+      "zhaoStatus": "completed",
+      "zhaoNote": "按用户要求生成的课程样例，非真实用户、交易、支付或官方票务；不占用任何真实活动库存。"
+    },
+    {
+      "zhaoId": "zhao-sample-order-03",
+      "zhaoTitle": "课程样例·舞台体验C",
+      "zhaoParticipant": "样例观众03",
+      "zhaoQuantity": 1,
+      "zhaoUnitPrice": 45,
+      "zhaoStatus": "submitted",
+      "zhaoNote": "按用户要求生成的课程样例，非真实用户、交易、支付或官方票务；不占用任何真实活动库存。"
+    },
+    {
+      "zhaoId": "zhao-sample-order-04",
+      "zhaoTitle": "课程样例·舞台体验D",
+      "zhaoParticipant": "样例观众04",
+      "zhaoQuantity": 2,
+      "zhaoUnitPrice": 50,
+      "zhaoStatus": "confirmed",
+      "zhaoNote": "按用户要求生成的课程样例，非真实用户、交易、支付或官方票务；不占用任何真实活动库存。"
+    },
+    {
+      "zhaoId": "zhao-sample-order-05",
+      "zhaoTitle": "课程样例·舞台体验A",
+      "zhaoParticipant": "样例观众05",
+      "zhaoQuantity": 3,
+      "zhaoUnitPrice": 55,
+      "zhaoStatus": "completed",
+      "zhaoNote": "按用户要求生成的课程样例，非真实用户、交易、支付或官方票务；不占用任何真实活动库存。"
+    },
+    {
+      "zhaoId": "zhao-sample-order-06",
+      "zhaoTitle": "课程样例·舞台体验B",
+      "zhaoParticipant": "样例观众06",
+      "zhaoQuantity": 1,
+      "zhaoUnitPrice": 60,
+      "zhaoStatus": "cancelled",
+      "zhaoNote": "按用户要求生成的课程样例，非真实用户、交易、支付或官方票务；不占用任何真实活动库存。"
+    },
+    {
+      "zhaoId": "zhao-sample-order-07",
+      "zhaoTitle": "课程样例·舞台体验C",
+      "zhaoParticipant": "样例观众07",
+      "zhaoQuantity": 2,
+      "zhaoUnitPrice": 65,
+      "zhaoStatus": "completed",
+      "zhaoNote": "按用户要求生成的课程样例，非真实用户、交易、支付或官方票务；不占用任何真实活动库存。"
+    },
+    {
+      "zhaoId": "zhao-sample-order-08",
+      "zhaoTitle": "课程样例·舞台体验D",
+      "zhaoParticipant": "样例观众08",
+      "zhaoQuantity": 3,
+      "zhaoUnitPrice": 70,
+      "zhaoStatus": "completed",
+      "zhaoNote": "按用户要求生成的课程样例，非真实用户、交易、支付或官方票务；不占用任何真实活动库存。"
+    },
+    {
+      "zhaoId": "zhao-sample-order-09",
+      "zhaoTitle": "课程样例·舞台体验A",
+      "zhaoParticipant": "样例观众09",
+      "zhaoQuantity": 1,
+      "zhaoUnitPrice": 75,
+      "zhaoStatus": "submitted",
+      "zhaoNote": "按用户要求生成的课程样例，非真实用户、交易、支付或官方票务；不占用任何真实活动库存。"
+    },
+    {
+      "zhaoId": "zhao-sample-order-10",
+      "zhaoTitle": "课程样例·舞台体验B",
+      "zhaoParticipant": "样例观众10",
+      "zhaoQuantity": 2,
+      "zhaoUnitPrice": 80,
+      "zhaoStatus": "confirmed",
+      "zhaoNote": "按用户要求生成的课程样例，非真实用户、交易、支付或官方票务；不占用任何真实活动库存。"
+    },
+    {
+      "zhaoId": "zhao-sample-order-11",
+      "zhaoTitle": "课程样例·舞台体验C",
+      "zhaoParticipant": "样例观众11",
+      "zhaoQuantity": 3,
+      "zhaoUnitPrice": 85,
+      "zhaoStatus": "completed",
+      "zhaoNote": "按用户要求生成的课程样例，非真实用户、交易、支付或官方票务；不占用任何真实活动库存。"
+    },
+    {
+      "zhaoId": "zhao-sample-order-12",
+      "zhaoTitle": "课程样例·舞台体验D",
+      "zhaoParticipant": "样例观众12",
+      "zhaoQuantity": 1,
+      "zhaoUnitPrice": 90,
+      "zhaoStatus": "cancelled",
+      "zhaoNote": "按用户要求生成的课程样例，非真实用户、交易、支付或官方票务；不占用任何真实活动库存。"
+    }
+  ],
+  "zhaoReviews": [
+    {
+      "zhaoId": "zhao-sample-review-01",
+      "zhaoOrderId": "zhao-sample-order-01",
+      "zhaoRating": 4,
+      "zhaoContent": "样例文案：场地导览清楚，入场流程易于理解。此内容不代表任何真实活动服务或用户口碑。"
+    },
+    {
+      "zhaoId": "zhao-sample-review-02",
+      "zhaoOrderId": "zhao-sample-order-02",
+      "zhaoRating": 5,
+      "zhaoContent": "样例文案：希望进一步优化座位指引和散场提示。这是生成的课程样例，不是真实用户反馈。"
+    },
+    {
+      "zhaoId": "zhao-sample-review-05",
+      "zhaoOrderId": "zhao-sample-order-05",
+      "zhaoRating": 5,
+      "zhaoContent": "样例文案：希望进一步优化座位指引和散场提示。这是生成的课程样例，不是真实用户反馈。"
+    },
+    {
+      "zhaoId": "zhao-sample-review-07",
+      "zhaoOrderId": "zhao-sample-order-07",
+      "zhaoRating": 4,
+      "zhaoContent": "样例文案：场地导览清楚，入场流程易于理解。此内容不代表任何真实活动服务或用户口碑。"
+    },
+    {
+      "zhaoId": "zhao-sample-review-08",
+      "zhaoOrderId": "zhao-sample-order-08",
+      "zhaoRating": 5,
+      "zhaoContent": "样例文案：希望进一步优化座位指引和散场提示。这是生成的课程样例，不是真实用户反馈。"
+    },
+    {
+      "zhaoId": "zhao-sample-review-11",
+      "zhaoOrderId": "zhao-sample-order-11",
+      "zhaoRating": 5,
+      "zhaoContent": "样例文案：希望进一步优化座位指引和散场提示。这是生成的课程样例，不是真实用户反馈。"
+    }
+  ]
+}

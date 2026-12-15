@@ -9,6 +9,38 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public final class zhaoEntities {
+    @TableName("zhao_videos")
+    public static class zhaoVideo extends zhaoRecord {
+        @NotBlank @Size(max = 200) public String zhaoTitle;
+        @NotBlank @Size(max = 4000) public String zhaoDescription;
+        @NotBlank @Pattern(regexp = "zhao-[a-z0-9-]+\\.mp4") public String zhaoFilename;
+        @NotBlank @Pattern(regexp = "zhao-[a-z0-9-]+\\.(jpg|png|webp)") public String zhaoPoster;
+        @NotBlank @Size(max = 1000) @Pattern(regexp = "https://[^\\s]+") public String zhaoSourceUrl;
+        @NotBlank @Size(max = 200) public String zhaoCreator;
+        @NotBlank @Size(max = 200) public String zhaoLicense;
+        @NotBlank @Size(max = 1000) @Pattern(regexp = "https://[^\\s]+") public String zhaoLicenseUrl;
+        @NotNull public Boolean zhaoActive = true;
+        @NotNull @Min(0) @Max(10000) public Integer zhaoSort = 0;
+    }
+    @TableName("zhao_sample_orders")
+    public static class zhaoSampleOrder extends zhaoRecord {
+        @NotBlank @Size(max = 200) public String zhaoTitle;
+        @NotBlank @Size(max = 60) public String zhaoParticipant;
+        @NotNull @Min(1) @Max(6) public Integer zhaoQuantity;
+        @NotNull @DecimalMin("0") @DecimalMax("1000000") @Digits(integer = 7, fraction = 2) public BigDecimal zhaoUnitPrice;
+        @NotBlank @Pattern(regexp = "submitted|confirmed|completed|cancelled") public String zhaoStatus;
+        @NotBlank @Size(max = 500) public String zhaoNote;
+        @com.fasterxml.jackson.annotation.JsonProperty(value = "zhaoSample", access = com.fasterxml.jackson.annotation.JsonProperty.Access.READ_ONLY)
+        public boolean zhaoSample() { return true; }
+    }
+    @TableName("zhao_sample_reviews")
+    public static class zhaoSampleReview extends zhaoRecord {
+        @NotBlank @Size(max = 64) public String zhaoOrderId;
+        @NotNull @Min(1) @Max(5) public Integer zhaoRating;
+        @NotBlank @Size(min = 2, max = 1000) public String zhaoContent;
+        @com.fasterxml.jackson.annotation.JsonProperty(value = "zhaoSample", access = com.fasterxml.jackson.annotation.JsonProperty.Access.READ_ONLY)
+        public boolean zhaoSample() { return true; }
+    }
     public static class zhaoRecord {
         @TableId(type = IdType.ASSIGN_UUID)
         @Pattern(regexp = "[a-zA-Z0-9_-]{1,64}")

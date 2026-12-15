@@ -43,6 +43,7 @@ public class zhaoConfiguration implements WebMvcConfigurer {
             zhaoRegistry.addResourceHandler("/" + zhaoFolder + "/**").addResourceLocations(zhaoRoot.resolve(zhaoFolder).toUri().toString() + "/");
         zhaoRegistry.addResourceHandler("/assests/images/**").addResourceLocations(zhaoUploads.toUri().toString() + "/", zhaoRoot.resolve("assests/images").toUri().toString() + "/");
         zhaoRegistry.addResourceHandler("/uploads/**").addResourceLocations(zhaoUploads.toUri().toString() + "/");
+        zhaoRegistry.addResourceHandler("/assests/videos/**").addResourceLocations(zhaoRoot.resolve("assests/videos").toUri().toString() + "/");
         zhaoRegistry.addResourceHandler("/swagger-ui/**").addResourceLocations("classpath:/META-INF/resources/webjars/swagger-ui/");
     }
     @Override public void addInterceptors(InterceptorRegistry zhaoRegistry) {

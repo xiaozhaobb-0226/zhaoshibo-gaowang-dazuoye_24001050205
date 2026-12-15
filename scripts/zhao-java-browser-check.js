@@ -10,7 +10,7 @@ const zhaoChecks = [];
 const zhaoPrefix = 'zhao-ui-' + zhaoCrypto.randomBytes(4).toString('hex');
 const zhaoCreated = [];
 let zhaoToken;
-const zhaoEvidence = zhaoPath.join(zhaoRoot, 'docs/java-evidence');
+const zhaoEvidence = process.env.ZHAO_EVIDENCE_DIR ? zhaoPath.resolve(process.env.ZHAO_EVIDENCE_DIR) : zhaoPath.join(zhaoRoot, 'docs/java-evidence');
 
 async function zhaoApi(zhaoMethod, zhaoUrl, zhaoBody) {
   const zhaoResponse = await fetch(zhaoBase + zhaoUrl, { method: zhaoMethod, headers: { ...(zhaoToken ? { Authorization: 'Bearer ' + zhaoToken } : {}), ...(zhaoBody ? { 'Content-Type': 'application/json' } : {}) }, ...(zhaoBody ? { body: JSON.stringify(zhaoBody) } : {}) });
