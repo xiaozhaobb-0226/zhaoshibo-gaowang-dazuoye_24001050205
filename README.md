@@ -3,7 +3,7 @@
 
 ## 统一改造进度（当前入口）
 
-本项目按用户审定的十项计划统一满足《高级网页设计I》和《Web架构技术》，不是两套课程运行版本。目前进行第1项“整理中断现场与恢复验证”，计划与每项验收记录见`docs/unification-plan.md`。
+本项目按用户审定的十项计划统一满足《高级网页设计I》和《Web架构技术》，不是两套课程运行版本。第1项“中断现场恢复”和第2项“指导书与现状矩阵”已完成，计划与逐项验收记录见`docs/unification-plan.md`。本轮核对两份原件、20项网页设计评分和16项Web核验，列出11项后续整改，见`docs/dual-course-audit.md`；不表示全部课程要求已完成。
 
 **目前只使用现有Spring Boot服务**：在项目根目录运行`powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/zhao-start-java.ps1`，前台`http://127.0.0.1:8081`、后台`/admin/index.html`、接口文档`/swagger-ui.html`。若8081已运行，直接访问即可；不要重复初始化数据库。
 
