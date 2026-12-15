@@ -1,0 +1,60 @@
+<!-- 姓名：赵士渤；学号：24001050205；时间：2026-12-15 -->
+# Java版接口设计
+
+基地址`http://127.0.0.1:8081`；接口实况以本机`/v3/api-docs`和Swagger UI为准。本版OpenAPI有42个路径、46个HTTP操作；其中包含静态HTML/字体的4组GET映射，业务API为38个路径、42个操作，高于16个接口要求。统计按HTTP方法计算，不将实体枚举展开重复计数。
+
+响应统一：成功`{"code":0,"message":"ok","data":{...}}`，错误例如HTTP401时`{"code":401,"message":"请先登录","data":null}`。业务列表data均包含`zhaoList/zhaoTotal/zhaoPage/zhaoSize`；类别与收藏不分页时仅返回列表和适用的总数。分页page正整数、size1-50；关键词≤60字。
+
+认证：登录返回`zhaoToken`（JWT）、`zhaoExpiresAt`毫秒、`zhaoUser`。受保护接口必须携带`Authorization: Bearer <本机登录返回的JWT>`；登录不等于管理员，普通账号管理接口返回403。
+
+| 方法 | 路径 | 功能 / 权限 |
+| --- | --- | --- |
+| GET | /api/system | 运行方式与真实性范围，公开 |
+| POST | /api/auth/register | 普通用户注册，公开但限流；不能指定role |
+| POST | /api/auth/login | BCrypt验证，签发JWT与Redis会话 |
+| POST | /api/auth/logout | 删除本人Redis会话，登录 |
+| GET | /api/me | 当前数据库账号，登录 |
+| GET | /api/home | 首页JSON：内容/电影/分类映射/城市/启用轮播 |
+| GET | /api/categories | 分类，Redis缓存 |
+| GET | /api/events | 列表：page/size/kw/kind/category/city/venue/minPrice/maxPrice/sort |
+| GET | /api/events/search | 相同查询服务的搜索入口 |
+| GET | /api/events/{zhaoId} | URL传参详情 |
+| GET | /api/banners | 启用轮播图 |
+| GET | /api/venues | 场馆分页，可按type/city/district/brand/kw过滤 |
+| GET | /api/venues/search | 场馆搜索 |
+| GET | /api/venues/{zhaoId} | 场馆详情 |
+| GET / POST | /api/orders | 本人订单分页 / 实际创建预约订单，登录 |
+| GET | /api/orders/{zhaoId} | 仅本人订单；他人订单404 |
+| POST | /api/orders/{zhaoId}/cancel | 仅本人待确认订单可取消，事务归还名额 |
+| GET / POST | /api/reviews | 公开评价分页 / 本人完成预约后评价一次 |
+| GET / POST | /api/me/favorites | 本人收藏 / 添加收藏 |
+| DELETE | /api/me/favorites/{zhaoId} | 取消本人对指定内容的收藏 |
+| GET | /api/admin/{zhaoEntity} | 管理实体列表/搜索/分页；events/categories/venues/users/banners/orders/reviews |
+| GET | /api/admin/{zhaoEntity}/{zhaoId} | 读取管理实体完整信息 |
+| POST | /api/admin/events | 新增有来源的内容 |
+| PUT | /api/admin/events/{zhaoId} | 编辑内容，名额变更与订单串行 |
+| POST / PUT | /api/admin/categories、/api/admin/categories/{zhaoId} | 分类新增 / 编辑 |
+| POST / PUT | /api/admin/venues、/api/admin/venues/{zhaoId} | 场馆新增 / 编辑 |
+| POST / PUT | /api/admin/users、/api/admin/users/{zhaoId} | 用户新增 / 编辑；不能删除、禁用或降级当前管理员 |
+| POST / PUT | /api/admin/banners、/api/admin/banners/{zhaoId} | 轮播新增 / 编辑 |
+| DELETE | /api/admin/{zhaoEntity}/{zhaoId} | 删除受允许实体；订单不物理删除，外键引用409 |
+| PUT | /api/admin/orders/{zhaoId}/status | confirmed/completed/cancelled，状态机验证 |
+| GET | /api/admin/options | 管理表单类别、场馆、内容、实际图片选项 |
+| GET | /api/admin/stat/overview | 数据库实际数量与分类分布，驱动仪表盘 |
+| POST | /api/admin/files | multipart/form-data字段zhaoFile，实际图片上传 |
+| GET | /api/ai/status | 配置状态，不含密钥 |
+| POST | /api/ai/chat | 实际服务端模型代理，问题/历史验证、限流、并发上限 |
+
+## 请求与响应示例
+
+以下占位ID需替换为本人实际录入的数据库记录，不是预置可用演出。真实响应状态、总数和生成ID不得抄写为固定值。
+
+登录请求：`{"zhaoUsername":"本人设置的用户名","zhaoPassword":"仅在本机输入"}`，响应data含JWT及脱敏用户资料；密码、哈希、密钥从不返回。
+
+创建预约：`POST /api/orders`，请求`{"zhaoEventId":"实际内容ID","zhaoQuantity":1,"zhaoRequestKey":"每次意图生成的UUID，重试复用","zhaoNote":""}`。服务器计算金额与读取标题图片快照，返回实际订单ID、数量、金额、状态和时间；客户端不能提交金额、用户ID或已付款状态。相同请求标识不同内容返回409；相同意图重试返回原订单，不重复扣名额。
+
+完成后评价：`POST /api/reviews`请求`{"zhaoOrderId":"本人已完成的订单ID","zhaoRating":5,"zhaoContent":"本人实际体验"}`。未完成、他人订单或重复评价被拒绝。
+
+上传成功data：`zhaoId/zhaoUserId/zhaoFilename/zhaoSize/zhaoCreatedAt`。前台用`/assests/images/<返回的zhaoFilename>`读取本地图片。上传目录与原始配置没有直接静态暴露。
+
+测试记录见`docs/java-evidence/zhao-api-results.json`及JUnit测试代码；浏览器截图是实际运行生成，不制作虚假Postman响应截图。Swagger可在本机Authorize输入刚登录的JWT逐个调试，但不要截图包含完整token的面板。

@@ -8,7 +8,6 @@ import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.security.SecurityScheme;
-import io.swagger.v3.oas.models.security.SecurityRequirement;
 import jakarta.servlet.http.*;
 import org.slf4j.*;
 import org.springframework.beans.factory.annotation.Value;
@@ -37,8 +36,7 @@ public class zhaoConfiguration implements WebMvcConfigurer {
     @Bean public BCryptPasswordEncoder zhaoPasswords() { return new BCryptPasswordEncoder(12); }
     @Bean public OpenAPI zhaoOpenApi() {
         return new OpenAPI().info(new Info().title("赵士渤 · 大麦Web系统").version("1.0.0").description("真实MySQL持久化；JWT鉴权；本地预约管理，不提供官方出票或资金结算。"))
-            .components(new Components().addSecuritySchemes("zhaoBearer", new SecurityScheme().type(SecurityScheme.Type.HTTP).scheme("bearer").bearerFormat("JWT")))
-            .addSecurityItem(new SecurityRequirement().addList("zhaoBearer"));
+            .components(new Components().addSecuritySchemes("zhaoBearer", new SecurityScheme().type(SecurityScheme.Type.HTTP).scheme("bearer").bearerFormat("JWT")));
     }
     @Override public void addResourceHandlers(ResourceHandlerRegistry zhaoRegistry) {
         for (String zhaoFolder : new String[]{"css", "js"})

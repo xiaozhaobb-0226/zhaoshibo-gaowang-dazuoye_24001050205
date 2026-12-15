@@ -51,12 +51,14 @@ public class zhaoAuthController {
         return zhaoResult.zhaoOk(Map.of("zhaoToken", zhaoJwt.zhaoIssue(zhaoUser.zhaoId, zhaoSession, zhaoExpires), "zhaoExpiresAt", zhaoExpires.toEpochMilli(), "zhaoUser", zhaoUser));
     }
     @Operation(summary = "注销当前JWT会话")
+    @io.swagger.v3.oas.annotations.security.SecurityRequirement(name = "zhaoBearer")
     @PostMapping("/api/auth/logout")
     public zhaoResult zhaoLogout(HttpServletRequest zhaoRequest) {
         zhaoSecurity.zhaoUser(zhaoRequest); zhaoRedis.delete("zhao:web:session:" + zhaoRequest.getAttribute("zhaoSessionId"));
         return zhaoResult.zhaoOk(Map.of("zhaoLoggedOut", true));
     }
     @Operation(summary = "获取当前用户")
+    @io.swagger.v3.oas.annotations.security.SecurityRequirement(name = "zhaoBearer")
     @GetMapping("/api/me")
     public zhaoResult zhaoMe(HttpServletRequest zhaoRequest) { return zhaoResult.zhaoOk(zhaoSecurity.zhaoUser(zhaoRequest)); }
 }

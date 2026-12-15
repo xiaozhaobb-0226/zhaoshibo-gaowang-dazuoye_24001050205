@@ -1,6 +1,22 @@
 <!-- 姓名：赵士渤；学号：24001050205；时间：2026-12-15 -->
 # 大麦移动端课程项目
 
+## Web开发课程 · Java版入口
+
+在原项目内新增`backend/java/`，使用Java17、Spring Boot、MyBatis-Plus/MyBatis、MySQL、Redis、JWT及Swagger。9张业务表，42个业务HTTP操作，前台与后台实际连接数据库；包含预约订单、完成后评价、轮播管理、图片上传与真实统计。旧Node.js/SQLite版和原资源保留，两种运行方式不混用数据。
+
+已完成本机初始化后，在根目录执行：
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/zhao-start-java.ps1
+```
+
+前台`http://127.0.0.1:8081`，后台`http://127.0.0.1:8081/admin/index.html`，接口文档`http://127.0.0.1:8081/swagger-ui.html`。项目管理员账号由本人初始化时设置，没有公开默认密码。
+
+**真实资料待录入**：Java版不导入原虚构教学内容，初始活动/场馆/轮播/订单/评价为空。用户已有真实资料，稍后通过后台录入来源；预约默认关闭、名额0，不能编造官方库存或付款记录。Java版会员页不发行虚构积分/卡券，现场页显示实际评价。本系统预约不等于官方门票、选座、支付或出票。
+
+完整运行与评分对照见`docs/java-web-guide.md`，数据库见`docs/java-database.md`，接口见`docs/java-api.md`，实际测试证据见`docs/java-evidence/`。下面保留原《高级网页设计I》阶段说明，它们不是Java版实时业务数据或测试结果。
+
 ## 作者与仓库
 
 - 姓名：赵士渤

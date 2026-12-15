@@ -16,6 +16,7 @@ import java.util.*;
 import static zhao.damai.web.zhaoFailure.zhaoRequire;
 
 @RestController
+@io.swagger.v3.oas.annotations.security.SecurityRequirement(name = "zhaoBearer")
 public class zhaoOrdersController {
     private final zhaoSecurity zhaoSecurity;
     private final zhaoOrders zhaoService;

@@ -14,6 +14,9 @@
 
 ## 技术与资源约定
 
+- 2026-12-15按用户新Web课程要求在backend/java内新增Java17/Spring Boot/MyBatis-Plus/MySQL/Redis后端，8081与原Node3000独立运行。前台通过/api/system识别后端，保留原资源/单页导航和旧阶段历史，不混用账号或迁移虚构教学内容。当前Java架构/接口/数据库见docs/java-web-guide.md、java-api.md、java-database.md。
+- Java私有配置仅在.env.java.properties，项目数据库zhao_damai_web独立，Redis使用zhao:web:前缀；源码、target、storage、上传文件及日志不得含/提交秘密。9张业务表真实持久化，前台预约为本系统预约，不伪造官方出票、库存或支付。用户将稍后提供真实资料，未收到前保持业务空列表。Java模型代理复用本机密钥，本轮验证不消耗云端额度，不把旧Node真实调用证据冒称Java调用实测。
+
 - 阶段二已接入路径 A：Node.js HTTP服务 + node:sqlite真实数据库。旧JSON保留为迁移来源，运行时读SQLite；修改后须保持现有页面字段兼容。目标运行环境Node.js26.x，运行库backend/storage不提交。
 - 阶段二接口/数据库文档位于根目录24001050205-zhaoshibo-interface.md与24001050205-zhaoshibo-database.md；SQL位于backend/database。管理员无默认公开密码，用CLI+环境变量创建，不在文档或测试输出中泄露有效token/口令。
 - 阶段一规划见 docs/stage-01-plan.md 和 docs/stage-01-pages.md；参考图归档到 docs/references/，仅用于设计对照，不得作为运行页面素材。

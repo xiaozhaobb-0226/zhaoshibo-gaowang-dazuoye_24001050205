@@ -3,7 +3,7 @@
 
 ## 实际工具与范围
 
-实际使用Newman 6.2.3运行Postman v2.1集合，发送真实HTTP请求到独立临时端口的Node.js + SQLite服务。不是mock响应，不是生成截图后假称请求成功。管理员与普通用户口令运行时随机生成，报告中的口令、Bearer Authorization、响应token均替换为 `[REDACTED]`，不导出含真实口令的环境文件。
+实际使用Newman 6.2.3运行Postman v2.1集合，发送真实HTTP请求到独立临时端口的Node.js + SQLite服务。不是模拟响应，不是生成截图后假称请求成功。管理员与普通用户口令运行时随机生成，报告中的口令、Bearer Authorization、响应token均替换为 `[REDACTED]`，不导出含真实口令的环境文件。
 
 本次不是Postman/Apifox桌面窗口截图；下方PNG是用浏览器从真实Newman执行JSON生成的报告截取，已标明工具来源。教师若要求指定桌面客户端界面，请导入同一集合再运行并补充客户端截图，不将现有证据冒充客户端窗口。
 

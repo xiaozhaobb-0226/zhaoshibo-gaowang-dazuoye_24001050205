@@ -23,6 +23,7 @@ import static zhao.damai.web.zhaoFailure.zhaoRequire;
 
 @RestController
 @RequestMapping("/api/admin")
+@io.swagger.v3.oas.annotations.security.SecurityRequirement(name = "zhaoBearer")
 public class zhaoAdminController {
     private final zhaoCatalog zhaoCatalog;
     private final zhaoUserMapper zhaoUsers;
