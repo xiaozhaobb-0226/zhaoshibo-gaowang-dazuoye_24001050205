@@ -1,0 +1,15 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-15",
+    "zhaoExecutedAt": "2026-12-15T05:40:48.066Z",
+    "zhaoNotice": "已先关闭本项目服务并对运行库做本地备份，再按内容版本增量导入；没有公开账户、会话或备份内容"
+  },
+  "zhaoBeforeContents": 16,
+  "zhaoAfterContents": 26,
+  "zhaoOriginalRowsPreserved": true,
+  "zhaoBackupCreated": true,
+  "zhaoPrivateConfigurationChanged": false,
+  "zhaoActualCloudCalls": 0
+}

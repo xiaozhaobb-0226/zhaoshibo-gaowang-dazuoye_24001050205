@@ -1,8 +1,8 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-14
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
 'use strict';
 
 const zhaoSelect = (zhaoSelector) => document.querySelector(zhaoSelector);
-const zhaoState = { zhaoData: null, zhaoCategory: '', zhaoKeyword: '', zhaoCity: '大连', zhaoCityFilter: false, zhaoActiveItem: null };
+const zhaoState = { zhaoData: null, zhaoCategory: '', zhaoKeyword: '', zhaoCity: '大连', zhaoCityFilter: false, zhaoActiveItem: null, zhaoDiscovery: 'city' };
 let zhaoToastTimer;
 
 function zhaoReadStorage(zhaoKey, zhaoFallback) {
@@ -104,6 +104,27 @@ function zhaoMatchesSearch(zhaoItem) {
   return zhaoText.includes(zhaoState.zhaoKeyword.toLocaleLowerCase());
 }
 
+function zhaoRenderDiscovery() {
+  const zhaoMode = zhaoState.zhaoDiscovery;
+  const zhaoItems = zhaoState.zhaoData.zhaoEvents.filter((zhaoItem) => zhaoMode === 'city' ? zhaoItem.zhaoCity === zhaoState.zhaoCity : zhaoMode === 'budget' ? zhaoItem.zhaoPrice > 0 && zhaoItem.zhaoPrice <= 100 : true);
+  zhaoItems.sort((zhaoFirst, zhaoSecond) => zhaoMode === 'budget' ? zhaoFirst.zhaoPrice - zhaoSecond.zhaoPrice : (zhaoFirst.zhaoDate || '9999').localeCompare(zhaoSecond.zhaoDate || '9999'));
+  const zhaoCards = zhaoItems.slice(0, 4).map((zhaoItem) => {
+    const zhaoCard = zhaoElement('a', 'zhao-discovery-card');
+    zhaoCard.href = 'detail.html?id=' + encodeURIComponent(zhaoItem.zhaoId);
+    const zhaoArt = zhaoElement('div', 'zhao-discovery-art');
+    zhaoArt.append(zhaoImage(zhaoItem), zhaoElement('span', '', zhaoItem.zhaoTag));
+    const zhaoCopy = zhaoElement('div', 'zhao-discovery-copy');
+    zhaoCopy.append(zhaoElement('h3', '', zhaoItem.zhaoTitle), zhaoElement('p', '', [zhaoItem.zhaoCity, zhaoItem.zhaoDate || '档期待定'].filter(Boolean).join(' · ')), zhaoElement('strong', '', '¥' + zhaoItem.zhaoPrice + ' 起'));
+    zhaoCard.append(zhaoArt, zhaoCopy);
+    return zhaoCard;
+  });
+  const zhaoGrid = zhaoSelect('#zhao-discovery-grid');
+  zhaoGrid.replaceChildren(...zhaoCards);
+  if (!zhaoCards.length) zhaoGrid.append(zhaoElement('p', 'zhao-empty', '暂时没有符合条件的演出，试试全国推荐，或前往列表继续查找。'));
+  zhaoSelect('#zhao-discovery-status').textContent = (zhaoMode === 'city' ? zhaoState.zhaoCity + '精选' : zhaoMode === 'budget' ? '100元以内的轻松选择' : '全国演出灵感') + ' · 共' + zhaoItems.length + '场，展示' + zhaoCards.length + '场';
+  document.querySelectorAll('[data-zhao-discovery]').forEach((zhaoButtonNode) => zhaoButtonNode.setAttribute('aria-pressed', String(zhaoButtonNode.dataset.zhaoDiscovery === zhaoMode)));
+}
+
 function zhaoRenderHome() {
   if (!zhaoState.zhaoData) return;
   const zhaoEvents = zhaoState.zhaoData.zhaoEvents.filter((zhaoItem) => {
@@ -125,6 +146,7 @@ function zhaoRenderHome() {
   document.querySelectorAll('[data-zhao-category]').forEach((zhaoButtonNode) => {
     zhaoButtonNode.setAttribute('aria-pressed', String(zhaoButtonNode.dataset.zhaoCategory === zhaoState.zhaoCategory));
   });
+  zhaoRenderDiscovery();
 }
 
 function zhaoResetFilters() {
@@ -191,6 +213,11 @@ function zhaoHandleTab(zhaoTab) {
 }
 
 function zhaoBindEvents() {
+  document.querySelectorAll('[data-zhao-discovery]').forEach((zhaoButtonNode) => zhaoButtonNode.addEventListener('click', () => {
+    if (!zhaoState.zhaoData) return;
+    zhaoState.zhaoDiscovery = zhaoButtonNode.dataset.zhaoDiscovery;
+    zhaoRenderDiscovery();
+  }));
   zhaoSelect('#zhao-city-button').addEventListener('click', zhaoShowCityPicker);
   zhaoSelect('#zhao-search-form').addEventListener('submit', (zhaoEvent) => {
     zhaoEvent.preventDefault();
@@ -212,7 +239,7 @@ function zhaoBindEvents() {
     zhaoButtonNode.setAttribute('aria-pressed', 'false');
     zhaoButtonNode.addEventListener('click', () => {
       if (!zhaoState.zhaoData) { zhaoToast('内容正在加载'); return; }
-      const zhaoCategory = zhaoButtonNode.dataset.zhaoCategory;
+      const zhaoCategory = zhaoState.zhaoData.zhaoCategoryIds?.[zhaoButtonNode.lastElementChild.textContent] || zhaoButtonNode.dataset.zhaoCategory;
       location.href = 'list.html?kind=' + (zhaoCategory === 'movie' ? 'movie' : 'event') + '&category=' + encodeURIComponent(zhaoCategory);
     });
   });
@@ -271,6 +298,7 @@ async function zhaoLoadHome() {
   } catch {
     const zhaoStatus = zhaoSelect('#zhao-load-status');
     zhaoStatus.classList.add('zhao-has-error');
+    zhaoSelect('#zhao-discovery-status').textContent = '精选内容暂不可用，请使用上方重新加载。';
     zhaoStatus.replaceChildren(zhaoElement('p', '', '加载失败。请使用 node backend/zhao-server.js 启动项目后访问首页。'), zhaoButton('zhao-secondary-button', '重新加载', () => window.location.reload()));
   }
 }

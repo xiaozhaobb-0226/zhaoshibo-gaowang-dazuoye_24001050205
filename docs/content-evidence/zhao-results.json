@@ -1,0 +1,134 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-15",
+    "zhaoExecutedAt": "2026-12-15T05:44:07.145Z",
+    "zhaoNotice": "隔离库与真实Chrome/Edge；无真实AI调用，不读取用户密钥或运行库"
+  },
+  "zhaoChecks": [
+    {
+      "zhaoTitle": "Legacy 16-record database upgrades additively and preserves edits, accounts, favorites and an existing same-name category",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Upgrade is applied once; administrator deletion is not undone on restart",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Current demo SQL export restores 26 records and valid relations",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Category has queryable database content: comedy",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Category has queryable database content: concert",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Category has queryable database content: crosstalk",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Category has queryable database content: dance",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Category has queryable database content: festival",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Category has queryable database content: live",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Category has queryable database content: movie",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Category has queryable database content: music",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Category has queryable database content: park",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Category has queryable database content: sport",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Category has queryable database content: theater",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome enhanced home at 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome enhanced home at 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome enhanced home at 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome enhanced home at 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome budget recommendations use real database prices",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome comedy navigation, three-paragraph detail and related same-category content",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "chrome original single-page personal service menu preserved",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge enhanced home at 320px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge enhanced home at 390px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge enhanced home at 768px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge enhanced home at 1280px",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge budget recommendations use real database prices",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge comedy navigation, three-paragraph detail and related same-category content",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "edge original single-page personal service menu preserved",
+      "zhaoPassed": true
+    }
+  ],
+  "zhaoScreenshots": [
+    "chrome-discovery.png",
+    "chrome-comedy-list.png",
+    "chrome-detail.png",
+    "edge-discovery.png",
+    "edge-comedy-list.png",
+    "edge-detail.png"
+  ],
+  "zhaoErrors": [],
+  "zhaoExternal": [],
+  "zhaoActualCloudCalls": 0
+}

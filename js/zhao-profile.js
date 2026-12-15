@@ -1,4 +1,4 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-14
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
 'use strict';
 
 const zhaoProfileSelect = (zhaoSelector) => document.querySelector(zhaoSelector);
@@ -235,7 +235,7 @@ function zhaoProfileAction(zhaoAction) {
   }
   if (zhaoAction === 'settings') {
     const zhaoContent = zhaoProfileElement('div');
-    zhaoContent.append(zhaoProfileElement('p', '', '当前为课程演示账号，未接入真实登录、支付或实名认证。昵称及演示地址只保存在当前浏览器。'), zhaoProfileButton('zhao-secondary-button', '编辑演示昵称', () => zhaoProfileForm()), zhaoProfileButton('zhao-secondary-button', '重置本页演示资料', () => { zhaoProfileOpen('确认重置', zhaoProfileButton('zhao-primary-button', '确认重置昵称、演示地址及已读状态', () => { zhaoProfileState.zhaoPreferences = {}; zhaoProfileStore('zhao-profile-preferences', {}); zhaoProfileRender(); zhaoProfileSelect('#zhao-profile-dialog').close(); zhaoProfileToast('已重置；收藏与现场关注保持不变'); })); }));
+    zhaoContent.append(zhaoProfileElement('p', '', '账号登录和想看收藏由本项目后端验证并保存在数据库。此处修改的演示昵称、虚构地址及已读偏好仅保存在当前浏览器，不修改真实账号资料，也不涉及支付或实名认证。'), zhaoProfileButton('zhao-secondary-button', '编辑演示昵称', () => zhaoProfileForm()), zhaoProfileButton('zhao-secondary-button', '重置本页演示资料', () => { zhaoProfileOpen('确认重置', zhaoProfileButton('zhao-primary-button', '确认重置昵称、演示地址及已读状态', () => { zhaoProfileState.zhaoPreferences = {}; zhaoProfileStore('zhao-profile-preferences', {}); zhaoProfileRender(); zhaoProfileSelect('#zhao-profile-dialog').close(); zhaoProfileToast('已重置；收藏与现场关注保持不变'); })); }));
     zhaoProfileOpen('设置', zhaoContent);
     return;
   }

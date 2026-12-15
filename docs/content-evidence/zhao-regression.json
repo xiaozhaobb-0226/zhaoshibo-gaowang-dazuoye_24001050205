@@ -1,0 +1,54 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-15",
+    "zhaoNotice": "本次重新运行六套回归；原阶段证据未覆盖，临时截图未重复提交"
+  },
+  "zhaoSuites": [
+    {
+      "zhaoBrowser": "chrome",
+      "zhaoSuite": "zhao-stage03-check.js",
+      "zhaoExecutedAt": "2026-12-15T05:36:56.588Z",
+      "zhaoChecks": 76,
+      "zhaoAllPassed": true
+    },
+    {
+      "zhaoBrowser": "chrome",
+      "zhaoSuite": "zhao-stage04-check.js",
+      "zhaoExecutedAt": "2026-12-15T05:37:26.736Z",
+      "zhaoChecks": 116,
+      "zhaoAllPassed": true
+    },
+    {
+      "zhaoBrowser": "chrome",
+      "zhaoSuite": "zhao-stage05-check.js",
+      "zhaoExecutedAt": "2026-12-15T05:37:33.034Z",
+      "zhaoChecks": 42,
+      "zhaoAllPassed": true
+    },
+    {
+      "zhaoBrowser": "edge",
+      "zhaoSuite": "zhao-stage03-check.js",
+      "zhaoExecutedAt": "2026-12-15T05:36:56.148Z",
+      "zhaoChecks": 76,
+      "zhaoAllPassed": true
+    },
+    {
+      "zhaoBrowser": "edge",
+      "zhaoSuite": "zhao-stage04-check.js",
+      "zhaoExecutedAt": "2026-12-15T05:37:26.449Z",
+      "zhaoChecks": 116,
+      "zhaoAllPassed": true
+    },
+    {
+      "zhaoBrowser": "edge",
+      "zhaoSuite": "zhao-stage05-check.js",
+      "zhaoExecutedAt": "2026-12-15T05:37:32.738Z",
+      "zhaoChecks": 42,
+      "zhaoAllPassed": true
+    }
+  ],
+  "zhaoTotal": 468,
+  "zhaoActualCloudCalls": 0
+}

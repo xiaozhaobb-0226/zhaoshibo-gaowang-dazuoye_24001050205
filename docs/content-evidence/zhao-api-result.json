@@ -1,0 +1,34 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-15",
+    "zhaoExecutedAt": "2026-12-15T05:40:01.082Z",
+    "zhaoNotice": "隔离库中运行更新后的Postman集合；仅保存计数与检查结果，不含认证头或测试口令"
+  },
+  "zhaoSummary": {
+    "zhaoRequests": 72,
+    "zhaoAssertions": 165,
+    "zhaoFailed": 0,
+    "zhaoDatabaseChecks": 4,
+    "zhaoDurationMs": 6604
+  },
+  "zhaoDatabaseChecks": [
+    {
+      "zhaoName": "Exported SQL reconstructs 8 populated tables with valid foreign keys and integrity",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoName": "Passwords use salted scrypt hashes and sessions store token hashes",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoName": "HTTP writes and valid sessions survive server shutdown and SQLite reopening",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoName": "Expired sessions, private source/DB paths, invalid MIME and oversized bodies are rejected",
+      "zhaoPassed": true
+    }
+  ]
+}

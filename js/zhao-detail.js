@@ -1,4 +1,4 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-14
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
 'use strict';
 
 const zhaoDetailId = new URLSearchParams(location.search).get('id');
@@ -52,7 +52,9 @@ async function zhaoDetailLoad() {
       const zhaoVenueLink = zhaoUI.zhaoNode('a', 'zhao-secondary-button', '查看场馆及交通 ›'); zhaoVenueLink.href = 'venues.html?id=' + encodeURIComponent(zhaoItem.zhaoVenueId); zhaoInfo.append(zhaoVenueLink);
     }
     const zhaoIntro = zhaoUI.zhaoNode('section', 'zhao-surface');
-    zhaoIntro.append(zhaoUI.zhaoNode('h2', '', '演出介绍'), zhaoUI.zhaoNode('p', '', zhaoItem.zhaoDescription));
+    zhaoIntro.id = 'zhao-detail-introduction';
+    zhaoIntro.append(zhaoUI.zhaoNode('h2', '', zhaoItem.zhaoKind === 'movie' ? '影片介绍' : '演出介绍'));
+    for (const zhaoParagraph of zhaoItem.zhaoDescription.split(/\n\s*\n/).filter((zhaoText) => zhaoText.trim())) zhaoIntro.append(zhaoUI.zhaoNode('p', '', zhaoParagraph));
     const zhaoNotice = zhaoUI.zhaoNode('section', 'zhao-surface');
     zhaoNotice.append(zhaoUI.zhaoNode('h2', '', '观演须知'));
     const zhaoNotices = zhaoUI.zhaoNode('ul', 'zhao-notices');
@@ -83,8 +85,15 @@ async function zhaoDetailLoad() {
     const zhaoRelatedGrid = zhaoUI.zhaoNode('div', 'zhao-catalog-grid');
     zhaoRelated.append(zhaoRelatedGrid); zhaoContent.append(zhaoRelated);
     try {
-      const zhaoData = await zhaoUI.zhaoRequest('/api/events?kind=' + zhaoItem.zhaoKind + '&size=4');
-      zhaoRelatedGrid.append(...zhaoData.zhaoList.filter((zhaoEntry) => zhaoEntry.zhaoId !== zhaoDetailId).slice(0, 2).map((zhaoEntry) => zhaoUI.zhaoCard(zhaoEntry)));
+      const zhaoParams = new URLSearchParams({ kind: zhaoItem.zhaoKind, category: zhaoItem.zhaoCategory, size: '5' });
+      let zhaoData = await zhaoUI.zhaoRequest('/api/events?' + zhaoParams);
+      let zhaoItems = zhaoData.zhaoList.filter((zhaoEntry) => zhaoEntry.zhaoId !== zhaoDetailId);
+      if (!zhaoItems.length) {
+        zhaoData = await zhaoUI.zhaoRequest('/api/events?kind=' + zhaoItem.zhaoKind + '&size=5');
+        zhaoItems = zhaoData.zhaoList.filter((zhaoEntry) => zhaoEntry.zhaoId !== zhaoDetailId);
+      }
+      zhaoRelatedGrid.append(...zhaoItems.slice(0, 4).map((zhaoEntry) => zhaoUI.zhaoCard(zhaoEntry)));
+      if (!zhaoItems.length) zhaoRelatedGrid.textContent = '暂无其他推荐，可通过列表探索更多分类。';
     } catch { zhaoRelatedGrid.textContent = '相关推荐暂不可用，可通过列表继续浏览。'; }
   } catch (zhaoError) {
     if (zhaoError.zhaoStatus === 404) {
