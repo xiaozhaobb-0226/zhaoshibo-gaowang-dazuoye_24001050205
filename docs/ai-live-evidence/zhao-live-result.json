@@ -1,0 +1,55 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-15",
+    "zhaoExecutedAt": "2026-12-15T02:17:15.642Z",
+    "zhaoNotice": "用户明确要求本机配置后执行的一次真实智谱标准API调用；无测试传输，未保存密钥或认证头；历史test证据不覆盖。"
+  },
+  "zhaoUpstream": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+  "zhaoRequest": {
+    "zhaoMethod": "POST",
+    "zhaoPath": "/api/ai/chat",
+    "zhaoBody": {
+      "zhaoMessage": "请用100字以内，推荐本项目中大连200元以内的一场演出，说明推荐原因；如果没有符合条件的演出请直说。",
+      "zhaoHistory": []
+    }
+  },
+  "zhaoHttpStatus": 200,
+  "zhaoResponse": {
+    "code": 0,
+    "message": "ok",
+    "data": {
+      "zhaoAnswer": "推荐大连的【2027私奔月球计划】流行摇滚民谣跨年音乐现场，价格为49元。这场演出适合喜欢轻松氛围和跨年气氛的观众，票价亲民，可以和朋友一起享受音乐，感受节日的快乐。",
+      "zhaoEvents": [
+        {
+          "zhaoId": "music-moon",
+          "zhaoCategory": "concert",
+          "zhaoVenueId": null,
+          "zhaoKind": "event",
+          "zhaoTitle": "【2027私奔月球计划】流行摇滚民谣跨年音乐现场",
+          "zhaoTag": "演唱会",
+          "zhaoImage": "zhao-poster-concert-music-and-moon-2027.jpg",
+          "zhaoPrice": 49,
+          "zhaoCity": "大连",
+          "zhaoVenue": "城市音乐现场",
+          "zhaoDate": "2026-12-31",
+          "zhaoDescription": "把地球的烦恼暂时留在身后，和朋友一起奔赴充满想象力的跨年音乐现场。",
+          "zhaoBadge": "超值"
+        }
+      ],
+      "zhaoMode": "llm",
+      "zhaoModel": "glm-4-flash-250414",
+      "zhaoRequestId": "39bc82c1-8ece-4822-9bce-2fd98c2d9a39",
+      "zhaoDurationMs": 3014,
+      "zhaoUsage": {
+        "zhaoInputTokens": 1662,
+        "zhaoOutputTokens": 69
+      },
+      "zhaoNotice": "实际模型接口返回；回答可能出错，项目资料仅供教学演示，不代表真实票务信息"
+    }
+  },
+  "zhaoActualCloudRequests": 1,
+  "zhaoSuccessfulCloudRequests": 1,
+  "zhaoScreenshot": "zhao-live-answer.png"
+}
