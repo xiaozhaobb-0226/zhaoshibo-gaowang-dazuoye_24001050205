@@ -63,12 +63,14 @@ async function zhaoDetailLoad() {
     const zhaoActions = zhaoUI.zhaoNode('div', 'zhao-detail-actions');
     const zhaoFavorite = zhaoUI.zhaoButton('♡ 想看', () => zhaoDetailFavorite(zhaoFavorite));
     zhaoFavorite.id = 'zhao-detail-favorite'; zhaoFavorite.setAttribute('aria-pressed', 'false');
+    zhaoFavorite.disabled = Boolean(zhaoUI.zhaoSession());
     zhaoActions.append(zhaoFavorite, zhaoUI.zhaoButton(zhaoItem.zhaoPresale ? '了解预售（演示）' : '选票体验（演示）', () => {
       const zhaoBody = zhaoUI.zhaoNode('div');
       zhaoBody.append(zhaoUI.zhaoNode('p', '', '这是课程演示，不创建订单、不锁定座位、不产生扣款。正式票价及售票时间请以官方平台为准。'), zhaoUI.zhaoButton('我知道了', () => zhaoUI.zhaoSelect('#zhao-common-dialog').close(), 'zhao-primary-button'));
       zhaoUI.zhaoDialog('选票说明', zhaoBody);
     }, 'zhao-primary-button'));
     zhaoContent.append(zhaoHero, zhaoInfo, zhaoIntro, zhaoNotice, zhaoActions);
+    if (typeof zhaoCommerceDetail === 'function') await zhaoCommerceDetail(zhaoItem, zhaoContent, zhaoNotices, zhaoActions, zhaoFavorite);
     zhaoStatus.hidden = true;
     if (zhaoUI.zhaoSession()) {
       try {
@@ -79,6 +81,7 @@ async function zhaoDetailLoad() {
         zhaoFavorite.textContent = zhaoDetailState.zhaoFavorite ? '♥ 已想看' : '♡ 想看';
         zhaoFavorite.setAttribute('aria-pressed', String(zhaoDetailState.zhaoFavorite));
       } catch (zhaoError) { if (zhaoError.zhaoStatus !== 401) zhaoUI.zhaoToast('收藏暂时无法加载，点击想看可重试。'); }
+      finally { zhaoFavorite.disabled = false; }
     }
     const zhaoRelated = zhaoUI.zhaoNode('section', 'zhao-surface');
     zhaoRelated.append(zhaoUI.zhaoNode('h2', '', '更多热爱'));

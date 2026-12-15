@@ -118,6 +118,7 @@ function zhaoVipAction(zhaoAction) {
 }
 
 async function zhaoVipInit() {
+  if (await zhaoPlatformReady) { await zhaoPlatformVip(); return; }
   try {
     const zhaoData = await zhaoUI.zhaoRequest('/api/vip'); zhaoVipState.zhaoData = zhaoData; zhaoVipReadRecords();
     for (const [zhaoId, zhaoValue] of Object.entries({ name: zhaoData.zhaoMember.zhaoName, level: zhaoData.zhaoMember.zhaoLevel, expiry: zhaoData.zhaoMember.zhaoExpiry + '到期 ›', 'growth-value': zhaoData.zhaoMember.zhaoGrowth, 'growth-target': '/' + zhaoData.zhaoMember.zhaoTarget, 'upgrade-price': '¥' + zhaoData.zhaoMember.zhaoUpgradePrice })) zhaoUI.zhaoSelect('#zhao-vip-' + zhaoId).textContent = String(zhaoValue);

@@ -266,6 +266,7 @@ function zhaoLiveBind() {
 }
 
 async function zhaoLiveInit() {
+  if (await zhaoPlatformReady) { await zhaoPlatformLive(); return; }
   zhaoLiveBind();
   try {
     const zhaoResponse = await fetch('/api/live');

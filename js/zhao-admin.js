@@ -43,7 +43,7 @@ function zhaoAdminRenderChart(zhaoCategories) {
   const zhaoHeight = Math.max(170, zhaoCategories.length * 43 + 52);
   const zhaoMaximum = Math.max(1, ...zhaoCategories.map((zhaoCategory) => zhaoCategory.zhaoCount));
   const zhaoSvg = zhaoAdminSvg('svg', { viewBox: '0 0 860 ' + zhaoHeight, role: 'img', 'aria-labelledby': 'zhao-stats-chart-title zhao-stats-chart-desc' });
-  zhaoSvg.append(zhaoAdminSvg('title', { id: 'zhao-stats-chart-title' }, '各分类内容数量柱状图'), zhaoAdminSvg('desc', { id: 'zhao-stats-chart-desc' }, '来自SQLite统计接口的分类及演出电影数量；完整数据也可在下方表格阅读。'));
+  zhaoSvg.append(zhaoAdminSvg('title', { id: 'zhao-stats-chart-title' }, '各分类内容数量柱状图'), zhaoAdminSvg('desc', { id: 'zhao-stats-chart-desc' }, '来自数据库统计接口的分类及演出电影数量；完整数据也可在下方表格阅读。'));
   for (let zhaoTick = 0; zhaoTick <= zhaoMaximum; zhaoTick += Math.max(1, Math.ceil(zhaoMaximum / 5))) {
     const zhaoX = 145 + zhaoTick / zhaoMaximum * 630;
     zhaoSvg.append(zhaoAdminSvg('line', { x1: zhaoX, x2: zhaoX, y1: 12, y2: zhaoHeight - 35, class: 'zhao-chart-grid' }), zhaoAdminSvg('text', { x: zhaoX, y: zhaoHeight - 12, 'text-anchor': 'middle', class: 'zhao-chart-tick' }, String(zhaoTick)));
@@ -78,6 +78,10 @@ async function zhaoAdminDashboard() {
       const zhaoCard = zhaoAdminLink('', '/admin/' + zhaoEntity + '.html', 'zhao-admin-stat-card');
       zhaoCard.append(zhaoUI.zhaoNode('span', '', zhaoTitle), zhaoUI.zhaoNode('strong', '', String(zhaoData.zhaoTotals[zhaoKey])), zhaoUI.zhaoNode('small', '', '查看与管理 ›')); return zhaoCard;
     });
+    if (document.body.dataset.zhaoPlatform === 'java') for (const [zhaoTitle, zhaoKey, zhaoEntity] of [['预约订单', 'zhaoOrders', 'orders'], ['观演评价', 'zhaoReviews', 'reviews']]) {
+      const zhaoCard = zhaoAdminLink('', '/admin/commerce.html?entity=' + zhaoEntity, 'zhao-admin-stat-card');
+      zhaoCard.append(zhaoUI.zhaoNode('span', '', zhaoTitle), zhaoUI.zhaoNode('strong', '', String(zhaoData.zhaoTotals[zhaoKey])), zhaoUI.zhaoNode('small', '', '查看与管理 ›')); zhaoStats.push(zhaoCard);
+    }
     zhaoUI.zhaoSelect('#zhao-admin-stats').replaceChildren(...zhaoStats);
     zhaoAdminRenderChart(zhaoData.zhaoCategories);
     zhaoUI.zhaoSelect('#zhao-admin-chart-time').textContent = '更新时间：' + new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' }) + '（中国标准时间）';
@@ -108,7 +112,7 @@ function zhaoAdminRow(zhaoItem) {
   } else if (zhaoAdminState.zhaoEntity === 'users') {
     zhaoRow.append(zhaoAdminCell(zhaoItem.zhaoDisplayName, zhaoItem.zhaoUsername), zhaoAdminCell(zhaoItem.zhaoEmail), zhaoAdminCell(zhaoItem.zhaoRole === 'admin' ? '管理员' : '普通用户', zhaoItem.zhaoActive ? '启用' : '已禁用'), zhaoAdminCell(new Date(zhaoItem.zhaoCreatedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })));
   } else {
-    zhaoRow.append(zhaoAdminCell(zhaoItem.zhaoName, zhaoItem.zhaoType === 'cinema' ? '影院' : '演出场馆'), zhaoAdminCell(zhaoItem.zhaoCity, zhaoItem.zhaoDistrict), zhaoAdminCell(zhaoItem.zhaoBrand, zhaoItem.zhaoAddress), zhaoAdminCell('¥' + zhaoItem.zhaoPrice + '起', zhaoItem.zhaoDistance + 'km（演示）'));
+    zhaoRow.append(zhaoAdminCell(zhaoItem.zhaoName, zhaoItem.zhaoType === 'cinema' ? '影院' : '演出场馆'), zhaoAdminCell(zhaoItem.zhaoCity, zhaoItem.zhaoDistrict), zhaoAdminCell(zhaoItem.zhaoSourceUrl || zhaoItem.zhaoBrand, zhaoItem.zhaoAddress), document.body.dataset.zhaoPlatform === 'java' ? zhaoAdminCell(zhaoItem.zhaoHours) : zhaoAdminCell('¥' + zhaoItem.zhaoPrice + '起', zhaoItem.zhaoDistance + 'km（演示）'));
   }
   const zhaoActions = zhaoUI.zhaoNode('td', 'zhao-admin-row-actions');
   const zhaoEdit = zhaoUI.zhaoButton('编辑', () => zhaoAdminOpenEditor(zhaoItem.zhaoId), 'zhao-admin-edit'); zhaoEdit.setAttribute('aria-label', '编辑' + (zhaoItem.zhaoTitle || zhaoItem.zhaoName || zhaoItem.zhaoUsername));
@@ -176,6 +180,7 @@ function zhaoAdminRenderFields(zhaoItem) {
     const zhaoSelect = zhaoUI.zhaoSelect('#zhao-field-zhaoImage');
     const zhaoPreview = () => { zhaoImage.hidden = !zhaoSelect.value; if (zhaoSelect.value) zhaoImage.src = '/assests/images/' + zhaoSelect.value; };
     zhaoSelect.addEventListener('change', zhaoPreview); zhaoSelect.after(zhaoImage); zhaoPreview();
+    if (typeof zhaoAdminJavaUpload === 'function') zhaoAdminJavaUpload(zhaoSelect);
     zhaoUI.zhaoSelect('#zhao-field-zhaoVenueId').addEventListener('change', (zhaoEvent) => {
       const zhaoVenue = zhaoAdminState.zhaoOptions.zhaoVenues.find((zhaoEntry) => zhaoEntry.zhaoId === zhaoEvent.target.value);
       if (zhaoVenue) { zhaoUI.zhaoSelect('#zhao-field-zhaoCity').value = zhaoVenue.zhaoCity; zhaoUI.zhaoSelect('#zhao-field-zhaoVenue').value = zhaoVenue.zhaoName; }
@@ -204,7 +209,7 @@ function zhaoAdminCollect() {
   const zhaoBody = {};
   for (const zhaoField of zhaoAdminDefinition.zhaoFields) {
     const zhaoInput = zhaoUI.zhaoSelect('#zhao-field-' + zhaoField.zhaoName);
-    if (zhaoInput.disabled) continue;
+    if (zhaoInput.disabled && document.body.dataset.zhaoPlatform !== 'java') continue;
     let zhaoValue = zhaoField.zhaoType === 'checkbox' ? zhaoInput.checked : zhaoInput.value;
     if (zhaoField.zhaoType !== 'password' && typeof zhaoValue === 'string') zhaoValue = zhaoValue.trim();
     if (zhaoField.zhaoName === 'zhaoPassword' && !zhaoValue) continue;
@@ -216,7 +221,8 @@ function zhaoAdminCollect() {
       if (zhaoValue.length > 20 || zhaoValue.some((zhaoText) => zhaoText.length > 40)) throw new Error(zhaoField.zhaoLabel + '最多20项，每项不超过40字');
     }
     if (['zhaoAction', 'zhaoWant'].includes(zhaoField.zhaoName) && !zhaoValue) continue;
-    if (zhaoAdminState.zhaoEntity === 'users' && zhaoAdminState.zhaoEditing && zhaoValue === zhaoAdminState.zhaoEditing[zhaoField.zhaoName]) continue;
+    if (document.body.dataset.zhaoPlatform === 'java' && zhaoField.zhaoName === 'zhaoDate' && !zhaoValue) zhaoValue = null;
+    if (document.body.dataset.zhaoPlatform !== 'java' && zhaoAdminState.zhaoEntity === 'users' && zhaoAdminState.zhaoEditing && zhaoValue === zhaoAdminState.zhaoEditing[zhaoField.zhaoName]) continue;
     zhaoBody[zhaoField.zhaoName] = zhaoValue;
   }
   return zhaoBody;
@@ -283,6 +289,7 @@ function zhaoAdminBindManager() {
 async function zhaoAdminInit() {
   document.addEventListener('zhao-auth-expired', zhaoAdminHide);
   try {
+    if (typeof zhaoAdminJavaConfigure === 'function') await zhaoAdminJavaConfigure();
     if (!await zhaoAdminVerify()) return;
     zhaoUI.zhaoSelect('#zhao-admin-status').hidden = true; zhaoUI.zhaoSelect('#zhao-admin-workspace').hidden = false;
     const zhaoLogout = zhaoUI.zhaoSelect('#zhao-admin-logout'); zhaoLogout.hidden = false;

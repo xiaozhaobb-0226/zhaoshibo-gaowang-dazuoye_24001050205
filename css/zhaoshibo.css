@@ -1,4 +1,25 @@
 /* 姓名：赵士渤；学号：24001050205；时间：2026-12-15 */
+.zhao-web-main { padding: 18px; display: grid; gap: 16px; padding-bottom: 120px; }
+.zhao-web-header { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 20px; background: #fff4ed; }
+.zhao-web-header h1 { font-size: 22px; }
+.zhao-web-form { display: grid; gap: 12px; padding: 6px; }
+.zhao-web-form input, .zhao-web-form textarea, .zhao-web-form select { width: 100%; min-width: 0; padding: 12px; border: 1px solid #e6dcd4; border-radius: 10px; font: inherit; background: #fff; }
+.zhao-web-form input[type="checkbox"] { width: 24px; height: 24px; }
+.zhao-web-form textarea { min-height: 100px; resize: vertical; }
+.zhao-web-banners { margin: 16px; padding: 22px; border-radius: 22px; background: linear-gradient(115deg, #fff1d7, #ffe4e0); }
+.zhao-web-banners a { display: flex; align-items: center; gap: 20px; color: #772e18; }
+.zhao-web-banners img { width: 90px; height: 120px; object-fit: cover; border-radius: 10px; }
+.zhao-web-banners h2 { font-size: 22px; margin: 10px 0; }
+.zhao-web-banner-controls { display: flex; gap: 10px; margin-top: 14px; }
+.zhao-web-banner-controls button[aria-pressed="true"] { background: #ff6a19; color: white; }
+.zhao-order-card > a { display: flex; align-items: center; gap: 18px; }
+.zhao-order-card img { width: 75px; height: 100px; object-fit: cover; border-radius: 10px; }
+.zhao-order-card h2 { font-size: 19px; }
+.zhao-order-card p, .zhao-web-main p, #zhao-commerce-results p { overflow-wrap: anywhere; }
+.zhao-web-main .zhao-secondary-button, .zhao-order-card button, #zhao-commerce-results button { margin: 6px 8px 6px 0; }
+.zhao-profile-service-grid > a { display: flex; align-items: center; flex-direction: column; gap: 10px; font-size: 13px; border: 0; padding: 8px 2px; }
+.zhao-profile-service-grid > a svg { width: 30px; height: 30px; }
+[data-zhao-platform="java"] .zhao-admin-event-cell img { object-fit: cover; }
 .zhao-app.zhao-ai-app { background: linear-gradient(150deg, #fff1e0 0, #fff4ef 230px, #faf8f8 520px); padding-bottom: calc(220px + env(safe-area-inset-bottom)); }
 .zhao-ai-header { display: flex; gap: 13px; align-items: center; padding: 18px 20px; border-bottom: 1px solid #ffffff80; }.zhao-ai-header > a { display: grid; place-items: center; width: 25px; height: 36px; font-size: 32px; color: #975735; }.zhao-ai-header > div { flex: 1; min-width: 0; }.zhao-ai-header h1 { margin: 0; font-size: 22px; letter-spacing: -.5px; color: #b75d30; }.zhao-ai-header h1 > span { font-size: 12px; font-weight: 500; margin-left: 5px; color: #aa8570; letter-spacing: 0; }.zhao-ai-header p { font-size: 10px; color: #b89c8f; margin: 5px 0 0; }.zhao-ai-header > button { color: #9d755f; font-size: 12px; padding: 8px 11px; border-radius: 20px; background: #ffffff90; border: 1px solid #ffead9; }
 .zhao-ai-main { padding: 0 18px; }.zhao-ai-hero { position: relative; padding: 25px 10px 20px; overflow: hidden; }.zhao-ai-hero > p:first-of-type { font-size: 9px; letter-spacing: 2px; color: #c68a64; margin: 0 0 12px; }.zhao-ai-hero h2 { font-size: 37px; letter-spacing: -1px; line-height: 1.45; color: #623624; margin: 0 0 12px; }.zhao-ai-hero > p:last-of-type { font-size: 12px; line-height: 1.9; color: #ab8b7a; margin: 0; }.zhao-ai-spark { position: absolute; right: 105px; top: 30px; color: #ffbe77; font-size: 24px; }.zhao-ai-mascot { position: absolute; right: 23px; top: 64px; width: 82px; height: 82px; transform: rotate(9deg); }.zhao-ai-mascot .zhao-assistant-bubble { right: -5px; top: -15px; font-size: 23px; padding: 3px 8px; box-shadow: 0 6px 15px #92e5d940; }.zhao-ai-mascot .zhao-robot { width: 73px; height: 67px; box-shadow: 0 10px 20px #d5b09d40; }.zhao-ai-mascot .zhao-robot::before { width: 55px; left: 7px; top: 11px; height: 7px; }.zhao-ai-mascot .zhao-robot-face { inset: 23px 8px 12px; }.zhao-ai-mascot .zhao-robot-face i { width: 7px; height: 12px; }.zhao-ai-mascot .zhao-robot::after { width: 40px; left: 16px; height: 10px; bottom: -8px; }

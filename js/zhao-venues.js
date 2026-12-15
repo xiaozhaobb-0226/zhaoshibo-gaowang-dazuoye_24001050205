@@ -337,6 +337,7 @@ function zhaoVenueBindEvents() {
 }
 
 async function zhaoVenueInit() {
+  if (await zhaoPlatformReady) { await zhaoPlatformVenues(); return; }
   zhaoVenueBindEvents();
   zhaoVenueRenderFilters();
   const zhaoInitialId = zhaoVenueParams.get('id');

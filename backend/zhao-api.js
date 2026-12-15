@@ -31,6 +31,11 @@ function zhaoCreateApi(zhaoDb, zhaoOptions = {}) {
     if (await zhaoAi(zhaoRequest, zhaoResponse, zhaoUrl, zhaoSend)) return true;
     if (await zhaoHandleAdmin(zhaoDb, zhaoRequest, zhaoResponse, zhaoUrl, zhaoSend)) return true;
     const zhaoMethod = zhaoRequest.method === 'HEAD' ? 'GET' : zhaoRequest.method;
+    if (zhaoPathname === '/api/system') {
+      zhaoRequire(zhaoMethod === 'GET', '请求方法不支持', 405);
+      zhaoSend(zhaoRequest, zhaoResponse, 200, { zhaoPlatform: 'node', zhaoStorage: 'SQLite' });
+      return true;
+    }
     if (zhaoPathname === '/api/auth/register' || zhaoPathname === '/api/auth/login') {
       zhaoRequire(zhaoMethod === 'POST', '请求方法不支持', 405);
       zhaoRateLimit(zhaoRequest);

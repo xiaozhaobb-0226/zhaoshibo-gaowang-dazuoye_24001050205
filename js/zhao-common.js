@@ -25,7 +25,7 @@ const zhaoUI = {
     for (const zhaoStorageName of ['sessionStorage', 'localStorage']) {
       try {
         const zhaoSession = this.zhaoRead('zhao-session', null, window[zhaoStorageName]);
-        if (zhaoSession && typeof zhaoSession.zhaoToken === 'string' && /^[a-f0-9]{64}$/.test(zhaoSession.zhaoToken)) return zhaoSession;
+        if (zhaoSession && typeof zhaoSession.zhaoToken === 'string' && /^(?:[a-f0-9]{64}|[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/.test(zhaoSession.zhaoToken) && zhaoSession.zhaoToken.length < 2048) return zhaoSession;
       } catch { continue; }
     }
     return null;
@@ -39,7 +39,7 @@ const zhaoUI = {
     const zhaoHeaders = { ...zhaoOptions.headers };
     const zhaoSession = this.zhaoSession();
     if (zhaoSession) zhaoHeaders.Authorization = 'Bearer ' + zhaoSession.zhaoToken;
-    if (zhaoOptions.body) zhaoHeaders['Content-Type'] = 'application/json';
+    if (zhaoOptions.body && !(zhaoOptions.body instanceof FormData)) zhaoHeaders['Content-Type'] = 'application/json';
     const zhaoResponse = await fetch(zhaoPath, { ...zhaoOptions, headers: zhaoHeaders });
     const zhaoPayload = await zhaoResponse.json();
     if (!zhaoResponse.ok || zhaoPayload.code !== 0) {
@@ -59,7 +59,7 @@ const zhaoUI = {
   zhaoSafeReturn(zhaoValue) {
     try {
       const zhaoUrl = new URL(zhaoValue || 'profile.html', location.origin + '/');
-      const zhaoAllowed = ['index.html', 'venues.html', 'vip.html', 'live.html', 'profile.html', 'list.html', 'detail.html', 'search.html', 'about.html', 'assistant.html', 'admin/index.html', 'admin/events.html', 'admin/categories.html', 'admin/users.html', 'admin/venues.html'];
+      const zhaoAllowed = ['index.html', 'venues.html', 'vip.html', 'live.html', 'profile.html', 'list.html', 'detail.html', 'login.html', 'register.html', 'search.html', 'about.html', 'assistant.html', 'orders.html', 'admin/index.html', 'admin/events.html', 'admin/categories.html', 'admin/users.html', 'admin/venues.html', 'admin/commerce.html'];
       if (zhaoUrl.origin === location.origin && zhaoAllowed.includes(zhaoUrl.pathname.slice(1))) return zhaoUrl.pathname.slice(1) + zhaoUrl.search;
     } catch { return 'profile.html'; }
     return 'profile.html';

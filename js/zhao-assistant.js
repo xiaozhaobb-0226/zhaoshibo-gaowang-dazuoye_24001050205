@@ -36,12 +36,12 @@ async function zhaoAiCheckStatus() {
     zhaoTitle.textContent = zhaoData.zhaoMode === 'test' ? '测试模式 · 非真实AI' : zhaoData.zhaoConfigured ? '服务端已配置 · ' + zhaoData.zhaoModel : '待配置 · 当前仅为界面展示';
     zhaoDescription.textContent = zhaoData.zhaoNotice;
     zhaoUI.zhaoSelect('.zhao-ai-mode').classList.toggle('zhao-ai-is-configured', zhaoData.zhaoConfigured);
-    zhaoUI.zhaoSelect('#zhao-ai-suggestions').replaceChildren(...zhaoData.zhaoSuggestions.map((zhaoQuestion) => zhaoUI.zhaoButton(zhaoQuestion + ' ↗', () => { zhaoAiInput.value = zhaoQuestion; zhaoAiInput.dispatchEvent(new Event('input')); zhaoAiInput.focus(); }, 'zhao-ai-suggestion')));
+    zhaoUI.zhaoSelect('#zhao-ai-suggestions').replaceChildren(...(zhaoData.zhaoSuggestions || ['第一次看演出要注意什么？', '如何登录并收藏喜欢的演出？', '本系统如何提交和取消预约？']).map((zhaoQuestion) => zhaoUI.zhaoButton(zhaoQuestion + ' ↗', () => { zhaoAiInput.value = zhaoQuestion; zhaoAiInput.dispatchEvent(new Event('input')); zhaoAiInput.focus(); }, 'zhao-ai-suggestion')));
     if (!zhaoAiState.zhaoBusy) zhaoUI.zhaoSelect('#zhao-ai-status').textContent = zhaoData.zhaoConfigured ? '就绪 · 输入问题后发送' : '未配置模型，发送会收到明确说明';
   } catch {
     zhaoAiState.zhaoConfiguration = null;
     zhaoUI.zhaoSelect('.zhao-ai-mode').classList.remove('zhao-ai-is-configured');
-    zhaoTitle.textContent = '无法检查配置'; zhaoDescription.textContent = '请启动Node.js后端服务，点击“检查”重试。';
+    zhaoTitle.textContent = '无法检查配置'; zhaoDescription.textContent = '请确认项目后端服务已启动，点击“检查”重试。';
     zhaoUI.zhaoSelect('#zhao-ai-status').textContent = '连接状态未知，请重试';
   } finally { zhaoUI.zhaoSelect('#zhao-ai-refresh').disabled = false; }
 }

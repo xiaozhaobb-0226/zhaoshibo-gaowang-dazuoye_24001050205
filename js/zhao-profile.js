@@ -310,6 +310,7 @@ async function zhaoProfileAccountInit() {
 }
 
 async function zhaoProfileInit() {
+  if (await zhaoPlatformReady) { await zhaoPlatformProfile(); return; }
   document.querySelectorAll('[data-zhao-profile-action]').forEach((zhaoButton) => zhaoButton.addEventListener('click', () => zhaoProfileAction(zhaoButton.dataset.zhaoProfileAction)));
   const zhaoTabs = [...document.querySelectorAll('[data-zhao-profile-tab]')];
   zhaoTabs.forEach((zhaoTab) => {

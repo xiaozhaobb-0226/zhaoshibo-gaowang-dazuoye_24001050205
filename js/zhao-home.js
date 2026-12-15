@@ -272,6 +272,7 @@ async function zhaoLoadHome() {
     const zhaoPayload = await zhaoResponse.json();
     if (zhaoPayload.code !== 0 || !Array.isArray(zhaoPayload.data?.zhaoEvents) || !Array.isArray(zhaoPayload.data?.zhaoMovies) || !Array.isArray(zhaoPayload.data?.zhaoCities)) throw new Error('接口数据格式错误');
     zhaoState.zhaoData = zhaoPayload.data;
+    if (zhaoPayload.data.zhaoPlatform === 'java') zhaoCommerceHome(zhaoPayload.data);
     const zhaoSavedCity = zhaoReadStorage('zhao-city', '大连');
     zhaoState.zhaoCity = zhaoState.zhaoData.zhaoCities.includes(zhaoSavedCity) ? zhaoSavedCity : '大连';
     zhaoState.zhaoCityFilter = zhaoReadStorage('zhao-city-filter', false) === true;
