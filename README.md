@@ -1,6 +1,20 @@
 <!-- 姓名：赵士渤；学号：24001050205；时间：2026-12-15 -->
 # 大麦移动端课程项目
 
+## 本轮全站改进与双课程验收
+
+已只读对照用户指定的邻接参考项目与两份课程原始指导书，重做Java版首页、场馆、VIP、现场、我的，并统一其余页面的卡片、输入、按钮与底栏；保留五栏本地SVG导航、首页AI入口、十项分类/四项个人服务各一页。新增Canvas、可暂停/键盘控制轮播、真实场馆关联列表，去掉Java模式遗留假定位和无效悬浮按钮。说明及改前/改后证据见`docs/visual-upgrade.md`、`docs/visual-upgrade-evidence/`。
+
+安全复核另修复后台特殊编码/矩阵参数路径鉴权绕过；现在按Spring实际匹配路由验证角色，原始URI拼写不能避开校验。已新增匿名/普通账号/管理员回归；当前26单元+1集成（252细分断言）通过。不要使用本轮修复前的中间源码包。
+
+**当前以Java正式模式为验收入口**：13个前台页、6个后台页，12张业务表中10张正常业务/资源表、2张独立可选样例表；正式OpenAPI为43业务路径、47个HTTP操作。默认`zhao.examples-enabled=false`，前后台不展示样例，服务端拒绝其读写，Swagger移除样例专属操作。旧样例独立保留，确需查看时本机显式开启并重启，不冒充真实交易。下方53操作/样例展示说明为开启模式与历史接入说明，不是当前默认界面。
+
+两门课程逐项对照见`docs/dual-course-audit.md`；报告稿见`docs/project-report.md`；本人演示与Web十项验收见`docs/defense-runbook.md`。**Java云端请求效果单独实测、报告本人审定、本人MP4/答辩仍属待办**，不把代码回归通过说成全部课程已完成。
+
+新公开SQL在`backend/java/database/`：12表结构及5类公开资料，不含账号/密码哈希、订单/评价、上传记录或样例行。`node scripts/zhao-export-public.js`可重新导出；`powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/zhao-package.ps1`生成小于50MB、排除秘密/运行文件/旧Node教学数据的Java源码包，位于被忽略的`backend/java/storage/deliveries/`。重建及运行顺序见`docs/delivery-readme.md`，不要把结构SQL直接重复执行在已有库。
+
+本轮已生成带13页实际首屏截图的17页DOCX/PDF报告稿，与两门课程各自源码包一同放在上述deliveries目录；通过`scripts/zhao-build-report.js`可重建（需本机Chrome及Playwright模块，使用现有`ZHAO_PLAYWRIGHT_MODULE`）。报告生成不操作用户已打开的Word文档；仍需本人按学校模板审阅、录视频，不等于最终报告已审定。
+
 ## Web开发课程 · Java版入口
 
 在原项目内新增`backend/java/`，使用Java17、Spring Boot、MyBatis-Plus/MyBatis、MySQL、Redis、JWT及Swagger。现有12张业务表（原9表及视频、独立课程订单/评价样例3表），53个业务HTTP操作，前台与后台实际连接数据库；包含预约订单、完成后评价、轮播管理、图片上传、账号资料/密码管理与真实统计。旧Node.js/SQLite版和原资源保留，两种运行方式不混用数据。

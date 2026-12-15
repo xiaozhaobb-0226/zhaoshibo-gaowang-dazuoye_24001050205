@@ -1,0 +1,346 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-14",
+    "zhaoExecutedAt": "2026-12-15T11:04:13.330Z",
+    "zhaoTool": "Playwright + Microsoft Edge headless + isolated in-memory SQLite",
+    "zhaoNotice": "真实浏览器运行截图；不包含测试密码或有效token；不修改个人运行库"
+  },
+  "zhaoChecks": [
+    {
+      "zhaoTitle": "index.html viewport 320",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "index.html viewport 390",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "index.html viewport 500",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "index.html viewport 1280",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "venues.html viewport 320",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "venues.html viewport 390",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "venues.html viewport 500",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "venues.html viewport 1280",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "vip.html viewport 320",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "vip.html viewport 390",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "vip.html viewport 500",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "vip.html viewport 1280",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "live.html viewport 320",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "live.html viewport 390",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "live.html viewport 500",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "live.html viewport 1280",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "profile.html viewport 320",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "profile.html viewport 390",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "profile.html viewport 500",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "profile.html viewport 1280",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "list.html viewport 320",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "list.html viewport 390",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "list.html viewport 500",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "list.html viewport 1280",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "detail.html?id=anpu viewport 320",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "detail.html?id=anpu viewport 390",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "detail.html?id=anpu viewport 500",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "detail.html?id=anpu viewport 1280",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "login.html viewport 320",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "login.html viewport 390",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "login.html viewport 500",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "login.html viewport 1280",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "register.html viewport 320",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "register.html viewport 390",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "register.html viewport 500",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "register.html viewport 1280",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "search.html viewport 320",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "search.html viewport 390",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "search.html viewport 500",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "search.html viewport 1280",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "about.html viewport 320",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "about.html viewport 390",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "about.html viewport 500",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "about.html viewport 1280",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Home category links to independent filtered list",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "SQL pagination and URL state",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "SQL price sort",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Search keyword, history and debounce",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Search history persists and clears",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Empty search state",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Missing detail id",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Unknown detail id 404",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Network error and retry",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Anonymous favorite requires login with safe return",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Register password confirmation validation",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Real SQLite registration",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Invalid login rejected by server",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Real login, server me validation, safe return",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Default sessionStorage login, no plaintext password",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Account favorite persists in SQLite",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Profile reads same account favorites",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Profile removes account favorite",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Logout invalidates server session and restores guest demo",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "External and protocol-relative return blocked",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "VIP local demo redemption and persistence",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "VIP records dialog, Escape close and focus",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "VIP redemption limit enforced",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "VIP insufficient points does not deduct",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "VIP confirmed reset",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "VIP tab switching and keyboard navigation",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "VIP manual carousel and pause",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Scroll listener and back to top",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "CSS hover transition",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "CSS keyframes animation",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Automatic carousel advances",
+      "zhaoPassed": true
+    },
+    {
+      "zhaoTitle": "Reduced-motion respects accessibility preference",
+      "zhaoPassed": true
+    }
+  ],
+  "zhaoErrors": [],
+  "zhaoResources": [],
+  "zhaoExternal": [],
+  "zhaoScreenshots": [
+    "zhao-page-index.png",
+    "zhao-page-venues.png",
+    "zhao-page-vip.png",
+    "zhao-page-live.png",
+    "zhao-page-profile.png",
+    "zhao-page-list.png",
+    "zhao-page-detail.png",
+    "zhao-page-login.png",
+    "zhao-page-register.png",
+    "zhao-page-search.png",
+    "zhao-page-about.png",
+    "zhao-effect-pagination.png",
+    "zhao-effect-search.png",
+    "zhao-state-empty.png",
+    "zhao-state-not-found.png",
+    "zhao-state-network-error.png",
+    "zhao-effect-validation.png",
+    "zhao-effect-favorite.png",
+    "zhao-effect-account.png",
+    "zhao-effect-vip-confirm.png",
+    "zhao-effect-tabs.png",
+    "zhao-effect-carousel.png",
+    "zhao-effect-scroll.png",
+    "zhao-animation-transition.png",
+    "zhao-animation-keyframes.png"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-15"
+  },
+  "zhaoFormalMode": true,
+  "zhaoTotals": {
+    "zhaoEvents": 27,
+    "zhaoOrders": 0,
+    "zhaoUsers": 1,
+    "zhaoReviews": 0,
+    "zhaoVenues": 25,
+    "zhaoCategories": 12
+  },
+  "zhaoCloudCalls": 0
+}

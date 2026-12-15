@@ -3,6 +3,8 @@
 
 数据库`zhao_damai_web`，字符集utf8mb4，所有业务表InnoDB。建表SQL为`backend/java/src/main/resources/db/migration/V1__zhao_business.sql`；`V2__zhao_source_schedule.sql`增量添加原始档期`zhao_schedule VARCHAR(200)`与官方卡片链接`zhao_official_url VARCHAR(1000)`，默认空串。`V3__zhao_media_examples.sql`新增视频及独立课程样例3表，现共12张业务表。由Flyway按版本执行，不清空用户数据。`flyway_schema_history`是第三方迁移元数据表，不计入业务表。
 
+当前正式模式使用10张正常业务/资源表，两张样例表数据保留但默认禁用接口、不计统计。`backend/java/database/zhao-public-schema.sql`为本机实际12表脱敏结构快照；`zhao-public-data.sql`只导出分类/场馆/演出/轮播/真实视频五类公开资料，不含账号口令哈希、真实订单/评价、上传记录或生成样例行。重建应在新库首次运行Flyway后，只导入公开data文件；结构文件供查阅，不重复执行在既有Flyway库。导出脚本`scripts/zhao-export-public.js`不修改数据库。
+
 | 业务表 | 主键与主要字段 | 关联与约束 |
 | --- | --- | --- |
 | `zhao_users`（核心） | zhao_id、zhao_username、zhao_email、zhao_display_name、zhao_password_hash、zhao_role、zhao_active、zhao_created_at | 用户名/邮箱唯一；角色user/admin；密码BCrypt，JSON不返回；初始化管理员邮箱可空 |

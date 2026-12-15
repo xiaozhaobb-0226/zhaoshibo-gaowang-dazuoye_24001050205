@@ -1,6 +1,6 @@
 <!-- 姓名：赵士渤；学号：24001050205；时间：2026-12-15 -->
 
-> 新增Web开发课程Java版：MySQL9张业务表的当前设计见`docs/java-database.md`，运行方式见`docs/java-web-guide.md`。下文保留原Node.js/SQLite版阶段记录，不是Java版数据源。
+> 当前Java数据库：12业务表，其中10张正常业务/资源表、2张默认禁用的独立课程样例表；详见`docs/java-database.md`，公开结构/资料SQL在`backend/java/database/`。下文保留原Node.js/SQLite版阶段记录，不是Java版数据源；Java源码包根数据库文档使用当前Java版全文。
 # 阶段二数据库文档：大麦网
 
 ## 1. 路径与实际运行方式

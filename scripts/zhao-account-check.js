@@ -6,7 +6,7 @@ const zhaoAssert = require('node:assert/strict');
 const zhaoCrypto = require('node:crypto');
 const { zhaoPrivateProperty } = require('./zhao-damai-utils');
 const zhaoBase = 'http://127.0.0.1:8081', zhaoRoot = zhaoPath.resolve(__dirname, '..');
-const zhaoDirectory = zhaoPath.join(zhaoRoot, 'docs/account-evidence'), zhaoChecks = [], zhaoUsers = [];
+const zhaoDirectory = zhaoPath.resolve(process.env.ZHAO_EVIDENCE_DIR || zhaoPath.join(zhaoRoot, 'docs/account-evidence')), zhaoChecks = [], zhaoUsers = [];
 let zhaoAdminToken;
 async function zhaoApi(zhaoMethod, zhaoPathname, zhaoBody, zhaoToken = zhaoAdminToken, zhaoExpected = 200) {
   const zhaoResponse = await fetch(zhaoBase + zhaoPathname, { method: zhaoMethod, redirect: 'error', headers: { ...(zhaoToken ? { Authorization: 'Bearer ' + zhaoToken } : {}), ...(zhaoBody ? { 'Content-Type': 'application/json' } : {}) }, ...(zhaoBody ? { body: JSON.stringify(zhaoBody) } : {}) });
