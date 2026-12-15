@@ -3,7 +3,7 @@
 
 ## Web开发课程 · Java版入口
 
-在原项目内新增`backend/java/`，使用Java17、Spring Boot、MyBatis-Plus/MyBatis、MySQL、Redis、JWT及Swagger。9张业务表，42个业务HTTP操作，前台与后台实际连接数据库；包含预约订单、完成后评价、轮播管理、图片上传与真实统计。旧Node.js/SQLite版和原资源保留，两种运行方式不混用数据。
+在原项目内新增`backend/java/`，使用Java17、Spring Boot、MyBatis-Plus/MyBatis、MySQL、Redis、JWT及Swagger。现有12张业务表（原9表及视频、独立课程订单/评价样例3表），51个业务HTTP操作，前台与后台实际连接数据库；包含预约订单、完成后评价、轮播管理、图片上传与真实统计。旧Node.js/SQLite版和原资源保留，两种运行方式不混用数据。
 
 已完成本机初始化后，在根目录执行：
 
@@ -16,6 +16,8 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/zhao-start-java.
 **真实资料已导入**：2026-12-15按用户授权，从大麦公开首页正常浏览器显示的卡片整理27个活动、25个场馆及27张对应本地海报，新增3张关联活动的轮播；覆盖北京、廊坊、天津。保留来源、原档期、价格区间与官方卡片链接，未知街道地址留空。它们是采集快照，不代表实时票务；预约全部关闭、名额0，没有生成用户、订单或评价，也没有迁移原虚构教学内容。Java版会员页不发行虚构积分/卡券，现场页显示实际评价。本系统预约不等于官方门票、选座、支付或出票。来源、复用导入和验证见`docs/damai-data.md`。
 
 完整运行与评分对照见`docs/java-web-guide.md`，数据库见`docs/java-database.md`，接口见`docs/java-api.md`。初始接入测试证据见`docs/java-evidence/`，本次数据导入与回归另存`docs/damai-data-evidence/`，不覆盖历史。下面保留原《高级网页设计I》阶段说明，它们不是Java版实时业务数据或测试结果。
+
+**真实视频与课程样例已入库**：现场页新增1段本地真实管乐演出视频（约51秒，保留DVIDS原作来源、作者及使用限制，不是大麦在售演出现场）；按用户明确要求生成12笔课程订单、6条评价样例，独立存储，不冒充真实用户或交易。登录后的订单页有单独样例分页，现场页有单独样例评价区；后台业务管理可切换视频/课程订单样例/课程评价样例并管理。真实订单/评价及统计不被样例污染。说明及证据见`docs/showcase.md`、`docs/showcase-evidence/`。
 
 ## 作者与仓库
 

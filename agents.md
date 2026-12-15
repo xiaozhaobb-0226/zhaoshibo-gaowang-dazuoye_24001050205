@@ -14,6 +14,8 @@
 
 ## 技术与资源约定
 
+- 2026-12-15用户明确要求生成订单/评价填充，新增独立zhao_sample_orders/zhao_sample_reviews，课程样例必须醒目标记，不写入真实订单/评价、不属于真实账号、不计入真实统计；不伪造支付、库存、真实口碑。新增zhao_videos保存有来源/作者/授权的真实本地影像，不冒充在售演出现场。当前12业务表、51业务HTTP操作；来源/导入/限制见docs/showcase.md。不得随启动重置样例或覆盖管理员编辑。
+
 - 2026-12-15按用户新Web课程要求在backend/java内新增Java17/Spring Boot/MyBatis-Plus/MySQL/Redis后端，8081与原Node3000独立运行。前台通过/api/system识别后端，保留原资源/单页导航和旧阶段历史，不混用账号或迁移虚构教学内容。当前Java架构/接口/数据库见docs/java-web-guide.md、java-api.md、java-database.md。
 - Java私有配置仅在.env.java.properties，项目数据库zhao_damai_web独立，Redis使用zhao:web:前缀；源码、target、storage、上传文件及日志不得含/提交秘密。9张业务表真实持久化，前台预约为本系统预约，不伪造官方出票、库存或支付。2026-12-15按用户授权采集公开首页可见资料，已导入27活动/25场馆/3轮播及本地海报，见docs/damai-data.md。仅采集快照；未知地址留空，默认禁止预约；不伪造订单、评价，不采集禁爬搜索站点，不绕过登录/验证码。再次导入须先备份、按稳定ID跳过原记录，不随启动覆盖后台修改。Java模型代理复用本机密钥，本轮验证不消耗云端额度，不把旧Node真实调用证据冒称Java调用实测。
 

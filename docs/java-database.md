@@ -1,7 +1,7 @@
 <!-- 姓名：赵士渤；学号：24001050205；时间：2026-12-15 -->
 # Java版MySQL数据库设计
 
-数据库`zhao_damai_web`，字符集utf8mb4，所有业务表InnoDB。建表SQL为`backend/java/src/main/resources/db/migration/V1__zhao_business.sql`；`V2__zhao_source_schedule.sql`增量添加原始档期`zhao_schedule VARCHAR(200)`与官方卡片链接`zhao_official_url VARCHAR(1000)`，默认空串。由Flyway按版本执行，不清空用户数据。`flyway_schema_history`是第三方迁移元数据表，不计入9张业务表。
+数据库`zhao_damai_web`，字符集utf8mb4，所有业务表InnoDB。建表SQL为`backend/java/src/main/resources/db/migration/V1__zhao_business.sql`；`V2__zhao_source_schedule.sql`增量添加原始档期`zhao_schedule VARCHAR(200)`与官方卡片链接`zhao_official_url VARCHAR(1000)`，默认空串。`V3__zhao_media_examples.sql`新增视频及独立课程样例3表，现共12张业务表。由Flyway按版本执行，不清空用户数据。`flyway_schema_history`是第三方迁移元数据表，不计入业务表。
 
 | 业务表 | 主键与主要字段 | 关联与约束 |
 | --- | --- | --- |
@@ -14,6 +14,9 @@
 | `zhao_venues` | zhao_id、zhao_type、zhao_name、zhao_city、zhao_district、zhao_brand、zhao_address、zhao_hours、zhao_description、zhao_source_url | 实际场馆地址及可核验来源；不存虚构距离/定位 |
 | `zhao_favorites` | zhao_id、zhao_user_id、zhao_event_id | 用户+内容唯一；删除关联对象时级联清理收藏 |
 | `zhao_files` | zhao_id、zhao_user_id、zhao_filename、zhao_size、zhao_created_at | 上传者外键；UUID文件名唯一；文件保存在被忽略的本机上传目录 |
+| `zhao_videos` | zhao_id、zhao_title、zhao_description、zhao_filename、zhao_poster、zhao_source_url、zhao_creator、zhao_license、zhao_license_url、zhao_active、zhao_sort | 只引用本地MP4及封面，必填来源与授权；不伪装为某个在售演出现场 |
+| `zhao_sample_orders` | zhao_id、zhao_title、zhao_participant、zhao_quantity、zhao_unit_price、zhao_status、zhao_note | 独立课程样例，无真实用户/活动外键，不支付、不扣库存、不计入真实统计；人数1-6，金额非负 |
+| `zhao_sample_reviews` | zhao_id、zhao_order_id、zhao_rating、zhao_content | 只关联样例订单，一单一条；评分1-5；服务端只允许关联已完成样例订单 |
 
 实体关系：分类1:N内容，场馆1:N内容，内容1:N轮播，用户1:N订单，内容1:N订单，订单1:0..1评价，用户与内容经收藏构成N:N。订单只含一种活动及预约人数，不接受跨活动的购物车订单。
 

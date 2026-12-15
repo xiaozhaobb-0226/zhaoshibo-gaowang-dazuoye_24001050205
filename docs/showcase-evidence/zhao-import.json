@@ -1,0 +1,29 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-15",
+    "zhaoExecutedAt": "2026-12-15T09:55:29.776Z"
+  },
+  "zhaoCreated": {
+    "videos": 1,
+    "sample-orders": 12,
+    "sample-reviews": 6
+  },
+  "zhaoSkipped": {
+    "videos": 0,
+    "sample-orders": 0,
+    "sample-reviews": 0
+  },
+  "zhaoBackupName": "zhao-before-showcase-1797328528846.sql",
+  "zhaoRealStatsUnchanged": true,
+  "zhaoRealTotals": {
+    "zhaoEvents": 27,
+    "zhaoCategories": 12,
+    "zhaoVenues": 25,
+    "zhaoReviews": 0,
+    "zhaoUsers": 1,
+    "zhaoOrders": 0
+  },
+  "zhaoCloudCalls": 0
+}

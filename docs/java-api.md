@@ -1,7 +1,7 @@
 <!-- 姓名：赵士渤；学号：24001050205；时间：2026-12-15 -->
 # Java版接口设计
 
-基地址`http://127.0.0.1:8081`；接口实况以本机`/v3/api-docs`和Swagger UI为准。本版OpenAPI有42个路径、46个HTTP操作；其中包含静态HTML/字体的4组GET映射，业务API为38个路径、42个操作，高于16个接口要求。统计按HTTP方法计算，不将实体枚举展开重复计数。
+基地址`http://127.0.0.1:8081`；接口实况以本机`/v3/api-docs`和Swagger UI为准。新增视频与课程样例后，业务API为47个路径、51个操作，高于16个接口要求；另有静态HTML/字体的4组GET映射。统计按HTTP方法计算，不将实体枚举展开重复计数。原42操作是初始Java接入的历史数量。
 
 响应统一：成功`{"code":0,"message":"ok","data":{...}}`，错误例如HTTP401时`{"code":401,"message":"请先登录","data":null}`。业务列表data均包含`zhaoList/zhaoTotal/zhaoPage/zhaoSize`；类别与收藏不分页时仅返回列表和适用的总数。分页page正整数、size1-50；关键词≤60字。
 
@@ -20,6 +20,12 @@
 | GET | /api/events/search | 相同查询服务的搜索入口 |
 | GET | /api/events/{zhaoId} | URL传参详情 |
 | GET | /api/banners | 启用轮播图 |
+| GET | /api/videos | 启用的本地真实影像、作者/来源/授权及分页，公开 |
+| GET | /api/examples/orders | 独立课程订单样例，固定标记zhaoSample=true，不是当前用户订单 |
+| GET | /api/examples/reviews | 独立课程评价样例，含样例作者/标题，固定标记zhaoSample=true |
+| POST / PUT | /api/admin/videos、/api/admin/videos/{zhaoId} | 管理员登记/编辑有来源及授权的本地视频，校验文件存在 |
+| POST / PUT | /api/admin/sample-orders、/api/admin/sample-orders/{zhaoId} | 管理员新增/编辑课程订单样例，不支持paid/真实支付状态 |
+| POST / PUT | /api/admin/sample-reviews、/api/admin/sample-reviews/{zhaoId} | 管理员新增/编辑课程评价样例，仅可关联完成的样例订单 |
 | GET | /api/venues | 场馆分页，可按type/city/district/brand/kw过滤 |
 | GET | /api/venues/search | 场馆搜索 |
 | GET | /api/venues/{zhaoId} | 场馆详情 |
