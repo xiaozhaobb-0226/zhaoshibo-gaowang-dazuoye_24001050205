@@ -1,4 +1,4 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-14
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
 'use strict';
 
 const zhaoCrypto = require('node:crypto');
@@ -7,8 +7,8 @@ const { zhaoEvent } = require('./zhao-database');
 
 function zhaoAiConfiguration(zhaoEnvironment) {
   const zhaoKey = (zhaoEnvironment.ZHAO_AI_API_KEY || '').trim();
-  const zhaoModel = (zhaoEnvironment.ZHAO_AI_MODEL || 'qwen-plus').trim();
-  const zhaoBase = (zhaoEnvironment.ZHAO_AI_BASE_URL || 'https://dashscope.aliyuncs.com/compatible-mode/v1').trim();
+  const zhaoModel = (zhaoEnvironment.ZHAO_AI_MODEL || 'glm-4-flash-250414').trim();
+  const zhaoBase = (zhaoEnvironment.ZHAO_AI_BASE_URL || 'https://open.bigmodel.cn/api/paas/v4').trim();
   let zhaoEndpoint = '';
   try {
     const zhaoUrl = new URL(zhaoBase);
@@ -31,7 +31,7 @@ function zhaoAiValidate(zhaoBody) {
     return { role: zhaoItem.zhaoRole, content: zhaoContent };
   });
   zhaoRequire(zhaoTotal <= 9000, '会话内容过长，请开始新会话');
-  zhaoRequire(![zhaoMessage, ...zhaoMessages.map((zhaoItem) => zhaoItem.content)].some((zhaoContent) => /\b(?:sk-[A-Za-z0-9_-]{16,}|Bearer\s+[A-Za-z0-9._-]{20,})\b/.test(zhaoContent)), '请勿发送疑似密钥或令牌，请删除敏感内容后再提问');
+  zhaoRequire(![zhaoMessage, ...zhaoMessages.map((zhaoItem) => zhaoItem.content)].some((zhaoContent) => /\b(?:sk-[A-Za-z0-9_-]{16,}|Bearer\s+[A-Za-z0-9._-]{20,})\b|\b[a-fA-F0-9]{32}\.[A-Za-z0-9_-]{16,128}(?![A-Za-z0-9_-])/.test(zhaoContent)), '请勿发送疑似密钥或令牌，请删除敏感内容后再提问');
   return { zhaoMessage, zhaoMessages };
 }
 

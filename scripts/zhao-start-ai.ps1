@@ -1,16 +1,17 @@
-﻿# 姓名：赵士渤；学号：24001050205；时间：2026-12-14
+﻿# 姓名：赵士渤；学号：24001050205；时间：2026-12-15
 $ErrorActionPreference = 'Stop'
 $zhaoSaved = @{}
 foreach ($zhaoName in @('ZHAO_AI_API_KEY', 'ZHAO_AI_BASE_URL', 'ZHAO_AI_MODEL')) { $zhaoSaved[$zhaoName] = [Environment]::GetEnvironmentVariable($zhaoName, 'Process') }
 $zhaoSecret = $null
 $zhaoMoved = $false
 try {
-  $zhaoBase = Read-Host '模型兼容接口基础地址（留空用.env.example的地址，以服务商地域配置为准）'
-  if ([string]::IsNullOrWhiteSpace($zhaoBase)) { $zhaoBase = 'https://dashscope.aliyuncs.com/compatible-mode/v1' }
+  Write-Host '默认使用智谱模型标准API与glm-4-flash-250414。请先在控制台确认免费状态；已在聊天泄露的密钥请撤销重建。'
+  $zhaoBase = Read-Host '模型兼容接口基础地址（留空为智谱https://open.bigmodel.cn/api/paas/v4）'
+  if ([string]::IsNullOrWhiteSpace($zhaoBase)) { $zhaoBase = 'https://open.bigmodel.cn/api/paas/v4' }
   $zhaoUri = [Uri]$zhaoBase
   if ($zhaoUri.Scheme -ne 'https' -or $zhaoUri.UserInfo -or $zhaoUri.Query -or $zhaoUri.Fragment) { throw '请使用不含用户名、密码、查询参数的HTTPS基础地址。' }
-  $zhaoModel = Read-Host '模型名称（留空为qwen-plus）'
-  if ([string]::IsNullOrWhiteSpace($zhaoModel)) { $zhaoModel = 'qwen-plus' }
+  $zhaoModel = Read-Host '模型名称（留空为glm-4-flash-250414）'
+  if ([string]::IsNullOrWhiteSpace($zhaoModel)) { $zhaoModel = 'glm-4-flash-250414' }
   if ($zhaoModel -cnotmatch '^[A-Za-z0-9_.:/-]{1,100}$') { throw '模型名称格式无效。' }
   $zhaoSecret = Read-Host '输入服务商API密钥（隐藏输入，不写文件；不要输入本项目登录密码）' -AsSecureString
   if ($zhaoSecret.Length -eq 0) { throw '密钥不能为空。' }
