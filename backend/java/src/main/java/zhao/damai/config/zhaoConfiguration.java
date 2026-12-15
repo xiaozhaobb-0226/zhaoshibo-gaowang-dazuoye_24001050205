@@ -25,6 +25,7 @@ public class zhaoConfiguration implements WebMvcConfigurer {
     private final ObjectProvider<zhaoSecurity> zhaoSecurity;
     private final Path zhaoRoot;
     private final Path zhaoUploads;
+    @Value("${zhao.examples-enabled:false}") private boolean zhaoExamplesEnabled;
     public zhaoConfiguration(ObjectProvider<zhaoSecurity> zhaoSecurity, @Value("${zhao.root}") String zhaoRoot, @Value("${zhao.uploads}") String zhaoUploads) {
         this.zhaoSecurity = zhaoSecurity; this.zhaoRoot = Path.of(zhaoRoot).toAbsolutePath().normalize(); this.zhaoUploads = Path.of(zhaoUploads).toAbsolutePath().normalize();
     }
@@ -34,6 +35,13 @@ public class zhaoConfiguration implements WebMvcConfigurer {
         return zhaoInterceptor;
     }
     @Bean public BCryptPasswordEncoder zhaoPasswords() { return new BCryptPasswordEncoder(12); }
+    @Bean public org.springdoc.core.customizers.OpenApiCustomizer zhaoVisibleOperations() {
+        return zhaoApi -> {
+            if (zhaoExamplesEnabled) return;
+            if (zhaoApi.getPaths() != null) zhaoApi.getPaths().keySet().removeIf(zhaoPath -> zhaoPath.startsWith("/api/examples/") || zhaoPath.startsWith("/api/admin/sample-"));
+            if (zhaoApi.getComponents() != null && zhaoApi.getComponents().getSchemas() != null) zhaoApi.getComponents().getSchemas().keySet().removeIf(zhaoName -> zhaoName.startsWith("zhaoSample"));
+        };
+    }
     @Bean public OpenAPI zhaoOpenApi() {
         return new OpenAPI().info(new Info().title("赵士渤 · 大麦Web系统").version("1.0.0").description("真实MySQL持久化；JWT鉴权；本地预约管理，不提供官方出票或资金结算。"))
             .components(new Components().addSecuritySchemes("zhaoBearer", new SecurityScheme().type(SecurityScheme.Type.HTTP).scheme("bearer").bearerFormat("JWT")));
@@ -53,8 +61,13 @@ public class zhaoConfiguration implements WebMvcConfigurer {
                 zhaoResponse.setHeader("X-Content-Type-Options", "nosniff");
                 zhaoResponse.setHeader("Referrer-Policy", "same-origin");
                 zhaoResponse.setHeader("X-Frame-Options", "SAMEORIGIN");
-                if (zhaoRequest.getRequestURI().startsWith("/api/")) zhaoResponse.setHeader("Cache-Control", "no-store");
-                if (zhaoRequest.getRequestURI().startsWith("/api/admin/")) zhaoSecurity.getObject().zhaoAdmin(zhaoRequest);
+                Object zhaoMatched = zhaoRequest.getAttribute(HandlerMapping.BEST_MATCHING_PATTERN_ATTRIBUTE);
+                String zhaoPath = zhaoMatched == null ? zhaoRequest.getRequestURI() : zhaoMatched.toString();
+                if (zhaoPath.startsWith("/api/")) zhaoResponse.setHeader("Cache-Control", "no-store");
+                if (zhaoPath.startsWith("/api/admin/")) zhaoSecurity.getObject().zhaoAdmin(zhaoRequest);
+                Object zhaoVariables = zhaoRequest.getAttribute(HandlerMapping.URI_TEMPLATE_VARIABLES_ATTRIBUTE);
+                Object zhaoEntity = zhaoVariables instanceof java.util.Map<?,?> zhaoMap ? zhaoMap.get("zhaoEntity") : null;
+                if (!zhaoExamplesEnabled && (zhaoPath.startsWith("/api/examples/") || zhaoPath.startsWith("/api/admin/sample-") || "sample-orders".equals(zhaoEntity) || "sample-reviews".equals(zhaoEntity))) throw new zhao.damai.web.zhaoFailure(404, "当前模式未开放此资源");
                 return true;
             }
             @Override public void afterCompletion(HttpServletRequest zhaoRequest, HttpServletResponse zhaoResponse, Object zhaoHandler, Exception zhaoError) {

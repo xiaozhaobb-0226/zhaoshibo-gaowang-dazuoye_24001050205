@@ -81,6 +81,11 @@ class zhaoIntegrationTest {
                 zhaoCall("POST", "/api/auth/register", Map.of("zhaoUsername", zhaoUsername, "zhaoPassword", zhaoPassword, "zhaoDisplayName", "测试", "zhaoEmail", "test@example.org", "zhaoRole", "admin"), null, 400);
                 zhaoUserToken = zhaoCall("POST", "/api/auth/login", Map.of("zhaoUsername", zhaoUsername, "zhaoPassword", zhaoPassword), null, 200).path("zhaoToken").asText();
                 zhaoCall("GET", "/api/admin/users", null, zhaoUserToken, 403);
+                for (String zhaoPath : List.of("/api/%61dmin/options", "/%61pi/admin/options", "/api/admin;zhao/options", "/api/admin/%75sers")) {
+                    zhaoCall("GET", zhaoPath, null, null, 401);
+                    zhaoCall("GET", zhaoPath, null, zhaoUserToken, 403);
+                    zhaoCall("GET", zhaoPath, null, zhaoAdminToken, 200);
+                }
                 zhaoCall("GET", "/api/events?page=1.5", null, null, 400);
                 zhaoCall("GET", "/api/events?size=51", null, null, 400);
                 zhaoCall("GET", "/api/events?sort=zhao_title;DROP", null, null, 400);

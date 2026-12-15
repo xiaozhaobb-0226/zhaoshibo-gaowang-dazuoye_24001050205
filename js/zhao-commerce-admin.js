@@ -109,11 +109,14 @@ async function zhaoCommerceLoad() {
 }
 
 async function zhaoCommerceInit() {
-  for (const [zhaoValue, zhaoText] of [['videos', '真实演出影像'], ['sample-orders', '课程订单样例（独立）'], ['sample-reviews', '课程评价样例（独立）']]) { const zhaoOption = zhaoUI.zhaoNode('option', '', zhaoText); zhaoOption.value = zhaoValue; zhaoUI.zhaoSelect('#zhao-commerce-entity').append(zhaoOption); }
-  const zhaoInitialEntity = new URLSearchParams(location.search).get('entity');
-  if (['banners', 'orders', 'reviews', 'videos', 'sample-orders', 'sample-reviews'].includes(zhaoInitialEntity)) zhaoUI.zhaoSelect('#zhao-commerce-entity').value = zhaoInitialEntity;
   if (!zhaoUI.zhaoSession()) { zhaoUI.zhaoLogin(true); return; }
   try {
+    const zhaoSystem = await zhaoUI.zhaoRequest('/api/system');
+    const zhaoEntities = [['videos', '真实演出影像']];
+    if (zhaoSystem.zhaoExamplesEnabled) zhaoEntities.push(['sample-orders', '课程订单样例（独立）'], ['sample-reviews', '课程评价样例（独立）']);
+    for (const [zhaoValue, zhaoText] of zhaoEntities) { const zhaoOption = zhaoUI.zhaoNode('option', '', zhaoText); zhaoOption.value = zhaoValue; zhaoUI.zhaoSelect('#zhao-commerce-entity').append(zhaoOption); }
+    const zhaoInitialEntity = new URLSearchParams(location.search).get('entity');
+    if ([...zhaoUI.zhaoSelect('#zhao-commerce-entity').options].some((zhaoOption) => zhaoOption.value === zhaoInitialEntity)) zhaoUI.zhaoSelect('#zhao-commerce-entity').value = zhaoInitialEntity;
     const zhaoUser = await zhaoUI.zhaoRequest('/api/me');
     if (zhaoUser.zhaoRole !== 'admin') { zhaoUI.zhaoSelect('#zhao-commerce-status').textContent = '403 · 当前账号不是管理员'; return; }
     zhaoCommerceState.zhaoReady = true; zhaoUI.zhaoSelect('#zhao-commerce-account').textContent = zhaoUser.zhaoDisplayName;

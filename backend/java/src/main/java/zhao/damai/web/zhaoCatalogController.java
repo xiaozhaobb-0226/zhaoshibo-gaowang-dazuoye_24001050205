@@ -13,12 +13,13 @@ import static zhao.damai.web.zhaoFailure.zhaoRequire;
 
 @RestController
 public class zhaoCatalogController {
+    @org.springframework.beans.factory.annotation.Value("${zhao.examples-enabled:false}") private boolean zhaoExamplesEnabled;
     private final zhaoCatalog zhaoCatalog;
     private final zhaoReviewMapper zhaoReviews;
     private final zhaoUserMapper zhaoUsers;
     public zhaoCatalogController(zhaoCatalog zhaoCatalog, zhaoReviewMapper zhaoReviews, zhaoUserMapper zhaoUsers) { this.zhaoCatalog = zhaoCatalog; this.zhaoReviews = zhaoReviews; this.zhaoUsers = zhaoUsers; }
     @Operation(summary = "系统运行方式和业务范围")
-    @GetMapping("/api/system") public zhaoResult zhaoSystem() { return zhaoResult.zhaoOk(Map.of("zhaoPlatform", "java", "zhaoStorage", "MySQL", "zhaoNotice", "本系统存储用户实际录入的数据和预约订单，不对接官方出票或支付；旧教学资料不自动导入。")); }
+    @GetMapping("/api/system") public zhaoResult zhaoSystem() { return zhaoResult.zhaoOk(Map.of("zhaoPlatform", "java", "zhaoStorage", "MySQL", "zhaoExamplesEnabled", zhaoExamplesEnabled, "zhaoNotice", "本系统存储用户实际录入的数据和预约订单，不对接官方出票或支付；旧教学资料不自动导入。")); }
     @Operation(summary = "首页演出、电影及轮播数据")
     @GetMapping("/api/home") public zhaoResult zhaoHome() { return zhaoResult.zhaoOk(zhaoCatalog.zhaoHome()); }
     @Operation(summary = "分类列表，Redis缓存60秒")

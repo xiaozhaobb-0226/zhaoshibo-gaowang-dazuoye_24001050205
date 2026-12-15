@@ -1,0 +1,12 @@
+{
+  "zhaoMeta": { "zhaoAuthor": "赵士渤", "zhaoStudentId": "24001050205", "zhaoDate": "2026-12-15", "zhaoDescription": "本轮终端实际只读复现结果；修复前，非当前状态。未保存响应正文、账号或令牌。" },
+  "zhaoBeforeFix": true,
+  "zhaoAnonymousGetStatuses": {
+    "/api/admin/options": 401,
+    "/api/%61dmin/options": 200,
+    "/%61pi/admin/options": 200,
+    "/api/admin;zhao/options": 200
+  },
+  "zhaoCause": "鉴权只检查原始URI前缀，但Spring按照规范化后路由匹配控制器。",
+  "zhaoResolution": "改为校验Spring BEST_MATCHING_PATTERN_ATTRIBUTE，并按URI_TEMPLATE_VARIABLES_ATTRIBUTE检查可选样例实体。"
+}

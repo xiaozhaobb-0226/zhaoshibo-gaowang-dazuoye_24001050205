@@ -17,6 +17,18 @@ import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class zhaoUnitTest {
+    @Test void zhaoFormalOpenApiExcludesOptionalExamples() {
+        var zhaoPaths = new io.swagger.v3.oas.models.Paths();
+        for (String zhaoPath : List.of("/api/events", "/api/examples/orders", "/api/examples/reviews", "/api/admin/sample-orders", "/api/admin/sample-reviews/{zhaoId}")) zhaoPaths.addPathItem(zhaoPath, new io.swagger.v3.oas.models.PathItem());
+        var zhaoComponents = new io.swagger.v3.oas.models.Components();
+        zhaoComponents.addSchemas("zhaoSampleOrder", new io.swagger.v3.oas.models.media.Schema<>());
+        zhaoComponents.addSchemas("zhaoEvent", new io.swagger.v3.oas.models.media.Schema<>());
+        var zhaoApi = new io.swagger.v3.oas.models.OpenAPI().paths(zhaoPaths).components(zhaoComponents);
+        new zhao.damai.config.zhaoConfiguration(null, ".", "backend/java/storage/uploads").zhaoVisibleOperations().customise(zhaoApi);
+        assertEquals(Set.of("/api/events"), zhaoApi.getPaths().keySet());
+        assertEquals(Set.of("zhaoEvent"), zhaoApi.getComponents().getSchemas().keySet());
+    }
+
     @Test void zhaoAccountEditRequiresPasswordAndValidContact() {
         try (var zhaoFactory = Validation.buildDefaultValidatorFactory()) {
             var zhaoValidator = zhaoFactory.getValidator();

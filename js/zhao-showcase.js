@@ -3,7 +3,7 @@
 
 async function zhaoShowcaseVideos(zhaoParent) {
   const zhaoSection = zhaoUI.zhaoNode('section', 'zhao-surface zhao-video-section');
-  zhaoSection.append(zhaoUI.zhaoNode('h2', '', '真实影像 · 舞台之外'), zhaoUI.zhaoNode('p', 'zhao-muted', '独立开放影像欣赏，不冒充大麦在售演出的现场。点击播放，默认不自动下载整段视频。'));
+  zhaoSection.append(zhaoUI.zhaoNode('h2', '', '真实影像 · 舞台之外'), zhaoUI.zhaoNode('p', 'zhao-muted', '独立开放影像欣赏，保留作者、来源与授权说明。点击播放，默认不自动下载整段视频。'));
   const zhaoGrid = zhaoUI.zhaoNode('div', 'zhao-video-grid'); zhaoSection.append(zhaoGrid); zhaoParent.append(zhaoSection);
   try {
     const zhaoData = await zhaoUI.zhaoRequest('/api/videos?size=20');
@@ -26,6 +26,8 @@ async function zhaoShowcaseVideos(zhaoParent) {
 }
 
 async function zhaoShowcaseSamples(zhaoParent, zhaoKind) {
+  try { const zhaoSystem = await zhaoUI.zhaoRequest('/api/system'); if (!zhaoSystem.zhaoExamplesEnabled) return; }
+  catch { return; }
   const zhaoSection = zhaoUI.zhaoNode('section', 'zhao-surface zhao-sample-section'); zhaoSection.dataset.zhaoSample = 'true';
   const zhaoIsOrder = zhaoKind === 'orders';
   zhaoSection.append(zhaoUI.zhaoNode('h2', '', zhaoIsOrder ? '课程订单样例 · 非我的真实订单' : '课程评价样例 · 非真实用户口碑'), zhaoUI.zhaoNode('p', 'zhao-sample-notice', '按项目作者要求生成，仅用于课程展示；独立入库，不属于任何真实账号，不占库存、不支付、不计入真实业务统计。'));
