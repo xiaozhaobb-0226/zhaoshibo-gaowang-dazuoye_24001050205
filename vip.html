@@ -1,54 +1,34 @@
-<!-- 姓名：赵士渤；学号：24001050205；时间：2026-12-14 -->
+<!-- 姓名：赵士渤；学号：24001050205；时间：2026-12-15 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ffe9d7">
-  <title>大麦 VIP · 会员中心</title>
-  <meta name="description" content="大麦课程项目会员中心，会员权益、积分商城与本地兑换演示。">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>会员中心 · 大麦</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/zhaoshibo.css">
   <script src="assests/fonts/iconfont.js" defer></script>
   <script src="js/zhao-common.js" defer></script>
+  <script src="js/zhao-account.js" defer></script>
+  <script src="js/zhao-showcase.js" defer></script>
   <script src="js/zhao-platform.js" defer></script>
   <script src="js/zhao-vip.js" defer></script>
 </head>
-<body>
-  <div class="zhao-app zhao-vip-app">
-    <header class="zhao-vip-header"><h1>会员中心</h1><p>课程原型 · 非真实会员与积分</p></header>
-    <main class="zhao-vip-main">
-      <p id="zhao-vip-status" class="zhao-load-status" role="status">正在加载会员权益…</p>
-      <section class="zhao-vip-membership" aria-label="会员信息及权益">
-        <div class="zhao-vip-card">
-          <div class="zhao-vip-profile"><img class="zhao-vip-avatar" src="assests/images/zhao-profile-avatar.svg" alt="演示账号头像" width="60" height="60"><div><div class="zhao-vip-name-row"><h2 id="zhao-vip-name">赵士渤</h2><span class="zhao-vip-level"><svg aria-hidden="true"><use href="assests/images/zhao-vip-art.svg#zhao-crown"></use></svg><span id="zhao-vip-level">铂金会员</span></span></div><button id="zhao-vip-expiry" type="button" data-zhao-vip-action="membership">会员有效期 <span aria-hidden="true">›</span></button></div></div>
-          <svg class="zhao-vip-jewel" aria-hidden="true"><use href="assests/images/zhao-vip-art.svg#zhao-jewel"></use></svg>
-          <div class="zhao-vip-card-bottom"><button class="zhao-vip-growth" type="button" data-zhao-vip-action="growth"><span><strong id="zhao-vip-growth-value">346</strong><span id="zhao-vip-growth-target"> /800</span> <b>成长值 ›</b></span><span class="zhao-vip-progress" role="progressbar" aria-label="会员成长值" aria-valuemin="0" aria-valuemax="800" aria-valuenow="346"><span id="zhao-vip-progress-fill"></span></span></button><button class="zhao-vip-points" type="button" data-zhao-vip-action="records"><span><strong id="zhao-vip-points">630</strong>积分</span><small>兑换记录 ›</small></button></div>
-        </div>
-        <nav class="zhao-vip-benefits" id="zhao-vip-benefits" aria-label="会员专属权益"></nav>
-      </section>
-      <button class="zhao-vip-upgrade" type="button" data-zhao-vip-action="upgrade"><span class="zhao-vip-upgrade-star" aria-hidden="true">★</span><span>限时 <strong id="zhao-vip-upgrade-price">¥388</strong>直通黑钻会员，畅享权益</span><b>去开通</b></button>
-
-      <section class="zhao-vip-rights" aria-label="精选会员权益">
-        <section class="zhao-vip-right-panel" aria-labelledby="zhao-vip-movie-heading"><div class="zhao-vip-panel-heading"><h2 id="zhao-vip-movie-heading">电影权益</h2><button type="button" data-zhao-vip-action="movie">全部 ›</button></div><div class="zhao-vip-movie-perks"><button class="zhao-vip-discount" type="button" id="zhao-vip-discount"><span class="zhao-vip-perk-label">电影会员价</span><span class="zhao-vip-discount-value">减 <strong id="zhao-vip-discount-value">4</strong> 元</span><span id="zhao-vip-discount-times">可用2次</span><b id="zhao-vip-discount-cost">168积分兑</b></button><button class="zhao-vip-movie-ticket" id="zhao-vip-movie-ticket" type="button"><img id="zhao-vip-movie-image" alt="电影权益海报" width="52" height="68"><span id="zhao-vip-movie-title">复仇者联盟5</span><b>买一赠一</b></button></div></section>
-        <section class="zhao-vip-right-panel" aria-labelledby="zhao-vip-show-heading"><div class="zhao-vip-panel-heading"><h2 id="zhao-vip-show-heading">演出权益</h2><button type="button" data-zhao-vip-action="show">全部 ›</button></div><div class="zhao-vip-show-perk"><img id="zhao-vip-show-image" alt="演出权益海报" width="90" height="120"><div><span class="zhao-vip-perk-label">演出免费票</span><h3 id="zhao-vip-show-title"></h3><button class="zhao-vip-orange-button" id="zhao-vip-show-redeem" type="button">去兑换</button></div></div></section>
-      </section>
-
-      <section class="zhao-vip-carousel" aria-label="会员精选活动" aria-roledescription="轮播图"><div class="zhao-vip-carousel-art" aria-hidden="true"><span class="zhao-vip-mini-card zhao-vip-mini-card-back"></span><span class="zhao-vip-mini-card"><small>大麦 VIP · 黑钻</small><b>黑钻包厢</b><span>专属观演席位</span><svg><use href="assests/images/zhao-vip-art.svg#zhao-jewel"></use></svg></span></div><div class="zhao-vip-carousel-copy"><h2 id="zhao-vip-slide-title">黑钻包厢 直达现场</h2><p id="zhao-vip-slide-subtitle">周周更新</p><button id="zhao-vip-slide-action" type="button">立即参与</button></div><button id="zhao-vip-carousel-pause" class="zhao-vip-carousel-pause" type="button">暂停</button><div class="zhao-vip-carousel-dots" id="zhao-vip-slide-dots" aria-label="选择活动"></div></section>
-
-      <section class="zhao-vip-shop" aria-label="会员积分商城"><div class="zhao-vip-shop-heading"><div role="tablist" aria-label="商城分类"><button id="zhao-vip-shop-tab" class="zhao-vip-shop-tab zhao-is-selected" role="tab" aria-selected="true" aria-controls="zhao-vip-products" type="button" data-zhao-vip-category="points">积分商城</button><button id="zhao-vip-fans-tab" class="zhao-vip-shop-tab" role="tab" aria-selected="false" aria-controls="zhao-vip-products" tabindex="-1" type="button" data-zhao-vip-category="fans">粉丝定制</button></div><button class="zhao-vip-search" type="button" data-zhao-vip-action="search">搜索 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg></button></div><div class="zhao-vip-search-status" id="zhao-vip-search-status" hidden><span></span><button type="button" id="zhao-vip-search-clear">清除 ×</button></div><div class="zhao-vip-products" id="zhao-vip-products" role="tabpanel" aria-labelledby="zhao-vip-shop-tab"></div></section>
-      <footer class="zhao-footer"><span class="zhao-footer-brand">大麦<span>让热爱发生</span></span><p>课程演示账号 · 非真实会员 · 积分兑换仅保存在本机</p><button type="button" data-zhao-vip-action="reset">重置本地兑换演示</button></footer>
-    </main>
+<body class="zhao-vip-page" data-zhao-platform="java">
+  <div class="zhao-app">
+    <header class="zhao-sub-header"><a href="index.html" aria-label="返回首页">‹</a><h1>会员中心</h1></header>
+    <main class="zhao-sub-main"><section class="zhao-surface" role="status">正在加载会员中心…</section></main>
+    <footer class="zhao-footer"><span class="zhao-footer-brand">大麦 · 让热爱发生</span><p>赵士渤 · 24001050205 · 独立观演服务，不提供官方出票或支付</p><a href="about.html">项目说明与观演指南</a></footer>
     <nav class="zhao-bottom-nav" aria-label="底部导航">
       <a class="zhao-bottom-item" href="index.html"><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-shouye"></use></svg><span>首页</span></a>
       <a class="zhao-bottom-item" href="venues.html"><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-dingwei"></use></svg><span>影院 · 场馆</span></a>
       <a class="zhao-bottom-item zhao-is-active" href="vip.html" aria-current="page"><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-vip"></use></svg><span>大麦 VIP</span></a>
       <a class="zhao-bottom-item" href="live.html"><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-faxian"></use></svg><span>现场</span></a>
-      <a class="zhao-bottom-item zhao-profile-tab" href="profile.html"><span class="zhao-notification-dot"></span><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-wode"></use></svg><span>我的</span></a>
+      <a class="zhao-bottom-item zhao-profile-tab" href="profile.html"><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-wode"></use></svg><span>我的</span></a>
     </nav>
   </div>
   <dialog class="zhao-dialog" id="zhao-common-dialog" aria-labelledby="zhao-common-dialog-title"><div class="zhao-dialog-header"><h2 id="zhao-common-dialog-title"></h2><button class="zhao-dialog-close" type="button" aria-label="关闭弹窗">×</button></div><div id="zhao-common-dialog-body"></div></dialog>
-  <div class="zhao-toast" id="zhao-common-toast" role="status" hidden></div>
-  <noscript><p class="zhao-noscript">请启用 JavaScript 以加载会员数据。</p></noscript>
+  <div id="zhao-common-toast" class="zhao-toast" role="status" hidden></div>
+  <noscript><p class="zhao-noscript">请启用JavaScript以加载接口数据。</p></noscript>
 </body>
 </html>

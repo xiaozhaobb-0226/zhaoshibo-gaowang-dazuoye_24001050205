@@ -1,13 +1,18 @@
 // 姓名：赵士渤；学号：24001050205；时间：2026-12-15
 'use strict';
 
-const zhaoPlatformReady = fetch('/api/system').then(async (zhaoResponse) => {
-  if (!zhaoResponse.ok) return false;
-  const zhaoPayload = await zhaoResponse.json();
-  const zhaoJava = zhaoPayload.code === 0 && zhaoPayload.data?.zhaoPlatform === 'java';
-  if (zhaoJava) document.querySelectorAll('.zhao-notification-dot').forEach((zhaoNode) => { zhaoNode.hidden = true; });
-  return zhaoJava;
-}).catch(() => false);
+async function zhaoLoadPage(zhaoRender) {
+  try {
+    const zhaoSystem = await zhaoUI.zhaoRequest('/api/system');
+    if (zhaoSystem.zhaoPlatform !== 'java') throw new Error('请通过本项目统一服务访问页面。');
+    await zhaoRender();
+  } catch (zhaoError) {
+    const zhaoMain = document.querySelector('main');
+    zhaoMain.replaceChildren(zhaoUI.zhaoNode('section', 'zhao-surface'));
+    zhaoMain.firstElementChild.setAttribute('role', 'alert');
+    zhaoUI.zhaoError(zhaoMain.firstElementChild, new Error('服务暂不可用：' + zhaoError.message), () => zhaoLoadPage(zhaoRender));
+  }
+}
 
 function zhaoPlatformLink(zhaoText, zhaoHref) {
   const zhaoLink = zhaoUI.zhaoNode('a', 'zhao-secondary-button', zhaoText); zhaoLink.href = zhaoHref; return zhaoLink;
@@ -118,7 +123,6 @@ async function zhaoPlatformLive() {
       const zhaoArticle = zhaoUI.zhaoNode('article', 'zhao-review-card'); zhaoArticle.append(zhaoUI.zhaoNode('h3', '', zhaoReview.zhaoTitle), zhaoUI.zhaoNode('p', 'zhao-review-rating', '★'.repeat(zhaoReview.zhaoRating) + ' · ' + zhaoReview.zhaoAuthor), zhaoUI.zhaoNode('p', '', zhaoReview.zhaoContent), zhaoPlatformLink('查看内容', 'detail.html?id=' + encodeURIComponent(zhaoReview.zhaoEventId))); zhaoReviewPanel.append(zhaoArticle);
     }
   } catch (zhaoError) { zhaoReviewPanel.append(zhaoUI.zhaoNode('p', '', zhaoError.message), zhaoUI.zhaoButton('重新加载', zhaoPlatformLive)); }
-  await zhaoShowcaseSamples(zhaoMain, 'reviews');
 }
 
 async function zhaoPlatformVip() {

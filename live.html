@@ -3,45 +3,32 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ffe1d8">
-  <meta name="description" content="大麦现场课程页面，发现演出图文、热榜与观演分享。">
-  <title>大麦现场 · 记录每一份热爱</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>大麦现场 · 大麦</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/zhaoshibo.css">
   <script src="assests/fonts/iconfont.js" defer></script>
   <script src="js/zhao-common.js" defer></script>
+  <script src="js/zhao-account.js" defer></script>
   <script src="js/zhao-showcase.js" defer></script>
   <script src="js/zhao-platform.js" defer></script>
   <script src="js/zhao-live.js" defer></script>
 </head>
-<body>
-  <div class="zhao-app zhao-live-app">
-    <header class="zhao-live-header"><h1>大麦现场</h1></header>
-    <main class="zhao-live-main">
-      <section class="zhao-live-discover" aria-label="现场发现">
-        <section class="zhao-live-hot" aria-labelledby="zhao-live-hot-title"><div class="zhao-live-hot-heading"><h2 id="zhao-live-hot-title">最热现场</h2><button type="button" data-zhao-live-action="heat"><span aria-hidden="true">♨</span> 去加热 ›</button></div><ol id="zhao-live-ranking" class="zhao-live-ranking"></ol></section>
-        <div class="zhao-live-spotlights"><button class="zhao-live-promo zhao-live-welfare" type="button" data-zhao-live-action="welfare"><span class="zhao-live-promo-heading">每日福利<span aria-hidden="true">›</span></span><span class="zhao-live-promo-content"><span class="zhao-live-gift-art" aria-hidden="true"><i></i><b>✦</b></span><span><strong>天天抽奖</strong><small>每日免费领券</small></span></span></button><section class="zhao-live-promo zhao-live-activity" aria-labelledby="zhao-live-activity-heading"><button type="button" id="zhao-live-activity-button"><span class="zhao-live-promo-heading" id="zhao-live-activity-heading">热门活动<span aria-hidden="true">›</span></span><span class="zhao-live-promo-content"><span class="zhao-live-activity-art" aria-hidden="true"><svg><use href="#icon--dianyingyuan-"></use></svg></span><span><strong id="zhao-live-activity-title">炸裂舞台剧</strong><small id="zhao-live-activity-subtitle">看完立刻想买票！</small></span></span></button><div class="zhao-live-activity-dots" id="zhao-live-activity-dots" aria-label="选择热门活动"></div></section></div>
-      </section>
-      <section class="zhao-live-community" aria-label="现场内容社区">
-        <div class="zhao-live-tabs" role="tablist" aria-label="动态类型"><button id="zhao-live-tab-following" type="button" role="tab" aria-selected="false" aria-controls="zhao-live-feed" tabindex="-1" data-zhao-live-tab="following">关注</button><button id="zhao-live-tab-recommended" class="zhao-is-selected" type="button" role="tab" aria-selected="true" aria-controls="zhao-live-feed" data-zhao-live-tab="recommended">推荐</button><button id="zhao-live-tab-top" type="button" role="tab" aria-selected="false" aria-controls="zhao-live-feed" tabindex="-1" data-zhao-live-tab="top">顶级现场</button></div>
-        <nav class="zhao-live-categories" id="zhao-live-categories" aria-label="现场演出分类"></nav>
-        <p class="zhao-live-status" id="zhao-live-status" role="status">正在寻找值得记录的现场…</p>
-        <div class="zhao-live-feed" id="zhao-live-feed" role="tabpanel" aria-labelledby="zhao-live-tab-recommended"><div class="zhao-live-column" id="zhao-live-column-left"></div><div class="zhao-live-column" id="zhao-live-column-right"></div></div>
-        <button class="zhao-live-more" id="zhao-live-more" type="button" hidden>加载更多现场</button>
-      </section>
-      <footer class="zhao-footer"><span class="zhao-footer-brand">大麦<span>让热爱发生</span></span><p>课程图文演示 · 点赞、关注与加热仅保存在本机</p><p>素材为本地海报，暂无现场视频；不提供真实抽奖或票务服务</p></footer>
-    </main>
+<body class="zhao-live-page" data-zhao-platform="java">
+  <div class="zhao-app">
+    <header class="zhao-sub-header"><a href="index.html" aria-label="返回首页">‹</a><h1>大麦现场</h1></header>
+    <main class="zhao-sub-main"><section class="zhao-surface" role="status">正在加载大麦现场…</section></main>
+    <footer class="zhao-footer"><span class="zhao-footer-brand">大麦 · 让热爱发生</span><p>赵士渤 · 24001050205 · 独立观演服务，不提供官方出票或支付</p><a href="about.html">项目说明与观演指南</a></footer>
     <nav class="zhao-bottom-nav" aria-label="底部导航">
       <a class="zhao-bottom-item" href="index.html"><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-shouye"></use></svg><span>首页</span></a>
       <a class="zhao-bottom-item" href="venues.html"><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-dingwei"></use></svg><span>影院 · 场馆</span></a>
       <a class="zhao-bottom-item" href="vip.html"><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-vip"></use></svg><span>大麦 VIP</span></a>
       <a class="zhao-bottom-item zhao-is-active" href="live.html" aria-current="page"><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-faxian"></use></svg><span>现场</span></a>
-      <a class="zhao-bottom-item zhao-profile-tab" href="profile.html"><span class="zhao-notification-dot"></span><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-wode"></use></svg><span>我的</span></a>
+      <a class="zhao-bottom-item zhao-profile-tab" href="profile.html"><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-wode"></use></svg><span>我的</span></a>
     </nav>
   </div>
-  <dialog class="zhao-dialog zhao-live-dialog" id="zhao-live-dialog" aria-labelledby="zhao-live-dialog-title"><div class="zhao-dialog-header"><h2 id="zhao-live-dialog-title"></h2><button class="zhao-dialog-close" type="button" aria-label="关闭弹窗">×</button></div><div id="zhao-live-dialog-body"></div></dialog>
-  <div class="zhao-toast" id="zhao-live-toast" role="status" hidden></div>
-  <noscript><p class="zhao-noscript">请启用 JavaScript 加载现场内容。</p></noscript>
+  <dialog class="zhao-dialog" id="zhao-common-dialog" aria-labelledby="zhao-common-dialog-title"><div class="zhao-dialog-header"><h2 id="zhao-common-dialog-title"></h2><button class="zhao-dialog-close" type="button" aria-label="关闭弹窗">×</button></div><div id="zhao-common-dialog-body"></div></dialog>
+  <div id="zhao-common-toast" class="zhao-toast" role="status" hidden></div>
+  <noscript><p class="zhao-noscript">请启用JavaScript以加载接口数据。</p></noscript>
 </body>
 </html>

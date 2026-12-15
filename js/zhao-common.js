@@ -54,7 +54,7 @@ const zhaoUI = {
     for (const zhaoStorageName of ['sessionStorage', 'localStorage']) {
       try {
         const zhaoSession = this.zhaoRead('zhao-session', null, window[zhaoStorageName]);
-        if (zhaoSession && typeof zhaoSession.zhaoToken === 'string' && /^(?:[a-f0-9]{64}|[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/.test(zhaoSession.zhaoToken) && zhaoSession.zhaoToken.length < 2048) return zhaoSession;
+        if (zhaoSession && typeof zhaoSession.zhaoToken === 'string' && /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(zhaoSession.zhaoToken) && zhaoSession.zhaoToken.length < 2048) return zhaoSession;
       } catch { continue; }
     }
     return null;
@@ -76,8 +76,8 @@ const zhaoUI = {
         this.zhaoClearSession();
         if (document.body.hasAttribute('data-zhao-admin')) {
           document.dispatchEvent(new Event('zhao-auth-expired'));
-          this.zhaoLogin(true);
         }
+        this.zhaoLogin(true);
       }
       const zhaoError = new Error(zhaoPayload.message || '接口请求失败');
       zhaoError.zhaoStatus = zhaoResponse.status;

@@ -77,7 +77,6 @@ function zhaoCreateCard(zhaoItem, zhaoIsMovie = false) {
   zhaoPoster.setAttribute('aria-label', `查看${zhaoItem.zhaoTitle}详情`);
   zhaoPoster.append(zhaoImage(zhaoItem));
   const zhaoTag = zhaoElement('span', 'zhao-card-tag', zhaoItem.zhaoTag);
-  if (zhaoIsMovie && zhaoItem.zhaoBadge) zhaoTag.append(zhaoElement('span', 'zhao-movie-badge', zhaoItem.zhaoBadge));
   zhaoPoster.append(zhaoTag);
   if (zhaoItem.zhaoWant) zhaoPoster.append(zhaoElement('span', 'zhao-movie-want', zhaoItem.zhaoWant));
   zhaoCard.append(zhaoPoster, zhaoButton('zhao-card-title', zhaoItem.zhaoTitle, () => zhaoShowDetails(zhaoItem.zhaoId)));
@@ -301,7 +300,7 @@ async function zhaoLoadHome() {
     const zhaoStatus = zhaoSelect('#zhao-load-status');
     zhaoStatus.classList.add('zhao-has-error');
     zhaoSelect('#zhao-discovery-status').textContent = '精选内容暂不可用，请使用上方重新加载。';
-    zhaoStatus.replaceChildren(zhaoElement('p', '', '加载失败。请使用 node backend/zhao-server.js 启动项目后访问首页。'), zhaoButton('zhao-secondary-button', '重新加载', () => window.location.reload()));
+    zhaoStatus.replaceChildren(zhaoElement('p', '', '加载失败。请在项目根目录运行 scripts/zhao-start-java.ps1，并通过 http://127.0.0.1:8081 访问。'), zhaoButton('zhao-secondary-button', '重新加载', () => window.location.reload()));
   }
 }
 

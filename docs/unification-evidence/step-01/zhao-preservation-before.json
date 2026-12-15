@@ -1,0 +1,14 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-15"
+  },
+  "zhaoTables": [
+    "zhao_users",
+    "zhao_orders",
+    "zhao_reviews",
+    "zhao_favorites"
+  ],
+  "zhaoFingerprint": "08be8fc2443c9621f3af289bf890132e4a0e1e3138a30a969fac86e64d56a5e2"
+}

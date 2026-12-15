@@ -3,40 +3,26 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ffe6dd">
-  <meta name="description" content="个人中心，管理账号资料、登录安全、想看收藏与预约记录。">
-  <title>我的 - 大麦</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的大麦 · 大麦</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/zhaoshibo.css">
   <script src="assests/fonts/iconfont.js" defer></script>
   <script src="js/zhao-common.js" defer></script>
   <script src="js/zhao-account.js" defer></script>
+  <script src="js/zhao-showcase.js" defer></script>
   <script src="js/zhao-platform.js" defer></script>
   <script src="js/zhao-profile.js" defer></script>
 </head>
-<body>
-  <div class="zhao-app zhao-profile-app">
-    <header class="zhao-profile-header">
-      <div class="zhao-profile-topbar"><button type="button" data-zhao-profile-action="settings" aria-label="设置"><svg aria-hidden="true"><use href="assests/images/zhao-profile-icons.svg#zhao-settings"></use></svg></button><button class="zhao-profile-message" type="button" data-zhao-profile-action="messages" aria-label="消息中心"><svg aria-hidden="true"><use href="assests/images/zhao-profile-icons.svg#zhao-message"></use></svg><span id="zhao-profile-unread" hidden></span></button></div>
-      <div class="zhao-profile-account"><button class="zhao-profile-avatar-button" type="button" data-zhao-profile-action="edit" aria-label="编辑演示资料"><img src="assests/images/zhao-profile-avatar.svg" alt="戴墨镜的企鹅插画头像" width="80" height="80"></button><div class="zhao-profile-info"><button class="zhao-profile-name-row" type="button" data-zhao-profile-action="edit"><h1 id="zhao-profile-name">赵士渤</h1><span class="zhao-profile-member">♛ <span id="zhao-profile-level">铂金会员</span></span></button><div class="zhao-profile-social"><button type="button" data-zhao-profile-action="following">关注 <strong id="zhao-profile-following">0</strong></button><span></span><button type="button" data-zhao-profile-action="fans">粉丝 <strong id="zhao-profile-fans">0</strong></button><span></span><button type="button" data-zhao-profile-action="likes">获赞 <strong id="zhao-profile-likes">0</strong></button></div></div></div>
-    </header>
-    <main class="zhao-profile-main">
-      <section id="zhao-account-panel" class="zhao-account-panel" aria-label="账号状态" aria-live="polite"></section>
-      <p id="zhao-profile-status" class="zhao-load-status" role="status">正在加载个人中心…</p>
-      <section class="zhao-profile-overview zhao-profile-panel" aria-label="观演足迹与会员权益"><div class="zhao-profile-memories"><button class="zhao-profile-footprints" type="button" data-zhao-profile-action="footprints"><span><strong id="zhao-profile-footprints-count">2</strong>个<b>现场足迹 <i>›</i></b></span><span class="zhao-profile-memory-cover"><img id="zhao-profile-memory-cover" alt="足迹演出海报" width="46" height="46"><small id="zhao-profile-city">大连市</small></span></button><button class="zhao-profile-souvenirs" type="button" data-zhao-profile-action="souvenirs"><span><strong id="zhao-profile-souvenir-count">2</strong>张</span><b>纪念票 <i>›</i></b></button><button class="zhao-profile-badges" type="button" data-zhao-profile-action="badges"><strong id="zhao-profile-badge-status">待授权</strong><b>徽章 <i>›</i></b></button></div><a class="zhao-profile-vip-strip" href="vip.html"><strong>大麦 VIP</strong><span id="zhao-profile-vip-description">电影 · 指定影院6元双人电影代金券</span><b>会员中心 ›</b></a></section>
-      <nav class="zhao-profile-shortcuts zhao-profile-panel" aria-label="我的订单与收藏"><button type="button" data-zhao-profile-action="orders"><svg aria-hidden="true"><use href="assests/images/zhao-profile-icons.svg#zhao-order"></use></svg><span>我的订单</span></button><button type="button" data-zhao-profile-action="coupons"><svg aria-hidden="true"><use href="assests/images/zhao-profile-icons.svg#zhao-coupon"></use></svg><span>优惠卡券 <span id="zhao-profile-coupon-count">3</span></span></button><button type="button" data-zhao-profile-action="reservations"><svg aria-hidden="true"><use href="assests/images/zhao-profile-icons.svg#zhao-calendar"></use></svg><span>抢票预约</span></button><button type="button" data-zhao-profile-action="favorites"><svg aria-hidden="true"><use href="assests/images/zhao-profile-icons.svg#zhao-heart"></use></svg><span>想看 <span id="zhao-profile-favorite-count">0</span></span></button></nav>
-      <button class="zhao-profile-wallet zhao-profile-panel" type="button" data-zhao-profile-action="wallet"><strong>我的票夹</strong><span>暂无待观看的票</span><b>查看更多票 ›</b></button>
-      <section class="zhao-profile-services zhao-profile-panel" aria-label="更多服务"><div class="zhao-profile-service-grid"><button type="button" data-zhao-profile-action="address"><svg aria-hidden="true"><use href="assests/images/zhao-profile-icons.svg#zhao-person"></use></svg><span>观演人/地址</span></button><button type="button" data-zhao-profile-action="support"><svg aria-hidden="true"><use href="assests/images/zhao-profile-icons.svg#zhao-headset"></use></svg><span>在线客服</span></button><button type="button" data-zhao-profile-action="shop"><svg aria-hidden="true"><use href="assests/images/zhao-profile-icons.svg#zhao-shop"></use></svg><span>周边商城</span></button><button type="button" data-zhao-profile-action="group"><svg aria-hidden="true"><use href="assests/images/zhao-profile-icons.svg#zhao-group"></use></svg><span>观演团</span></button></div></section>
-      <button class="zhao-profile-creator" type="button" data-zhao-profile-action="creator"><span class="zhao-profile-creator-character" aria-hidden="true"><svg><use href="assests/images/zhao-profile-icons.svg#zhao-headset"></use></svg><i></i></span><span class="zhao-profile-creator-copy"><strong>发视频 领现金</strong><b>大麦创作者·激励计划</b></span><span class="zhao-profile-creator-stage" aria-hidden="true"></span><span class="zhao-profile-banner-dot" aria-hidden="true"></span></button>
-      <section class="zhao-profile-recommendations" aria-label="个人推荐与动态"><div class="zhao-profile-tabs" role="tablist" aria-label="内容类型"><button id="zhao-profile-recommended-tab" class="zhao-is-selected" type="button" role="tab" aria-selected="true" aria-controls="zhao-profile-content" data-zhao-profile-tab="recommended">专属推荐</button><button id="zhao-profile-activities-tab" type="button" role="tab" aria-selected="false" aria-controls="zhao-profile-content" tabindex="-1" data-zhao-profile-tab="activities">动态 <span id="zhao-profile-activity-count">6</span></button></div><div id="zhao-profile-content" class="zhao-profile-content" role="tabpanel" aria-labelledby="zhao-profile-recommended-tab"></div></section>
-      <footer class="zhao-footer"><span class="zhao-footer-brand">大麦<span>让热爱发生</span></span><p>课程演示账号 · 非真实会员 · 无真实订单或个人身份认证</p></footer>
-    </main>
-    <button class="zhao-profile-record" type="button" data-zhao-profile-action="record"><svg aria-hidden="true"><use href="assests/images/zhao-profile-icons.svg#zhao-edit"></use></svg><span>记录<br>现场</span></button>
+<body class="zhao-profile-page" data-zhao-platform="java">
+  <div class="zhao-app">
+    <header class="zhao-sub-header"><a href="index.html" aria-label="返回首页">‹</a><h1>我的大麦</h1></header>
+    <main class="zhao-sub-main"><section class="zhao-surface" role="status">正在加载我的大麦…</section></main>
+    <footer class="zhao-footer"><span class="zhao-footer-brand">大麦 · 让热爱发生</span><p>赵士渤 · 24001050205 · 独立观演服务，不提供官方出票或支付</p><a href="about.html">项目说明与观演指南</a></footer>
     <nav class="zhao-bottom-nav" aria-label="底部导航"><a class="zhao-bottom-item" href="index.html"><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-shouye"></use></svg><span>首页</span></a><a class="zhao-bottom-item" href="venues.html"><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-dingwei"></use></svg><span>影院 · 场馆</span></a><a class="zhao-bottom-item" href="vip.html"><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-vip"></use></svg><span>大麦 VIP</span></a><a class="zhao-bottom-item" href="live.html"><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-faxian"></use></svg><span>现场</span></a><a class="zhao-bottom-item zhao-is-active zhao-profile-tab" href="profile.html" aria-current="page"><span class="zhao-notification-dot" id="zhao-profile-nav-dot"></span><svg class="zhao-bottom-icon" aria-hidden="true"><use href="#icon-wode"></use></svg><span>我的</span></a></nav>
   </div>
-  <dialog class="zhao-dialog zhao-profile-dialog" id="zhao-profile-dialog" aria-labelledby="zhao-profile-dialog-title"><div class="zhao-dialog-header"><h2 id="zhao-profile-dialog-title"></h2><button class="zhao-dialog-close" type="button" aria-label="关闭弹窗">×</button></div><div id="zhao-profile-dialog-body"></div></dialog>
-  <div class="zhao-toast" id="zhao-profile-toast" role="status" hidden></div>
-  <noscript><p class="zhao-noscript">请启用 JavaScript 加载个人中心数据。</p></noscript>
+  <dialog class="zhao-dialog" id="zhao-common-dialog" aria-labelledby="zhao-common-dialog-title"><div class="zhao-dialog-header"><h2 id="zhao-common-dialog-title"></h2><button class="zhao-dialog-close" type="button" aria-label="关闭弹窗">×</button></div><div id="zhao-common-dialog-body"></div></dialog>
+  <div id="zhao-common-toast" class="zhao-toast" role="status" hidden></div>
+  <noscript><p class="zhao-noscript">请启用JavaScript以加载接口数据。</p></noscript>
 </body>
 </html>
