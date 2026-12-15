@@ -1,0 +1,59 @@
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
+package zhao.damai;
+
+import io.jsonwebtoken.JwtException;
+import jakarta.validation.Validation;
+import org.junit.jupiter.api.Test;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import zhao.damai.model.zhaoEntities.*;
+import zhao.damai.model.zhaoRequests.*;
+import zhao.damai.security.*;
+import zhao.damai.service.zhaoCatalog;
+import zhao.damai.web.zhaoFailure;
+import java.time.Instant;
+import java.util.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+class zhaoUnitTest {
+    private zhaoJwt zhaoJwt() { return new zhaoJwt(Base64.getEncoder().encodeToString(new byte[32])); }
+    @Test void zhaoJwtRoundTrip() {
+        var zhaoJwt = zhaoJwt(); var zhaoClaims = zhaoJwt.zhaoParse(zhaoJwt.zhaoIssue("zhao-user", "zhao-session", Instant.now().plusSeconds(60)));
+        assertEquals("zhao-user", zhaoClaims.getSubject()); assertEquals("zhao-session", zhaoClaims.getId()); assertEquals("zhao-damai-web", zhaoClaims.getIssuer());
+    }
+    @Test void zhaoJwtExpired() { var zhaoJwt = zhaoJwt(); assertThrows(JwtException.class, () -> zhaoJwt.zhaoParse(zhaoJwt.zhaoIssue("zhao-user", "zhao-session", Instant.now().minusSeconds(10)))); }
+    @Test void zhaoJwtWrongKey() {
+        byte[] zhaoBytes = new byte[32]; Arrays.fill(zhaoBytes, (byte) 1); var zhaoOther = new zhaoJwt(Base64.getEncoder().encodeToString(zhaoBytes));
+        assertThrows(JwtException.class, () -> zhaoOther.zhaoParse(zhaoJwt().zhaoIssue("zhao-user", "zhao-session", Instant.now().plusSeconds(60))));
+    }
+    @Test void zhaoJwtRejectsWeakKey() { assertThrows(IllegalStateException.class, () -> new zhaoJwt("AA==")); }
+    @Test void zhaoPageDefaults() { assertEquals(6, zhaoCatalog.zhaoNumber(Map.of(), "size", 6, 50)); }
+    @Test void zhaoPageValid() { assertEquals(50, zhaoCatalog.zhaoNumber(Map.of("size", "50"), "size", 6, 50)); }
+    @Test void zhaoPageRejectsFractionsAndSql() { for (String zhaoValue : List.of("1.5", "0", "-1", "", "1 OR 1=1", "99999999", "51")) assertThrows(zhaoFailure.class, () -> zhaoCatalog.zhaoNumber(Map.of("size", zhaoValue), "size", 6, 50)); }
+    @Test void zhaoKeywordLength() { assertThrows(zhaoFailure.class, () -> zhaoCatalog.zhaoText(Map.of("kw", "字".repeat(61)), "kw")); }
+    @Test void zhaoBcryptUsesSalt() { var zhaoPasswords = new BCryptPasswordEncoder(4); String zhaoFirst = zhaoPasswords.encode("zhaoUnit123"), zhaoSecond = zhaoPasswords.encode("zhaoUnit123"); assertNotEquals(zhaoFirst, zhaoSecond); assertTrue(zhaoPasswords.matches("zhaoUnit123", zhaoFirst)); assertFalse(zhaoPasswords.matches("wrong123", zhaoFirst)); }
+    @Test void zhaoRegistrationValidation() {
+        try (var zhaoFactory = Validation.buildDefaultValidatorFactory()) {
+            var zhaoValidator = zhaoFactory.getValidator();
+            assertTrue(zhaoValidator.validate(new zhaoRegister("zhaoUser", "secure123", "user@example.org", "测试账号")).isEmpty());
+            assertFalse(zhaoValidator.validate(new zhaoRegister("x", "short", "invalid", "")).isEmpty());
+            assertFalse(zhaoValidator.validate(new zhaoRegister("zhaoUser", "只有中文123456", "user@example.org", "测试账号")).isEmpty());
+        }
+    }
+    @Test void zhaoOrderValidation() {
+        try (var zhaoFactory = Validation.buildDefaultValidatorFactory()) {
+            var zhaoValidator = zhaoFactory.getValidator();
+            assertFalse(zhaoValidator.validate(new zhaoOrderCreate("", 7, "bad", "")).isEmpty());
+            assertTrue(zhaoValidator.validate(new zhaoOrderCreate("zhao-event", 1, UUID.randomUUID().toString(), "")).isEmpty());
+        }
+    }
+    @Test void zhaoFingerprintChangesWithPasswordOrRole() {
+        zhaoUser zhaoUser = new zhaoUser(); zhaoUser.zhaoId = "zhao-user"; zhaoUser.zhaoPasswordHash = "first";
+        String zhaoFirst = zhaoSecurity.zhaoFingerprint(zhaoUser); zhaoUser.zhaoPasswordHash = "second"; assertNotEquals(zhaoFirst, zhaoSecurity.zhaoFingerprint(zhaoUser));
+        zhaoFirst = zhaoSecurity.zhaoFingerprint(zhaoUser); zhaoUser.zhaoRole = "admin"; assertNotEquals(zhaoFirst, zhaoSecurity.zhaoFingerprint(zhaoUser));
+    }
+    @Test void zhaoEntityValidationRequiresSource() {
+        try (var zhaoFactory = Validation.buildDefaultValidatorFactory()) {
+            var zhaoEvent = new zhaoEvent(); assertFalse(zhaoFactory.getValidator().validate(zhaoEvent).isEmpty()); assertFalse(zhaoEvent.zhaoSaleEnabled); assertEquals(0, zhaoEvent.zhaoStock);
+        }
+    }
+}
