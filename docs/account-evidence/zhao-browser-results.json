@@ -1,0 +1,38 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-15"
+  },
+  "zhaoPassed": true,
+  "zhaoChecks": [
+    "Chrome 注册表单真实入库并跳转登录，联系邮箱不冒称已验证",
+    "Chrome 实际登录保存JWT，不保存明文密码",
+    "Chrome 错误当前密码返回403，资料不被修改且保留登录",
+    "Chrome 修改昵称/邮箱真实持久化，刷新仍一致",
+    "Chrome 两次新密码不一致在前端阻止提交",
+    "Chrome 改密后清除前端登录，旧JWT及旧密码均失效",
+    "Chrome 新密码可真实登录并读取原资料",
+    "Chrome 自助设置拒绝注入管理员角色",
+    "Chrome login.html四种视口无横向溢出",
+    "Chrome register.html四种视口无横向溢出",
+    "Chrome profile.html四种视口无横向溢出",
+    "Chrome about.html四种视口无横向溢出",
+    "Chrome 正常退出并恢复游客状态，无脚本错误",
+    "Edge 注册表单真实入库并跳转登录，联系邮箱不冒称已验证",
+    "Edge 实际登录保存JWT，不保存明文密码",
+    "Edge 错误当前密码返回403，资料不被修改且保留登录",
+    "Edge 修改昵称/邮箱真实持久化，刷新仍一致",
+    "Edge 两次新密码不一致在前端阻止提交",
+    "Edge 改密后清除前端登录，旧JWT及旧密码均失效",
+    "Edge 新密码可真实登录并读取原资料",
+    "Edge 自助设置拒绝注入管理员角色",
+    "Edge login.html四种视口无横向溢出",
+    "Edge register.html四种视口无横向溢出",
+    "Edge profile.html四种视口无横向溢出",
+    "Edge about.html四种视口无横向溢出",
+    "Edge 正常退出并恢复游客状态，无脚本错误"
+  ],
+  "zhaoFixtureCleanup": true,
+  "zhaoCloudCalls": 0
+}

@@ -17,6 +17,21 @@ import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class zhaoUnitTest {
+    @Test void zhaoAccountEditRequiresPasswordAndValidContact() {
+        try (var zhaoFactory = Validation.buildDefaultValidatorFactory()) {
+            var zhaoValidator = zhaoFactory.getValidator();
+            assertTrue(zhaoValidator.validate(new zhaoProfileEdit("我的昵称", "contact@example.org", "oldPass123")).isEmpty());
+            assertFalse(zhaoValidator.validate(new zhaoProfileEdit("x", "bad", "")).isEmpty());
+        }
+    }
+    @Test void zhaoPasswordChangeRequiresStrongPassword() {
+        try (var zhaoFactory = Validation.buildDefaultValidatorFactory()) {
+            var zhaoValidator = zhaoFactory.getValidator();
+            assertTrue(zhaoValidator.validate(new zhaoPasswordChange("oldPass123", "newPass456", "newPass456")).isEmpty());
+            assertFalse(zhaoValidator.validate(new zhaoPasswordChange("", "short", "")).isEmpty());
+            assertFalse(zhaoValidator.validate(new zhaoPasswordChange("oldPass123", "中文newPass456", "中文newPass456")).isEmpty());
+        }
+    }
     @Test void zhaoVideoRequiresLocalPathAndAttribution() {
         try (var zhaoFactory = Validation.buildDefaultValidatorFactory()) {
             var zhaoVideo = new zhaoVideo(); assertFalse(zhaoFactory.getValidator().validate(zhaoVideo).isEmpty());

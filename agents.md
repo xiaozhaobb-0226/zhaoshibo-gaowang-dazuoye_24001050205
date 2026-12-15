@@ -14,6 +14,8 @@
 
 ## 技术与资源约定
 
+- 2026-12-15补齐Java本人资料编辑与密码修改：/api/me/profile、/api/me/password，仅JWT本人、当前密码校验、用户行锁、参数白名单及限流；改密后密码指纹变化使所有旧JWT失效。登录注册/Java个人中心不再称演示账号，但未验证联系邮箱、无邮件找回、非官方出票及独立课程样例的限制必须如实保留。当前53业务HTTP操作；详见docs/account-improvements.md。不要把未实现服务改名为已实现。
+
 - 2026-12-15用户明确要求生成订单/评价填充，新增独立zhao_sample_orders/zhao_sample_reviews，课程样例必须醒目标记，不写入真实订单/评价、不属于真实账号、不计入真实统计；不伪造支付、库存、真实口碑。新增zhao_videos保存有来源/作者/授权的真实本地影像，不冒充在售演出现场。当前12业务表、51业务HTTP操作；来源/导入/限制见docs/showcase.md。不得随启动重置样例或覆盖管理员编辑。
 
 - 2026-12-15按用户新Web课程要求在backend/java内新增Java17/Spring Boot/MyBatis-Plus/MySQL/Redis后端，8081与原Node3000独立运行。前台通过/api/system识别后端，保留原资源/单页导航和旧阶段历史，不混用账号或迁移虚构教学内容。当前Java架构/接口/数据库见docs/java-web-guide.md、java-api.md、java-database.md。

@@ -24,11 +24,13 @@ function zhaoPlatformPanel(zhaoTitle) {
 async function zhaoPlatformProfile() {
   const { zhaoMain, zhaoSection } = zhaoPlatformPanel('我的大麦');
   document.querySelector('.zhao-profile-header').hidden = true;
-  zhaoSection.append(zhaoUI.zhaoNode('p', 'zhao-muted', '账号、收藏、预约和评价来自本系统数据库，不展示虚构会员等级或卡券。'));
+  zhaoSection.append(zhaoUI.zhaoNode('p', 'zhao-muted', '管理你的账号资料、想看收藏与预约记录。'));
+  const zhaoFooter = document.querySelector('.zhao-footer p'); if (zhaoFooter) zhaoFooter.textContent = '本系统独立账号 · 非大麦官方账号 · 不提供官方出票或支付';
   if (!zhaoUI.zhaoSession()) { zhaoSection.append(zhaoPlatformLink('登录 / 注册', 'login.html')); return; }
   try {
     const [zhaoUser, zhaoFavorites, zhaoOrders] = await Promise.all([zhaoUI.zhaoRequest('/api/me'), zhaoUI.zhaoRequest('/api/me/favorites'), zhaoUI.zhaoRequest('/api/orders?size=1')]);
     zhaoSection.append(zhaoUI.zhaoNode('h2', '', zhaoUser.zhaoDisplayName), zhaoUI.zhaoNode('p', '', '账号：' + zhaoUser.zhaoUsername), zhaoUI.zhaoNode('p', '', '我的预约 ' + zhaoOrders.zhaoTotal + ' · 想看 ' + zhaoFavorites.zhaoTotal), zhaoPlatformLink('我的订单', 'orders.html'));
+    zhaoSection.append(zhaoUI.zhaoNode('p', 'zhao-muted', '联系邮箱：' + (zhaoUser.zhaoEmail || '尚未设置') + '（未验证）'), zhaoUI.zhaoNode('p', 'zhao-muted', '注册时间：' + (zhaoUser.zhaoCreatedAt || '').replace('T', ' ')), zhaoUI.zhaoButton('编辑资料', () => zhaoAccountEdit(zhaoUser, 'profile')), zhaoUI.zhaoButton('修改密码', () => zhaoAccountEdit(zhaoUser, 'password')));
     if (zhaoUser.zhaoRole === 'admin') zhaoSection.append(zhaoPlatformLink('管理工作台', 'admin/index.html'));
     const zhaoLogout = zhaoUI.zhaoButton('退出登录', async () => {
       zhaoLogout.disabled = true;
@@ -37,6 +39,7 @@ async function zhaoPlatformProfile() {
     });
     zhaoSection.append(zhaoLogout);
     const zhaoGrid = zhaoUI.zhaoNode('section', 'zhao-catalog-grid'); zhaoGrid.append(...zhaoFavorites.zhaoList.map((zhaoItem) => zhaoUI.zhaoCard(zhaoItem))); zhaoMain.append(zhaoGrid);
+    if (!zhaoFavorites.zhaoTotal) zhaoGrid.append(zhaoUI.zhaoNode('p', 'zhao-muted', '还没有想看的演出，去详情页点亮收藏吧。'), zhaoPlatformLink('发现演出', 'list.html'));
     const zhaoServices = zhaoUI.zhaoNode('section', 'zhao-profile-services zhao-profile-panel');
     const zhaoServiceGrid = zhaoUI.zhaoNode('div', 'zhao-profile-service-grid');
     for (const [zhaoTitle, zhaoIcon, zhaoHref] of [['观演人/地址', 'zhao-person', 'about.html'], ['在线客服', 'zhao-headset', 'assistant.html'], ['周边商城', 'zhao-shop', 'about.html'], ['观演团', 'zhao-group', 'live.html']]) {

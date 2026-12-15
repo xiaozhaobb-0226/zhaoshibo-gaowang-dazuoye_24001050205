@@ -1,7 +1,7 @@
 <!-- 姓名：赵士渤；学号：24001050205；时间：2026-12-15 -->
 # Java版接口设计
 
-基地址`http://127.0.0.1:8081`；接口实况以本机`/v3/api-docs`和Swagger UI为准。新增视频与课程样例后，业务API为47个路径、51个操作，高于16个接口要求；另有静态HTML/字体的4组GET映射。统计按HTTP方法计算，不将实体枚举展开重复计数。原42操作是初始Java接入的历史数量。
+基地址`http://127.0.0.1:8081`；接口实况以本机`/v3/api-docs`和Swagger UI为准。新增视频/课程样例与账号自助设置后，业务API为49个路径、53个操作，高于16个接口要求；另有静态HTML/字体的4组GET映射。统计按HTTP方法计算，不将实体枚举展开重复计数。原42操作和视频接入时的51操作均为历史数量。
 
 响应统一：成功`{"code":0,"message":"ok","data":{...}}`，错误例如HTTP401时`{"code":401,"message":"请先登录","data":null}`。业务列表data均包含`zhaoList/zhaoTotal/zhaoPage/zhaoSize`；类别与收藏不分页时仅返回列表和适用的总数。分页page正整数、size1-50；关键词≤60字。
 
@@ -14,6 +14,8 @@
 | POST | /api/auth/login | BCrypt验证，签发JWT与Redis会话 |
 | POST | /api/auth/logout | 删除本人Redis会话，登录 |
 | GET | /api/me | 当前数据库账号，登录 |
+| PUT | /api/me/profile | 本人昵称、联系邮箱修改；zhaoDisplayName/zhaoEmail/zhaoCurrentPassword，验证当前密码，不允许指定ID/角色；邮箱不视为已验证 |
+| PUT | /api/me/password | 本人密码修改；zhaoCurrentPassword/zhaoNewPassword/zhaoConfirmPassword，旧密码验证、强度/一致性/不可复用；成功须重新登录 |
 | GET | /api/home | 首页JSON：内容/电影/分类映射/城市/启用轮播 |
 | GET | /api/categories | 分类，Redis缓存 |
 | GET | /api/events | 列表：page/size/kw/kind/category/city/venue/minPrice/maxPrice/sort |
@@ -52,6 +54,10 @@
 | POST | /api/ai/chat | 实际服务端模型代理，问题/历史验证、限流、并发上限 |
 
 ## 请求与响应示例
+
+账号自助接口不接收用户ID，始终从JWT读取本人身份；额外角色字段按未知字段400拒绝。资料编辑错误当前密码403、重复联系邮箱409；密码修改错误当前密码403、弱密码/不一致/复用旧密码400，未登录401。账号变更同一用户行锁串行处理，每用户15分钟最多20次账号修改尝试。返回仍为统一结构，不返回密码/哈希。
+
+改密成功data为`{"zhaoPasswordChanged":true,"zhaoReloginRequired":true}`。BCrypt哈希修改后，原Redis会话中的密码指纹与数据库不符，所有旧JWT后续请求401（并非立刻扫描删除所有Redis键；旧键按原TTL过期）。前台清除本机登录并提示使用新密码重登。
 
 活动响应及后台新增/编辑支持`zhaoSchedule`（原始完整档期，≤200字）与`zhaoOfficialUrl`（可选HTTPS原卡片链接，≤1000字）。它们与已有`zhaoDate`、`zhaoSourceUrl`并存；旧记录默认空串，前台档期回退到`zhaoDate`，不截断跨年范围。场馆`zhaoAddress`可为空串表示尚未核实，但不能为null。上述只是字段扩展，不新增或重复计算接口。
 

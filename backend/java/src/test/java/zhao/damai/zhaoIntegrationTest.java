@@ -177,6 +177,28 @@ class zhaoIntegrationTest {
                 Map<String,Object> zhaoEditedUser = Map.of("zhaoUsername", zhaoUsername, "zhaoEmail", zhaoUsername + "@example.org", "zhaoDisplayName", "修改后的测试账号", "zhaoRole", "user", "zhaoActive", true);
                 zhaoCall("PUT", "/api/admin/users/" + zhaoUserId, zhaoEditedUser, zhaoAdminToken, 200);
                 assertEquals("修改后的测试账号", zhaoCall("GET", "/api/me", null, zhaoUserToken, 200).path("zhaoDisplayName").asText()); zhaoChecks++;
+                Map<String,Object> zhaoProfileBody = Map.of("zhaoDisplayName", "用户自行修改的昵称", "zhaoEmail", zhaoUsername + "updated@example.org", "zhaoCurrentPassword", zhaoPassword);
+                zhaoCall("PUT", "/api/me/profile", zhaoProfileBody, null, 401);
+                zhaoCall("PUT", "/api/me/profile", Map.of("zhaoDisplayName", "不能保存", "zhaoEmail", "invalid", "zhaoCurrentPassword", zhaoPassword), zhaoUserToken, 400);
+                zhaoCall("PUT", "/api/me/profile", Map.of("zhaoDisplayName", "不能保存", "zhaoEmail", zhaoUsername + "@example.org", "zhaoCurrentPassword", "wrongPass123"), zhaoUserToken, 403);
+                Map<String,Object> zhaoEscalation = new LinkedHashMap<>(zhaoProfileBody); zhaoEscalation.put("zhaoRole", "admin");
+                zhaoCall("PUT", "/api/me/profile", zhaoEscalation, zhaoUserToken, 400);
+                JsonNode zhaoSavedProfile = zhaoCall("PUT", "/api/me/profile", zhaoProfileBody, zhaoUserToken, 200);
+                assertEquals(zhaoUserId, zhaoSavedProfile.path("zhaoId").asText()); assertEquals("user", zhaoSavedProfile.path("zhaoRole").asText()); assertFalse(zhaoSavedProfile.has("zhaoPasswordHash")); zhaoChecks += 3;
+                JsonNode zhaoReloaded = zhaoCall("GET", "/api/me", null, zhaoUserToken, 200);
+                assertEquals(zhaoProfileBody.get("zhaoDisplayName"), zhaoReloaded.path("zhaoDisplayName").asText()); assertEquals(zhaoProfileBody.get("zhaoEmail"), zhaoReloaded.path("zhaoEmail").asText()); zhaoChecks += 2;
+                String zhaoSecondToken = zhaoCall("POST", "/api/auth/login", Map.of("zhaoUsername", zhaoUsername, "zhaoPassword", zhaoPassword), null, 200).path("zhaoToken").asText();
+                String zhaoNewPassword = "zhaoChanged" + UUID.randomUUID().toString().replace("-", "");
+                Map<String,Object> zhaoPasswordBody = Map.of("zhaoCurrentPassword", zhaoPassword, "zhaoNewPassword", zhaoNewPassword, "zhaoConfirmPassword", zhaoNewPassword);
+                zhaoCall("PUT", "/api/me/password", zhaoPasswordBody, null, 401);
+                zhaoCall("PUT", "/api/me/password", Map.of("zhaoCurrentPassword", "wrongPass123", "zhaoNewPassword", zhaoNewPassword, "zhaoConfirmPassword", zhaoNewPassword), zhaoUserToken, 403);
+                zhaoCall("PUT", "/api/me/password", Map.of("zhaoCurrentPassword", zhaoPassword, "zhaoNewPassword", "short", "zhaoConfirmPassword", "short"), zhaoUserToken, 400);
+                zhaoCall("PUT", "/api/me/password", Map.of("zhaoCurrentPassword", zhaoPassword, "zhaoNewPassword", zhaoNewPassword, "zhaoConfirmPassword", "differentPass123"), zhaoUserToken, 400);
+                zhaoCall("PUT", "/api/me/password", Map.of("zhaoCurrentPassword", zhaoPassword, "zhaoNewPassword", zhaoPassword, "zhaoConfirmPassword", zhaoPassword), zhaoUserToken, 400);
+                assertTrue(zhaoCall("PUT", "/api/me/password", zhaoPasswordBody, zhaoUserToken, 200).path("zhaoReloginRequired").asBoolean()); zhaoChecks++;
+                zhaoCall("GET", "/api/me", null, zhaoUserToken, 401); zhaoCall("GET", "/api/me", null, zhaoSecondToken, 401);
+                zhaoCall("POST", "/api/auth/login", Map.of("zhaoUsername", zhaoUsername, "zhaoPassword", zhaoPassword), null, 401);
+                zhaoUserToken = zhaoCall("POST", "/api/auth/login", Map.of("zhaoUsername", zhaoUsername, "zhaoPassword", zhaoNewPassword), null, 200).path("zhaoToken").asText();
                 zhaoCall("POST", "/api/auth/logout", null, zhaoUserToken, 200); zhaoCall("GET", "/api/me", null, zhaoUserToken, 401);
                 for (String zhaoPath : List.of("/.env", "/.env.java.properties", "/backend/java/pom.xml", "/assests/fonts/demo_index.html", "/docs/stage-02-evidence/README.md")) {
                     assertEquals(404, zhaoSend("GET", zhaoPath, null, null).statusCode(), "私有资源不可访问"); zhaoChecks++;

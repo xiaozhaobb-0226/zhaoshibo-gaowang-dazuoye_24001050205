@@ -4,6 +4,14 @@ package zhao.damai.model;
 import jakarta.validation.constraints.*;
 
 public final class zhaoRequests {
+    public record zhaoProfileEdit(
+        @NotBlank @Size(min = 2, max = 32) String zhaoDisplayName,
+        @NotBlank @Email @Size(max = 100) String zhaoEmail,
+        @NotBlank @Size(min = 8, max = 72) String zhaoCurrentPassword) {}
+    public record zhaoPasswordChange(
+        @NotBlank @Size(min = 8, max = 72) String zhaoCurrentPassword,
+        @NotBlank @Pattern(regexp = "(?=.{8,72}$)(?=.*[A-Za-z])(?=.*[0-9])[\\x21-\\x7e]+") String zhaoNewPassword,
+        @NotBlank @Size(min = 8, max = 72) String zhaoConfirmPassword) {}
     public record zhaoLogin(@NotBlank @Size(max = 32) String zhaoUsername,
                             @NotBlank @Size(min = 8, max = 72) String zhaoPassword) {}
     public record zhaoRegister(

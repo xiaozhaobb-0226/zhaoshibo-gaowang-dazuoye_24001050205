@@ -1,0 +1,23 @@
+{
+  "zhaoMeta" : {
+    "zhaoAuthor" : "赵士渤",
+    "zhaoDate" : "2026-12-15",
+    "zhaoStudentId" : "24001050205"
+  },
+  "zhaoChecks" : 228,
+  "zhaoPassed" : true,
+  "zhaoStorage" : "actual MySQL + Redis + HTTP",
+  "zhaoCloudCalls" : 0,
+  "zhaoFixtureCleanup" : true,
+  "zhaoFinalBusinessCounts" : {
+    "zhao_users" : 1,
+    "zhao_events" : 27,
+    "zhao_categories" : 12,
+    "zhao_venues" : 25,
+    "zhao_banners" : 3,
+    "zhao_orders" : 0,
+    "zhao_reviews" : 0,
+    "zhao_favorites" : 0,
+    "zhao_files" : 0
+  }
+}

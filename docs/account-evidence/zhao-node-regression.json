@@ -1,0 +1,14 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-15",
+    "zhaoExecutedAt": "2026-12-15T10:16:35.452Z"
+  },
+  "zhaoPassed": true,
+  "zhaoChecks": 76,
+  "zhaoBrowser": "Microsoft Edge",
+  "zhaoStorage": "isolated in-memory SQLite",
+  "zhaoSourceDirectory": "system temp/zhao-account-node-regression",
+  "zhaoCloudCalls": 0
+}

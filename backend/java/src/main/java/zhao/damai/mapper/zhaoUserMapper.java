@@ -5,4 +5,6 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import zhao.damai.model.zhaoEntities.zhaoUser;
 
 public interface zhaoUserMapper extends BaseMapper<zhaoUser> {
+    @org.apache.ibatis.annotations.Select("SELECT * FROM zhao_users WHERE zhao_id = #{zhaoId} FOR UPDATE")
+    zhaoUser zhaoLock(@org.apache.ibatis.annotations.Param("zhaoId") String zhaoId);
 }

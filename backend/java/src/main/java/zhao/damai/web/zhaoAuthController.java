@@ -33,7 +33,8 @@ public class zhaoAuthController {
     public zhaoResult zhaoRegister(@Valid @RequestBody zhaoRegister zhaoBody, HttpServletRequest zhaoRequest) {
         zhaoSecurity.zhaoLimit("auth:" + zhaoRequest.getRemoteAddr(), 40, 900);
         zhaoUser zhaoUser = new zhaoUser();
-        zhaoUser.zhaoUsername = zhaoBody.zhaoUsername(); zhaoUser.zhaoEmail = zhaoBody.zhaoEmail(); zhaoUser.zhaoDisplayName = zhaoBody.zhaoDisplayName();
+        zhaoUser.zhaoUsername = zhaoBody.zhaoUsername(); zhaoUser.zhaoEmail = zhaoBody.zhaoEmail().trim(); zhaoUser.zhaoDisplayName = zhaoBody.zhaoDisplayName().trim();
+        zhaoRequire(zhaoUser.zhaoDisplayName.length() >= 2, 400, "昵称至少2个字符");
         zhaoUser.zhaoPasswordHash = zhaoPasswords.encode(zhaoBody.zhaoPassword()); zhaoUser.zhaoCreatedAt = LocalDateTime.now();
         zhaoUsers.insert(zhaoUser);
         return zhaoResult.zhaoOk(zhaoUser);
@@ -61,4 +62,32 @@ public class zhaoAuthController {
     @io.swagger.v3.oas.annotations.security.SecurityRequirement(name = "zhaoBearer")
     @GetMapping("/api/me")
     public zhaoResult zhaoMe(HttpServletRequest zhaoRequest) { return zhaoResult.zhaoOk(zhaoSecurity.zhaoUser(zhaoRequest)); }
+    private zhaoUser zhaoAccount(HttpServletRequest zhaoRequest, String zhaoCurrentPassword) {
+        zhaoUser zhaoSessionUser = zhaoSecurity.zhaoUser(zhaoRequest);
+        zhaoSecurity.zhaoLimit("account:" + zhaoSessionUser.zhaoId, 20, 900);
+        zhaoUser zhaoUser = zhaoUsers.zhaoLock(zhaoSessionUser.zhaoId);
+        zhaoRequire(zhaoUser != null && Boolean.TRUE.equals(zhaoUser.zhaoActive), 401, "账号不可用");
+        zhaoRequire(zhaoSecurity.zhaoFingerprint(zhaoUser).equals(zhaoSecurity.zhaoFingerprint(zhaoSessionUser)), 401, "账号已更新，请重新登录");
+        zhaoRequire(zhaoPasswords.matches(zhaoCurrentPassword, zhaoUser.zhaoPasswordHash), 403, "当前密码不正确，资料未修改");
+        return zhaoUser;
+    }
+    @Operation(summary = "修改本人昵称和联系邮箱，验证当前密码；不代表邮箱已验证")
+    @io.swagger.v3.oas.annotations.security.SecurityRequirement(name = "zhaoBearer")
+    @PutMapping("/api/me/profile") @Transactional
+    public zhaoResult zhaoProfile(@Valid @RequestBody zhaoProfileEdit zhaoBody, HttpServletRequest zhaoRequest) {
+        zhaoUser zhaoUser = zhaoAccount(zhaoRequest, zhaoBody.zhaoCurrentPassword());
+        String zhaoDisplayName = zhaoBody.zhaoDisplayName().trim(); zhaoRequire(zhaoDisplayName.length() >= 2, 400, "昵称至少2个字符");
+        zhaoUser.zhaoDisplayName = zhaoDisplayName; zhaoUser.zhaoEmail = zhaoBody.zhaoEmail().trim();
+        zhaoUsers.updateById(zhaoUser); return zhaoResult.zhaoOk(zhaoUsers.selectById(zhaoUser.zhaoId));
+    }
+    @Operation(summary = "验证旧密码修改本人密码，所有旧JWT因密码指纹变化失效")
+    @io.swagger.v3.oas.annotations.security.SecurityRequirement(name = "zhaoBearer")
+    @PutMapping("/api/me/password") @Transactional
+    public zhaoResult zhaoPassword(@Valid @RequestBody zhaoPasswordChange zhaoBody, HttpServletRequest zhaoRequest) {
+        zhaoUser zhaoUser = zhaoAccount(zhaoRequest, zhaoBody.zhaoCurrentPassword());
+        zhaoRequire(zhaoBody.zhaoNewPassword().equals(zhaoBody.zhaoConfirmPassword()), 400, "两次输入的新密码不一致");
+        zhaoRequire(!zhaoPasswords.matches(zhaoBody.zhaoNewPassword(), zhaoUser.zhaoPasswordHash), 400, "新密码不能与当前密码相同");
+        zhaoUser.zhaoPasswordHash = zhaoPasswords.encode(zhaoBody.zhaoNewPassword()); zhaoUsers.updateById(zhaoUser);
+        return zhaoResult.zhaoOk(Map.of("zhaoPasswordChanged", true, "zhaoReloginRequired", true));
+    }
 }

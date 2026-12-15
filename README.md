@@ -3,7 +3,7 @@
 
 ## Web开发课程 · Java版入口
 
-在原项目内新增`backend/java/`，使用Java17、Spring Boot、MyBatis-Plus/MyBatis、MySQL、Redis、JWT及Swagger。现有12张业务表（原9表及视频、独立课程订单/评价样例3表），51个业务HTTP操作，前台与后台实际连接数据库；包含预约订单、完成后评价、轮播管理、图片上传与真实统计。旧Node.js/SQLite版和原资源保留，两种运行方式不混用数据。
+在原项目内新增`backend/java/`，使用Java17、Spring Boot、MyBatis-Plus/MyBatis、MySQL、Redis、JWT及Swagger。现有12张业务表（原9表及视频、独立课程订单/评价样例3表），53个业务HTTP操作，前台与后台实际连接数据库；包含预约订单、完成后评价、轮播管理、图片上传、账号资料/密码管理与真实统计。旧Node.js/SQLite版和原资源保留，两种运行方式不混用数据。
 
 已完成本机初始化后，在根目录执行：
 
@@ -18,6 +18,8 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/zhao-start-java.
 完整运行与评分对照见`docs/java-web-guide.md`，数据库见`docs/java-database.md`，接口见`docs/java-api.md`。初始接入测试证据见`docs/java-evidence/`，本次数据导入与回归另存`docs/damai-data-evidence/`，不覆盖历史。下面保留原《高级网页设计I》阶段说明，它们不是Java版实时业务数据或测试结果。
 
 **真实视频与课程样例已入库**：现场页新增1段本地真实管乐演出视频（约51秒，保留DVIDS原作来源、作者及使用限制，不是大麦在售演出现场）；按用户明确要求生成12笔课程订单、6条评价样例，独立存储，不冒充真实用户或交易。登录后的订单页有单独样例分页，现场页有单独样例评价区；后台业务管理可切换视频/课程订单样例/课程评价样例并管理。真实订单/评价及统计不被样例污染。说明及证据见`docs/showcase.md`、`docs/showcase-evidence/`。
+
+**账号体系已完善**：登录注册使用实际账号与数据库，不再称“演示账号/演示邮箱”；Java版“我的”可修改昵称、联系邮箱与密码，保存前验证当前密码，改密后所有旧登录凭据失效。邮箱仍为未验证联系信息，未接入邮件/短信找回；样例与非官方票务说明继续保留，不通过删掉限制来冒充商业平台。说明及验证见`docs/account-improvements.md`。
 
 ## 作者与仓库
 
