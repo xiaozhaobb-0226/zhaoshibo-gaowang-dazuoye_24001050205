@@ -1,4 +1,4 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-14
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
 'use strict';
 
 const zhaoCatalogForm = zhaoUI.zhaoSelect('#zhao-catalog-form');
@@ -78,7 +78,8 @@ async function zhaoCatalogInit() {
     const zhaoParams = new URLSearchParams(location.search);
     for (const zhaoName of ['kw', 'kind', 'category', 'city', 'sort']) if (zhaoParams.has(zhaoName)) zhaoCatalogForm.elements[zhaoName].value = zhaoParams.get(zhaoName);
     for (const zhaoSelect of zhaoCatalogForm.querySelectorAll('select')) if (zhaoSelect.selectedIndex < 0) zhaoSelect.selectedIndex = 0;
-    zhaoCatalogState.zhaoPage = Math.min(10000, Math.max(1, Number(zhaoParams.get('page')) || 1));
+    const zhaoRequestedPage = Number(zhaoParams.get('page'));
+    zhaoCatalogState.zhaoPage = Number.isSafeInteger(zhaoRequestedPage) && zhaoRequestedPage >= 1 && zhaoRequestedPage <= 1000000 ? zhaoRequestedPage : 1;
     zhaoCatalogState.zhaoReady = true; zhaoRenderHistory(); await zhaoCatalogLoad();
   } catch (zhaoError) { zhaoUI.zhaoError(zhaoStatus, zhaoError, () => location.reload()); }
 }

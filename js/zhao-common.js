@@ -1,4 +1,4 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-14
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
 'use strict';
 
 const zhaoUI = {
@@ -22,12 +22,17 @@ const zhaoUI = {
     try { zhaoStorage.setItem(zhaoKey, JSON.stringify(zhaoValue)); return true; } catch { return false; }
   },
   zhaoSession() {
-    const zhaoSession = this.zhaoRead('zhao-session', null, sessionStorage) || this.zhaoRead('zhao-session', null);
-    return zhaoSession && typeof zhaoSession.zhaoToken === 'string' ? zhaoSession : null;
+    for (const zhaoStorageName of ['sessionStorage', 'localStorage']) {
+      try {
+        const zhaoSession = this.zhaoRead('zhao-session', null, window[zhaoStorageName]);
+        if (zhaoSession && typeof zhaoSession.zhaoToken === 'string' && /^[a-f0-9]{64}$/.test(zhaoSession.zhaoToken)) return zhaoSession;
+      } catch { continue; }
+    }
+    return null;
   },
   zhaoClearSession() {
-    for (const zhaoStorage of [localStorage, sessionStorage]) {
-      try { zhaoStorage.removeItem('zhao-session'); } catch { continue; }
+    for (const zhaoStorageName of ['localStorage', 'sessionStorage']) {
+      try { window[zhaoStorageName].removeItem('zhao-session'); } catch { continue; }
     }
   },
   async zhaoRequest(zhaoPath, zhaoOptions = {}) {
