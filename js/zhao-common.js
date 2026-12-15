@@ -15,6 +15,35 @@ const zhaoUI = {
     zhaoButton.addEventListener('click', zhaoAction);
     return zhaoButton;
   },
+  zhaoCarouselPlayback(zhaoContainer, zhaoButton, zhaoAdvance, zhaoName = '轮播') {
+    const zhaoReduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let zhaoPaused = zhaoReduced.matches, zhaoExplicitPlay = false, zhaoTimer;
+    const zhaoRenderControl = () => {
+      zhaoButton.disabled = false; zhaoButton.textContent = zhaoPaused ? '播放' : '暂停';
+      zhaoButton.setAttribute('aria-label', (zhaoPaused ? '播放' : '暂停') + zhaoName);
+      zhaoButton.setAttribute('aria-pressed', String(zhaoPaused));
+    };
+    const zhaoStartTimer = () => {
+      clearInterval(zhaoTimer);
+      if (zhaoPaused) return;
+      zhaoTimer = setInterval(() => {
+        if (zhaoPaused || document.hidden || (!zhaoExplicitPlay && (zhaoContainer.matches(':hover') || zhaoContainer.contains(document.activeElement)))) return;
+        zhaoAdvance();
+      }, 6000);
+    };
+    const zhaoPause = () => { zhaoPaused = true; zhaoExplicitPlay = false; clearInterval(zhaoTimer); zhaoRenderControl(); };
+    zhaoButton.addEventListener('click', () => {
+      if (!zhaoPaused) { zhaoPause(); return; }
+      zhaoPaused = false; zhaoExplicitPlay = true; zhaoRenderControl(); zhaoStartTimer();
+    });
+    zhaoContainer.addEventListener('mouseenter', () => { zhaoExplicitPlay = false; });
+    zhaoContainer.addEventListener('focusin', (zhaoEvent) => { if (zhaoEvent.target !== zhaoButton) zhaoExplicitPlay = false; });
+    zhaoReduced.addEventListener('change', () => { if (zhaoReduced.matches) zhaoPause(); });
+    window.addEventListener('pagehide', () => clearInterval(zhaoTimer));
+    window.addEventListener('pageshow', (zhaoEvent) => { if (zhaoEvent.persisted) zhaoStartTimer(); });
+    zhaoRenderControl(); zhaoStartTimer();
+    return { zhaoPause };
+  },
   zhaoRead(zhaoKey, zhaoFallback, zhaoStorage = localStorage) {
     try { return JSON.parse(zhaoStorage.getItem(zhaoKey)) ?? zhaoFallback; } catch { return zhaoFallback; }
   },

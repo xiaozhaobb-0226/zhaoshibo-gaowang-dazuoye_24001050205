@@ -1,7 +1,7 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-14
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
 'use strict';
 
-const zhaoVipState = { zhaoData: null, zhaoCategory: 'points', zhaoKeyword: '', zhaoSlide: 0, zhaoRecords: [], zhaoTimer: null, zhaoPaused: false };
+const zhaoVipState = { zhaoData: null, zhaoCategory: 'points', zhaoKeyword: '', zhaoSlide: 0, zhaoRecords: [], zhaoPlayback: null };
 
 function zhaoVipSvg(zhaoId) {
   const zhaoSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -76,7 +76,7 @@ function zhaoVipSlide(zhaoIndex) {
   zhaoUI.zhaoSelect('#zhao-vip-slide-subtitle').textContent = zhaoSlide.zhaoSubtitle;
   zhaoUI.zhaoSelect('.zhao-vip-carousel').classList.toggle('zhao-vip-carousel-alt', zhaoIndex === 1);
   zhaoUI.zhaoSelect('#zhao-vip-slide-dots').replaceChildren(...zhaoVipState.zhaoData.zhaoSlides.map((zhaoEntry, zhaoSlideIndex) => {
-    const zhaoButton = zhaoUI.zhaoButton('', () => { zhaoVipSlide(zhaoSlideIndex); zhaoVipState.zhaoPaused = true; zhaoUI.zhaoSelect('#zhao-vip-carousel-pause').textContent = '播放'; }, 'zhao-vip-dot');
+    const zhaoButton = zhaoUI.zhaoButton('', () => { zhaoVipSlide(zhaoSlideIndex); zhaoVipState.zhaoPlayback.zhaoPause(); }, 'zhao-vip-dot');
     zhaoButton.setAttribute('aria-label', '切换至活动' + (zhaoSlideIndex + 1)); zhaoButton.setAttribute('aria-pressed', String(zhaoSlideIndex === zhaoIndex)); return zhaoButton;
   }));
 }
@@ -144,13 +144,10 @@ async function zhaoVipInit() {
       zhaoTab.addEventListener('keydown', (zhaoEvent) => { if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(zhaoEvent.key)) { zhaoEvent.preventDefault(); const zhaoNext = zhaoEvent.key === 'Home' ? zhaoTabs[0] : zhaoEvent.key === 'End' ? zhaoTabs[1] : zhaoTabs[1 - zhaoTabs.indexOf(zhaoTab)]; zhaoNext.focus(); zhaoNext.click(); } });
     });
     zhaoUI.zhaoSelect('#zhao-vip-search-clear').addEventListener('click', () => { zhaoVipState.zhaoKeyword = ''; zhaoVipRenderShop(); });
-    zhaoUI.zhaoSelect('#zhao-vip-carousel-pause').addEventListener('click', (zhaoEvent) => { zhaoVipState.zhaoPaused = !zhaoVipState.zhaoPaused; zhaoEvent.currentTarget.textContent = zhaoVipState.zhaoPaused ? '播放' : '暂停'; });
     const zhaoCarousel = zhaoUI.zhaoSelect('.zhao-vip-carousel');
-    zhaoVipState.zhaoTimer = setInterval(() => {
-      if (zhaoVipState.zhaoPaused || document.hidden || zhaoCarousel.matches(':hover') || zhaoCarousel.contains(document.activeElement) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    zhaoVipState.zhaoPlayback = zhaoUI.zhaoCarouselPlayback(zhaoCarousel, zhaoUI.zhaoSelect('#zhao-vip-carousel-pause'), () => {
       zhaoVipSlide((zhaoVipState.zhaoSlide + 1) % zhaoData.zhaoSlides.length);
-    }, 6000);
-    window.addEventListener('pagehide', () => clearInterval(zhaoVipState.zhaoTimer));
+    }, '会员活动轮播');
     window.addEventListener('storage', () => { zhaoVipReadRecords(); zhaoVipRenderShop(); });
     zhaoVipSlide(0); zhaoVipRenderShop(); zhaoUI.zhaoSelect('#zhao-vip-status').hidden = true;
   } catch (zhaoError) { zhaoUI.zhaoError(zhaoUI.zhaoSelect('#zhao-vip-status'), zhaoError, () => location.reload()); }

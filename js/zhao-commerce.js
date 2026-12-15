@@ -20,13 +20,7 @@ function zhaoCommerceHome(zhaoData) {
     let zhaoIndex = 0;
     const zhaoContent = zhaoUI.zhaoNode('div', 'zhao-banner-content'), zhaoControls = zhaoUI.zhaoNode('div', 'zhao-web-banner-controls');
     const zhaoCounter = zhaoUI.zhaoNode('span', 'zhao-banner-counter');
-    const zhaoReduced = matchMedia('(prefers-reduced-motion: reduce)');
-    let zhaoPaused = zhaoReduced.matches;
-    const zhaoPause = zhaoUI.zhaoButton(zhaoPaused ? '播放' : '暂停', () => {
-      zhaoPaused = !zhaoPaused; zhaoPause.textContent = zhaoPaused ? '播放' : '暂停'; zhaoPause.setAttribute('aria-pressed', String(zhaoPaused));
-    }, 'zhao-banner-pause'); zhaoPause.setAttribute('aria-label', '暂停或播放精选轮播'); zhaoPause.setAttribute('aria-pressed', String(zhaoPaused));
-    const zhaoMotionPreference = () => { if (zhaoReduced.matches) zhaoPaused = true; zhaoPause.disabled = zhaoReduced.matches; zhaoPause.textContent = zhaoReduced.matches ? '静态浏览' : zhaoPaused ? '播放' : '暂停'; zhaoPause.setAttribute('aria-pressed', String(zhaoPaused)); };
-    zhaoReduced.addEventListener('change', zhaoMotionPreference); zhaoMotionPreference();
+    const zhaoPause = zhaoUI.zhaoNode('button', 'zhao-banner-pause', '暂停'); zhaoPause.type = 'button';
     const zhaoDots = zhaoUI.zhaoNode('div', 'zhao-banner-dots');
     const zhaoRender = () => {
       const zhaoBanner = zhaoBanners[zhaoIndex], zhaoLink = zhaoUI.zhaoNode('a'); zhaoLink.href = 'detail.html?id=' + encodeURIComponent(zhaoBanner.zhaoEventId);
@@ -43,10 +37,7 @@ function zhaoCommerceHome(zhaoData) {
     zhaoBannerSection.append(zhaoContent, zhaoControls); zhaoRender();
     zhaoBannerSection.addEventListener('keydown', (zhaoEvent) => { if (!['ArrowLeft', 'ArrowRight'].includes(zhaoEvent.key)) return; zhaoEvent.preventDefault(); zhaoIndex = (zhaoIndex + (zhaoEvent.key === 'ArrowRight' ? 1 : -1) + zhaoBanners.length) % zhaoBanners.length; zhaoRender(); });
     if (zhaoBanners.length > 1) {
-      const zhaoAdvance = () => { if (!zhaoPaused && !zhaoReduced.matches && !document.hidden && !zhaoBannerSection.matches(':hover') && !zhaoBannerSection.contains(document.activeElement)) { zhaoIndex = (zhaoIndex + 1) % zhaoBanners.length; zhaoRender(); } };
-      let zhaoTimer = setInterval(zhaoAdvance, 6000);
-      window.addEventListener('pagehide', () => clearInterval(zhaoTimer));
-      window.addEventListener('pageshow', (zhaoEvent) => { if (zhaoEvent.persisted) { clearInterval(zhaoTimer); zhaoTimer = setInterval(zhaoAdvance, 6000); } });
+      zhaoUI.zhaoCarouselPlayback(zhaoBannerSection, zhaoPause, () => { zhaoIndex = (zhaoIndex + 1) % zhaoBanners.length; zhaoRender(); }, '精选轮播');
     }
   }
   document.querySelector('.zhao-promotions').after(zhaoBannerSection);
