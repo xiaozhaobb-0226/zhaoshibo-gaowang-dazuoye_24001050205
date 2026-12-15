@@ -103,6 +103,7 @@ const zhaoUI = {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('use[href="#icon-vip"]').forEach((zhaoUse) => zhaoUse.setAttribute('href', (location.pathname.startsWith('/admin/') ? '../' : '') + 'assests/fonts/zhao-navigation.svg#zhao-vip'));
   const zhaoDialog = zhaoUI.zhaoSelect('#zhao-common-dialog');
   if (!zhaoDialog) return;
   zhaoDialog.querySelector('button').addEventListener('click', () => zhaoDialog.close());

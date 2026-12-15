@@ -9,6 +9,7 @@ function zhaoCommerceHome(zhaoData) {
   document.querySelectorAll('.zhao-category-tip').forEach((zhaoNode) => { zhaoNode.hidden = true; });
   document.querySelector('#zhao-search-input').placeholder = '搜索演出、电影或场馆';
   document.querySelector('#zhao-movies-heading > span').textContent = '电影资料';
+  document.querySelector('.zhao-movies').hidden = !zhaoData.zhaoMovies.length;
   document.querySelectorAll('.zhao-notification-dot').forEach((zhaoNode) => { zhaoNode.hidden = true; });
   document.querySelector('.zhao-discovery-note').textContent = '仅展示管理员实际入库且注明来源的内容；本系统不是官方票务平台。';
   const zhaoBannerSection = zhaoUI.zhaoNode('section', 'zhao-web-banners'); zhaoBannerSection.setAttribute('aria-label', '精选内容轮播');
@@ -17,24 +18,48 @@ function zhaoCommerceHome(zhaoData) {
     zhaoBannerSection.append(zhaoUI.zhaoNode('h2', '', '让热爱，有迹可循'), zhaoUI.zhaoNode('p', '', '浏览有来源的演出资料，记录你的预约和真实评价。'));
   } else {
     let zhaoIndex = 0;
-    const zhaoContent = zhaoUI.zhaoNode('div'), zhaoControls = zhaoUI.zhaoNode('div', 'zhao-web-banner-controls');
+    const zhaoContent = zhaoUI.zhaoNode('div', 'zhao-banner-content'), zhaoControls = zhaoUI.zhaoNode('div', 'zhao-web-banner-controls');
+    const zhaoCounter = zhaoUI.zhaoNode('span', 'zhao-banner-counter');
+    const zhaoReduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let zhaoPaused = zhaoReduced.matches;
+    const zhaoPause = zhaoUI.zhaoButton(zhaoPaused ? '播放' : '暂停', () => {
+      zhaoPaused = !zhaoPaused; zhaoPause.textContent = zhaoPaused ? '播放' : '暂停'; zhaoPause.setAttribute('aria-pressed', String(zhaoPaused));
+    }, 'zhao-banner-pause'); zhaoPause.setAttribute('aria-label', '暂停或播放精选轮播'); zhaoPause.setAttribute('aria-pressed', String(zhaoPaused));
+    const zhaoMotionPreference = () => { if (zhaoReduced.matches) zhaoPaused = true; zhaoPause.disabled = zhaoReduced.matches; zhaoPause.textContent = zhaoReduced.matches ? '静态浏览' : zhaoPaused ? '播放' : '暂停'; zhaoPause.setAttribute('aria-pressed', String(zhaoPaused)); };
+    zhaoReduced.addEventListener('change', zhaoMotionPreference); zhaoMotionPreference();
+    const zhaoDots = zhaoUI.zhaoNode('div', 'zhao-banner-dots');
     const zhaoRender = () => {
       const zhaoBanner = zhaoBanners[zhaoIndex], zhaoLink = zhaoUI.zhaoNode('a'); zhaoLink.href = 'detail.html?id=' + encodeURIComponent(zhaoBanner.zhaoEventId);
-      const zhaoImage = zhaoUI.zhaoNode('img'); zhaoImage.src = '/assests/images/' + zhaoBanner.zhaoImage; zhaoImage.alt = zhaoBanner.zhaoTitle;
-      zhaoLink.append(zhaoImage, zhaoUI.zhaoNode('h2', '', zhaoBanner.zhaoTitle)); zhaoContent.replaceChildren(zhaoLink);
-      zhaoControls.querySelectorAll('button').forEach((zhaoButton, zhaoPosition) => zhaoButton.setAttribute('aria-pressed', String(zhaoIndex === zhaoPosition)));
+      const zhaoImage = zhaoUI.zhaoNode('img'); zhaoImage.src = '/assests/images/' + zhaoBanner.zhaoImage; zhaoImage.alt = zhaoBanner.zhaoTitle; zhaoImage.width = 108; zhaoImage.height = 144;
+      const zhaoCopy = zhaoUI.zhaoNode('div', 'zhao-banner-copy');
+      const zhaoEvent = zhaoData.zhaoEvents.find((zhaoItem) => zhaoItem.zhaoId === zhaoBanner.zhaoEventId);
+      zhaoCopy.append(zhaoUI.zhaoNode('span', 'zhao-eyebrow', '精选演出 · 每一场都值得期待'), zhaoUI.zhaoNode('h2', '', zhaoBanner.zhaoTitle), zhaoUI.zhaoNode('p', '', zhaoEvent ? [zhaoEvent.zhaoCity, zhaoEvent.zhaoSchedule || zhaoEvent.zhaoDate].filter(Boolean).join(' · ') : '有来源的演出资料'), zhaoUI.zhaoNode('span', 'zhao-banner-action', '了解详情 ›'));
+      zhaoLink.append(zhaoCopy, zhaoImage); zhaoContent.replaceChildren(zhaoLink);
+      zhaoCounter.textContent = String(zhaoIndex + 1).padStart(2, '0') + ' / ' + String(zhaoBanners.length).padStart(2, '0');
+      zhaoDots.querySelectorAll('button').forEach((zhaoButton, zhaoPosition) => zhaoButton.setAttribute('aria-pressed', String(zhaoIndex === zhaoPosition)));
     };
-    zhaoBanners.forEach((zhaoBanner, zhaoPosition) => zhaoControls.append(zhaoUI.zhaoButton(String(zhaoPosition + 1), () => { zhaoIndex = zhaoPosition; zhaoRender(); })));
+    zhaoBanners.forEach((zhaoBanner, zhaoPosition) => { const zhaoDot = zhaoUI.zhaoButton('', () => { zhaoIndex = zhaoPosition; zhaoRender(); }, 'zhao-banner-dot'); zhaoDot.setAttribute('aria-label', '第' + (zhaoPosition + 1) + '张：' + zhaoBanner.zhaoTitle); zhaoDots.append(zhaoDot); });
+    zhaoControls.append(zhaoDots, zhaoCounter); if (zhaoBanners.length > 1) zhaoControls.append(zhaoPause);
     zhaoBannerSection.append(zhaoContent, zhaoControls); zhaoRender();
-    if (zhaoBanners.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      let zhaoPaused = false;
-      zhaoBannerSection.addEventListener('mouseenter', () => { zhaoPaused = true; }); zhaoBannerSection.addEventListener('mouseleave', () => { zhaoPaused = false; });
-      zhaoBannerSection.addEventListener('focusin', () => { zhaoPaused = true; }); zhaoBannerSection.addEventListener('focusout', () => { zhaoPaused = false; });
-      const zhaoTimer = setInterval(() => { if (!zhaoPaused && !document.hidden) { zhaoIndex = (zhaoIndex + 1) % zhaoBanners.length; zhaoRender(); } }, 6000);
-      window.addEventListener('pagehide', () => clearInterval(zhaoTimer), { once: true });
+    zhaoBannerSection.addEventListener('keydown', (zhaoEvent) => { if (!['ArrowLeft', 'ArrowRight'].includes(zhaoEvent.key)) return; zhaoEvent.preventDefault(); zhaoIndex = (zhaoIndex + (zhaoEvent.key === 'ArrowRight' ? 1 : -1) + zhaoBanners.length) % zhaoBanners.length; zhaoRender(); });
+    if (zhaoBanners.length > 1) {
+      const zhaoAdvance = () => { if (!zhaoPaused && !zhaoReduced.matches && !document.hidden && !zhaoBannerSection.matches(':hover') && !zhaoBannerSection.contains(document.activeElement)) { zhaoIndex = (zhaoIndex + 1) % zhaoBanners.length; zhaoRender(); } };
+      let zhaoTimer = setInterval(zhaoAdvance, 6000);
+      window.addEventListener('pagehide', () => clearInterval(zhaoTimer));
+      window.addEventListener('pageshow', (zhaoEvent) => { if (zhaoEvent.persisted) { clearInterval(zhaoTimer); zhaoTimer = setInterval(zhaoAdvance, 6000); } });
     }
   }
   document.querySelector('.zhao-promotions').after(zhaoBannerSection);
+  const zhaoPicks = zhaoUI.zhaoNode('section', 'zhao-home-picks'); zhaoPicks.setAttribute('aria-label', '演出灵感');
+  const zhaoAffordable = [...zhaoData.zhaoEvents].filter((zhaoItem) => zhaoItem.zhaoPrice > 0).sort((zhaoFirst, zhaoSecond) => zhaoFirst.zhaoPrice - zhaoSecond.zhaoPrice)[0];
+  for (const [zhaoTitle, zhaoText, zhaoItem, zhaoHref] of [['精选现场', '下一场心动，即刻发现', zhaoData.zhaoEvents[0], 'list.html'], ['轻松观演', '按价格发现合适的演出', zhaoAffordable, 'list.html?sort=price']]) {
+    if (!zhaoItem) continue;
+    const zhaoLink = zhaoUI.zhaoNode('a', 'zhao-home-pick'); zhaoLink.href = zhaoHref;
+    const zhaoCopy = zhaoUI.zhaoNode('div'); zhaoCopy.append(zhaoUI.zhaoNode('h2', '', zhaoTitle), zhaoUI.zhaoNode('p', '', zhaoText), zhaoUI.zhaoNode('span', '', '去发现 ›'));
+    zhaoLink.append(zhaoCopy, zhaoUI.zhaoImage(zhaoItem)); zhaoPicks.append(zhaoLink);
+  }
+  zhaoBannerSection.after(zhaoPicks);
+  if (typeof zhaoStartCanvas === 'function') zhaoStartCanvas(zhaoBannerSection);
   document.querySelector('.zhao-footer p').textContent = 'Spring Boot · MySQL · Redis | 本系统预约，不提供官方出票或支付';
 }
 

@@ -1,0 +1,9 @@
+<!-- 姓名：赵士渤；学号：24001050205；时间：2026-12-15 -->
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="zhao-vip" viewBox="0 0 48 48">
+    <g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m5 14 9 5 10-12 10 12 9-5-4 24c-9 5-21 5-30 0Z"/>
+      <path d="m13 25 4 9 4-9m4 0v9m5 0v-9h3a3 3 0 0 1 0 6h-3"/>
+    </g>
+  </symbol>
+</svg>

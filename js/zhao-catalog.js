@@ -49,7 +49,7 @@ async function zhaoCatalogLoad(zhaoSaveHistory = false) {
     }
     zhaoResults.replaceChildren(...zhaoData.zhaoList.map((zhaoItem) => zhaoUI.zhaoCard(zhaoItem)));
     zhaoStatus.textContent = zhaoData.zhaoTotal ? '找到 ' + zhaoData.zhaoTotal + ' 项热爱 · 第 ' + zhaoData.zhaoPage + ' 页' : '没有找到相关内容，试试其他关键词或清除筛选。';
-    if (!zhaoData.zhaoTotal) zhaoStatus.append(zhaoUI.zhaoButton('清除筛选', () => { zhaoCatalogForm.reset(); zhaoCatalogState.zhaoPage = 1; zhaoCatalogLoad(); }));
+    if (!zhaoData.zhaoTotal) zhaoStatus.append(zhaoUI.zhaoButton('清除筛选', () => { zhaoCatalogForm.reset(); zhaoCatalogForm.querySelector('input[name="venue"]')?.remove(); zhaoCatalogForm.querySelector('.zhao-venue-filter-note')?.remove(); zhaoCatalogState.zhaoPage = 1; zhaoCatalogLoad(); }));
     const zhaoPages = Math.ceil(zhaoData.zhaoTotal / zhaoCatalogState.zhaoSize);
     const zhaoPagination = zhaoUI.zhaoSelect('#zhao-pagination');
     if (zhaoPages > 1) for (let zhaoPage = 1; zhaoPage <= zhaoPages; zhaoPage += 1) {
@@ -76,6 +76,12 @@ async function zhaoCatalogInit() {
       const zhaoOption = zhaoUI.zhaoNode('option', '', zhaoCity); zhaoOption.value = zhaoCity; zhaoCatalogForm.elements.city.append(zhaoOption);
     }
     const zhaoParams = new URLSearchParams(location.search);
+    const zhaoVenueId = zhaoParams.get('venue');
+    if (zhaoHome.zhaoPlatform === 'java' && zhaoVenueId && zhaoVenueId.length <= 60) {
+      const zhaoVenueInput = zhaoUI.zhaoNode('input'); zhaoVenueInput.type = 'hidden'; zhaoVenueInput.name = 'venue'; zhaoVenueInput.value = zhaoVenueId; zhaoCatalogForm.append(zhaoVenueInput);
+      const zhaoVenueFilter = zhaoUI.zhaoNode('div', 'zhao-venue-filter-note');
+      zhaoVenueFilter.append(zhaoUI.zhaoNode('span', '', '正在查看该场馆的演出'), zhaoUI.zhaoButton('清除场馆筛选', () => { zhaoVenueInput.remove(); zhaoVenueFilter.remove(); zhaoCatalogState.zhaoPage = 1; zhaoCatalogLoad(); })); zhaoCatalogForm.append(zhaoVenueFilter);
+    }
     for (const zhaoName of ['kw', 'kind', 'category', 'city', 'sort']) if (zhaoParams.has(zhaoName)) zhaoCatalogForm.elements[zhaoName].value = zhaoParams.get(zhaoName);
     for (const zhaoSelect of zhaoCatalogForm.querySelectorAll('select')) if (zhaoSelect.selectedIndex < 0) zhaoSelect.selectedIndex = 0;
     const zhaoRequestedPage = Number(zhaoParams.get('page'));

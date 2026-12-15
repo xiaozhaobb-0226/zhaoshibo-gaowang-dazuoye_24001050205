@@ -26,8 +26,8 @@ public class zhaoPagesController {
         if (!zhaoAdmin.contains(zhaoName)) throw new zhaoFailure(404, "页面不存在"); return zhaoFile(zhaoRoot.resolve("admin").resolve(zhaoName));
     }
     @GetMapping("/assests/fonts/{zhaoName}") public ResponseEntity<Resource> zhaoFont(@PathVariable String zhaoName) {
-        if (!Set.of("iconfont.js", "iconfont.css", "iconfont.woff2", "iconfont.woff", "iconfont.ttf").contains(zhaoName)) throw new zhaoFailure(404, "资源不存在");
-        MediaType zhaoType = zhaoName.endsWith(".js") ? MediaType.parseMediaType("text/javascript;charset=UTF-8") : zhaoName.endsWith(".css") ? MediaType.parseMediaType("text/css;charset=UTF-8") : MediaType.APPLICATION_OCTET_STREAM;
+        if (!Set.of("iconfont.js", "iconfont.css", "iconfont.woff2", "iconfont.woff", "iconfont.ttf", "zhao-navigation.svg").contains(zhaoName)) throw new zhaoFailure(404, "资源不存在");
+        MediaType zhaoType = zhaoName.endsWith(".svg") ? MediaType.parseMediaType("image/svg+xml") : zhaoName.endsWith(".js") ? MediaType.parseMediaType("text/javascript;charset=UTF-8") : zhaoName.endsWith(".css") ? MediaType.parseMediaType("text/css;charset=UTF-8") : MediaType.APPLICATION_OCTET_STREAM;
         return ResponseEntity.ok().contentType(zhaoType).body(new FileSystemResource(zhaoRoot.resolve("assests/fonts").resolve(zhaoName)));
     }
 }
