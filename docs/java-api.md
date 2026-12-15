@@ -61,4 +61,6 @@
 
 上传错误仍使用统一`code/message/data`：multipart请求缺少`zhaoFile`返回HTTP400、`code=400`、`data=null`，提示选择文件及正确字段名；向上传接口提交JSON等不支持的Content-Type返回HTTP415、`code=415`、`data=null`，提示使用`multipart/form-data`。这两类请求错误不再进入500兜底。正常PNG上传及伪装图片拒绝逻辑保持不变，回归证据见`docs/java-upload-fix-evidence/README.md`。
 
+后续边界补强：缺少boundary、截断的multipart、空文件、损坏/截断图片返回400；超过5MB返回413；有效multipart下未登录401、普通用户403。图片解码只在内存内处理，内容损坏不再误报500；实际存储I/O及数据库故障仍属于服务器错误，不能伪装成客户端参数错误。失败上传不新增文件或元数据。新增证据见`docs/java-upload-boundary-evidence/README.md`，原修复证据保留。
+
 测试记录见`docs/java-evidence/zhao-api-results.json`及JUnit测试代码；浏览器截图是实际运行生成，不制作虚假Postman响应截图。Swagger可在本机Authorize输入刚登录的JWT逐个调试，但不要截图包含完整token的面板。

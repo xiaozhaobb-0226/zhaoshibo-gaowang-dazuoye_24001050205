@@ -10,6 +10,7 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.multipart.MultipartException;
 import org.springframework.web.multipart.support.MissingServletRequestPartException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
@@ -39,6 +40,8 @@ public class zhaoErrors {
     public ResponseEntity<zhaoResult> zhaoLarge() { return zhaoReply(413, "上传文件不得超过5MB"); }
     @ExceptionHandler(MissingServletRequestPartException.class)
     public ResponseEntity<zhaoResult> zhaoMissingFile() { return zhaoReply(400, "请选择上传文件，并使用zhaoFile字段提交"); }
+    @ExceptionHandler(MultipartException.class)
+    public ResponseEntity<zhaoResult> zhaoMultipart() { return zhaoReply(400, "上传请求格式不正确，请使用完整的multipart/form-data及boundary重新提交"); }
     @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
     public ResponseEntity<zhaoResult> zhaoMediaType() { return zhaoReply(415, "请求内容类型不支持，请使用接口要求的Content-Type；图片上传须使用multipart/form-data"); }
     @ExceptionHandler({NoResourceFoundException.class, NoHandlerFoundException.class})

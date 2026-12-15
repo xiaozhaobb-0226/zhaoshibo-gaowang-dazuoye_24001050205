@@ -39,6 +39,19 @@ class zhaoIntegrationTest {
         assertEquals(zhaoStatus < 400 ? 0 : zhaoStatus, zhaoPayload.path("code").asInt(), "统一响应状态"); zhaoChecks++;
         return zhaoPayload.path("data");
     }
+    private void zhaoUploadFailure(String zhaoType, byte[] zhaoBytes, String zhaoToken, int zhaoExpected) throws Exception {
+        HttpRequest.Builder zhaoBuilder = HttpRequest.newBuilder(URI.create(zhaoBase + "/api/admin/files")).timeout(Duration.ofSeconds(15)).header("Content-Type", zhaoType);
+        if (zhaoToken != null) zhaoBuilder.header("Authorization", "Bearer " + zhaoToken);
+        HttpResponse<String> zhaoReply = zhaoClient.send(zhaoBuilder.POST(HttpRequest.BodyPublishers.ofByteArray(zhaoBytes)).build(), HttpResponse.BodyHandlers.ofString());
+        assertEquals(zhaoExpected, zhaoReply.statusCode(), "上传边界请求必须返回对应客户端错误"); zhaoChecks++;
+        JsonNode zhaoPayload = zhaoJson.readTree(zhaoReply.body());
+        assertEquals(zhaoExpected, zhaoPayload.path("code").asInt()); assertFalse(zhaoPayload.path("message").asText().isBlank()); assertTrue(zhaoPayload.has("data") && zhaoPayload.get("data").isNull()); zhaoChecks += 3;
+    }
+    private byte[] zhaoMultipart(String zhaoBoundary, byte[] zhaoBytes) throws IOException {
+        ByteArrayOutputStream zhaoBody = new ByteArrayOutputStream();
+        zhaoBody.write(("--" + zhaoBoundary + "\r\nContent-Disposition: form-data; name=\"zhaoFile\"; filename=\"zhao-test.png\"\r\nContent-Type: image/png\r\n\r\n").getBytes(StandardCharsets.UTF_8));
+        zhaoBody.write(zhaoBytes); zhaoBody.write(("\r\n--" + zhaoBoundary + "--\r\n").getBytes(StandardCharsets.UTF_8)); return zhaoBody.toByteArray();
+    }
     private Map<String,Object> zhaoEventBody(String zhaoId, int zhaoStock) {
         Map<String,Object> zhaoBody = new LinkedHashMap<>();
         zhaoBody.put("zhaoId", zhaoId); zhaoBody.put("zhaoCategory", zhaoPrefix + "-category"); zhaoBody.put("zhaoVenueId", zhaoPrefix + "-venue");
@@ -119,6 +132,19 @@ class zhaoIntegrationTest {
                 assertEquals(List.of(200, 409), zhaoStatuses, "一份名额只允许一份预约成功"); zhaoChecks++;
                 assertEquals(0, zhaoCall("GET", "/api/events/" + zhaoPrefix + "-event", null, null, 200).path("zhaoStock").asInt()); zhaoChecks++;
                 String zhaoBoundary = "zhaoBoundary" + UUID.randomUUID().toString().replace("-", "");
+                Set<Path> zhaoFilesBefore;
+                try (var zhaoPaths = Files.list(zhaoRoot.resolve("backend/java/storage/uploads"))) { zhaoFilesBefore = zhaoPaths.collect(java.util.stream.Collectors.toSet()); }
+                long zhaoFileRowsBefore;
+                try (Statement zhaoStatement = zhaoConnection.createStatement(); ResultSet zhaoRows = zhaoStatement.executeQuery("SELECT COUNT(*) FROM zhao_files")) { assertTrue(zhaoRows.next()); zhaoFileRowsBefore = zhaoRows.getLong(1); }
+                String zhaoMultipartType = "multipart/form-data; boundary=" + zhaoBoundary;
+                zhaoUploadFailure("multipart/form-data", "missing boundary".getBytes(StandardCharsets.UTF_8), zhaoAdminToken, 400);
+                zhaoUploadFailure(zhaoMultipartType, ("--" + zhaoBoundary + "\r\nContent-Disposition: form-data; name=\"zhaoFile\"; filename=\"zhao-test.png\"\r\n\r\ntruncated").getBytes(StandardCharsets.UTF_8), zhaoAdminToken, 400);
+                zhaoUploadFailure(zhaoMultipartType, zhaoMultipart(zhaoBoundary, new byte[0]), zhaoAdminToken, 400);
+                zhaoUploadFailure(zhaoMultipartType, zhaoMultipart(zhaoBoundary, new byte[]{(byte)137, 80, 78, 71, 13, 10, 26, 10}), zhaoAdminToken, 400);
+                zhaoUploadFailure(zhaoMultipartType, zhaoMultipart(zhaoBoundary, new byte[5 * 1024 * 1024 + 1]), zhaoAdminToken, 413);
+                zhaoUploadFailure(zhaoMultipartType, zhaoMultipart(zhaoBoundary, "GIF89a".getBytes(StandardCharsets.UTF_8)), zhaoAdminToken, 400);
+                zhaoUploadFailure(zhaoMultipartType, zhaoMultipart(zhaoBoundary, new byte[0]), null, 401);
+                zhaoUploadFailure(zhaoMultipartType, zhaoMultipart(zhaoBoundary, new byte[0]), zhaoUserToken, 403);
                 byte[] zhaoMissingFile = ("--" + zhaoBoundary + "\r\nContent-Disposition: form-data; name=\"zhaoWrongField\"\r\n\r\nno file\r\n--" + zhaoBoundary + "--\r\n").getBytes(StandardCharsets.UTF_8);
                 HttpRequest zhaoMissingUpload = HttpRequest.newBuilder(URI.create(zhaoBase + "/api/admin/files")).header("Authorization", "Bearer " + zhaoAdminToken).header("Content-Type", "multipart/form-data; boundary=" + zhaoBoundary).POST(HttpRequest.BodyPublishers.ofByteArray(zhaoMissingFile)).build();
                 HttpResponse<String> zhaoMissingReply = zhaoClient.send(zhaoMissingUpload, HttpResponse.BodyHandlers.ofString());
@@ -129,6 +155,8 @@ class zhaoIntegrationTest {
                 assertEquals(415, zhaoMediaReply.statusCode(), "JSON上传返回415而不是500"); zhaoChecks++;
                 JsonNode zhaoMediaPayload = zhaoJson.readTree(zhaoMediaReply.body());
                 assertEquals(415, zhaoMediaPayload.path("code").asInt()); assertEquals("请求内容类型不支持，请使用接口要求的Content-Type；图片上传须使用multipart/form-data", zhaoMediaPayload.path("message").asText()); assertTrue(zhaoMediaPayload.has("data") && zhaoMediaPayload.get("data").isNull()); zhaoChecks += 3;
+                try (var zhaoPaths = Files.list(zhaoRoot.resolve("backend/java/storage/uploads"))) { assertEquals(zhaoFilesBefore, zhaoPaths.collect(java.util.stream.Collectors.toSet()), "错误上传不残留文件"); zhaoChecks++; }
+                try (Statement zhaoStatement = zhaoConnection.createStatement(); ResultSet zhaoRows = zhaoStatement.executeQuery("SELECT COUNT(*) FROM zhao_files")) { assertTrue(zhaoRows.next()); assertEquals(zhaoFileRowsBefore, zhaoRows.getLong(1), "错误上传不新增元数据"); zhaoChecks++; }
                 byte[] zhaoInvalidFile = ("--" + zhaoBoundary + "\r\nContent-Disposition: form-data; name=\"zhaoFile\"; filename=\"zhao-test.png\"\r\nContent-Type: image/png\r\n\r\nnot an image\r\n--" + zhaoBoundary + "--\r\n").getBytes(StandardCharsets.UTF_8);
                 HttpRequest zhaoInvalidUpload = HttpRequest.newBuilder(URI.create(zhaoBase + "/api/admin/files")).header("Authorization", "Bearer " + zhaoAdminToken).header("Content-Type", "multipart/form-data; boundary=" + zhaoBoundary).POST(HttpRequest.BodyPublishers.ofByteArray(zhaoInvalidFile)).build();
                 assertEquals(400, zhaoClient.send(zhaoInvalidUpload, HttpResponse.BodyHandlers.ofString()).statusCode(), "伪装图片内容被拒绝"); zhaoChecks++;

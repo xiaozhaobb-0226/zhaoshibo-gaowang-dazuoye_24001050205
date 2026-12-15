@@ -11,6 +11,7 @@ import zhao.damai.model.zhaoEntities.zhaoFile;
 import javax.imageio.ImageIO;
 import javax.imageio.ImageReader;
 import javax.imageio.stream.ImageInputStream;
+import javax.imageio.stream.MemoryCacheImageInputStream;
 import java.awt.image.BufferedImage;
 import java.io.*;
 import java.nio.file.*;
@@ -38,11 +39,9 @@ public class zhaoFiles {
         }
         return zhaoResult.stream().distinct().sorted().toList();
     }
-    @Transactional public zhaoFile zhaoUpload(MultipartFile zhaoInput, String zhaoUserId) throws IOException {
-        zhaoRequire(!zhaoInput.isEmpty() && zhaoInput.getSize() <= 5 * 1024 * 1024, 400, "请选择5MB以内的PNG或JPEG图片");
-        byte[] zhaoBytes = zhaoInput.getBytes();
+    public static BufferedImage zhaoDecodeImage(byte[] zhaoBytes) {
         BufferedImage zhaoImage;
-        try (ImageInputStream zhaoStream = ImageIO.createImageInputStream(new ByteArrayInputStream(zhaoBytes))) {
+        try (ImageInputStream zhaoStream = new MemoryCacheImageInputStream(new ByteArrayInputStream(zhaoBytes))) {
             Iterator<ImageReader> zhaoReaders = ImageIO.getImageReaders(zhaoStream);
             zhaoRequire(zhaoReaders.hasNext(), 400, "文件内容不是有效图片");
             ImageReader zhaoReader = zhaoReaders.next();
@@ -53,14 +52,23 @@ public class zhaoFiles {
                 int zhaoWidth = zhaoReader.getWidth(0), zhaoHeight = zhaoReader.getHeight(0);
                 zhaoRequire(zhaoWidth > 0 && zhaoHeight > 0 && (long) zhaoWidth * zhaoHeight <= 16000000, 400, "图片尺寸超出1600万像素限制");
                 zhaoImage = zhaoReader.read(0);
+                zhaoRequire(zhaoImage != null, 400, "图片无法解码，请重新选择完整的PNG或JPEG图片");
             } finally { zhaoReader.dispose(); }
+        } catch (IOException zhaoError) {
+            throw new zhao.damai.web.zhaoFailure(400, "图片内容损坏或不完整，请重新选择PNG或JPEG图片");
         }
+        return zhaoImage;
+    }
+    @Transactional(rollbackFor = IOException.class) public zhaoFile zhaoUpload(MultipartFile zhaoInput, String zhaoUserId) throws IOException {
+        zhaoRequire(!zhaoInput.isEmpty(), 400, "请选择非空的PNG或JPEG图片");
+        zhaoRequire(zhaoInput.getSize() <= 5 * 1024 * 1024, 413, "上传文件不得超过5MB");
+        BufferedImage zhaoImage = zhaoDecodeImage(zhaoInput.getBytes());
         String zhaoName = "zhao-upload-" + UUID.randomUUID().toString().replace("-", "") + ".png";
         Path zhaoTarget = zhaoUploads.resolve(zhaoName);
-        ImageIO.write(zhaoImage, "png", zhaoTarget.toFile());
         TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
             @Override public void afterCompletion(int zhaoStatus) { if (zhaoStatus != STATUS_COMMITTED) try { Files.deleteIfExists(zhaoTarget); } catch (IOException zhaoError) { throw new IllegalStateException("回滚上传文件清理失败"); } }
         });
+        if (!ImageIO.write(zhaoImage, "png", zhaoTarget.toFile())) throw new IOException("PNG编码器不可用");
         zhaoFile zhaoFile = new zhaoFile(); zhaoFile.zhaoUserId = zhaoUserId; zhaoFile.zhaoFilename = zhaoName;
         zhaoFile.zhaoSize = Files.size(zhaoTarget); zhaoFile.zhaoCreatedAt = LocalDateTime.now(); zhaoFiles.insert(zhaoFile);
         return zhaoFile;

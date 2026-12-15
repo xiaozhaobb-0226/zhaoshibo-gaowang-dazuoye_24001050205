@@ -9,6 +9,7 @@ import zhao.damai.model.zhaoEntities.*;
 import zhao.damai.model.zhaoRequests.*;
 import zhao.damai.security.*;
 import zhao.damai.service.zhaoCatalog;
+import zhao.damai.service.zhaoFiles;
 import zhao.damai.web.zhaoFailure;
 import zhao.damai.web.zhaoErrors;
 import java.time.Instant;
@@ -16,6 +17,30 @@ import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class zhaoUnitTest {
+    @Test void zhaoMalformedMultipartUsesUnified400() {
+        var zhaoReply = new zhaoErrors().zhaoMultipart();
+        assertEquals(400, zhaoReply.getStatusCode().value()); assertNotNull(zhaoReply.getBody());
+        assertEquals(400, zhaoReply.getBody().code()); assertTrue(zhaoReply.getBody().message().contains("boundary")); assertNull(zhaoReply.getBody().data());
+    }
+    @Test void zhaoTruncatedImageIsClientError() {
+        var zhaoError = assertThrows(zhaoFailure.class, () -> zhaoFiles.zhaoDecodeImage(new byte[]{(byte)137, 80, 78, 71, 13, 10, 26, 10}));
+        assertEquals(400, zhaoError.zhaoStatus);
+    }
+    @Test void zhaoValidPngStillDecodes() throws java.io.IOException {
+        var zhaoBytes = new java.io.ByteArrayOutputStream();
+        javax.imageio.ImageIO.write(new java.awt.image.BufferedImage(2, 3, java.awt.image.BufferedImage.TYPE_INT_RGB), "png", zhaoBytes);
+        var zhaoImage = zhaoFiles.zhaoDecodeImage(zhaoBytes.toByteArray()); assertEquals(2, zhaoImage.getWidth()); assertEquals(3, zhaoImage.getHeight());
+    }
+    @Test void zhaoValidJpegStillDecodes() throws java.io.IOException {
+        var zhaoBytes = new java.io.ByteArrayOutputStream();
+        javax.imageio.ImageIO.write(new java.awt.image.BufferedImage(3, 2, java.awt.image.BufferedImage.TYPE_INT_RGB), "jpeg", zhaoBytes);
+        var zhaoImage = zhaoFiles.zhaoDecodeImage(zhaoBytes.toByteArray()); assertEquals(3, zhaoImage.getWidth()); assertEquals(2, zhaoImage.getHeight());
+    }
+    @Test void zhaoServerIoFailureRemains500() {
+        var zhaoReply = new zhaoErrors().zhaoUnexpected(new java.io.IOException("仅测试内部错误，不回传文件路径"));
+        assertEquals(500, zhaoReply.getStatusCode().value()); assertNotNull(zhaoReply.getBody());
+        assertEquals(500, zhaoReply.getBody().code()); assertFalse(zhaoReply.getBody().message().contains("文件路径")); assertNull(zhaoReply.getBody().data());
+    }
     @Test void zhaoMissingUploadUsesUnified400() {
         var zhaoReply = new zhaoErrors().zhaoMissingFile();
         assertEquals(400, zhaoReply.getStatusCode().value()); assertNotNull(zhaoReply.getBody());
