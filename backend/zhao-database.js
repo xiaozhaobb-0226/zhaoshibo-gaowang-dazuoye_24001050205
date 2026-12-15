@@ -1,7 +1,8 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-14
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
 const { DatabaseSync: zhaoDatabase } = require('node:sqlite');
 const zhaoFs = require('node:fs');
 const zhaoPath = require('node:path');
+const { zhaoApplyContent } = require('./database/zhao-content');
 
 function zhaoOpenDatabase(zhaoFilename = process.env.ZHAO_DB_PATH || zhaoPath.join(__dirname, 'storage', 'zhao-damai.sqlite')) {
   if (zhaoFilename !== ':memory:') zhaoFs.mkdirSync(zhaoPath.dirname(zhaoPath.resolve(zhaoFilename)), { recursive: true });
@@ -13,6 +14,7 @@ function zhaoOpenDatabase(zhaoFilename = process.env.ZHAO_DB_PATH || zhaoPath.jo
     const zhaoVersion = zhaoDb.prepare("SELECT zhao_value FROM zhao_config WHERE zhao_key = 'zhao_schema_version'").get();
     if (!zhaoVersion) zhaoDb.exec(zhaoFs.readFileSync(zhaoPath.join(__dirname, 'database', 'zhao-seed.sql'), 'utf8'));
     else if (JSON.parse(zhaoVersion.zhao_value) !== 1) throw new Error('数据库版本不兼容，请先备份并执行迁移');
+    zhaoApplyContent(zhaoDb);
     zhaoDb.exec('COMMIT');
   } catch (zhaoError) { zhaoDb.exec('ROLLBACK'); zhaoDb.close(); throw zhaoError; }
   return zhaoDb;

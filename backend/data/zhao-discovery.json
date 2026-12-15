@@ -1,0 +1,53 @@
+{
+  "zhaoMeta": { "zhaoAuthor": "赵士渤", "zhaoStudentId": "24001050205", "zhaoDate": "2026-12-15", "zhaoNotice": "新增活动均为虚构教学数据，非真实档期、票价或库存；插画为本地原创，无第三方在线资源。" },
+  "zhaoCategories": [
+    { "zhaoId": "theater", "zhaoName": "话剧音乐剧", "zhaoSort": 1 },
+    { "zhaoId": "park", "zhaoName": "景点乐园", "zhaoSort": 3 },
+    { "zhaoId": "sport", "zhaoName": "体育电竞", "zhaoSort": 4 },
+    { "zhaoId": "festival", "zhaoName": "音乐节", "zhaoSort": 5 },
+    { "zhaoId": "dance", "zhaoName": "舞蹈舞剧", "zhaoSort": 7 },
+    { "zhaoId": "comedy", "zhaoName": "喜剧脱口秀", "zhaoSort": 10 }
+  ],
+  "zhaoEvents": [
+    {
+      "zhaoId": "zhao-seabreeze-park", "zhaoCategory": "park", "zhaoKind": "event", "zhaoTitle": "海风乐园·亲子探索日（教学演示）", "zhaoTag": "景点乐园", "zhaoImage": "zhao-art-park.svg", "zhaoPrice": 69, "zhaoCity": "大连", "zhaoVenue": "海风主题体验区（虚构）", "zhaoDate": "2027-01-09", "zhaoBadge": "亲子时光",
+      "zhaoDescription": "把周末交给好奇心。在虚构的海风乐园里，沿着探索地图寻找自然的颜色，体验适合亲子共同完成的观察与手作任务。\n\n内容看点：自然观察、亲子协作与创意手作，演示路线约90分钟，可按自己的节奏休息。适合希望轻松安排半日活动的家庭。\n\n准备建议：携带饮水，穿舒适鞋服；实际年龄要求、天气安排与入园规则应通过真实景区核对。本活动和价格仅为教学示例，不提供入园凭证。"
+    },
+    {
+      "zhaoId": "zhao-city-light-walk", "zhaoCategory": "park", "zhaoKind": "event", "zhaoTitle": "城市光影·冬日夜游计划（教学演示）", "zhaoTag": "景点乐园", "zhaoImage": "zhao-art-park.svg", "zhaoPrice": 89, "zhaoCity": "大连", "zhaoVenue": "城市光影步道（虚构）", "zhaoDate": "2027-01-16", "zhaoBadge": "周末漫游",
+      "zhaoDescription": "从日落走到灯光亮起，发现城市里容易错过的小风景。这条虚构夜游路线将光影装置、轻松散步和拍照停留串成一段冬日记忆。\n\n内容看点：三处主题光影节点、自由拍照时间与城市故事分享，演示时长约80分钟。适合朋友结伴或喜欢慢节奏旅行的观众。\n\n准备建议：冬季夜间注意保暖，提前规划返程；真实开放时间、无障碍条件及天气变化以景区公告为准。本条目不代表实际旅游产品。"
+    },
+    {
+      "zhaoId": "zhao-city-basketball", "zhaoCategory": "sport", "zhaoKind": "event", "zhaoTitle": "城市篮球友谊赛（教学演示）", "zhaoTag": "体育赛事", "zhaoImage": "zhao-art-sport.svg", "zhaoPrice": 58, "zhaoCity": "大连", "zhaoVenueId": "dalian-sports", "zhaoVenue": "大连体育中心体育馆（演示场次）", "zhaoDate": "2027-01-10", "zhaoBadge": "热血周末",
+      "zhaoDescription": "把呐喊声交给球场，把团队精神带回生活。虚构的城市篮球友谊赛以轻松观赛为主题，展示攻防转换与队友配合的魅力。\n\n内容看点：友谊赛、规则小课堂和中场互动环节，演示总时长约100分钟。无需专业篮球知识，也能感受体育现场的节奏。\n\n观赛建议：提前确认场馆交通，不携带影响他人观看的物品；实际参赛队伍与赛程均未确定，本页仅用于课程数据展示，不销售赛事门票。"
+    },
+    {
+      "zhaoId": "zhao-esports-weekend", "zhaoCategory": "sport", "zhaoKind": "event", "zhaoTitle": "周末电竞观赛派对（教学演示）", "zhaoTag": "体育电竞", "zhaoImage": "zhao-art-sport.svg", "zhaoPrice": 39, "zhaoCity": "大连", "zhaoVenueId": "dalian-club", "zhaoVenue": "大连人民文化俱乐部（演示场次）", "zhaoDate": "2027-01-17", "zhaoBadge": "轻松入门",
+      "zhaoDescription": "和朋友一起看懂配合、战术与逆风翻盘。这场虚构观赛派对通过赛局讲解和交流环节，为初次接触电竞现场的观众提供轻松的入门体验。\n\n内容看点：教学赛局回顾、战术分享与观众交流，演示时长约90分钟；不关联真实职业联赛，也不提供游戏充值或竞猜服务。\n\n参与建议：遵守现场秩序，理性交流，不透露游戏账号或个人身份资料。活动名称、价格和档期均为虚构教学信息。"
+    },
+    {
+      "zhaoId": "zhao-coast-music-day", "zhaoCategory": "festival", "zhaoKind": "event", "zhaoTitle": "海岸线·冬日音乐节（教学演示）", "zhaoTag": "音乐节", "zhaoImage": "zhao-art-stage.svg", "zhaoPrice": 159, "zhaoCity": "大连", "zhaoVenue": "海岸音乐广场（虚构）", "zhaoDate": "2027-01-23", "zhaoBadge": "音乐相聚",
+      "zhaoDescription": "海风、灯光与一段喜欢的旋律，组成冬日里温暖的相聚。这场虚构音乐节以流行、民谣和器乐为线索，呈现不同风格的舞台想象。\n\n内容看点：多风格演出单元、休息交流区与日落主题时段，演示活动时长约3小时。没有真实公布的艺人阵容，请勿据此安排实际行程。\n\n准备建议：提前关注天气并穿保暖衣物，合理补水，爱护听力。活动、场地、票价与演出安排均为课程样例，不提供真实售票。"
+    },
+    {
+      "zhaoId": "zhao-starlight-music-day", "zhaoCategory": "festival", "zhaoKind": "event", "zhaoTitle": "星光草坪·新年音乐日（教学演示）", "zhaoTag": "音乐节", "zhaoImage": "zhao-art-stage.svg", "zhaoPrice": 129, "zhaoCity": "北京", "zhaoVenue": "星光草坪舞台（虚构）", "zhaoDate": "2027-01-30", "zhaoBadge": "新年计划",
+      "zhaoDescription": "在新的日历里，为热爱留一个下午。虚构的星光音乐日以轻松聆听为主题，让音乐、朋友与户外时光相互连接。\n\n内容看点：原创音乐分享、器乐主题单元与自由休息时段，演示时长约150分钟。适合喜欢多种音乐风格、希望放慢节奏的观众。\n\n出行建议：合理安排往返交通，遵守场地环保规则，真实入场要求请查官方渠道。本页面不代表实际音乐节或已确认阵容。"
+    },
+    {
+      "zhaoId": "zhao-friday-open-mic", "zhaoCategory": "comedy", "zhaoKind": "event", "zhaoTitle": "周五开放麦·把烦恼说笑（教学演示）", "zhaoTag": "喜剧脱口秀", "zhaoImage": "zhao-art-comedy.svg", "zhaoPrice": 79, "zhaoCity": "大连", "zhaoVenueId": "dalian-club", "zhaoVenue": "大连人民文化俱乐部（演示场次）", "zhaoDate": "2027-01-08", "zhaoBadge": "周五放松",
+      "zhaoDescription": "从通勤、学习到生活里的小插曲，换一个角度，也许就有了新的笑点。虚构的周五开放麦希望用轻松表达，为一周画上柔软的句号。\n\n内容看点：日常观察、即兴互动与新人段子分享，演示时长约70分钟。互动以尊重观众意愿为前提，不需要上台参与。\n\n观看建议：现场请将手机静音，未经许可不要录制或传播表演内容。本场不关联真实喜剧厂牌或演员，票价与场次仅为教学样例。"
+    },
+    {
+      "zhaoId": "zhao-northern-comedy", "zhaoCategory": "comedy", "zhaoKind": "event", "zhaoTitle": "北方喜剧·新年特别场（教学演示）", "zhaoTag": "喜剧脱口秀", "zhaoImage": "zhao-art-comedy.svg", "zhaoPrice": 99, "zhaoCity": "北京", "zhaoVenue": "新年小剧场（虚构）", "zhaoDate": "2027-01-15", "zhaoBadge": "轻松一笑",
+      "zhaoDescription": "关于新年计划、旧年愿望和那些值得会心一笑的瞬间。虚构的喜剧特别场以生活观察为主题，用不同视角发现熟悉日常的新鲜感。\n\n内容看点：主题单口、双人即兴与轻量互动，演示时长约80分钟。未公布真实演员，不属于任何官方巡演或商业厂牌活动。\n\n观演建议：尊重演出秩序与其他观众，不擅自拍摄，具体年龄限制和退改要求应以真实售票信息为准。本条目不出售真实门票。"
+    },
+    {
+      "zhaoId": "zhao-letter-city", "zhaoCategory": "theater", "zhaoKind": "event", "zhaoTitle": "来信·城市里的相遇（教学演示）", "zhaoTag": "话剧音乐剧", "zhaoImage": "zhao-art-stage.svg", "zhaoPrice": 128, "zhaoCity": "大连", "zhaoVenueId": "dalian-theatre", "zhaoVenue": "大连国际会议中心大剧院（演示场次）", "zhaoDate": "2027-01-24", "zhaoBadge": "剧场时光",
+      "zhaoDescription": "一封没有寄出的信，让几位城市里的陌生人重新看见彼此。这部虚构话剧通过日常对话与简洁舞台，讨论陪伴、选择和表达。\n\n内容看点：多线叙事、信件独白与光影转换，演示时长约100分钟。故事和剧目均为课程原创设定，不对应真实制作团队或商业演出。\n\n观演建议：提前抵达、将手机静音；迟到入场和拍摄规则应以真实剧场要求为准。本页介绍、档期与价格仅供教学。"
+    },
+    {
+      "zhaoId": "zhao-direction-of-light", "zhaoCategory": "dance", "zhaoKind": "event", "zhaoTitle": "光的方向·当代舞专场（教学演示）", "zhaoTag": "舞蹈舞剧", "zhaoImage": "zhao-art-stage.svg", "zhaoPrice": 168, "zhaoCity": "大连", "zhaoVenueId": "dalian-theatre", "zhaoVenue": "大连国际会议中心大剧院（演示场次）", "zhaoDate": "2027-01-31", "zhaoBadge": "身体叙事",
+      "zhaoDescription": "当语言停下，身体开始讲述。这场虚构当代舞专场以光为线索，通过独舞、双人舞与群舞探索人与空间之间的关系。\n\n内容看点：节奏变化、光影装置与群舞调度，演示时长约75分钟。无需预先了解舞蹈知识，也可以从情绪与画面进入作品。\n\n观演建议：选择适合自己的观看位置，勿使用闪光灯；实际节目单、演职人员及入场规定须另行核实。本条目不代表真实演出。"
+    }
+  ]
+}

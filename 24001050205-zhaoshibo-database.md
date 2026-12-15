@@ -1,4 +1,4 @@
-<!-- 姓名：赵士渤；学号：24001050205；时间：2026-12-14 -->
+<!-- 姓名：赵士渤；学号：24001050205；时间：2026-12-15 -->
 # 阶段二数据库文档：大麦网
 
 ## 1. 路径与实际运行方式
@@ -21,13 +21,14 @@ node backend/zhao-server.js
 
 1. `backend/database/zhao-schema.sql`：创建8张表、约束、索引。
 2. `backend/database/zhao-seed.sql`：按依赖顺序导入所有表测试数据，设置模式版本1。
-3. 提交事务；任何一步失败回滚。已有版本1的库不重复导入。
+3. `backend/database/zhao-content.js`按独立内容版本标记一次性导入`backend/data/zhao-discovery.json`中的10条新增教学活动与缺失的喜剧分类；使用参数化写入，不覆盖既有记录、账户或收藏。
+4. 提交事务；任何一步失败回滚。已有版本1的库不重复导入基础seed，已完成内容补充的库不重复添加；管理员之后删除的示例也不会在重启时复活。
 
 不能直接把种子SQL反复追加到已有数据库，因为主键会冲突。重新演示请使用新的 `ZHAO_DB_PATH`，不要删除原库里的真实修改。
 
 ### 2.2 单文件SQL导出
 
-`backend/database/zhao-export.sql` 是从真实的已初始化SQLite种子库导出的结构与数据，包含事务、表和索引，可直接在空SQLite数据库中执行。它与schema+seed重建结果逐表逐行一致，已检查外键和完整性。
+`backend/database/zhao-export.sql` 是从真实的已初始化SQLite种子库导出的结构与数据，包含事务、表和索引，可直接在空SQLite数据库中执行。当前包含schema+基础seed+一次性内容补充的结果，共26条内容、11分类；与完整自动初始化结果一致，不再等同于单独执行旧版seed；已检查外键和完整性。该导出始终从全新内存演示库生成，不导出用户运行库。
 
 可使用SQLite命令行（若另行安装）：
 
@@ -80,7 +81,7 @@ zhao_config     站点静态配置与明确标注的演示资料
 | zhao_name | TEXT UNIQUE，长度1–40 | 分类名称 |
 | zhao_sort | INTEGER，默认0，>=0 | 导航排序 |
 
-种子10条：concert、theater、movie、park、sport、festival、live、dance、crosstalk、music。
+基础seed含10条：concert、theater、movie、park、sport、festival、live、dance、crosstalk、music。2026-12-15内容补充新增comedy，完整初始化为11分类，首页十项导航均有对应内容；同名自定义分类存在时复用其ID，不强制改写用户分类。
 
 ### 4.2 zhao_users：账号与作者
 
@@ -141,7 +142,7 @@ zhao_config     站点静态配置与明确标注的演示资料
 | zhao_extra | TEXT，合法JSON对象 | 可选按钮文字、预售标识、演示想看文案 |
 | zhao_created_at | TEXT | ISO8601 UTC创建时间 |
 
-种子16条：11场演出+5部电影。金额使用整数分避免浮点累计误差，接口统一换算为元。6条演出已关联现有真实场馆样例，其余尚无对应场馆记录时FK为NULL并保留展示文案，不能捏造关联。
+基础seed为16条：11场演出+5部电影。2026-12-15补充10场虚构教学活动，完整初始化为26条：21场演出+5部电影。金额使用整数分，接口换算为元；新条目明确标注教学演示，使用本地无文字原创插画。已存在的场馆可关联，不存在时FK为NULL并保留展示文案，不创建虚假的场馆主记录。
 
 ### 4.5 zhao_live_posts：现场图文
 
@@ -189,7 +190,7 @@ zhao_config     站点静态配置与明确标注的演示资料
 | zhao_key | TEXT PK | 配置名 |
 | zhao_value | TEXT，合法JSON | 配置值 |
 
-种子6条：zhao_schema_version、zhao_home、zhao_venues、zhao_live、zhao_profile、zhao_vip。主实体列表不塞进config充当数据库；它保存站点城市、推荐位ID、活动说明及明确标注的样例个人/会员权益。不保存密钥，不把公开 `/api/profile` 当作真实账号资料接口，真实当前用户通过受保护的 `/api/me` 返回。
+基础seed含6条：zhao_schema_version、zhao_home、zhao_venues、zhao_live、zhao_profile、zhao_vip。完整初始化另有zhao_discovery_content_version=1，记录一次性内容补充是否完成。主实体列表不塞进config；不保存密钥，不把公开/api/profile当真实账号，真实当前用户通过受保护的/api/me返回。
 
 ## 5. 索引、查询与安全约定
 

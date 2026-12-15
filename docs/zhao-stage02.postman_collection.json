@@ -2,7 +2,7 @@
   "zhaoMeta": {
     "zhaoAuthor": "赵士渤",
     "zhaoStudentId": "24001050205",
-    "zhaoDate": "2026-12-14",
+    "zhaoDate": "2026-12-15",
     "zhaoNotice": "仅在隔离测试库运行；密码与token由运行器动态提供，不存入集合"
   },
   "info": {
@@ -70,7 +70,7 @@
               "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
               "const zhaoBody = pm.response.json();",
               "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });",
-              "pm.test('Paged 11 event records', function () { pm.expect(zhaoBody.data.zhaoTotal).to.eql(11); pm.expect(zhaoBody.data.zhaoList).to.have.lengthOf(2); });"
+              "pm.test('Paged 21 event records', function () { pm.expect(zhaoBody.data.zhaoTotal).to.eql(21); pm.expect(zhaoBody.data.zhaoList).to.have.lengthOf(2); });"
             ]
           }
         }
@@ -151,7 +151,7 @@
               "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
               "const zhaoBody = pm.response.json();",
               "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });",
-              "pm.test('10 categories', function () { pm.expect(zhaoBody.data.zhaoList).to.have.lengthOf(10); });"
+              "pm.test('11 categories', function () { pm.expect(zhaoBody.data.zhaoList).to.have.lengthOf(11); });"
             ]
           }
         }
@@ -178,7 +178,7 @@
               "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
               "const zhaoBody = pm.response.json();",
               "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });",
-              "pm.test('Home data shapes', function () { pm.expect(zhaoBody.data.zhaoEvents).to.have.lengthOf(11); pm.expect(zhaoBody.data.zhaoMovies).to.have.lengthOf(5); });"
+              "pm.test('Home data shapes', function () { pm.expect(zhaoBody.data.zhaoEvents).to.have.lengthOf(21); pm.expect(zhaoBody.data.zhaoMovies).to.have.lengthOf(5); });"
             ]
           }
         }
@@ -1899,7 +1899,7 @@
               "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
               "const zhaoBody = pm.response.json();",
               "pm.test('Uniform envelope', function () { pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(0); });",
-              "pm.test('Counts reflect inserts', function () { pm.expect(zhaoBody.data.zhaoEvents).to.eql(17); pm.expect(zhaoBody.data.zhaoCategories).to.be.an(\"array\"); });"
+              "pm.test('Counts reflect inserts', function () { pm.expect(zhaoBody.data.zhaoEvents).to.eql(27); pm.expect(zhaoBody.data.zhaoCategories).to.be.an(\"array\"); });"
             ]
           }
         }

@@ -1,4 +1,4 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-14
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
 'use strict';
 
 const zhaoFs = require('node:fs');
@@ -30,7 +30,7 @@ async function zhaoStage03Check() {
     const zhaoGoto = (zhaoPathname) => zhaoPage.goto(zhaoBase + '/' + zhaoPathname, { waitUntil: 'networkidle' });
     const zhaoScreen = async (zhaoName, zhaoFull = false) => { await zhaoPage.screenshot({ path: zhaoPath.join(zhaoDirectory, zhaoName + '.png'), fullPage: zhaoFull }); zhaoScreens.push(zhaoName + '.png'); };
     const zhaoPages = [
-      ['index.html', '#zhao-show-track .zhao-card', 11], ['venues.html', '.zhao-place-card', 4], ['vip.html', '.zhao-vip-product', 4],
+      ['index.html', '#zhao-show-track .zhao-card', zhaoDb.prepare("SELECT COUNT(*) AS zhaoCount FROM zhao_events WHERE zhao_kind = 'event'").get().zhaoCount], ['venues.html', '.zhao-place-card', 4], ['vip.html', '.zhao-vip-product', 4],
       ['live.html', '.zhao-live-post', 4], ['profile.html', '.zhao-profile-recommendation', 4], ['list.html', '.zhao-catalog-card', 6],
       ['detail.html?id=anpu', '#zhao-detail-favorite', 1], ['login.html', '#zhao-auth-form', 1], ['register.html', '#zhao-auth-form', 1],
       ['search.html', '.zhao-catalog-card', 6], ['about.html', '.zhao-page-map a', 12]

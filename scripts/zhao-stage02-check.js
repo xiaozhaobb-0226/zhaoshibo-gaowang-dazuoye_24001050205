@@ -1,4 +1,4 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-14
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
 const zhaoAssert = require('node:assert/strict');
 const zhaoFs = require('node:fs');
 const zhaoOs = require('node:os');
@@ -79,7 +79,7 @@ async function zhaoRunChecks() {
     zhaoAssert.equal(zhaoLarge.status, 413);
     zhaoDatabaseChecks.push({ zhaoName: 'Expired sessions, private source/DB paths, invalid MIME and oversized bodies are rejected', zhaoPassed: true });
     const zhaoReport = { zhaoMeta: { zhaoAuthor: '赵士渤', zhaoStudentId: '24001050205', zhaoDate: '2026-12-14', zhaoExecutedAt: new Date().toISOString(), zhaoTool: `Newman ${require(zhaoPath.join(process.env.ZHAO_NEWMAN_MODULE || require.resolve('newman/package.json').replace(/package\.json$/, ''), 'package.json')).version} / Postman collection v2.1`, zhaoNotice: '真实隔离HTTP请求与响应，密码与token已脱敏；不是Postman或Apifox桌面窗口截图' }, zhaoSummary: { zhaoRequests: zhaoSummary.run.stats.requests.total, zhaoAssertions: zhaoSummary.run.stats.assertions.total, zhaoFailed: zhaoSummary.run.stats.assertions.failed + zhaoSummary.run.stats.requests.failed, zhaoDatabaseChecks: zhaoDatabaseChecks.length, zhaoDurationMs: zhaoSummary.run.timings.completed - zhaoSummary.run.timings.started }, zhaoDatabaseChecks, zhaoFailures, zhaoCases };
-    const zhaoEvidence = zhaoPath.join(zhaoRoot, 'docs', 'stage-02-evidence');
+    const zhaoEvidence = process.env.ZHAO_EVIDENCE_DIR ? zhaoPath.resolve(process.env.ZHAO_EVIDENCE_DIR) : zhaoPath.join(zhaoRoot, 'docs', 'stage-02-evidence');
     zhaoFs.mkdirSync(zhaoEvidence, { recursive: true });
     zhaoFs.writeFileSync(zhaoPath.join(zhaoEvidence, 'zhao-api-results.json'), JSON.stringify(zhaoReport, null, 2) + '\n');
     zhaoAssert.equal(zhaoFailures.length, 0, JSON.stringify(zhaoFailures));

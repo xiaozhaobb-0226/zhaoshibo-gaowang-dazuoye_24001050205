@@ -1,4 +1,4 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-14
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
 const { zhaoConfig, zhaoEvent, zhaoVenue } = require('./zhao-database');
 const { zhaoRequire, zhaoPage, zhaoLike } = require('./zhao-security');
 
@@ -70,7 +70,7 @@ function zhaoVenueOptions(zhaoDb, zhaoParams) {
 }
 
 function zhaoHome(zhaoDb) {
-  return { ...zhaoConfig(zhaoDb, 'zhao_home'), zhaoEvents: zhaoDb.prepare("SELECT * FROM zhao_events WHERE zhao_kind = 'event' ORDER BY rowid").all().map(zhaoEvent), zhaoMovies: zhaoDb.prepare("SELECT * FROM zhao_events WHERE zhao_kind = 'movie' ORDER BY rowid").all().map(zhaoEvent) };
+  return { ...zhaoConfig(zhaoDb, 'zhao_home'), zhaoCategoryIds: Object.fromEntries(zhaoDb.prepare('SELECT zhao_id, zhao_name FROM zhao_categories').all().map((zhaoRow) => [zhaoRow.zhao_name, zhaoRow.zhao_id])), zhaoEvents: zhaoDb.prepare("SELECT * FROM zhao_events WHERE zhao_kind = 'event' ORDER BY rowid").all().map(zhaoEvent), zhaoMovies: zhaoDb.prepare("SELECT * FROM zhao_events WHERE zhao_kind = 'movie' ORDER BY rowid").all().map(zhaoEvent) };
 }
 
 function zhaoLive(zhaoDb) {
