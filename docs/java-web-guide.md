@@ -33,7 +33,7 @@ Web版实际运行链路：原生页面 → fetch JSON → Spring MVC Controller
 | Swagger | springdoc2.8.17，`@Operation`、模型/校验约束、逐操作Bearer授权配置（公开接口不误标为需登录），本地打包UI，无CDN |
 | JWT | JJWT0.13.0，签名、issuer、有效期；用户仍须存在/启用；注销删除Redis会话；密码或角色变化使原会话无效 |
 | 参数校验 | Jakarta Validation DTO，用户名/邮箱/密码/数量/金额/来源/文件验证；拒绝未知JSON字段，禁止注册时指定角色 |
-| 异常处理 | 统一`code/message/data`，对应400/401/403/404/405/409/413/429/500/502/503/504；不回传SQL、密钥或堆栈 |
+| 异常处理 | 统一`code/message/data`，对应400/401/403/404/405/409/413/415/429/500/502/503/504；缺少上传文件字段400、不支持的Content-Type415；不回传SQL、密钥或堆栈 |
 | 文件上传 | 管理员上传≤5MB PNG/JPEG；实际解码、1600万像素限制、PNG重编码、UUID名称、本地文件元数据入库；不采信原文件路径或Content-Type |
 | 日志 | 控制台及本机`backend/java/storage/logs/zhao-web.log`滚动日志，记录请求方法、清洗后的路径、HTTP状态、耗时；不记录请求体、密码、Authorization、聊天内容或模型响应原文 |
 | 前后台匹配 | 原演出/分类/用户/场馆管理；新增轮播CRUD、订单状态管理、评价管理；前台轮播、真实详情、账号收藏、预约下单、订单取消、完成后评价 |
@@ -65,9 +65,11 @@ $env:ZHAO_JAVA_ROOT=(Get-Location).Path
 mvn -f backend/java/pom.xml -B -ntp test
 ```
 
-第一条目前默认运行14个单元测试，集成测试明确跳过；后两条需先启动Java、本机MySQL/Redis，运行完整集成流程。集成脚本只读取本机已有初始化管理员配置，用于测试登录，不将其打印或写入测试报告。若以后已删除bootstrap私有配置，需要在本机补齐用于测试的账号配置，勿提交密码。复测历史功能时先设置`ZHAO_EVIDENCE_DIR`为新的证据目录，避免覆盖旧记录。
+第一条目前默认运行16个单元测试，集成测试明确跳过；后两条需先启动Java、本机MySQL/Redis，运行完整集成流程。集成脚本只读取本机已有初始化管理员配置，用于测试登录，不将其打印或写入测试报告。若以后已删除bootstrap私有配置，需要在本机补齐用于测试的账号配置，勿提交密码。复测历史功能时先设置`ZHAO_EVIDENCE_DIR`为新的证据目录，避免覆盖旧记录。
 
 初始Java接入结果：13个单元测试+1个真实集成测试通过，集成细分146项断言；Chrome/Edge158项界面与资源检查通过；原Node版76项前台+116项后台+42项AI契约检查共234项通过。本次导入后另存14个单元测试及1个真实集成测试、146项细分断言和真实海报专项检查至`docs/damai-data-evidence/`。测试夹具全部清理，不能把测试通过解释成已接入官方售票。
+
+上传异常修复后新增2个单元测试及8项HTTP集成断言：缺少文件字段返回400，错误Content-Type返回415，均检查统一响应；正常PNG上传仍成功。当前16单元测试与1个真实集成测试通过，集成细分154项。证据另存`docs/java-upload-fix-evidence/`，保留上述历史计数与证据不改写。
 
 浏览器检查：先设置`ZHAO_PLAYWRIGHT_MODULE`为本机Playwright模块目录，再运行`node scripts/zhao-java-browser-check.js`；测试依赖在系统临时目录，不加入项目node_modules。真实Chrome/Edge覆盖17个业务页面与360/390/768/1440四种宽度，包含登录刷新、分类表单CRUD、轮播保存、本地资源与原单页菜单检查。运行结果和截图位于`docs/java-evidence/`；浏览器测试不调用真实云端模型。
 

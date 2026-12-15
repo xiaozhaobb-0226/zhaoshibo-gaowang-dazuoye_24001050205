@@ -10,11 +10,22 @@ import zhao.damai.model.zhaoRequests.*;
 import zhao.damai.security.*;
 import zhao.damai.service.zhaoCatalog;
 import zhao.damai.web.zhaoFailure;
+import zhao.damai.web.zhaoErrors;
 import java.time.Instant;
 import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class zhaoUnitTest {
+    @Test void zhaoMissingUploadUsesUnified400() {
+        var zhaoReply = new zhaoErrors().zhaoMissingFile();
+        assertEquals(400, zhaoReply.getStatusCode().value()); assertNotNull(zhaoReply.getBody());
+        assertEquals(400, zhaoReply.getBody().code()); assertEquals("请选择上传文件，并使用zhaoFile字段提交", zhaoReply.getBody().message()); assertNull(zhaoReply.getBody().data());
+    }
+    @Test void zhaoUnsupportedUploadUsesUnified415() {
+        var zhaoReply = new zhaoErrors().zhaoMediaType();
+        assertEquals(415, zhaoReply.getStatusCode().value()); assertNotNull(zhaoReply.getBody());
+        assertEquals(415, zhaoReply.getBody().code()); assertEquals("请求内容类型不支持，请使用接口要求的Content-Type；图片上传须使用multipart/form-data", zhaoReply.getBody().message()); assertNull(zhaoReply.getBody().data());
+    }
     private zhaoJwt zhaoJwt() { return new zhaoJwt(Base64.getEncoder().encodeToString(new byte[32])); }
     @Test void zhaoJwtRoundTrip() {
         var zhaoJwt = zhaoJwt(); var zhaoClaims = zhaoJwt.zhaoParse(zhaoJwt.zhaoIssue("zhao-user", "zhao-session", Instant.now().plusSeconds(60)));

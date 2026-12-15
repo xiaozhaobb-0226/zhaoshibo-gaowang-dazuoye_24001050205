@@ -59,4 +59,6 @@
 
 上传成功data：`zhaoId/zhaoUserId/zhaoFilename/zhaoSize/zhaoCreatedAt`。前台用`/assests/images/<返回的zhaoFilename>`读取本地图片。上传目录与原始配置没有直接静态暴露。
 
+上传错误仍使用统一`code/message/data`：multipart请求缺少`zhaoFile`返回HTTP400、`code=400`、`data=null`，提示选择文件及正确字段名；向上传接口提交JSON等不支持的Content-Type返回HTTP415、`code=415`、`data=null`，提示使用`multipart/form-data`。这两类请求错误不再进入500兜底。正常PNG上传及伪装图片拒绝逻辑保持不变，回归证据见`docs/java-upload-fix-evidence/README.md`。
+
 测试记录见`docs/java-evidence/zhao-api-results.json`及JUnit测试代码；浏览器截图是实际运行生成，不制作虚假Postman响应截图。Swagger可在本机Authorize输入刚登录的JWT逐个调试，但不要截图包含完整token的面板。
