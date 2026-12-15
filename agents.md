@@ -25,6 +25,7 @@
 - 阶段六完成Chrome/Edge真实浏览器、四宽度及隔离库回归，证据与复测命令见docs/stage-06-summary.md和stage-06-evidence。新增测试不得覆盖历史阶段证据或用户运行库；修复前证据保留。已验证无凭据匿名完整clone并运行main，采用公开Git发布，不等于公网部署。核验JSON为当时提交快照，不能冒称覆盖之后的提交。阶段六当时真实LLM待配置，阶段七报告/本人视频/答辩未完成。
 - 2026-12-15起AI默认智谱标准API与glm-4-flash-250414。用户后续明确要求直接配置，已按其确认仅在本机被Git忽略且限制访问的.env保存密钥，重启3000服务并完成一次真实HTTP200问答；脱敏证据见docs/ai-live-evidence，历史test记录不覆盖。密钥不写前端/文档/提示词/日志/Git，也不得加入源码包；因曾在聊天中暴露，仍建议用户撤销并仅在本机更换。后续启动用node --env-file=.env backend/zhao-server.js，不将一次成功泛化为永久可用或生产级安全。
 - 使用 HTML5、CSS3 和原生 JavaScript，不使用前端框架、UI 库或 CDN。
+- 内容优化后完整演示库为26内容/11分类；原schema+seed为16条基础数据，zhao-content.js在初始化事务内按独立版本只补充一次，数据源为zhao-discovery.json。不得通过清库或每次启动重置完成补数；保留用户编辑/账号/收藏及管理员删除。首页分类和个人服务按用户要求各保留一页，无分页标记。当前导出SQL从全新内存库生成；本机运行库及备份、.env不提交。说明见docs/content-improvements.md；旧阶段证据不回填。
 - 自有类名、变量、函数和数据表名以 `zhao` 开头；第三方 SVG symbol 名称和浏览器标准 API 保持原名。
 - 所有页面共用 `css/zhaoshibo.css`，脚本放在 `js/`，接口服务和原始数据放在 `backend/`。
 - 沿用已有的 `assests/` 资源目录，图片在 `assests/images/`，本地 SVG 图标库在 `assests/fonts/`。
