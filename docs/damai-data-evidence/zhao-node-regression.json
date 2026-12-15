@@ -1,0 +1,30 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "???",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-15"
+  },
+  "zhaoPassed": true,
+  "zhaoBrowsers": [
+    {
+      "zhaoBrowser": "Chrome",
+      "zhaoPassed": true,
+      "zhaoChecks": 76,
+      "zhaoExecutedAt": "2026-12-15T07:46:14.365Z",
+      "zhaoStorage": "isolated in-memory SQLite",
+      "zhaoSourceResultFile": "zhao-damai-import-node-Chrome/zhao-results.json",
+      "zhaoNotice": "?????????????Edge????????????????????????????????"
+    },
+    {
+      "zhaoBrowser": "Edge",
+      "zhaoPassed": true,
+      "zhaoChecks": 76,
+      "zhaoExecutedAt": "2026-12-15T07:46:40.906Z",
+      "zhaoStorage": "isolated in-memory SQLite",
+      "zhaoSourceResultFile": "zhao-damai-import-node-Edge/zhao-results.json",
+      "zhaoNotice": "?????????????Edge????????????????????????????????"
+    }
+  ],
+  "zhaoTotalChecks": 152,
+  "zhaoCloudCalls": 0
+}

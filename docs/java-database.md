@@ -1,7 +1,7 @@
 <!-- 姓名：赵士渤；学号：24001050205；时间：2026-12-15 -->
 # Java版MySQL数据库设计
 
-数据库`zhao_damai_web`，字符集utf8mb4，所有业务表InnoDB。可执行建表SQL为`backend/java/src/main/resources/db/migration/V1__zhao_business.sql`，由Flyway首次启动执行，后续校验迁移，不清空用户数据。`flyway_schema_history`是第三方迁移元数据表，不计入9张业务表。
+数据库`zhao_damai_web`，字符集utf8mb4，所有业务表InnoDB。建表SQL为`backend/java/src/main/resources/db/migration/V1__zhao_business.sql`；`V2__zhao_source_schedule.sql`增量添加原始档期`zhao_schedule VARCHAR(200)`与官方卡片链接`zhao_official_url VARCHAR(1000)`，默认空串。由Flyway按版本执行，不清空用户数据。`flyway_schema_history`是第三方迁移元数据表，不计入9张业务表。
 
 | 业务表 | 主键与主要字段 | 关联与约束 |
 | --- | --- | --- |
@@ -22,3 +22,5 @@
 事务保证：创建订单锁内容行，验证开放/日期/名额，幂等检查，再扣名额与插入订单；取消锁订单和内容，验证状态后归还一次名额。完成预约不归还已使用名额。管理员修改名额也锁内容行。订单不能物理删除，以保留预约操作历史；商品、场馆、分类的引用由外键保护。
 
 Redis不替代MySQL业务表：`zhao:web:session:<jti>`保存用户密码/角色指纹，8小时TTL；`zhao:web:categories`60秒缓存；`zhao:web:limit:*`原子计数限流，固定TTL。注销删除会话，修改密码/角色后指纹不符而拒绝旧JWT；禁止把localStorage字段作为服务端权限依据。
+
+2026-12-15公开资料导入后有27活动、25场馆、12分类、3轮播；用户仍只有原管理员，订单、评价、收藏及上传元数据未因采集增加。活动完整档期与原价区间保留，`zhao_date`仅作实际起始日；`zhao_address`允许空串但不接受null，未知地址/时间留空，不编造街道或全天营业。导入默认名额0、预约关闭。来源清单与图片哈希在`backend/java/data/zhao-damai-public.json`，它是显式导入依据，不是启动时重置数据库的种子。

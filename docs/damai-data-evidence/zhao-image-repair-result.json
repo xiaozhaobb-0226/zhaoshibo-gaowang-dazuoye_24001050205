@@ -1,0 +1,95 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-15",
+    "zhaoImportedAt": "2026-12-15T07:36:33.835Z",
+    "zhaoSourceCollectedAt": "2026-12-15T07:35:45.667Z"
+  },
+  "zhaoPassed": true,
+  "zhaoBackupFilename": "zhao-before-damai-1797320193404.sql",
+  "zhaoCreated": {
+    "categories": [],
+    "venues": [],
+    "events": [],
+    "banners": []
+  },
+  "zhaoSkippedExisting": [
+    "zhao-damai-1101221159714",
+    "zhao-damai-1100908207340",
+    "zhao-damai-1106487808712",
+    "zhao-damai-1100550009990",
+    "zhao-damai-1105372266936",
+    "zhao-damai-1100927617523",
+    "zhao-damai-1100909577695",
+    "zhao-damai-1106125774331",
+    "zhao-damai-1100433044141",
+    "zhao-damai-1107621436914",
+    "zhao-damai-1107333460187",
+    "zhao-damai-1100586542569",
+    "zhao-damai-1105081988014",
+    "zhao-damai-1097842849588",
+    "zhao-damai-1107838624374",
+    "zhao-damai-1105593152798",
+    "zhao-damai-1097456051484",
+    "zhao-damai-1051407453406",
+    "zhao-damai-959294549928",
+    "zhao-damai-1105599954484",
+    "zhao-damai-1105918678269",
+    "zhao-damai-1097867961620",
+    "zhao-damai-1103156362037",
+    "zhao-damai-1086344643580",
+    "zhao-damai-1100265010795",
+    "zhao-damai-1096202582811",
+    "zhao-damai-1099226538679"
+  ],
+  "zhaoRepairedPlaceholderImages": {
+    "zhaoEvents": [
+      "zhao-damai-1100909577695",
+      "zhao-damai-1106125774331",
+      "zhao-damai-1100433044141",
+      "zhao-damai-1107621436914",
+      "zhao-damai-1107333460187",
+      "zhao-damai-1100586542569",
+      "zhao-damai-1105081988014",
+      "zhao-damai-1097842849588",
+      "zhao-damai-1107838624374",
+      "zhao-damai-1105593152798",
+      "zhao-damai-1097456051484",
+      "zhao-damai-1051407453406",
+      "zhao-damai-959294549928",
+      "zhao-damai-1105599954484",
+      "zhao-damai-1105918678269",
+      "zhao-damai-1097867961620",
+      "zhao-damai-1103156362037",
+      "zhao-damai-1086344643580",
+      "zhao-damai-1100265010795",
+      "zhao-damai-1096202582811",
+      "zhao-damai-1099226538679"
+    ],
+    "zhaoBanners": [
+      "zhao-damai-banner-1100909577695",
+      "zhao-damai-banner-1097842849588"
+    ]
+  },
+  "zhaoBeforeTotals": {
+    "zhaoEvents": 27,
+    "zhaoCategories": 12,
+    "zhaoVenues": 25,
+    "zhaoReviews": 0,
+    "zhaoUsers": 1,
+    "zhaoOrders": 0
+  },
+  "zhaoAfterTotals": {
+    "zhaoEvents": 27,
+    "zhaoCategories": 12,
+    "zhaoVenues": 25,
+    "zhaoReviews": 0,
+    "zhaoUsers": 1,
+    "zhaoOrders": 0
+  },
+  "zhaoExistingRecordsUnchanged": false,
+  "zhaoOtherExistingFieldsUnchanged": true,
+  "zhaoGeneratedUsersOrdersReviews": 0,
+  "zhaoCloudCalls": 0
+}
