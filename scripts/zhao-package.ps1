@@ -15,7 +15,7 @@ function zhaoAddTree([string]$zhaoRelative) {
     }
 }
 Get-ChildItem -LiteralPath $zhaoRoot -Filter '*.html' -File | ForEach-Object { $zhaoMap[$_.Name] = $_.FullName }
-foreach ($zhaoFolder in @('admin', 'css', 'js', 'assests', 'backend/java/src', 'backend/java/database', 'docs/visual-upgrade-evidence/final')) { zhaoAddTree $zhaoFolder }
+foreach ($zhaoFolder in @('admin', 'css', 'js', 'assests', 'backend/java/src', 'backend/java/database', 'docs/visual-upgrade-evidence/final', 'docs/media-library-evidence')) { zhaoAddTree $zhaoFolder }
 if ($zhaoCourse -eq 'design') { zhaoAddTree 'docs/references' }
 foreach ($zhaoFile in @('agents.md', '.env.java.example', '.env.example', 'backend/java/pom.xml', 'scripts/zhao-setup-java.ps1', 'scripts/zhao-start-java.ps1', 'scripts/zhao-export-public.js', 'scripts/zhao-package.ps1', 'scripts/zhao-damai-utils.js', 'scripts/zhao-visual-check.js', 'scripts/zhao-account-check.js', 'scripts/zhao-java-browser-check.js', 'scripts/zhao-java-evidence-check.js', 'docs/java-api.md', 'docs/java-database.md', 'docs/java-web-guide.md', 'docs/damai-data.md', 'docs/showcase.md', 'docs/dual-course-audit.md', 'docs/visual-upgrade.md', 'docs/project-report.md', 'docs/defense-runbook.md', 'docs/delivery-readme.md', '24001050205-zhaoshibo-prompt.md')) {
     $zhaoPath = Join-Path $zhaoRoot $zhaoFile
@@ -26,6 +26,9 @@ $zhaoMap['README.md'] = Join-Path $zhaoRoot 'docs/delivery-readme.md'
 $zhaoMap['.gitignore'] = Join-Path $zhaoRoot '.gitignore'
 $zhaoMap['scripts/zhao-build-report.js'] = Join-Path $zhaoRoot 'scripts/zhao-build-report.js'
 $zhaoMap['backend/java/data/zhao-damai-public.json'] = Join-Path $zhaoRoot 'backend/java/data/zhao-damai-public.json'
+foreach ($zhaoFile in @('backend/java/data/zhao-media-library.json', 'scripts/zhao-import-media-library.js', 'scripts/zhao-prepare-media-library.js', 'scripts/zhao-media-library-check.js', 'docs/media-library.md', 'docs/workbench-guide.md', 'docs/carousel-controls.md', 'scripts/zhao-carousel-check.js')) {
+    $zhaoMap[$zhaoFile] = Join-Path $zhaoRoot $zhaoFile
+}
 $zhaoMap['24001050205-zhaoshibo-interface.md'] = Join-Path $zhaoRoot 'docs/java-api.md'
 $zhaoMap['24001050205-zhaoshibo-database.md'] = Join-Path $zhaoRoot 'docs/java-database.md'
 $zhaoPrivateValues = [Collections.Generic.List[string]]::new()

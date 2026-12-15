@@ -67,6 +67,7 @@ CREATE TABLE `zhao_events` (
   `zhao_tag` varchar(30) NOT NULL,
   `zhao_image` varchar(150) NOT NULL,
   `zhao_price` decimal(10,2) NOT NULL DEFAULT '0.00',
+  `zhao_price_known` tinyint(1) NOT NULL DEFAULT '1',
   `zhao_city` varchar(40) NOT NULL DEFAULT '',
   `zhao_venue` varchar(150) NOT NULL DEFAULT '',
   `zhao_date` date DEFAULT NULL,

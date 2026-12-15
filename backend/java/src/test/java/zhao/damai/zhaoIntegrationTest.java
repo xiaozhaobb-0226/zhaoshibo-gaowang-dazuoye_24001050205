@@ -99,6 +99,15 @@ class zhaoIntegrationTest {
                 Map<String,Object> zhaoEvent = zhaoEventBody(zhaoPrefix + "-event", 1);
                 zhaoCall("POST", "/api/admin/events", zhaoEvent, zhaoAdminToken, 200);
                 zhaoCall("PUT", "/api/admin/events/" + zhaoPrefix + "-event", zhaoEvent, zhaoAdminToken, 200);
+                Map<String,Object> zhaoUnknownPrice = new LinkedHashMap<>(zhaoEvent); zhaoUnknownPrice.put("zhaoPriceKnown", false);
+                zhaoCall("PUT", "/api/admin/events/" + zhaoPrefix + "-event", zhaoUnknownPrice, zhaoAdminToken, 400);
+                zhaoUnknownPrice.put("zhaoSaleEnabled", false);
+                zhaoCall("PUT", "/api/admin/events/" + zhaoPrefix + "-event", zhaoUnknownPrice, zhaoAdminToken, 200);
+                assertFalse(zhaoCall("GET", "/api/events/" + zhaoPrefix + "-event", null, null, 200).path("zhaoPriceKnown").asBoolean()); zhaoChecks++;
+                assertEquals(0, zhaoCall("GET", "/api/events?category=" + zhaoPrefix + "-category&sort=price", null, null, 200).path("zhaoTotal").asInt()); zhaoChecks++;
+                assertEquals(0, zhaoCall("GET", "/api/events?category=" + zhaoPrefix + "-category&minPrice=0", null, null, 200).path("zhaoTotal").asInt()); zhaoChecks++;
+                assertEquals(1, zhaoCall("GET", "/api/events?category=" + zhaoPrefix + "-category", null, null, 200).path("zhaoTotal").asInt()); zhaoChecks++;
+                zhaoCall("PUT", "/api/admin/events/" + zhaoPrefix + "-event", zhaoEvent, zhaoAdminToken, 200);
                 zhaoCall("DELETE", "/api/admin/categories/" + zhaoPrefix + "-category", null, zhaoAdminToken, 409);
                 zhaoCall("DELETE", "/api/admin/venues/" + zhaoPrefix + "-venue", null, zhaoAdminToken, 409);
                 Map<String,Object> zhaoBanner = Map.of("zhaoId", zhaoPrefix + "-banner", "zhaoTitle", "测试轮播", "zhaoImage", "zhao-art-stage.svg", "zhaoEventId", zhaoPrefix + "-event", "zhaoSort", 8000, "zhaoActive", true);

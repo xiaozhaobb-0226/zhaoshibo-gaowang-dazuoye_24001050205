@@ -82,10 +82,11 @@ function zhaoCreateCard(zhaoItem, zhaoIsMovie = false) {
   if (zhaoItem.zhaoWant) zhaoPoster.append(zhaoElement('span', 'zhao-movie-want', zhaoItem.zhaoWant));
   zhaoCard.append(zhaoPoster, zhaoButton('zhao-card-title', zhaoItem.zhaoTitle, () => zhaoShowDetails(zhaoItem.zhaoId)));
   if (zhaoIsMovie) {
-    zhaoCard.append(zhaoButton(`zhao-buy-button${zhaoItem.zhaoPresale ? ' zhao-presale' : ''}`, zhaoItem.zhaoAction, () => zhaoShowDetails(zhaoItem.zhaoId)));
+    zhaoCard.append(zhaoButton(`zhao-buy-button${zhaoItem.zhaoPresale ? ' zhao-presale' : ''}`, zhaoState.zhaoData.zhaoPlatform === 'java' ? '查看资料' : zhaoItem.zhaoAction, () => zhaoShowDetails(zhaoItem.zhaoId)));
   } else {
     const zhaoPrice = zhaoElement('div', 'zhao-card-price');
-    zhaoPrice.append(zhaoElement('span', '', '¥'), zhaoElement('strong', '', String(zhaoItem.zhaoPrice)), zhaoElement('small', '', '起'));
+    if (zhaoItem.zhaoPriceKnown === false) { zhaoPrice.classList.add('zhao-price-pending'); zhaoPrice.append(zhaoElement('strong', '', '票价待核实')); }
+    else zhaoPrice.append(zhaoElement('span', '', '¥'), zhaoElement('strong', '', String(zhaoItem.zhaoPrice)), zhaoElement('small', '', '起'));
     if (zhaoItem.zhaoBadge) zhaoPrice.append(zhaoElement('em', '', zhaoItem.zhaoBadge));
     zhaoCard.append(zhaoPrice);
   }
@@ -106,7 +107,7 @@ function zhaoMatchesSearch(zhaoItem) {
 
 function zhaoRenderDiscovery() {
   const zhaoMode = zhaoState.zhaoDiscovery;
-  const zhaoItems = zhaoState.zhaoData.zhaoEvents.filter((zhaoItem) => zhaoMode === 'city' ? zhaoItem.zhaoCity === zhaoState.zhaoCity : zhaoMode === 'budget' ? zhaoItem.zhaoPrice > 0 && zhaoItem.zhaoPrice <= 100 : true);
+  const zhaoItems = zhaoState.zhaoData.zhaoEvents.filter((zhaoItem) => zhaoMode === 'city' ? zhaoItem.zhaoCity === zhaoState.zhaoCity : zhaoMode === 'budget' ? zhaoItem.zhaoPriceKnown !== false && zhaoItem.zhaoPrice > 0 && zhaoItem.zhaoPrice <= 100 : true);
   zhaoItems.sort((zhaoFirst, zhaoSecond) => zhaoMode === 'budget' ? zhaoFirst.zhaoPrice - zhaoSecond.zhaoPrice : (zhaoFirst.zhaoDate || '9999').localeCompare(zhaoSecond.zhaoDate || '9999'));
   const zhaoCards = zhaoItems.slice(0, 4).map((zhaoItem) => {
     const zhaoCard = zhaoElement('a', 'zhao-discovery-card');
@@ -114,7 +115,7 @@ function zhaoRenderDiscovery() {
     const zhaoArt = zhaoElement('div', 'zhao-discovery-art');
     zhaoArt.append(zhaoImage(zhaoItem), zhaoElement('span', '', zhaoItem.zhaoTag));
     const zhaoCopy = zhaoElement('div', 'zhao-discovery-copy');
-    zhaoCopy.append(zhaoElement('h3', '', zhaoItem.zhaoTitle), zhaoElement('p', '', [zhaoItem.zhaoCity, zhaoItem.zhaoSchedule || zhaoItem.zhaoDate || '档期待定'].filter(Boolean).join(' · ')), zhaoElement('strong', '', '¥' + zhaoItem.zhaoPrice + ' 起'));
+    zhaoCopy.append(zhaoElement('h3', '', zhaoItem.zhaoTitle), zhaoElement('p', '', [zhaoItem.zhaoCity, zhaoItem.zhaoSchedule || zhaoItem.zhaoDate || '档期待定'].filter(Boolean).join(' · ')), zhaoElement('strong', '', zhaoUI.zhaoPriceLabel(zhaoItem)));
     zhaoCard.append(zhaoArt, zhaoCopy);
     return zhaoCard;
   });

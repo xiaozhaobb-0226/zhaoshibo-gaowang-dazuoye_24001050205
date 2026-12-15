@@ -1,0 +1,11 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-15"
+  },
+  "zhaoPassed": true,
+  "zhaoReadOnly": true,
+  "zhaoQuery": "SELECT COUNT(*) AS zhao_business_tables FROM information_schema.tables WHERE table_schema='zhao_damai_web' AND table_type='BASE TABLE' AND LEFT(table_name,5)='zhao_'; SELECT 'events' AS zhao_entity,COUNT(*) AS zhao_count FROM zhao_events UNION ALL SELECT 'videos',COUNT(*) FROM zhao_videos UNION ALL SELECT 'venues',COUNT(*) FROM zhao_venues UNION ALL SELECT 'orders',COUNT(*) FROM zhao_orders UNION ALL SELECT 'reviews',COUNT(*) FROM zhao_reviews; SELECT zhao_price_known,COUNT(*) AS zhao_count FROM zhao_events GROUP BY zhao_price_known;",
+  "zhaoResult": "zhao_business_tables\r\n12\r\nzhao_entity\tzhao_count\r\nevents\t43\r\nvideos\t4\r\nvenues\t25\r\norders\t0\r\nreviews\t0\r\nzhao_price_known\tzhao_count\r\n0\t16\r\n1\t27\r\n"
+}

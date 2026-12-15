@@ -9,6 +9,7 @@ async function zhaoAdminJavaConfigure() {
   document.body.dataset.zhaoPlatform = 'java';
   zhaoAdminDefinitions.events.zhaoFields = zhaoAdminDefinitions.events.zhaoFields.filter((zhaoField) => !['zhaoAction', 'zhaoWant', 'zhaoPresale'].includes(zhaoField.zhaoName));
   zhaoAdminDefinitions.events.zhaoFields.push(
+    zhaoAdminField('zhaoPriceKnown', '票价已经核实（取消则显示票价待核实）', 'checkbox', { zhaoRequired: false, zhaoDefault: true, zhaoHint: '仅有海报或尚未公布价格时取消，不把数据库占位0元当作免费。价格未核实不能开放预约，也不参与价格筛选。' }),
     zhaoAdminField('zhaoSchedule', '完整档期（保留起止日期与时间）', 'text', { zhaoRequired: false, zhaoMax: 200, zhaoHint: '原始公开档期，如2026.12.31-2027.01.01；不把多日演出误写成只有一场。' }),
     zhaoAdminField('zhaoOfficialUrl', '官方详情链接（HTTPS，可选）', 'url', { zhaoRequired: false, zhaoMax: 1000 }),
     zhaoAdminField('zhaoSourceUrl', '真实资料来源（HTTPS）', 'url', { zhaoMax: 1000, zhaoHint: '须填写可核验的活动或主办方资料页，不将旧教学条目当作真实售票内容。' }),

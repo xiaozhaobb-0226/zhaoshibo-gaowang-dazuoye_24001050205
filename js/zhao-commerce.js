@@ -11,7 +11,7 @@ function zhaoCommerceHome(zhaoData) {
   document.querySelector('#zhao-movies-heading > span').textContent = '电影资料';
   document.querySelector('.zhao-movies').hidden = !zhaoData.zhaoMovies.length;
   document.querySelectorAll('.zhao-notification-dot').forEach((zhaoNode) => { zhaoNode.hidden = true; });
-  document.querySelector('.zhao-discovery-note').textContent = '仅展示管理员实际入库且注明来源的内容；本系统不是官方票务平台。';
+  document.querySelector('.zhao-discovery-note').textContent = '保留本地海报资料与公开演出信息；未核实的票价、档期不作售票承诺。';
   const zhaoBannerSection = zhaoUI.zhaoNode('section', 'zhao-web-banners'); zhaoBannerSection.setAttribute('aria-label', '精选内容轮播');
   const zhaoBanners = zhaoData.zhaoBanners || [];
   if (!zhaoBanners.length) {
@@ -42,7 +42,7 @@ function zhaoCommerceHome(zhaoData) {
   }
   document.querySelector('.zhao-promotions').after(zhaoBannerSection);
   const zhaoPicks = zhaoUI.zhaoNode('section', 'zhao-home-picks'); zhaoPicks.setAttribute('aria-label', '演出灵感');
-  const zhaoAffordable = [...zhaoData.zhaoEvents].filter((zhaoItem) => zhaoItem.zhaoPrice > 0).sort((zhaoFirst, zhaoSecond) => zhaoFirst.zhaoPrice - zhaoSecond.zhaoPrice)[0];
+  const zhaoAffordable = [...zhaoData.zhaoEvents].filter((zhaoItem) => zhaoItem.zhaoPriceKnown !== false && zhaoItem.zhaoPrice > 0).sort((zhaoFirst, zhaoSecond) => zhaoFirst.zhaoPrice - zhaoSecond.zhaoPrice)[0];
   for (const [zhaoTitle, zhaoText, zhaoItem, zhaoHref] of [['精选现场', '下一场心动，即刻发现', zhaoData.zhaoEvents[0], 'list.html'], ['轻松观演', '按价格发现合适的演出', zhaoAffordable, 'list.html?sort=price']]) {
     if (!zhaoItem) continue;
     const zhaoLink = zhaoUI.zhaoNode('a', 'zhao-home-pick'); zhaoLink.href = zhaoHref;

@@ -82,6 +82,7 @@ public final class zhaoEntities {
         @NotBlank @Size(max = 30) public String zhaoTag;
         @NotBlank @Size(max = 150) public String zhaoImage;
         @NotNull @DecimalMin("0") @DecimalMax("1000000") @Digits(integer = 7, fraction = 2) public BigDecimal zhaoPrice = BigDecimal.ZERO;
+        @NotNull public Boolean zhaoPriceKnown = true;
         @Size(max = 40) public String zhaoCity = "";
         @Size(max = 150) public String zhaoVenue = "";
         public LocalDate zhaoDate;

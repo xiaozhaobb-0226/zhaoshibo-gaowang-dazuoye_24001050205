@@ -136,6 +136,15 @@ class zhaoUnitTest {
             var zhaoEvent = new zhaoEvent(); assertFalse(zhaoFactory.getValidator().validate(zhaoEvent).isEmpty()); assertFalse(zhaoEvent.zhaoSaleEnabled); assertEquals(0, zhaoEvent.zhaoStock);
         }
     }
+    @Test void zhaoUnknownPriceIsExplicit() {
+        try (var zhaoFactory = Validation.buildDefaultValidatorFactory()) {
+            var zhaoEvent = new zhaoEvent(); assertTrue(zhaoEvent.zhaoPriceKnown);
+            zhaoEvent.zhaoPriceKnown = false;
+            assertTrue(zhaoFactory.getValidator().validate(zhaoEvent).stream().noneMatch(zhaoViolation -> zhaoViolation.getPropertyPath().toString().equals("zhaoPriceKnown")));
+            zhaoEvent.zhaoPriceKnown = null;
+            assertTrue(zhaoFactory.getValidator().validate(zhaoEvent).stream().anyMatch(zhaoViolation -> zhaoViolation.getPropertyPath().toString().equals("zhaoPriceKnown")));
+        }
+    }
     @Test void zhaoUnknownVenueAddressIsEmptyNotInvented() {
         try (var zhaoFactory = Validation.buildDefaultValidatorFactory()) {
             zhaoVenue zhaoVenue = new zhaoVenue(); zhaoVenue.zhaoName = "来源场馆"; zhaoVenue.zhaoCity = "北京";

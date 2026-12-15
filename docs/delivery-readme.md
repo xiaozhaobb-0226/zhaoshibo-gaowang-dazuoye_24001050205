@@ -1,6 +1,10 @@
 <!-- 姓名：赵士渤；学号：24001050205；时间：2026-12-15 -->
 # 大麦网移动端观演服务系统
 
+## 最新素材补充
+
+2026-12-15保留全部原16张本地海报并恢复Java资料展示，现43内容（27公开目录+16海报档案）及4段有来源/使用限制的真实视频。V4增加价格核实状态，未知价格不展示免费或开放预约。已有库更新Java后自动迁移，勿重建库；新库按下方顺序启动Flyway后导入最新公开data.sql。可用`node scripts/zhao-import-media-library.js --apply`显式增量导入原海报及新增视频，已有ID/素材跳过，不覆盖后台修改，详见`docs/media-library.md`。查看本机MySQL表的步骤见`docs/workbench-guide.md`。
+
 作者：赵士渤，学号24001050205；课程：高级网页设计I、Web架构技术。
 
 本源码包为Java正式运行方式。13个原生HTML前台页、6个后台页，共用`css/zhaoshibo.css`，本地图片/SVG/视频；Spring Boot + MyBatis-Plus/MyBatis + MySQL + Redis提供JSON接口，JWT与BCrypt负责登录认证。无前端框架及CDN。不是大麦官方平台，不提供官方出票、支付或未经授权的活动库存。

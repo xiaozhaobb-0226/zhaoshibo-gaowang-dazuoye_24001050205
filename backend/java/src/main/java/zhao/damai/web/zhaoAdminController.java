@@ -82,6 +82,7 @@ public class zhaoAdminController {
         if (zhaoItem.zhaoVenueId != null && zhaoItem.zhaoVenueId.isBlank()) zhaoItem.zhaoVenueId = null;
         zhaoRequire(zhaoItem.zhaoVenueId == null || zhaoCatalog.zhaoVenues.selectById(zhaoItem.zhaoVenueId) != null, 400, "关联场馆不存在");
         zhaoRequire(!Boolean.TRUE.equals(zhaoItem.zhaoSaleEnabled) || zhaoItem.zhaoDate != null, 400, "开放预约前须填写实际活动日期");
+        zhaoRequire(!Boolean.TRUE.equals(zhaoItem.zhaoSaleEnabled) || Boolean.TRUE.equals(zhaoItem.zhaoPriceKnown), 400, "价格未核实的内容不能开放预约");
         zhaoFiles.zhaoCheck(zhaoItem.zhaoImage);
     }
     @Operation(summary = "新增有来源信息的演出内容")

@@ -1,0 +1,51 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-15",
+    "zhaoExecutedAt": "2026-12-15T14:02:02.809Z"
+  },
+  "zhaoCreated": {
+    "events": [],
+    "videos": []
+  },
+  "zhaoSkipped": {
+    "events": [
+      "zhao-archive-concert-music-and-moon-2027",
+      "zhao-archive-concert-kuanian-di25xiaoshi",
+      "zhao-archive-concert-wangjunkai-kuanian",
+      "zhao-archive-movie-les-miserables",
+      "zhao-archive-crosstalk-deyunshe-dalian",
+      "zhao-archive-live-the-samans-resource-season-2",
+      "zhao-archive-concert-shanyichun-chun-2-0-beijing",
+      "zhao-archive-dance-notre-dame-de-paris",
+      "zhao-archive-music-la-la-land",
+      "zhao-archive-music-vienna-new-year",
+      "zhao-archive-music-hong-kong-classics",
+      "zhao-archive-movie-avengers-5",
+      "zhao-archive-movie-hidden-love",
+      "zhao-archive-concert-anpu-tide-zhuji",
+      "zhao-archive-live-shallowend-rongqi-dalian",
+      "zhao-archive-movie-clayface"
+    ],
+    "videos": [
+      "zhao-video-dvids-703607",
+      "zhao-video-dvids-826286",
+      "zhao-video-dvids-991108"
+    ]
+  },
+  "zhaoBackupName": "zhao-before-media-library-1797343322640.sql",
+  "zhaoCounts": {
+    "categories": 12,
+    "venues": 25,
+    "events": 43,
+    "banners": 3,
+    "videos": 4,
+    "users": 1,
+    "orders": 0,
+    "reviews": 0
+  },
+  "zhaoOriginalRecordsUnchanged": true,
+  "zhaoGeneratedOrdersReviews": 0,
+  "zhaoCloudCalls": 0
+}

@@ -26,6 +26,7 @@ public class zhaoOrders {
             return zhaoExisting;
         }
         zhaoRequire(Boolean.TRUE.equals(zhaoEvent.zhaoSaleEnabled), 409, "此内容未开放本系统预约");
+        zhaoRequire(Boolean.TRUE.equals(zhaoEvent.zhaoPriceKnown), 409, "此内容价格尚未核实");
         zhaoRequire(zhaoEvent.zhaoDate != null && !zhaoEvent.zhaoDate.isBefore(java.time.LocalDate.now()), 409, "此内容已过期或尚未公布日期");
         zhaoRequire(zhaoEvent.zhaoStock >= zhaoBody.zhaoQuantity(), 409, "本系统可预约名额不足");
         zhaoEvent.zhaoStock -= zhaoBody.zhaoQuantity(); zhaoEvents.updateById(zhaoEvent);

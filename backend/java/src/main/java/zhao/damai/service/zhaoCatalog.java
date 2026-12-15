@@ -64,6 +64,7 @@ public class zhaoCatalog {
             else { zhaoMax = zhaoAmount; zhaoQuery.le("zhao_price", zhaoAmount); }
         }
         zhaoRequire(zhaoMin == null || zhaoMax == null || zhaoMin.compareTo(zhaoMax) <= 0, 400, "最低价不能高于最高价");
+        if (zhaoMin != null || zhaoMax != null || zhaoParams.getOrDefault("sort", "").equals("price")) zhaoQuery.eq("zhao_price_known", true);
         String zhaoSort = zhaoParams.getOrDefault("sort", "recommended");
         zhaoRequire(Set.of("recommended", "price", "date").contains(zhaoSort), 400, "排序参数无效");
         if (zhaoSort.equals("price")) zhaoQuery.orderByAsc("zhao_price");

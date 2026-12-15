@@ -41,7 +41,7 @@ async function zhaoDetailLoad() {
     document.title = zhaoItem.zhaoTitle + ' · 大麦';
     const zhaoHero = zhaoUI.zhaoNode('section', 'zhao-detail-hero');
     const zhaoCopy = zhaoUI.zhaoNode('div');
-    zhaoCopy.append(zhaoUI.zhaoNode('span', 'zhao-detail-tag', zhaoItem.zhaoTag), zhaoUI.zhaoNode('h2', '', zhaoItem.zhaoTitle), zhaoUI.zhaoNode('strong', 'zhao-catalog-price', '¥' + zhaoItem.zhaoPrice + ' 起'));
+    zhaoCopy.append(zhaoUI.zhaoNode('span', 'zhao-detail-tag', zhaoItem.zhaoTag), zhaoUI.zhaoNode('h2', '', zhaoItem.zhaoTitle), zhaoUI.zhaoNode('strong', 'zhao-catalog-price', zhaoUI.zhaoPriceLabel(zhaoItem)));
     zhaoHero.append(zhaoUI.zhaoImage(zhaoItem, 'zhao-detail-poster'), zhaoCopy);
     const zhaoInfo = zhaoUI.zhaoNode('section', 'zhao-surface');
     zhaoInfo.append(zhaoUI.zhaoNode('h2', '', '场次与场馆'));
