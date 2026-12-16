@@ -1,0 +1,35 @@
+{
+    "zhaoMeta":  {
+                     "zhaoAuthor":  "赵士渤",
+                     "zhaoStudentId":  "24001050205",
+                     "zhaoDate":  "2026-12-16",
+                     "zhaoExecutedAt":  "2026-12-16T08:53:29.9763975Z"
+                 },
+    "zhaoPassed":  true,
+    "zhaoCheckCount":  18,
+    "zhaoChecks":  [
+                       "Actual single source package is below 50,000,000 bytes",
+                       "Archive entry names are unique",
+                       "No secrets, runtime directories or unsafe paths",
+                       "Every archive entry matches its source SHA256",
+                       "All 71 original assets retained with original SHA256",
+                       "All twelve source-backed new covers and their manifest retained",
+                       "Unified policy and four-video manifest included",
+                       "Historical generated business manifest excluded",
+                       "SQL LF checkout policy included",
+                       "Current unified Java request collection included",
+                       "SQL file has stable LF bytes: zhao-public-schema.sql",
+                       "SQL file has stable LF bytes: zhao-public-data.sql",
+                       "Both exported SQL hashes match manifest in actual package",
+                       "No excluded project report or report drafts in source package",
+                       "Complete safe submission SQL and manifest hash included",
+                       "All twelve tables have labelled test data and no usable exported passwords",
+                       "Actual reencoded upload fixture bytes included and hash verified",
+                       "Final package has no forbidden simulation label; old quoted guide inventories remain only in Git history"
+                   ],
+    "zhaoPackageName":  "24001050205-zhaoshibo-damai-source-20261216-165327-672.zip",
+    "zhaoBytes":  36776312,
+    "zhaoEntries":  468,
+    "zhaoPackageSha256":  "bdae9a3d9a701ea595b83634a7ca992a8bad8c88976c6e5007d8479de155841b",
+    "zhaoScope":  "Actual package byte comparison; no Maven, browser, auth, cloud or business writes. Package predates this generated check result."
+}

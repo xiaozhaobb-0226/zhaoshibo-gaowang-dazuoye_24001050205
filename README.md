@@ -58,7 +58,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/zhao-start-java.
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/zhao-package.ps1
 ```
 
-内部快照输出到`backend/java/storage/deliveries/`；包内README和源文件不替换，保留全部71本地素材，排除秘密、编译物、运行库、日志与报告草稿；严格小于50,000,000字节。安全全表SQL只含独立临时库明确测试数据，不带可登录口令；恢复见`docs/submission-guide.md`。
+内部快照输出到`backend/java/storage/deliveries/`；包内README和源文件不替换，保留原71份及12份新增来源图片，共83份本地素材，排除秘密、编译物、运行库、日志与报告草稿；严格小于50,000,000字节。安全全表SQL只含独立临时库明确测试数据，不带可登录口令；恢复及九项提交清单对照见`docs/submission-guide.md`。本次用户再次确认报告和本人演示视频单独补交，不用网站视频代替。
 
 按学校名称整理到用户指定桌面目录，执行：
 

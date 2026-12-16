@@ -1,0 +1,52 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoCheckedAt": "2026-12-16T08:54:35.722Z",
+    "zhaoGitBaseline": "3f43230babbd5ac62363ca71d41da0a87eef44f9"
+  },
+  "zhaoRequestedScopePassed": true,
+  "zhaoUserConfirmedExclusions": [
+    "personal demonstration MP4",
+    "project report PDF",
+    "project report DOCX"
+  ],
+  "zhaoDeliveredFiles": [
+    "24001050205-赵士渤.zip",
+    "24001050205-赵士渤-prompt.md",
+    "24001050205-赵士渤-interface.md",
+    "24001050205-赵士渤-database.md",
+    "24001050205-赵士渤.sql",
+    "README.md",
+    "agents.md",
+    "submission-guide.md"
+  ],
+  "zhaoPromptEntries": 45,
+  "zhaoPromptRecordsWithAllRequiredFieldKinds": 24,
+  "zhaoApiOperationsWithParameterSectionsAndActualRequestResponse": 47,
+  "zhaoDatabaseTablesWithTestRows": {
+    "zhao_users": 3,
+    "zhao_categories": 13,
+    "zhao_venues": 40,
+    "zhao_events": 56,
+    "zhao_banners": 4,
+    "zhao_orders": 2,
+    "zhao_reviews": 1,
+    "zhao_favorites": 1,
+    "zhao_files": 1,
+    "zhao_videos": 5,
+    "zhao_sample_orders": 1,
+    "zhao_sample_reviews": 1
+  },
+  "zhaoSqlSha256": "b2a5c982765fb15befce94e36209a82fd264e563f80fbc5204cc68c2d0b6247f",
+  "zhaoExistingIndependentRestoreEvidenceMatchesSql": true,
+  "zhaoBusinessTestsRerun": false,
+  "zhaoAnonymousGitRead": {
+    "zhaoSucceeded": true,
+    "zhaoCredentialsDisabled": true,
+    "zhaoRemoteMainAtCheck": "3f43230babbd5ac62363ca71d41da0a87eef44f9"
+  },
+  "zhaoZipBytes": 36776312,
+  "zhaoScope": "Repackaging and deliverable content/hash verification only; no business writes, service restart or new AI call. Report/video are explicitly pending separate submission."
+}
