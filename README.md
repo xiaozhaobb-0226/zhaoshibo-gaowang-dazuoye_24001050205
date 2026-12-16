@@ -42,7 +42,8 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/zhao-start-java.
 5. 数据库/字段/来源：已统一根数据库设计、数据政策、4视频清单与严格公开导出；31项数据/隔离MySQL＋11项实际源码包检查通过，12正式表和71素材未改，见`docs/data-unification.md`。
 6. 接口/账号/JWT/401/403：已统一47操作及根接口设计，81项接口/登录专项、29单元和现有8081重启后15项检查通过，见`docs/interface-unification.md`。
 7. 后台及预约评价闭环：60项隔离HTTP/Chrome/Edge专项、29单元、授权重启后的20项8081复核通过；详见`docs/admin-business-unification.md`。
-8. 第8—10项专项测试、动效/真实AI与最终交付仍按计划推进，不因页面可用就认定课程全部完成。
+8. 后端技术专项：55项实际HTTP/Swagger/Redis/上传/Postman检查、37单元通过；修复日志漏记及数据服务超时误报500，授权重启后12项8081复核、191前台/30轮播回归通过，见`docs/backend-specialist-validation.md`。
+9. 第9—10项动效/真实AI与最终交付仍按计划推进，不因页面可用就认定课程全部完成。
 
 现行完整设计统一见`24001050205-zhaoshibo-database.md`和`24001050205-zhaoshibo-interface.md`，docs下Java设计页仅保留索引。真实模型成功证据、最终报告、本人MP4、答辩和最终公开发布仍须据实验收；报告草稿不等于本人审定。
 

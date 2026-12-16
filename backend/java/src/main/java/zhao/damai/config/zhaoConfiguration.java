@@ -37,8 +37,15 @@ public class zhaoConfiguration implements WebMvcConfigurer {
     @Bean public org.springframework.boot.web.servlet.FilterRegistrationBean<org.springframework.web.filter.OncePerRequestFilter> zhaoApiCache() {
         var zhaoFilter = new org.springframework.web.filter.OncePerRequestFilter() {
             @Override protected void doFilterInternal(HttpServletRequest zhaoRequest, HttpServletResponse zhaoResponse, jakarta.servlet.FilterChain zhaoChain) throws jakarta.servlet.ServletException, java.io.IOException {
+                long zhaoStarted = System.nanoTime();
                 zhaoResponse.setHeader("Cache-Control", "no-store");
-                zhaoChain.doFilter(zhaoRequest, zhaoResponse);
+                zhaoResponse.setHeader("X-Content-Type-Options", "nosniff");
+                zhaoResponse.setHeader("Referrer-Policy", "same-origin");
+                zhaoResponse.setHeader("X-Frame-Options", "SAMEORIGIN");
+                try { zhaoChain.doFilter(zhaoRequest, zhaoResponse); }
+                finally {
+                    zhaoLog.info("http method={} path={} status={} elapsedMs={}", zhaoRequest.getMethod(), zhaoRequest.getRequestURI().replaceAll("[^a-zA-Z0-9/_-]", ""), zhaoResponse.getStatus(), (System.nanoTime() - zhaoStarted) / 1000000);
+                }
             }
         };
         var zhaoRegistration = new org.springframework.boot.web.servlet.FilterRegistrationBean<org.springframework.web.filter.OncePerRequestFilter>(zhaoFilter);
@@ -60,7 +67,6 @@ public class zhaoConfiguration implements WebMvcConfigurer {
     @Override public void addInterceptors(InterceptorRegistry zhaoRegistry) {
         zhaoRegistry.addInterceptor(new HandlerInterceptor() {
             @Override public boolean preHandle(HttpServletRequest zhaoRequest, HttpServletResponse zhaoResponse, Object zhaoHandler) {
-                zhaoRequest.setAttribute("zhaoStarted", System.nanoTime());
                 zhaoResponse.setHeader("X-Content-Type-Options", "nosniff");
                 zhaoResponse.setHeader("Referrer-Policy", "same-origin");
                 zhaoResponse.setHeader("X-Frame-Options", "SAMEORIGIN");
@@ -70,12 +76,6 @@ public class zhaoConfiguration implements WebMvcConfigurer {
                 if (zhaoPath.startsWith("/api/admin/")) zhaoSecurity.getObject().zhaoAdmin(zhaoRequest);
                 else if (zhao.damai.security.zhaoAccess.zhaoNeedsUser(zhaoPath, zhaoRequest.getMethod())) zhaoSecurity.getObject().zhaoUser(zhaoRequest);
                 return true;
-            }
-            @Override public void afterCompletion(HttpServletRequest zhaoRequest, HttpServletResponse zhaoResponse, Object zhaoHandler, Exception zhaoError) {
-                if (zhaoRequest.getRequestURI().startsWith("/api/")) {
-                    Long zhaoStart = (Long) zhaoRequest.getAttribute("zhaoStarted");
-                    zhaoLog.info("http method={} path={} status={} elapsedMs={}", zhaoRequest.getMethod(), zhaoRequest.getRequestURI().replaceAll("[^a-zA-Z0-9/_-]", ""), zhaoResponse.getStatus(), zhaoStart == null ? 0 : (System.nanoTime() - zhaoStart) / 1000000);
-                }
             }
         });
     }

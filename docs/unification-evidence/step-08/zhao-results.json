@@ -1,0 +1,205 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoExecutedAt": "2026-12-16T05:49:38.292Z"
+  },
+  "zhaoPassed": true,
+  "zhaoCheckCount": 55,
+  "zhaoChecks": [
+    "同一源码在临时构建目录完成Maven单元测试和JAR，不替换占用中的正式JAR",
+    "同一JAR在独立MySQL/Redis/HTTP端口运行，随机临时凭据且模型密钥为空",
+    "Swagger实际43业务路径/47操作，静态页面路由不混算",
+    "所有管理操作声明同一Bearer JWT，公开登录不误标鉴权",
+    "首次分类查询实际填充Redis JSON，TTL不超过60秒",
+    "再次读取命中真实缓存，不把TTL重置成60秒",
+    "POST实际MyBatis-Plus事务提交后缓存失效，下一请求读到新分类",
+    "PUT实际MyBatis-Plus事务提交后缓存失效，下一请求读到新分类",
+    "数据库唯一约束409回滚，不清掉正确的分类缓存",
+    "MyBatis-Plus新增/修改/分页搜索/删除/404闭环仅在隔离库",
+    "损坏缓存自动重建；真实过期后重新填充",
+    "绕过前台控件直接请求非法筛选400：/api/events?page=0",
+    "绕过前台控件直接请求非法筛选400：/api/events?size=51",
+    "绕过前台控件直接请求非法筛选400：/api/events?page=1.5",
+    "绕过前台控件直接请求非法筛选400：/api/events?sort=invalid",
+    "绕过前台控件直接请求非法筛选400：/api/events?minPrice=4&maxPrice=1",
+    "JSON解析、BeanValidation、未知字段及参数化查询拒绝非法请求",
+    "JWT真实签发/Redis会话TTL、匿名401、普通403、篡改与注销失效",
+    "PNG实际解码/重编码/UUID命名/入库，忽略危险原文件名",
+    "JPEG实际解码/重编码/UUID命名/入库，忽略危险原文件名",
+    "缺少zhaoFile返回统一400且不新增文件记录",
+    "空图片返回统一400且不新增文件记录",
+    "伪装图片正文返回统一400且不新增文件记录",
+    "SVG脚本返回统一400且不新增文件记录",
+    "截断PNG返回统一400且不新增文件记录",
+    "超过1600万像素返回统一400且不新增文件记录",
+    "超过5MiB单文件返回统一413且不新增文件记录",
+    "超过6MiB请求返回统一413且不新增文件记录",
+    "非multipart JSON真实HTTP415及统一JSON，不误报500",
+    "缺少boundary真实HTTP400及统一JSON，不误报500",
+    "截断multipart真实HTTP400及统一JSON，不误报500",
+    "所有上传客户端失败均不残留落盘文件",
+    "隔离MySQL真实插入失败500，事务回滚并删除已写入图片",
+    "仅临时上传目录制造实际I/O失败500，不误归为客户端400，随后恢复目录",
+    "Chrome实际打开本地Swagger并Try it out执行列表200，无CDN",
+    "ChromeSwagger匿名本人接口401，Authorize后真实带JWT读取200",
+    "Edge实际打开本地Swagger并Try it out执行列表200，无CDN",
+    "EdgeSwagger匿名本人接口401，Authorize后真实带JWT读取200",
+    "真实Postman轻量客户端发送 GET /api/events?size=1 → 200",
+    "真实Postman轻量客户端发送 GET /api/events/zhao-archive-concert-anpu-tide-zhuji → 200",
+    "真实Postman轻量客户端发送 GET /api/events/search?kw=%E6%BC%94&size=1 → 200",
+    "真实Postman轻量客户端发送 GET /api/events?page=0 → 400",
+    "真实Postman轻量客户端发送 GET /api/admin/options → 401",
+    "真实Postman轻量客户端发送 GET /api/admin/stat/overview → 200",
+    "真实Postman轻量客户端发送 POST /api/admin/categories → 200",
+    "真实Postman轻量客户端发送 PUT /api/admin/categories/zhao-postman-category → 200",
+    "真实Postman轻量客户端发送 GET /api/admin/categories?kw=Postman&size=1 → 200",
+    "真实Postman轻量客户端发送 DELETE /api/admin/categories/zhao-postman-category → 200",
+    "Postman原生客户端真实带JWT完成分类CRUD，MySQL验证新增/删除，未登录云账号",
+    "独立Redis计数达到上限时真实Lua限流429，并恢复本轮计数",
+    "只停本轮临时Redis，分类请求实际503而非伪造响应",
+    "本轮Redis恢复后同一Java无需重启即可继续读取",
+    "实际日志含成功、鉴权/解析失败及500/503，且不含密码/密钥/完整JWT/查询串",
+    "仅本轮临时Java/Redis/MySQL已停止，秘密配置已移除，原8081/3306/6379不停止",
+    "正式12表/71素材/私有配置不变，本轮测试实例均已停止"
+  ],
+  "zhaoUnit": [
+    {
+      "zhaoName": "zhaoAccessTest",
+      "tests": 2,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "zhaoName": "zhaoInfrastructureTest",
+      "tests": 8,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "zhaoName": "zhaoIntegrationTest",
+      "tests": 1,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 1
+    },
+    {
+      "zhaoName": "zhaoUnitTest",
+      "tests": 27,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    }
+  ],
+  "zhaoSetupChecks": [
+    "全新本机临时MySQL数据目录初始化成功，独立随机端口非3306",
+    "隔离实例数据目录身份核实，随机凭据仅本机且初始化文件已移除",
+    "隔离实例顺序重放V1—V4 SQL创建12张表，不冒称运行了Flyway程序",
+    "公开SQL实际还原数量与导出清单一致：12分类/25场馆/43内容/3轮播/4视频",
+    "新库未导入用户/订单/评价/收藏/上传及历史生成行",
+    "重复导入不覆盖既有ID的管理员修改，不新增重复内容",
+    "仅隔离实例12表均有可验证记录；测试用户不可登录、上传行不是实际上传证据",
+    "MySQL真实外键拒绝不存在的分类",
+    "MySQL真实CHECK拒绝负价格",
+    "MySQL真实CHECK拒绝超出1—6的预约人数",
+    "MySQL真实CHECK拒绝不存在的支付订单状态",
+    "MySQL真实CHECK拒绝超出1—5的评分",
+    "MySQL真实唯一索引拒绝同一订单第二条评价",
+    "MySQL真实唯一索引拒绝同用户重复幂等键",
+    "MySQL真实引用约束保护有订单或轮播的内容",
+    "公开结构快照与V1—V4重建的全部列/类型/空值/默认值一致",
+    "仅已核实的隔离实例通过SQL正常关闭，正式3306/8081未停止"
+  ],
+  "zhaoIsolation": "same source JAR; separate disposable processes and data; SQL schema replay, Flyway disabled only for this test; not another course runtime or original 8081 restart",
+  "zhaoPostman": {
+    "zhaoMeta": {
+      "zhaoAuthor": "赵士渤",
+      "zhaoStudentId": "24001050205",
+      "zhaoDate": "2026-12-16"
+    },
+    "zhaoVersion": "12.41.2",
+    "zhaoExecutedInPostman": true,
+    "zhaoClientMode": "installed desktop Lightweight API Client; separate temporary user-data-dir; not logged in",
+    "zhaoRequests": [
+      {
+        "zhaoMethod": "GET",
+        "zhaoRoute": "/api/events?size=1",
+        "zhaoStatus": 200,
+        "zhaoAuthenticated": false,
+        "zhaoExecutedInPostman": true
+      },
+      {
+        "zhaoMethod": "GET",
+        "zhaoRoute": "/api/events/zhao-archive-concert-anpu-tide-zhuji",
+        "zhaoStatus": 200,
+        "zhaoAuthenticated": false,
+        "zhaoExecutedInPostman": true
+      },
+      {
+        "zhaoMethod": "GET",
+        "zhaoRoute": "/api/events/search?kw=%E6%BC%94&size=1",
+        "zhaoStatus": 200,
+        "zhaoAuthenticated": false,
+        "zhaoExecutedInPostman": true
+      },
+      {
+        "zhaoMethod": "GET",
+        "zhaoRoute": "/api/events?page=0",
+        "zhaoStatus": 400,
+        "zhaoAuthenticated": false,
+        "zhaoExecutedInPostman": true
+      },
+      {
+        "zhaoMethod": "GET",
+        "zhaoRoute": "/api/admin/options",
+        "zhaoStatus": 401,
+        "zhaoAuthenticated": false,
+        "zhaoExecutedInPostman": true
+      },
+      {
+        "zhaoMethod": "GET",
+        "zhaoRoute": "/api/admin/stat/overview",
+        "zhaoStatus": 200,
+        "zhaoAuthenticated": true,
+        "zhaoExecutedInPostman": true
+      },
+      {
+        "zhaoMethod": "POST",
+        "zhaoRoute": "/api/admin/categories",
+        "zhaoStatus": 200,
+        "zhaoAuthenticated": true,
+        "zhaoExecutedInPostman": true
+      },
+      {
+        "zhaoMethod": "PUT",
+        "zhaoRoute": "/api/admin/categories/zhao-postman-category",
+        "zhaoStatus": 200,
+        "zhaoAuthenticated": true,
+        "zhaoExecutedInPostman": true
+      },
+      {
+        "zhaoMethod": "GET",
+        "zhaoRoute": "/api/admin/categories?kw=Postman&size=1",
+        "zhaoStatus": 200,
+        "zhaoAuthenticated": true,
+        "zhaoExecutedInPostman": true
+      },
+      {
+        "zhaoMethod": "DELETE",
+        "zhaoRoute": "/api/admin/categories/zhao-postman-category",
+        "zhaoStatus": 200,
+        "zhaoAuthenticated": true,
+        "zhaoExecutedInPostman": true
+      }
+    ],
+    "zhaoGuardExecutedInPostman": false,
+    "zhaoFullCollectionRun": false,
+    "zhaoCollectionImportRequiresAccount": true,
+    "zhaoScope": "actual UI-imported individual cURL requests and desktop Send, not fabricated HTML/Node VM/Newman; Authorization tab is hidden in screenshots; no cloud account login or real business writes; collection/script bulk execution is not verified"
+  },
+  "zhaoCloudCalls": 0,
+  "zhaoOriginalDataAssetsConfigsUnchanged": true
+}

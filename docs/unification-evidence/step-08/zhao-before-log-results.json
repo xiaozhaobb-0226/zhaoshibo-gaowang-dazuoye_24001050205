@@ -1,0 +1,23 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoExecutedAt": "2026-12-16T05:44:19.712Z"
+  },
+  "zhaoScope": "actual original 8081 before step08 filter fix; readonly requests, not full application pass",
+  "zhaoOldPid": 42624,
+  "zhaoHttpStatusesReturned": [
+    401,
+    405,
+    400,
+    404
+  ],
+  "zhaoActuallyLogged": [
+    "http method=GET path=/api/events status=400 elapsedMs=0",
+    "http method=GET path=/api/events/zhao-step08-log-probe status=404 elapsedMs=1"
+  ],
+  "zhaoMissing401Log": true,
+  "zhaoMissing405Log": true,
+  "zhaoBusinessDataUnchanged": true
+}

@@ -1,0 +1,86 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16"
+  },
+  "zhaoVersion": "12.41.2",
+  "zhaoExecutedInPostman": true,
+  "zhaoClientMode": "installed desktop Lightweight API Client; separate temporary user-data-dir; not logged in",
+  "zhaoRequests": [
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/events?size=1",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": false,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/events/zhao-archive-concert-anpu-tide-zhuji",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": false,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/events/search?kw=%E6%BC%94&size=1",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": false,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/events?page=0",
+      "zhaoStatus": 400,
+      "zhaoAuthenticated": false,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/admin/options",
+      "zhaoStatus": 401,
+      "zhaoAuthenticated": false,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/admin/stat/overview",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/categories",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoRoute": "/api/admin/categories/zhao-postman-category",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/admin/categories?kw=Postman&size=1",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "DELETE",
+      "zhaoRoute": "/api/admin/categories/zhao-postman-category",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    }
+  ],
+  "zhaoGuardExecutedInPostman": false,
+  "zhaoFullCollectionRun": false,
+  "zhaoCollectionImportRequiresAccount": true,
+  "zhaoScope": "actual UI-imported individual cURL requests and desktop Send, not fabricated HTML/Node VM/Newman; Authorization tab is hidden in screenshots; no cloud account login or real business writes; collection/script bulk execution is not verified"
+}

@@ -1,0 +1,18 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoRecordedAt": "2026-12-16T05:51:52.095Z"
+  },
+  "zhaoExecuted": true,
+  "zhaoClass": "zhao.damai.zhaoInfrastructureTest",
+  "zhaoCommand": "mvn.cmd -f backend/java/pom.xml -Dtest=zhaoInfrastructureTest test",
+  "zhaoCounts": {
+    "tests": 8,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "zhaoScope": "actual named single-class Maven execution in original workspace after restart; test goal only, no package or database writes; not 8 additional distinct tests beyond the 37"
+}

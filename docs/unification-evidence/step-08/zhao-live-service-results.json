@@ -1,0 +1,42 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoExecutedAt": "2026-12-16T05:50:51.314Z"
+  },
+  "zhaoPassed": true,
+  "zhaoChecks": [
+    "原8081已按本轮授权换为新进程",
+    "原MySQL/Redis进程未重启或替换",
+    "实际8081现在记录HTTP401及清洗路径/耗时",
+    "实际8081现在记录HTTP405及清洗路径/耗时",
+    "实际8081现在记录HTTP400及清洗路径/耗时",
+    "实际8081现在记录HTTP404及清洗路径/耗时",
+    "原管理员登录与JWT本人读取正常，没有重置账号",
+    "真实订单评价仍是原空态，没有导入本轮测试数据",
+    "Swagger仍为同一43业务路径，没有添加故障注入接口",
+    "Flyway V1—V4原记录保留，无新增迁移",
+    "上传Content-Type拒绝415现在也有真实日志",
+    "重启前后正式12表/71素材/两份私有配置完全一致"
+  ],
+  "zhaoCheckCount": 12,
+  "zhaoOldPid": 42624,
+  "zhaoNewPid": 21632,
+  "zhaoUserAuthorizedRestart": true,
+  "zhaoHttpLines": [
+    "http method=GET path=/api/admin/options status=401 elapsedMs=5",
+    "http method=PUT path=/api/events status=405 elapsedMs=2",
+    "http method=GET path=/api/events status=400 elapsedMs=2",
+    "http method=GET path=/api/events/zhao-step08-log-probe status=404 elapsedMs=8",
+    "http method=POST path=/api/auth/login status=200 elapsedMs=355",
+    "http method=GET path=/api/me status=200 elapsedMs=28",
+    "http method=POST path=/api/admin/files status=415 elapsedMs=1",
+    "http method=POST path=/api/admin/categories status=400 elapsedMs=29",
+    "http method=GET path=/api/admin/stat/overview status=200 elapsedMs=24",
+    "http method=POST path=/api/auth/logout status=200 elapsedMs=6"
+  ],
+  "zhaoOriginalDataAssetsConfigsUnchanged": true,
+  "zhaoCloudCalls": 0,
+  "zhaoScope": "actual original 8081 after user-authorized same-script rebuild; readonly and rejected writes only; no deliberate outages on original services"
+}

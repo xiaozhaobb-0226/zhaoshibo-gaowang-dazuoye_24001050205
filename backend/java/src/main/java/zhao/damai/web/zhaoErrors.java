@@ -1,4 +1,4 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-16
 package zhao.damai.web;
 
 import jakarta.validation.ConstraintViolationException;
@@ -50,6 +50,8 @@ public class zhaoErrors {
     public ResponseEntity<zhaoResult> zhaoMethod() { return zhaoReply(405, "请求方法不支持"); }
     @ExceptionHandler(RedisConnectionFailureException.class)
     public ResponseEntity<zhaoResult> zhaoRedis() { return zhaoReply(503, "Redis服务不可用，请检查本机服务"); }
+    @ExceptionHandler(org.springframework.dao.QueryTimeoutException.class)
+    public ResponseEntity<zhaoResult> zhaoTimeout() { return zhaoReply(503, "数据服务响应超时，请稍后重试"); }
     @ExceptionHandler(Exception.class)
     public ResponseEntity<zhaoResult> zhaoUnexpected(Exception zhaoError) {
         zhaoLog.error("请求处理失败 type={}", zhaoError.getClass().getSimpleName());

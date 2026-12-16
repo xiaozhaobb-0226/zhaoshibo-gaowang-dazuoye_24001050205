@@ -139,13 +139,13 @@
 
 `POST /api/admin/files`使用multipart/form-data的`zhaoFile`文件字段，PNG/JPEG≤5MB。成功返回`zhaoId/zhaoUserId/zhaoFilename/zhaoSize/zhaoCreatedAt`；前端按`/assests/images/<返回文件名>`读取重编码后的图片，不把原上传目录或配置文件暴露给用户。
 
-错误：缺字段/空或损坏文件/不完整multipart为400，不支持Content-Type为415，超限413；有效上传请求无登录401、普通账号403；真实I/O或数据库故障才500。先前上传修复证据保留在对应有日期目录，第6项不冒称重新覆盖完整上传矩阵，第8项另验。
+错误：缺字段/空或损坏文件/不完整multipart为400，不支持Content-Type为415，超限413；有效上传请求无登录401、普通账号403；真实I/O或非超时数据库故障为500，数据服务响应超时为503。第8项已在独立实例实际复测完整上传边界、数据库插入回滚、目录I/O失败与Redis断连恢复，详见`docs/backend-specialist-validation.md`；不对正式服务故意制造故障。
 
 ## 8. AI接口边界
 
 `GET /api/ai/status`只返回配置状态/服务模式，无密钥；`POST /api/ai/chat`体为`zhaoMessage`（1—1000字符）、可选`zhaoHistory`（最多8条，角色user/assistant、每条≤3000）。模型只由Java服务端请求；未配置/上游失败如实报错。此步骤云端请求0次，Postman集合主动阻止调用；不能用浏览器拦截夹具或旧Node答复冒充当前真实模型成功。
 
-## 9. 实际证据、集合与范围
+## 9. 第6项接口专项证据（保留原记录）
 
 - `docs/unification-evidence/step-06/zhao-openapi.json`与`zhao-interface-inventory.json`来自同一源码的隔离JAR，含43/47契约；不是手工猜接口数量。
 - `zhao-api-examples.json`是实际隔离HTTP请求响应，登录口令/JWT已脱敏；公开列表/详情/搜索、401/403/400等为真实响应，不是Postman软件截图。
@@ -154,5 +154,11 @@
 - 写入、临时账号/收藏/分类均只在独立MySQL/Redis/随机HTTP端口，结束只停本轮实例；不是第二套课程版本。正式12表/71素材/私有配置保持原状。
 - 用户再次授权“你来帮我进行重启操作”后，核实原PID7764并停止，使用同一启动脚本构建重启8081，Flyway校验V1—V4无新迁移；当前服务复核另存`zhao-live-service-results.json`。不改写第3项当时受阻事实。
 - 复测`node scripts/zhao-interface-check.js`只操作其隔离实例，不自动重启原8081；`node scripts/zhao-interface-artifacts.js`从本次OpenAPI重新生成当前调试集合。集合缺省body={}的契约条目需本人按Swagger填写，不声称47条均可顺序批量执行。
+
+## 10. 第8项专项复验
+
+2026-12-16实际通过55项同源码临时Java/MySQL/Redis/Swagger/Postman专项及37单元（原29＋基础设施8），大JUnit集成1条跳过。Postman12.35.1轻量桌面客户端实际发送10条独立请求，包括列表/详情/搜索、400/401、JWT统计与分类CRUD，3张实际软件截图；不是47操作全量集合运行，未登录云账户/未验证集合脚本，原五个VM守卫测试也不冒称软件执行。
+
+第8项修复日志漏记及Redis断连后QueryTimeoutException误报500，数据服务响应超时统一503，普通I/O/数据库插入故障仍500。API过滤器统一记录状态及耗时（含401、multipart解析拒绝等），不记请求体/查询串/凭据。用户本轮明确允许后，核实停止旧PID42624，同一启动脚本实际重建并恢复8081；12项原服务复核通过，正式12表/71素材/私有配置不变，MySQL/Redis未重启。新证据`docs/unification-evidence/step-08/`，原失败证据保留；第9项真实模型及第10项最终交付未提前标完成。
 - 旧`docs/zhao-stage02.postman_collection.json`仅为旧阶段历史，不能拿它的3000端口请求当前服务；新包只带现行集合。实际Postman/Apifox逐条执行及真实软件截图仍待第8项，不拼造截图。
 - 本项不替代第7项全部后台/预约/评价闭环，第8项上传/日志等专项、第9项真实模型、第10项报告/本人视频/最终发布。没有声称所有课程要求已经完成。

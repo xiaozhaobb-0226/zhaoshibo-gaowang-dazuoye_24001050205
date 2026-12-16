@@ -53,7 +53,8 @@ async function zhaoIsolatedRuntime(zhaoPass, zhaoExercise, zhaoOptions = {}) {
   const zhaoBuilt = zhaoChild.spawnSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', "& mvn.cmd -q test package; exit $LASTEXITCODE"], { cwd: zhaoBuild, windowsHide: true, encoding: 'utf8', timeout: 180000, maxBuffer: 2 * 1024 * 1024, env: { ...process.env, ZHAO_JAVA_INTEGRATION: 'false' } });
   zhaoFs.writeFileSync(zhaoPath.join(zhaoBuild, 'zhao-build.log'), (zhaoBuilt.stdout || '') + (zhaoBuilt.stderr || ''));
   zhaoAssert.equal(zhaoBuilt.status, 0, '隔离副本Maven构建失败，原8081未停止；请核对本机临时构建日志');
-  const zhaoUnit = ['zhaoUnitTest', 'zhaoAccessTest', 'zhaoIntegrationTest'].map((zhaoName) => {
+  const zhaoUnit = zhaoFs.readdirSync(zhaoPath.join(zhaoBuild, 'target/surefire-reports')).filter((zhaoName) => /^TEST-zhao\.damai\.[^.]+\.xml$/u.test(zhaoName)).sort().map((zhaoReport) => {
+    const zhaoName = zhaoReport.slice('TEST-zhao.damai.'.length, -4);
     const zhaoXml = zhaoFs.readFileSync(zhaoPath.join(zhaoBuild, 'target/surefire-reports/TEST-zhao.damai.' + zhaoName + '.xml'), 'utf8').match(/<testsuite\s[^>]*>/u)[0];
     return { zhaoName, ...Object.fromEntries(['tests', 'errors', 'failures', 'skipped'].map((zhaoKey) => [zhaoKey, Number(zhaoXml.match(new RegExp(' ' + zhaoKey + '="(\\d+)"', 'u'))[1])])) };
   });
@@ -80,7 +81,17 @@ async function zhaoIsolatedRuntime(zhaoPass, zhaoExercise, zhaoOptions = {}) {
       for (let zhaoIndex = 0; zhaoIndex < 100; zhaoIndex += 1) { if (zhaoApp.exitCode !== null) break; try { const zhaoResponse = await fetch(zhaoBase + '/api/system', { signal: AbortSignal.timeout(1000) }); if (zhaoResponse.ok && Number(zhaoMysql("SELECT COUNT(*) FROM zhao_users WHERE zhao_role='admin'", zhaoConfig)) === 1) { zhaoReady = true; break; } } catch {} await new Promise((zhaoResolve) => setTimeout(zhaoResolve, 500)); }
       zhaoAssert.ok(zhaoReady, '独立Java未就绪，正式8081未停止；请核对私有测试日志');
       zhaoPass(true, '同一JAR在独立MySQL/Redis/HTTP端口运行，随机临时凭据且模型密钥为空');
-      await zhaoExercise({ zhaoBase, zhaoConfig, zhaoAdminUsername: 'zhaoStage06Admin', zhaoAdminPassword, zhaoJwtSecret, zhaoRedis: (...zhaoCommand) => zhaoRedis(zhaoRedisPort, zhaoRedisPassword, ...zhaoCommand) });
+      await zhaoExercise({ zhaoBase, zhaoConfig, zhaoAdminUsername: 'zhaoStage06Admin', zhaoAdminPassword, zhaoJwtSecret,
+        zhaoUploads: zhaoPath.join(zhaoWork, 'uploads'), zhaoLogPath: zhaoPath.join(zhaoWork, 'zhao-http.log'),
+        zhaoRedis: (...zhaoCommand) => zhaoRedis(zhaoRedisPort, zhaoRedisPassword, ...zhaoCommand),
+        zhaoRedisRestart: async () => {
+          if (zhaoRedisProcess.exitCode === null) { await zhaoRedis(zhaoRedisPort, zhaoRedisPassword, 'SHUTDOWN', 'NOSAVE').catch(() => {}); await zhaoWaitExit(zhaoRedisProcess); }
+          zhaoRedisReady = false;
+          zhaoRedisProcess = zhaoSpawn(process.env.ZHAO_REDIS_SERVER || 'E:/Redis/redis-server.exe', [zhaoRedisFile]);
+          for (let zhaoIndex = 0; zhaoIndex < 40; zhaoIndex += 1) { try { zhaoAssert.equal(await zhaoRedis(zhaoRedisPort, zhaoRedisPassword, 'PING'), 'PONG'); zhaoRedisReady = true; break; } catch { await new Promise((zhaoResolve) => setTimeout(zhaoResolve, 250)); } }
+          zhaoAssert.ok(zhaoRedisReady, '本轮独立Redis未恢复');
+        }
+      });
     } finally {
       if (zhaoApp && zhaoApp.exitCode === null) { zhaoApp.kill(); await zhaoWaitExit(zhaoApp); }
       if (zhaoRedisProcess && zhaoRedisProcess.exitCode === null) { if (zhaoRedisReady) await zhaoRedis(zhaoRedisPort, zhaoRedisPassword, 'SHUTDOWN', 'NOSAVE').catch(() => {}); else zhaoRedisProcess.kill(); await zhaoWaitExit(zhaoRedisProcess); }

@@ -29,3 +29,5 @@ SOURCE E:/your-project/backend/java/database/zhao-public-data.sql;
 公开导出数量及SHA256见`backend/java/database/zhao-public-export.json`。`node scripts/zhao-data-check.js`只读正式库并用独立临时MySQL验证恢复/重复导入/约束，本次31项通过；不是正式库写入或真实订单/上传证据。数据分类、价格状态和4视频清单见`docs/data-unification.md`。
 
 报告草稿待本人按学校模板审定，本人连续语音/出镜的1—3分钟MP4和答辩不能由演出视频或自动报告代替。学校不同课程的网盘外层文件名可按要求整理，但使用同一源码；完整历史证据在原Git仓库，包内仅选取当前设计/媒体/统一改造证据以控制体积。
+
+2026-12-16第8项已完成后端技术专项，见`docs/backend-specialist-validation.md`及step-08：55专项/37单元、10条真实Postman独立请求、授权重启8081后12项复核。日志漏记和数据服务超时误报500已修复；故障只在临时实例制造。47操作集合是契约目录，不冒称10条软件请求已覆盖全部条目或脚本。第9项真实模型与第10项最终发布/本人交付仍待完成。

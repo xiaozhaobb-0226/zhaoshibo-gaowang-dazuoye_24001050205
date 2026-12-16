@@ -1,0 +1,1684 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoExecutedAt": "2026-12-16T05:49:38.292Z"
+  },
+  "zhaoRequests": [
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/auth/login",
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoUser": {
+            "zhaoId": "b7d80af0afb25a8bb64658a2e427e0e8",
+            "zhaoUsername": "zhaoStage06Admin",
+            "zhaoEmail": null,
+            "zhaoDisplayName": "项目管理员",
+            "zhaoRole": "admin",
+            "zhaoActive": true,
+            "zhaoCreatedAt": "2026-12-16T13:49:01.086"
+          },
+          "zhaoToken": "[redacted]",
+          "zhaoExpiresAt": 1797428941887
+        }
+      }
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/categories",
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoList": [
+            {
+              "zhaoId": "concert",
+              "zhaoName": "演唱会",
+              "zhaoSort": 1
+            },
+            {
+              "zhaoId": "theater",
+              "zhaoName": "话剧音乐剧",
+              "zhaoSort": 2
+            },
+            {
+              "zhaoId": "movie",
+              "zhaoName": "电影",
+              "zhaoSort": 3
+            },
+            {
+              "zhaoId": "park",
+              "zhaoName": "景点乐园",
+              "zhaoSort": 4
+            },
+            {
+              "zhaoId": "sport",
+              "zhaoName": "体育电竞",
+              "zhaoSort": 5
+            },
+            {
+              "zhaoId": "festival",
+              "zhaoName": "音乐节",
+              "zhaoSort": 6
+            },
+            {
+              "zhaoId": "live",
+              "zhaoName": "Livehouse",
+              "zhaoSort": 7
+            },
+            {
+              "zhaoId": "dance",
+              "zhaoName": "舞蹈舞剧",
+              "zhaoSort": 8
+            },
+            {
+              "zhaoId": "comedy",
+              "zhaoName": "喜剧脱口秀",
+              "zhaoSort": 9
+            },
+            {
+              "zhaoId": "crosstalk",
+              "zhaoName": "相声曲艺",
+              "zhaoSort": 10
+            },
+            {
+              "zhaoId": "music",
+              "zhaoName": "音乐会",
+              "zhaoSort": 11
+            },
+            {
+              "zhaoId": "family",
+              "zhaoName": "儿童亲子",
+              "zhaoSort": 20
+            }
+          ]
+        }
+      }
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/categories",
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoList": [
+            {
+              "zhaoId": "concert",
+              "zhaoName": "演唱会",
+              "zhaoSort": 1
+            },
+            {
+              "zhaoId": "theater",
+              "zhaoName": "话剧音乐剧",
+              "zhaoSort": 2
+            },
+            {
+              "zhaoId": "movie",
+              "zhaoName": "电影",
+              "zhaoSort": 3
+            },
+            {
+              "zhaoId": "park",
+              "zhaoName": "景点乐园",
+              "zhaoSort": 4
+            },
+            {
+              "zhaoId": "sport",
+              "zhaoName": "体育电竞",
+              "zhaoSort": 5
+            },
+            {
+              "zhaoId": "festival",
+              "zhaoName": "音乐节",
+              "zhaoSort": 6
+            },
+            {
+              "zhaoId": "live",
+              "zhaoName": "Livehouse",
+              "zhaoSort": 7
+            },
+            {
+              "zhaoId": "dance",
+              "zhaoName": "舞蹈舞剧",
+              "zhaoSort": 8
+            },
+            {
+              "zhaoId": "comedy",
+              "zhaoName": "喜剧脱口秀",
+              "zhaoSort": 9
+            },
+            {
+              "zhaoId": "crosstalk",
+              "zhaoName": "相声曲艺",
+              "zhaoSort": 10
+            },
+            {
+              "zhaoId": "music",
+              "zhaoName": "音乐会",
+              "zhaoSort": 11
+            },
+            {
+              "zhaoId": "family",
+              "zhaoName": "儿童亲子",
+              "zhaoSort": 20
+            }
+          ]
+        }
+      }
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/categories",
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoId": "zhao-specialist-category",
+          "zhaoName": "隔离专项分类",
+          "zhaoSort": 9876
+        }
+      }
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/categories",
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoList": [
+            {
+              "zhaoId": "concert",
+              "zhaoName": "演唱会",
+              "zhaoSort": 1
+            },
+            {
+              "zhaoId": "theater",
+              "zhaoName": "话剧音乐剧",
+              "zhaoSort": 2
+            },
+            {
+              "zhaoId": "movie",
+              "zhaoName": "电影",
+              "zhaoSort": 3
+            },
+            {
+              "zhaoId": "park",
+              "zhaoName": "景点乐园",
+              "zhaoSort": 4
+            },
+            {
+              "zhaoId": "sport",
+              "zhaoName": "体育电竞",
+              "zhaoSort": 5
+            },
+            {
+              "zhaoId": "festival",
+              "zhaoName": "音乐节",
+              "zhaoSort": 6
+            },
+            {
+              "zhaoId": "live",
+              "zhaoName": "Livehouse",
+              "zhaoSort": 7
+            },
+            {
+              "zhaoId": "dance",
+              "zhaoName": "舞蹈舞剧",
+              "zhaoSort": 8
+            },
+            {
+              "zhaoId": "comedy",
+              "zhaoName": "喜剧脱口秀",
+              "zhaoSort": 9
+            },
+            {
+              "zhaoId": "crosstalk",
+              "zhaoName": "相声曲艺",
+              "zhaoSort": 10
+            },
+            {
+              "zhaoId": "music",
+              "zhaoName": "音乐会",
+              "zhaoSort": 11
+            },
+            {
+              "zhaoId": "family",
+              "zhaoName": "儿童亲子",
+              "zhaoSort": 20
+            },
+            {
+              "zhaoId": "zhao-specialist-category",
+              "zhaoName": "隔离专项分类",
+              "zhaoSort": 9876
+            }
+          ]
+        }
+      }
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoRoute": "/api/admin/categories/zhao-specialist-category",
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoId": "zhao-specialist-category",
+          "zhaoName": "隔离专项已修改",
+          "zhaoSort": 9877
+        }
+      }
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/categories",
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoList": [
+            {
+              "zhaoId": "concert",
+              "zhaoName": "演唱会",
+              "zhaoSort": 1
+            },
+            {
+              "zhaoId": "theater",
+              "zhaoName": "话剧音乐剧",
+              "zhaoSort": 2
+            },
+            {
+              "zhaoId": "movie",
+              "zhaoName": "电影",
+              "zhaoSort": 3
+            },
+            {
+              "zhaoId": "park",
+              "zhaoName": "景点乐园",
+              "zhaoSort": 4
+            },
+            {
+              "zhaoId": "sport",
+              "zhaoName": "体育电竞",
+              "zhaoSort": 5
+            },
+            {
+              "zhaoId": "festival",
+              "zhaoName": "音乐节",
+              "zhaoSort": 6
+            },
+            {
+              "zhaoId": "live",
+              "zhaoName": "Livehouse",
+              "zhaoSort": 7
+            },
+            {
+              "zhaoId": "dance",
+              "zhaoName": "舞蹈舞剧",
+              "zhaoSort": 8
+            },
+            {
+              "zhaoId": "comedy",
+              "zhaoName": "喜剧脱口秀",
+              "zhaoSort": 9
+            },
+            {
+              "zhaoId": "crosstalk",
+              "zhaoName": "相声曲艺",
+              "zhaoSort": 10
+            },
+            {
+              "zhaoId": "music",
+              "zhaoName": "音乐会",
+              "zhaoSort": 11
+            },
+            {
+              "zhaoId": "family",
+              "zhaoName": "儿童亲子",
+              "zhaoSort": 20
+            },
+            {
+              "zhaoId": "zhao-specialist-category",
+              "zhaoName": "隔离专项已修改",
+              "zhaoSort": 9877
+            }
+          ]
+        }
+      }
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/categories",
+      "zhaoStatus": 409,
+      "zhaoResponse": {
+        "code": 409,
+        "message": "记录重复或仍被业务数据引用，请检查后重试",
+        "data": null
+      }
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/admin/categories?kw=%E9%9A%94%E7%A6%BB%E4%B8%93%E9%A1%B9&size=1",
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoTotal": 1,
+          "zhaoList": [
+            {
+              "zhaoId": "zhao-specialist-category",
+              "zhaoName": "隔离专项已修改",
+              "zhaoSort": 9877
+            }
+          ],
+          "zhaoPage": 1,
+          "zhaoSize": 1
+        }
+      }
+    },
+    {
+      "zhaoMethod": "DELETE",
+      "zhaoRoute": "/api/admin/categories/zhao-specialist-category",
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoDeleted": true
+        }
+      }
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/admin/categories/zhao-specialist-category",
+      "zhaoStatus": 404,
+      "zhaoResponse": {
+        "code": 404,
+        "message": "记录不存在",
+        "data": null
+      }
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/categories",
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoList": [
+            {
+              "zhaoId": "concert",
+              "zhaoName": "演唱会",
+              "zhaoSort": 1
+            },
+            {
+              "zhaoId": "theater",
+              "zhaoName": "话剧音乐剧",
+              "zhaoSort": 2
+            },
+            {
+              "zhaoId": "movie",
+              "zhaoName": "电影",
+              "zhaoSort": 3
+            },
+            {
+              "zhaoId": "park",
+              "zhaoName": "景点乐园",
+              "zhaoSort": 4
+            },
+            {
+              "zhaoId": "sport",
+              "zhaoName": "体育电竞",
+              "zhaoSort": 5
+            },
+            {
+              "zhaoId": "festival",
+              "zhaoName": "音乐节",
+              "zhaoSort": 6
+            },
+            {
+              "zhaoId": "live",
+              "zhaoName": "Livehouse",
+              "zhaoSort": 7
+            },
+            {
+              "zhaoId": "dance",
+              "zhaoName": "舞蹈舞剧",
+              "zhaoSort": 8
+            },
+            {
+              "zhaoId": "comedy",
+              "zhaoName": "喜剧脱口秀",
+              "zhaoSort": 9
+            },
+            {
+              "zhaoId": "crosstalk",
+              "zhaoName": "相声曲艺",
+              "zhaoSort": 10
+            },
+            {
+              "zhaoId": "music",
+              "zhaoName": "音乐会",
+              "zhaoSort": 11
+            },
+            {
+              "zhaoId": "family",
+              "zhaoName": "儿童亲子",
+              "zhaoSort": 20
+            }
+          ]
+        }
+      }
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/categories",
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoList": [
+            {
+              "zhaoId": "concert",
+              "zhaoName": "演唱会",
+              "zhaoSort": 1
+            },
+            {
+              "zhaoId": "theater",
+              "zhaoName": "话剧音乐剧",
+              "zhaoSort": 2
+            },
+            {
+              "zhaoId": "movie",
+              "zhaoName": "电影",
+              "zhaoSort": 3
+            },
+            {
+              "zhaoId": "park",
+              "zhaoName": "景点乐园",
+              "zhaoSort": 4
+            },
+            {
+              "zhaoId": "sport",
+              "zhaoName": "体育电竞",
+              "zhaoSort": 5
+            },
+            {
+              "zhaoId": "festival",
+              "zhaoName": "音乐节",
+              "zhaoSort": 6
+            },
+            {
+              "zhaoId": "live",
+              "zhaoName": "Livehouse",
+              "zhaoSort": 7
+            },
+            {
+              "zhaoId": "dance",
+              "zhaoName": "舞蹈舞剧",
+              "zhaoSort": 8
+            },
+            {
+              "zhaoId": "comedy",
+              "zhaoName": "喜剧脱口秀",
+              "zhaoSort": 9
+            },
+            {
+              "zhaoId": "crosstalk",
+              "zhaoName": "相声曲艺",
+              "zhaoSort": 10
+            },
+            {
+              "zhaoId": "music",
+              "zhaoName": "音乐会",
+              "zhaoSort": 11
+            },
+            {
+              "zhaoId": "family",
+              "zhaoName": "儿童亲子",
+              "zhaoSort": 20
+            }
+          ]
+        }
+      }
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/events?page=0",
+      "zhaoStatus": 400,
+      "zhaoResponse": {
+        "code": 400,
+        "message": "page必须为正整数",
+        "data": null
+      }
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/events?size=51",
+      "zhaoStatus": 400,
+      "zhaoResponse": {
+        "code": 400,
+        "message": "size超过范围",
+        "data": null
+      }
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/events?page=1.5",
+      "zhaoStatus": 400,
+      "zhaoResponse": {
+        "code": 400,
+        "message": "page必须为正整数",
+        "data": null
+      }
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/events?sort=invalid",
+      "zhaoStatus": 400,
+      "zhaoResponse": {
+        "code": 400,
+        "message": "排序参数无效",
+        "data": null
+      }
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/events?minPrice=4&maxPrice=1",
+      "zhaoStatus": 400,
+      "zhaoResponse": {
+        "code": 400,
+        "message": "最低价不能高于最高价",
+        "data": null
+      }
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/categories",
+      "zhaoStatus": 400,
+      "zhaoResponse": {
+        "code": 400,
+        "message": "请求格式或参数不正确",
+        "data": null
+      }
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/categories",
+      "zhaoStatus": 400,
+      "zhaoResponse": {
+        "code": 400,
+        "message": "zhaoSort: must be greater than or equal to 0",
+        "data": null
+      }
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/categories",
+      "zhaoStatus": 400,
+      "zhaoResponse": {
+        "code": 400,
+        "message": "请求格式或参数不正确",
+        "data": null
+      }
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/admin/categories?kw='%20OR%201%3D1%20--",
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoTotal": 0,
+          "zhaoList": [],
+          "zhaoPage": 1,
+          "zhaoSize": 6
+        }
+      }
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/categories",
+      "zhaoStatus": 401,
+      "zhaoResponse": {
+        "code": 401,
+        "message": "请先登录",
+        "data": null
+      }
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/auth/register",
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoId": "14355f44767ecdf9d1ce594f1d20698f",
+          "zhaoUsername": "zhaoSpecialistViewer",
+          "zhaoEmail": "specialist@example.org",
+          "zhaoDisplayName": "隔离专项观众",
+          "zhaoRole": "user",
+          "zhaoActive": true,
+          "zhaoCreatedAt": "2026-12-16T13:49:03.2009007"
+        }
+      }
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/auth/login",
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoUser": {
+            "zhaoId": "14355f44767ecdf9d1ce594f1d20698f",
+            "zhaoUsername": "zhaoSpecialistViewer",
+            "zhaoEmail": "specialist@example.org",
+            "zhaoDisplayName": "隔离专项观众",
+            "zhaoRole": "user",
+            "zhaoActive": true,
+            "zhaoCreatedAt": "2026-12-16T13:49:03.201"
+          },
+          "zhaoToken": "[redacted]",
+          "zhaoExpiresAt": 1797428943407
+        }
+      }
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/admin/options",
+      "zhaoStatus": 403,
+      "zhaoResponse": {
+        "code": 403,
+        "message": "需要管理员权限",
+        "data": null
+      }
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/me",
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoId": "14355f44767ecdf9d1ce594f1d20698f",
+          "zhaoUsername": "zhaoSpecialistViewer",
+          "zhaoEmail": "specialist@example.org",
+          "zhaoDisplayName": "隔离专项观众",
+          "zhaoRole": "user",
+          "zhaoActive": true,
+          "zhaoCreatedAt": "2026-12-16T13:49:03.201"
+        }
+      }
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/me",
+      "zhaoStatus": 401,
+      "zhaoResponse": {
+        "code": 401,
+        "message": "登录已过期，请重新登录",
+        "data": null
+      }
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/auth/logout",
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoLoggedOut": true
+        }
+      }
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/me",
+      "zhaoStatus": 401,
+      "zhaoResponse": {
+        "code": 401,
+        "message": "会话已注销或账号已更新，请重新登录",
+        "data": null
+      }
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/admin/options",
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoCategories": [
+            {
+              "zhaoId": "comedy",
+              "zhaoName": "喜剧脱口秀",
+              "zhaoSort": 9
+            },
+            {
+              "zhaoId": "concert",
+              "zhaoName": "演唱会",
+              "zhaoSort": 1
+            },
+            {
+              "zhaoId": "crosstalk",
+              "zhaoName": "相声曲艺",
+              "zhaoSort": 10
+            },
+            {
+              "zhaoId": "dance",
+              "zhaoName": "舞蹈舞剧",
+              "zhaoSort": 8
+            },
+            {
+              "zhaoId": "family",
+              "zhaoName": "儿童亲子",
+              "zhaoSort": 20
+            },
+            {
+              "zhaoId": "festival",
+              "zhaoName": "音乐节",
+              "zhaoSort": 6
+            },
+            {
+              "zhaoId": "live",
+              "zhaoName": "Livehouse",
+              "zhaoSort": 7
+            },
+            {
+              "zhaoId": "movie",
+              "zhaoName": "电影",
+              "zhaoSort": 3
+            },
+            {
+              "zhaoId": "music",
+              "zhaoName": "音乐会",
+              "zhaoSort": 11
+            },
+            {
+              "zhaoId": "park",
+              "zhaoName": "景点乐园",
+              "zhaoSort": 4
+            },
+            {
+              "zhaoId": "sport",
+              "zhaoName": "体育电竞",
+              "zhaoSort": 5
+            },
+            {
+              "zhaoId": "theater",
+              "zhaoName": "话剧音乐剧",
+              "zhaoSort": 2
+            }
+          ],
+          "zhaoVenues": [
+            {
+              "zhaoId": "zhao-damai-venue-0d1df0a18ad308faf0dc",
+              "zhaoType": "venue",
+              "zhaoName": "十渡拒马乐园",
+              "zhaoCity": "北京",
+              "zhaoDistrict": "",
+              "zhaoBrand": "",
+              "zhaoAddress": "",
+              "zhaoHours": "",
+              "zhaoDescription": "大麦公开首页在2026-12-15T07:29:48.345Z列有此场馆及相关活动。来源提供了名称与城市，未提供可核验的街道地址、开放时间或设施，故这些字段留空，不使用虚构地址或距离。",
+              "zhaoSourceUrl": "https://www.damai.cn/"
+            },
+            {
+              "zhaoId": "zhao-damai-venue-281a34d37e564e8a11f3",
+              "zhaoType": "venue",
+              "zhaoName": "北京展览馆剧场",
+              "zhaoCity": "北京",
+              "zhaoDistrict": "",
+              "zhaoBrand": "",
+              "zhaoAddress": "",
+              "zhaoHours": "",
+              "zhaoDescription": "大麦公开首页在2026-12-15T07:29:48.345Z列有此场馆及相关活动。来源提供了名称与城市，未提供可核验的街道地址、开放时间或设施，故这些字段留空，不使用虚构地址或距离。",
+              "zhaoSourceUrl": "https://www.damai.cn/"
+            },
+            {
+              "zhaoId": "zhao-damai-venue-420224f8b01b0e51ee7c",
+              "zhaoType": "venue",
+              "zhaoName": "国家体育馆",
+              "zhaoCity": "北京",
+              "zhaoDistrict": "",
+              "zhaoBrand": "",
+              "zhaoAddress": "",
+              "zhaoHours": "",
+              "zhaoDescription": "大麦公开首页在2026-12-15T07:29:48.345Z列有此场馆及相关活动。来源提供了名称与城市，未提供可核验的街道地址、开放时间或设施，故这些字段留空，不使用虚构地址或距离。",
+              "zhaoSourceUrl": "https://www.damai.cn/"
+            },
+            {
+              "zhaoId": "zhao-damai-venue-45d2881eebf2e10662df",
+              "zhaoType": "venue",
+              "zhaoName": "首都体育馆",
+              "zhaoCity": "北京",
+              "zhaoDistrict": "",
+              "zhaoBrand": "",
+              "zhaoAddress": "",
+              "zhaoHours": "",
+              "zhaoDescription": "大麦公开首页在2026-12-15T07:29:48.345Z列有此场馆及相关活动。来源提供了名称与城市，未提供可核验的街道地址、开放时间或设施，故这些字段留空，不使用虚构地址或距离。",
+              "zhaoSourceUrl": "https://www.damai.cn/"
+            },
+            {
+              "zhaoId": "zhao-damai-venue-574db4543da8bf128bfa",
+              "zhaoType": "venue",
+              "zhaoName": "奥体中心体育馆",
+              "zhaoCity": "北京",
+              "zhaoDistrict": "",
+              "zhaoBrand": "",
+              "zhaoAddress": "",
+              "zhaoHours": "",
+              "zhaoDescription": "大麦公开首页在2026-12-15T07:29:48.345Z列有此场馆及相关活动。来源提供了名称与城市，未提供可核验的街道地址、开放时间或设施，故这些字段留空，不使用虚构地址或距离。",
+              "zhaoSourceUrl": "https://www.damai.cn/"
+            },
+            {
+              "zhaoId": "zhao-damai-venue-57540a9d1c3037a837d7",
+              "zhaoType": "venue",
+              "zhaoName": "保利剧院",
+              "zhaoCity": "北京",
+              "zhaoDistrict": "",
+              "zhaoBrand": "",
+              "zhaoAddress": "",
+              "zhaoHours": "",
+              "zhaoDescription": "大麦公开首页在2026-12-15T07:29:48.345Z列有此场馆及相关活动。来源提供了名称与城市，未提供可核验的街道地址、开放时间或设施，故这些字段留空，不使用虚构地址或距离。",
+              "zhaoSourceUrl": "https://www.damai.cn/"
+            },
+            {
+              "zhaoId": "zhao-damai-venue-59a22d69cb67a9a537a3",
+              "zhaoType": "venue",
+              "zhaoName": "五棵松·爱乐汇艺术空间·都市剧场",
+              "zhaoCity": "北京",
+              "zhaoDistrict": "",
+              "zhaoBrand": "",
+              "zhaoAddress": "",
+              "zhaoHours": "",
+              "zhaoDescription": "大麦公开首页在2026-12-15T07:29:48.345Z列有此场馆及相关活动。来源提供了名称与城市，未提供可核验的街道地址、开放时间或设施，故这些字段留空，不使用虚构地址或距离。",
+              "zhaoSourceUrl": "https://www.damai.cn/"
+            },
+            {
+              "zhaoId": "zhao-damai-venue-63c638044d5949fd764a",
+              "zhaoType": "venue",
+              "zhaoName": "幸福东方剧院",
+              "zhaoCity": "北京",
+              "zhaoDistrict": "",
+              "zhaoBrand": "",
+              "zhaoAddress": "",
+              "zhaoHours": "",
+              "zhaoDescription": "大麦公开首页在2026-12-15T07:29:48.345Z列有此场馆及相关活动。来源提供了名称与城市，未提供可核验的街道地址、开放时间或设施，故这些字段留空，不使用虚构地址或距离。",
+              "zhaoSourceUrl": "https://www.damai.cn/"
+            },
+            {
+              "zhaoId": "zhao-damai-venue-7151230bfe7862e917ec",
+              "zhaoType": "venue",
+              "zhaoName": "未来剧院",
+              "zhaoCity": "北京",
+              "zhaoDistrict": "",
+              "zhaoBrand": "",
+              "zhaoAddress": "",
+              "zhaoHours": "",
+              "zhaoDescription": "大麦公开首页在2026-12-15T07:29:48.345Z列有此场馆及相关活动。来源提供了名称与城市，未提供可核验的街道地址、开放时间或设施，故这些字段留空，不使用虚构地址或距离。",
+              "zhaoSourceUrl": "https://www.damai.cn/"
+            },
+            {
+              "zhaoId": "zhao-damai-venue-73a3d80444f0a1963048",
+              "zhaoType": "venue",
+              "zhaoName": "首钢冰球馆",
+              "zhaoCity": "北京",
+              "zhaoDistrict": "",
+              "zhaoBrand": "",
+              "zhaoAddress": "",
+              "zhaoHours": "",
+              "zhaoDescription": "大麦公开首页在2026-12-15T07:29:48.345Z列有此场馆及相关活动。来源提供了名称与城市，未提供可核验的街道地址、开放时间或设施，故这些字段留空，不使用虚构地址或距离。",
+              "zhaoSourceUrl": "https://www.damai.cn/"
+            },
+            {
+              "zhaoId": "zhao-damai-venue-82a69c9e11c988fbe7a2",
+              "zhaoType": "venue",
+              "zhaoName": "盛世·寰宇 国际马术赛事中心",
+              "zhaoCity": "廊坊",
+              "zhaoDistrict": "",
+              "zhaoBrand": "",
+              "zhaoAddress": "",
+              "zhaoHours": "",
+              "zhaoDescription": "大麦公开首页在2026-12-15T07:29:48.345Z列有此场馆及相关活动。来源提供了名称与城市，未提供可核验的街道地址、开放时间或设施，故这些字段留空，不使用虚构地址或距离。",
+              "zhaoSourceUrl": "https://www.damai.cn/"
+            },
+            {
+              "zhaoId": "zhao-damai-venue-916969a294f6dac0b846",
+              "zhaoType": "venue",
+              "zhaoName": "北京LIVERSE音宇宙艺术中心",
+              "zhaoCity": "北京",
+              "zhaoDistrict": "",
+              "zhaoBrand": "",
+              "zhaoAddress": "",
+              "zhaoHours": "",
+              "zhaoDescription": "大麦公开首页在2026-12-15T07:29:48.345Z列有此场馆及相关活动。来源提供了名称与城市，未提供可核验的街道地址、开放时间或设施，故这些字段留空，不使用虚构地址或距离。",
+              "zhaoSourceUrl": "https://www.damai.cn/"
+            },
+            {
+              "zhaoId": "zhao-damai-venue-9439075e4906bd241963",
+              "zhaoType": "venue",
+              "zhaoName": "天桥艺术中心-大剧场",
+              "zhaoCity": "北京",
+              "zhaoDistrict": "",
+              "zhaoBrand": "",
+              "zhaoAddress": "",
+              "zhaoHours": "",
+              "zhaoDescription": "大麦公开首页在2026-12-15T07:29:48.345Z列有此场馆及相关活动。来源提供了名称与城市，未提供可核验的街道地址、开放时间或设施，故这些字段留空，不使用虚构地址或距离。",
+              "zhaoSourceUrl": "https://www.damai.cn/"
+            },
+            {
+              "zhaoId": "zhao-damai-venue-9541a21ad9c83489e142",
+              "zhaoType": "venue",
+              "zhaoName": "地质礼堂剧场",
+              "zhaoCity": "北京",
+              "zhaoDistrict": "",
+              "zhaoBrand": "",
+              "zhaoAddress": "",
+              "zhaoHours": "",
+              "zhaoDescription": "大麦公开首页在2026-12-15T07:29:48.345Z列有此场馆及相关活动。来源提供了名称与城市，未提供可核验的街道地址、开放时间或设施，故这些字段留空，不使用虚构地址或距离。",
+              "zhaoSourceUrl": "https://www.damai.cn/"
+            },
+            {
+              "zhaoId": "zhao-damai-venue-9cd01178b7e8b24d2885",
+              "zhaoType": "venue",
+              "zhaoName": "798艺术区 第一车间区域",
+              "zhaoCity": "北京",
+              "zhaoDistrict": "",
+              "zhaoBrand": "",
+              "zhaoAddress": "",
+              "zhaoHours": "",
+              "zhaoDescription": "大麦公开首页在2026-12-15T07:29:48.345Z列有此场馆及相关活动。来源提供了名称与城市，未提供可核验的街道地址、开放时间或设施，故这些字段留空，不使用虚构地址或距离。",
+              "zhaoSourceUrl": "https://www.damai.cn/"
+            },
+            {
+              "zhaoId": "zhao-damai-venue-af563970d82b5cc844e3",
+              "zhaoType": "venue",
+              "zhaoName": "天津市潮白河国家湿地公园",
+              "zhaoCity": "天津",
+              "zhaoDistrict": "",
+              "zhaoBrand": "",
+              "zhaoAddress": "",
+              "zhaoHours": "",
+              "zhaoDescription": "大麦公开首页在2026-12-15T07:29:48.345Z列有此场馆及相关活动。来源提供了名称与城市，未提供可核验的街道地址、开放时间或设施，故这些字段留空，不使用虚构地址或距离。",
+              "zhaoSourceUrl": "https://www.damai.cn/"
+            },
+            {
+              "zhaoId": "zhao-damai-venue-bda7c55fd9b4c5796433",
+              "zhaoType": "venue",
+              "zhaoName": "天桥1号・星空间・甲戌庚剧场",
+              "zhaoCity": "北京",
+              "zhaoDistrict": "",
+              "zhaoBrand": "",
+              "zhaoAddress": "",
+              "zhaoHours": "",
+              "zhaoDescription": "大麦公开首页在2026-12-15T07:29:48.345Z列有此场馆及相关活动。来源提供了名称与城市，未提供可核验的街道地址、开放时间或设施，故这些字段留空，不使用虚构地址或距离。",
+              "zhaoSourceUrl": "https://www.damai.cn/"
+            },
+            {
+              "zhaoId": "zhao-damai-venue-bf82d9c5d4e827de4e1d",
+              "zhaoType": "venue",
+              "zhaoName": "东图剧场-汇空间",
+              "zhaoCity": "北京",
+              "zhaoDistrict": "",
+              "zhaoBrand": "",
+              "zhaoAddress": "",
+              "zhaoHours": "",
+              "zhaoDescription": "大麦公开首页在2026-12-15T07:29:48.345Z列有此场馆及相关活动。来源提供了名称与城市，未提供可核验的街道地址、开放时间或设施，故这些字段留空，不使用虚构地址或距离。",
+              "zhaoSourceUrl": "https://www.damai.cn/"
+            },
+            {
+              "zhaoId": "zhao-damai-venue-c1c8bf596ec56ee7f56b",
+              "zhaoType": "venue",
+              "zhaoName": "福浪LIVEHOUSE-福",
+              "zhaoCity": "北京",
+              "zhaoDistrict": "",
+              "zhaoBrand": "",
+              "zhaoAddress": "",
+              "zhaoHours": "",
+              "zhaoDescription": "大麦公开首页在2026-12-15T07:29:48.345Z列有此场馆及相关活动。来源提供了名称与城市，未提供可核验的街道地址、开放时间或设施，故这些字段留空，不使用虚构地址或距离。",
+              "zhaoSourceUrl": "https://www.damai.cn/"
+            },
+            {
+              "zhaoId": "zhao-damai-venue-cea40b3154054cbd5292",
+              "zhaoType": "venue",
+              "zhaoName": "中国儿童剧场",
+              "zhaoCity": "北京",
+              "zhaoDistrict": "",
+              "zhaoBrand": "",
+              "zhaoAddress": "",
+              "zhaoHours": "",
+              "zhaoDescription": "大麦公开首页在2026-12-15T07:29:48.345Z列有此场馆及相关活动。来源提供了名称与城市，未提供可核验的街道地址、开放时间或设施，故这些字段留空，不使用虚构地址或距离。",
+              "zhaoSourceUrl": "https://www.damai.cn/"
+            },
+            {
+              "zhaoId": "zhao-damai-venue-ddd59c458554eb3206af",
+              "zhaoType": "venue",
+              "zhaoName": "南锣剧场",
+              "zhaoCity": "北京",
+              "zhaoDistrict": "",
+              "zhaoBrand": "",
+              "zhaoAddress": "",
+              "zhaoHours": "",
+              "zhaoDescription": "大麦公开首页在2026-12-15T07:29:48.345Z列有此场馆及相关活动。来源提供了名称与城市，未提供可核验的街道地址、开放时间或设施，故这些字段留空，不使用虚构地址或距离。",
+              "zhaoSourceUrl": "https://www.damai.cn/"
+            },
+            {
+              "zhaoId": "zhao-damai-venue-e1cb35ad142e508036b8",
+              "zhaoType": "venue",
+              "zhaoName": "HIFIGHT格斗迷拳场",
+              "zhaoCity": "北京",
+              "zhaoDistrict": "",
+              "zhaoBrand": "",
+              "zhaoAddress": "",
+              "zhaoHours": "",
+              "zhaoDescription": "大麦公开首页在2026-12-15T07:29:48.345Z列有此场馆及相关活动。来源提供了名称与城市，未提供可核验的街道地址、开放时间或设施，故这些字段留空，不使用虚构地址或距离。",
+              "zhaoSourceUrl": "https://www.damai.cn/"
+            },
+            {
+              "zhaoId": "zhao-damai-venue-e8c6c5a4db35eb69b106",
+              "zhaoType": "venue",
+              "zhaoName": "海淀剧院",
+              "zhaoCity": "北京",
+              "zhaoDistrict": "",
+              "zhaoBrand": "",
+              "zhaoAddress": "",
+              "zhaoHours": "",
+              "zhaoDescription": "大麦公开首页在2026-12-15T07:29:48.345Z列有此场馆及相关活动。来源提供了名称与城市，未提供可核验的街道地址、开放时间或设施，故这些字段留空，不使用虚构地址或距离。",
+              "zhaoSourceUrl": "https://www.damai.cn/"
+            },
+            {
+              "zhaoId": "zhao-damai-venue-eaf1ae3827a023be3b4b",
+              "zhaoType": "venue",
+              "zhaoName": "北京首钢篮球中心",
+              "zhaoCity": "北京",
+              "zhaoDistrict": "",
+              "zhaoBrand": "",
+              "zhaoAddress": "",
+              "zhaoHours": "",
+              "zhaoDescription": "大麦公开首页在2026-12-15T07:29:48.345Z列有此场馆及相关活动。来源提供了名称与城市，未提供可核验的街道地址、开放时间或设施，故这些字段留空，不使用虚构地址或距离。",
+              "zhaoSourceUrl": "https://www.damai.cn/"
+            },
+            {
+              "zhaoId": "zhao-damai-venue-f4a77453b035ee232594",
+              "zhaoType": "venue",
+              "zhaoName": "北京越野光彩体育馆",
+              "zhaoCity": "北京",
+              "zhaoDistrict": "",
+              "zhaoBrand": "",
+              "zhaoAddress": "",
+              "zhaoHours": "",
+              "zhaoDescription": "大麦公开首页在2026-12-15T07:29:48.345Z列有此场馆及相关活动。来源提供了名称与城市，未提供可核验的街道地址、开放时间或设施，故这些字段留空，不使用虚构地址或距离。",
+              "zhaoSourceUrl": "https://www.damai.cn/"
+            }
+          ],
+          "zhaoImages": [
+            "zhao-art-comedy.svg",
+            "zhao-art-park.svg",
+            "zhao-art-sport.svg",
+            "zhao-art-stage.svg",
+            "zhao-brand-huixiao.svg",
+            "zhao-brand-yinhe.svg",
+            "zhao-damai-1051407453406-0f2dd8509ca1.webp",
+            "zhao-damai-1086344643580-197e3593f61d.webp",
+            "zhao-damai-1096202582811-c1ca034ae1dc.webp",
+            "zhao-damai-1097456051484-42f568273afc.webp",
+            "zhao-damai-1097842849588-fbbd0dcd4b94.webp",
+            "zhao-damai-1097867961620-f6c652102bf6.webp",
+            "zhao-damai-1099226538679-5771a2898d7f.webp",
+            "zhao-damai-1100265010795-2a4036cb0f87.webp",
+            "zhao-damai-1100433044141-7cfb20d43c05.webp",
+            "zhao-damai-1100550009990-05555c7d5369.webp",
+            "zhao-damai-1100586542569-a14d136e60a9.webp",
+            "zhao-damai-1100908207340-be7842a7bec2.webp",
+            "zhao-damai-1100909577695-906d521761f6.webp",
+            "zhao-damai-1100927617523-6fe20c0357cd.webp",
+            "zhao-damai-1101221159714-ce63fd06392e.webp",
+            "zhao-damai-1103156362037-24c2403c2d12.webp",
+            "zhao-damai-1105081988014-f9cb6fb3aaa6.webp",
+            "zhao-damai-1105372266936-8f800f36b721.webp",
+            "zhao-damai-1105593152798-eba216c3fa62.webp",
+            "zhao-damai-1105599954484-ea06c9c9b1b1.webp",
+            "zhao-damai-1105918678269-a71a3d15c884.webp",
+            "zhao-damai-1106125774331-35a8cb303a78.webp",
+            "zhao-damai-1106487808712-bd0c8eba9904.webp",
+            "zhao-damai-1107333460187-6b6b31a00774.webp",
+            "zhao-damai-1107621436914-a342ad3ad057.webp",
+            "zhao-damai-1107838624374-a7edef3f4bd8.webp",
+            "zhao-damai-959294549928-dcfbea120dd5.webp",
+            "zhao-dvids-668714.jpg",
+            "zhao-dvids-703607.jpg",
+            "zhao-dvids-826286.jpg",
+            "zhao-dvids-991108.jpg",
+            "zhao-live-stage.svg",
+            "zhao-poster-concert-anpu-tide-zhuji.jpg",
+            "zhao-poster-concert-kuanian-di25xiaoshi.jpg",
+            "zhao-poster-concert-music-and-moon-2027.jpg",
+            "zhao-poster-concert-shanyichun-chun-2-0-beijing.jpg",
+            "zhao-poster-concert-wangjunkai-kuanian.jpg",
+            "zhao-poster-crosstalk-deyunshe-dalian.jpg",
+            "zhao-poster-dance-notre-dame-de-paris.jpg",
+            "zhao-poster-live-shallowend-rongqi-dalian.jpg",
+            "zhao-poster-live-the-samans-resource-season-2.jpg",
+            "zhao-poster-movie-avengers-5.jpg",
+            "zhao-poster-movie-clayface.jpg",
+            "zhao-poster-movie-hidden-love.jpg",
+            "zhao-poster-movie-les-miserables.jpg",
+            "zhao-poster-music-hong-kong-classics.jpg",
+            "zhao-poster-music-la-la-land.jpg",
+            "zhao-poster-music-vienna-new-year.jpg",
+            "zhao-profile-avatar.svg",
+            "zhao-profile-icons.svg",
+            "zhao-vip-art.svg"
+          ],
+          "zhaoEvents": [
+            {
+              "zhaoId": "zhao-archive-concert-anpu-tide-zhuji",
+              "zhaoName": "隔离库管理员修改保留校验"
+            },
+            {
+              "zhaoId": "zhao-archive-concert-kuanian-di25xiaoshi",
+              "zhaoName": "跨年演唱会·第25小时"
+            },
+            {
+              "zhaoId": "zhao-archive-concert-music-and-moon-2027",
+              "zhaoName": "2027 私奔月球计划 / Music and Moon"
+            },
+            {
+              "zhaoId": "zhao-archive-concert-shanyichun-chun-2-0-beijing",
+              "zhaoName": "单依纯「纯妹妹2.0」演唱会·北京站"
+            },
+            {
+              "zhaoId": "zhao-archive-concert-wangjunkai-kuanian",
+              "zhaoName": "和王俊凯一起跨年"
+            },
+            {
+              "zhaoId": "zhao-archive-crosstalk-deyunshe-dalian",
+              "zhaoName": "德云社成立三十周年系列演出·大连站"
+            },
+            {
+              "zhaoId": "zhao-archive-dance-notre-dame-de-paris",
+              "zhaoName": "弗拉明戈舞剧《巴黎圣母院》"
+            },
+            {
+              "zhaoId": "zhao-archive-live-shallowend-rongqi-dalian",
+              "zhaoName": "浅水 SHALLOWEND「容器」巡演·大连站"
+            },
+            {
+              "zhaoId": "zhao-archive-live-the-samans-resource-season-2",
+              "zhaoName": "萨满乐队二十周年全国巡演·RE:SOURCE复原·第二季"
+            },
+            {
+              "zhaoId": "zhao-archive-movie-avengers-5",
+              "zhaoName": "复仇者联盟5"
+            },
+            {
+              "zhaoId": "zhao-archive-movie-clayface",
+              "zhaoName": "泥面人"
+            },
+            {
+              "zhaoId": "zhao-archive-movie-hidden-love",
+              "zhaoName": "偷偷藏不住 / Hidden Love"
+            },
+            {
+              "zhaoId": "zhao-archive-movie-les-miserables",
+              "zhaoName": "悲惨世界"
+            },
+            {
+              "zhaoId": "zhao-archive-music-hong-kong-classics",
+              "zhaoName": "港乐经典金曲演唱会"
+            },
+            {
+              "zhaoId": "zhao-archive-music-la-la-land",
+              "zhaoName": "爱乐之城·金曲音乐会"
+            },
+            {
+              "zhaoId": "zhao-archive-music-vienna-new-year",
+              "zhaoName": "奥地利维也纳新年之声交响乐团·新年音乐会"
+            },
+            {
+              "zhaoId": "zhao-damai-1051407453406",
+              "zhaoName": "马术 英式马术体验"
+            },
+            {
+              "zhaoId": "zhao-damai-1086344643580",
+              "zhaoName": "【正版】奥特曼系列舞台剧《奥特传奇之英雄归来》"
+            },
+            {
+              "zhaoId": "zhao-damai-1096202582811",
+              "zhaoName": "沉浸式海洋科学与幻想之旅舞台剧《海底两万里》"
+            },
+            {
+              "zhaoId": "zhao-damai-1097456051484",
+              "zhaoName": "2026-2027 赛季CBA北京首钢男篮主场赛事（首钢冰球馆）"
+            },
+            {
+              "zhaoId": "zhao-damai-1097842849588",
+              "zhaoName": "2026-2027中国排球超级联赛·北京赛区主场年票"
+            },
+            {
+              "zhaoId": "zhao-damai-1097867961620",
+              "zhaoName": "中国儿童艺术剧院 儿童剧《吔~北宋那个三苏家》"
+            },
+            {
+              "zhaoId": "zhao-damai-1099226538679",
+              "zhaoName": "百老汇国内唯一正版授权互动亲子科学剧《物理秀》-中文版"
+            },
+            {
+              "zhaoId": "zhao-damai-1100265010795",
+              "zhaoName": "沉浸式互动亲子戏剧秀《童话镇小演员》|戏剧启蒙素质养成｜游戏化上台共创表演｜遛娃舞台剧儿童剧"
+            },
+            {
+              "zhaoId": "zhao-damai-1100433044141",
+              "zhaoName": "开心麻花2027贺岁音乐剧《英雄本色》——永不褪色的港影巅峰"
+            },
+            {
+              "zhaoId": "zhao-damai-1100550009990",
+              "zhaoName": "李常超非同寻常 2.0 演唱会-北京"
+            },
+            {
+              "zhaoId": "zhao-damai-1100586542569",
+              "zhaoName": "音乐剧《献给阿尔吉侬的花束》"
+            },
+            {
+              "zhaoId": "zhao-damai-1100908207340",
+              "zhaoName": "钟汉良2027「O」的N次方演唱会北京站"
+            },
+            {
+              "zhaoId": "zhao-damai-1100909577695",
+              "zhaoName": "【明星场】开心麻花爆笑奇谈大戏《开心聊斋·三生PLUS》"
+            },
+            {
+              "zhaoId": "zhao-damai-1100927617523",
+              "zhaoName": "MEET MIKA生日会（遇见米卡生日会）"
+            },
+            {
+              "zhaoId": "zhao-damai-1101221159714",
+              "zhaoName": "李大奔BENZO 2026「RUNWAY TO SHOW·即刻登场」个人巡回演唱会-北京站"
+            },
+            {
+              "zhaoId": "zhao-damai-1103156362037",
+              "zhaoName": "【限时早鸟5折】北京儿艺--丫丫三部曲之《耗子大爷起晚了》-京味儿 儿童剧"
+            },
+            {
+              "zhaoId": "zhao-damai-1105081988014",
+              "zhaoName": "刘慈欣同名科幻小说改编-- 话剧《白垩纪往事》"
+            },
+            {
+              "zhaoId": "zhao-damai-1105372266936",
+              "zhaoName": "艺启新年2027·未来狂想音乐演出"
+            },
+            {
+              "zhaoId": "zhao-damai-1105593152798",
+              "zhaoName": "2026-2027赛季WCBA北京首钢女篮主场赛事（首钢篮球中心）"
+            },
+            {
+              "zhaoId": "zhao-damai-1105599954484",
+              "zhaoName": "“津门羊年”2027天津潮白迎新春长跑节"
+            },
+            {
+              "zhaoId": "zhao-damai-1105918678269",
+              "zhaoName": "【正版】开心麻花2027友谊魔法狂欢舞台剧《小马宝莉：友谊音浪》"
+            },
+            {
+              "zhaoId": "zhao-damai-1106125774331",
+              "zhaoName": "音乐剧《边城》"
+            },
+            {
+              "zhaoId": "zhao-damai-1106487808712",
+              "zhaoName": "“有点儿忘了” 2027 孟慧圆生日专场"
+            },
+            {
+              "zhaoId": "zhao-damai-1107333460187",
+              "zhaoName": "原创环境式音乐剧《西风》"
+            },
+            {
+              "zhaoId": "zhao-damai-1107621436914",
+              "zhaoName": "舞蹈作品《一梦三境》"
+            },
+            {
+              "zhaoId": "zhao-damai-1107838624374",
+              "zhaoName": "HIFIGHT格斗精英赛"
+            },
+            {
+              "zhaoId": "zhao-damai-959294549928",
+              "zhaoName": "十渡蹦极运动票"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/files",
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoId": "6a0414b23253a943a7a22a98eb0aad91",
+          "zhaoUserId": "b7d80af0afb25a8bb64658a2e427e0e8",
+          "zhaoFilename": "zhao-upload-c387ef901d8f462e98be2a413a30217a.png",
+          "zhaoSize": 69,
+          "zhaoCreatedAt": "2026-12-16T13:49:03.5069113"
+        }
+      }
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/files",
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoId": "9ad9d75c143aafb2bf04420f97d32fdc",
+          "zhaoUserId": "b7d80af0afb25a8bb64658a2e427e0e8",
+          "zhaoFilename": "zhao-upload-2606aa155df145c7be4879e1351b525b.png",
+          "zhaoSize": 399952,
+          "zhaoCreatedAt": "2026-12-16T13:49:03.5660725"
+        }
+      }
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/files",
+      "zhaoStatus": 400,
+      "zhaoResponse": {
+        "code": 400,
+        "message": "请选择上传文件，并使用zhaoFile字段提交",
+        "data": null
+      }
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/files",
+      "zhaoStatus": 400,
+      "zhaoResponse": {
+        "code": 400,
+        "message": "请选择非空的PNG或JPEG图片",
+        "data": null
+      }
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/files",
+      "zhaoStatus": 400,
+      "zhaoResponse": {
+        "code": 400,
+        "message": "文件内容不是有效图片",
+        "data": null
+      }
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/files",
+      "zhaoStatus": 400,
+      "zhaoResponse": {
+        "code": 400,
+        "message": "文件内容不是有效图片",
+        "data": null
+      }
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/files",
+      "zhaoStatus": 400,
+      "zhaoResponse": {
+        "code": 400,
+        "message": "图片内容损坏或不完整，请重新选择PNG或JPEG图片",
+        "data": null
+      }
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/files",
+      "zhaoStatus": 400,
+      "zhaoResponse": {
+        "code": 400,
+        "message": "图片尺寸超出1600万像素限制",
+        "data": null
+      }
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/files",
+      "zhaoStatus": 413,
+      "zhaoResponse": {
+        "code": 413,
+        "message": "上传文件不得超过5MB",
+        "data": null
+      }
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/files",
+      "zhaoStatus": 413,
+      "zhaoResponse": {
+        "code": 413,
+        "message": "上传文件不得超过5MB",
+        "data": null
+      }
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/files",
+      "zhaoStatus": 415,
+      "zhaoResponse": {
+        "code": 415,
+        "message": "请求内容类型不支持，请使用接口要求的Content-Type；图片上传须使用multipart/form-data",
+        "data": null
+      }
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/files",
+      "zhaoStatus": 400,
+      "zhaoResponse": {
+        "code": 400,
+        "message": "上传请求格式不正确，请使用完整的multipart/form-data及boundary重新提交",
+        "data": null
+      }
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/files",
+      "zhaoStatus": 400,
+      "zhaoResponse": {
+        "code": 400,
+        "message": "上传请求格式不正确，请使用完整的multipart/form-data及boundary重新提交",
+        "data": null
+      }
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/files",
+      "zhaoStatus": 500,
+      "zhaoResponse": {
+        "code": 500,
+        "message": "服务器处理失败，请联系管理员查看运行状态",
+        "data": null
+      }
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/files",
+      "zhaoStatus": 500,
+      "zhaoResponse": {
+        "code": 500,
+        "message": "服务器处理失败，请联系管理员查看运行状态",
+        "data": null
+      }
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoRoute": "/api/events",
+      "zhaoStatus": 405,
+      "zhaoResponse": {
+        "code": 405,
+        "message": "请求方法不支持",
+        "data": null
+      }
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/events/zhao-missing-step08",
+      "zhaoStatus": 404,
+      "zhaoResponse": {
+        "code": 404,
+        "message": "内容不存在",
+        "data": null
+      }
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/events?kw=zhaoSecretProbe657bce4e237d3b7d6dc9447d&password=zhaoSecretProbe657bce4e237d3b7d6dc9447d",
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoTotal": 0,
+          "zhaoList": [],
+          "zhaoPage": 1,
+          "zhaoSize": 6
+        }
+      }
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/auth/login",
+      "zhaoStatus": 429,
+      "zhaoResponse": {
+        "code": 429,
+        "message": "请求过于频繁，请稍后重试",
+        "data": null
+      }
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/auth/logout",
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoLoggedOut": true
+        }
+      }
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/categories",
+      "zhaoStatus": 503,
+      "zhaoResponse": {
+        "code": 503,
+        "message": "数据服务响应超时，请稍后重试",
+        "data": null
+      }
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/categories",
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoList": [
+            {
+              "zhaoId": "concert",
+              "zhaoName": "演唱会",
+              "zhaoSort": 1
+            },
+            {
+              "zhaoId": "theater",
+              "zhaoName": "话剧音乐剧",
+              "zhaoSort": 2
+            },
+            {
+              "zhaoId": "movie",
+              "zhaoName": "电影",
+              "zhaoSort": 3
+            },
+            {
+              "zhaoId": "park",
+              "zhaoName": "景点乐园",
+              "zhaoSort": 4
+            },
+            {
+              "zhaoId": "sport",
+              "zhaoName": "体育电竞",
+              "zhaoSort": 5
+            },
+            {
+              "zhaoId": "festival",
+              "zhaoName": "音乐节",
+              "zhaoSort": 6
+            },
+            {
+              "zhaoId": "live",
+              "zhaoName": "Livehouse",
+              "zhaoSort": 7
+            },
+            {
+              "zhaoId": "dance",
+              "zhaoName": "舞蹈舞剧",
+              "zhaoSort": 8
+            },
+            {
+              "zhaoId": "comedy",
+              "zhaoName": "喜剧脱口秀",
+              "zhaoSort": 9
+            },
+            {
+              "zhaoId": "crosstalk",
+              "zhaoName": "相声曲艺",
+              "zhaoSort": 10
+            },
+            {
+              "zhaoId": "music",
+              "zhaoName": "音乐会",
+              "zhaoSort": 11
+            },
+            {
+              "zhaoId": "family",
+              "zhaoName": "儿童亲子",
+              "zhaoSort": 20
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "zhaoCache": [
+    {
+      "zhaoAction": "cache fill / hit",
+      "zhaoInitialTtlSeconds": 60,
+      "zhaoHitTtlMilliseconds": 44988
+    }
+  ],
+  "zhaoScope": "actual same-source disposable Java/MySQL/Redis; no official business/production writes or cloud model calls"
+}

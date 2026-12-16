@@ -1,0 +1,15 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoRecordedAt": "2026-12-16T05:48:35.497Z"
+  },
+  "zhaoObservedStatus": 500,
+  "zhaoExpectedStatus": 503,
+  "zhaoActualLogFragments": [
+    "type=QueryTimeoutException",
+    "http method=GET path=/api/categories status=500 elapsedMs=2003"
+  ],
+  "zhaoScope": "actual intermediate failed disposable Redis-outage check before timeout handler fix; original 6379 never stopped; not final pass"
+}
