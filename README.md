@@ -34,6 +34,8 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/zhao-start-java.
 
 ## 统一改造进度
 
+两份课程原件的最终逐项对照与扣分风险见`docs/final-course-audit.md`；即使排除报告和演示视频，仍有接口逐项材料、交付及本人/教师确认事项，不能据下列功能进度认定课程要求已全部完成。
+
 按已审查的十项计划逐项完成，记录见`docs/unification-plan.md`：
 
 1. 中断现场恢复：已完成，保留原资料及账号。

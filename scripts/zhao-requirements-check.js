@@ -9,8 +9,9 @@ const { zhaoPrivateProperty } = require('./zhao-damai-utils');
 const zhaoRoot = zhaoPath.resolve(__dirname, '..');
 const zhaoDirectory = zhaoPath.resolve(process.env.ZHAO_EVIDENCE_DIR || zhaoPath.join(zhaoRoot, 'docs/unification-evidence/step-02'));
 const zhaoBase = new URL(process.env.ZHAO_JAVA_URL || 'http://127.0.0.1:8081');
-const zhaoDesign = zhaoPath.join(process.env.USERPROFILE, 'Desktop/高级网页设计I 三级项目实验指导书.docx');
-const zhaoWeb = zhaoPath.join(process.env.USERPROFILE, 'Desktop/《Web架构技术》大作业要求.doc');
+const zhaoGuideDirectory = process.env.ZHAO_GUIDE_DIR || zhaoPath.join(process.env.USERPROFILE, 'Desktop');
+const zhaoDesign = zhaoPath.join(zhaoGuideDirectory, '高级网页设计I 三级项目实验指导书.docx');
+const zhaoWeb = zhaoPath.join(zhaoGuideDirectory, '《Web架构技术》大作业要求.doc');
 const zhaoHash = (zhaoBytes) => zhaoCrypto.createHash('sha256').update(zhaoBytes).digest('hex');
 async function zhaoRead(zhaoRoute, zhaoExpected = 200) {
   const zhaoResponse = await fetch(zhaoBase.origin + zhaoRoute, { redirect: 'error', signal: AbortSignal.timeout(20000) });

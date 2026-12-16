@@ -1,0 +1,75 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoExecutedAt": "2026-12-16T07:06:47.308Z"
+  },
+  "zhaoChecks": [
+    "同一源码在临时构建目录完成Maven单元测试和JAR，不替换占用中的正式JAR",
+    "同一JAR在独立MySQL/Redis/HTTP端口运行，随机临时凭据且模型密钥为空",
+    "隔离实例未配密钥时返回真实HTTP503，不生成回答或消耗模型额度",
+    "历史消息为null在DTO校验时返回400，不进入上游或抛500",
+    "仅本轮临时Java/Redis/MySQL已停止，秘密配置已移除，原8081/3306/6379不停止"
+  ],
+  "zhaoResult": {
+    "zhaoUnit": [
+      {
+        "zhaoName": "zhaoAccessTest",
+        "tests": 2,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      {
+        "zhaoName": "zhaoAiProtocolTest",
+        "tests": 12,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      {
+        "zhaoName": "zhaoInfrastructureTest",
+        "tests": 8,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      {
+        "zhaoName": "zhaoIntegrationTest",
+        "tests": 1,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 1
+      },
+      {
+        "zhaoName": "zhaoUnitTest",
+        "tests": 27,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      }
+    ],
+    "zhaoSetupChecks": [
+      "全新本机临时MySQL数据目录初始化成功，独立随机端口非3306",
+      "隔离实例数据目录身份核实，随机凭据仅本机且初始化文件已移除",
+      "隔离实例顺序重放V1—V4 SQL创建12张表，不冒称运行了Flyway程序",
+      "公开SQL实际还原数量与导出清单一致：{\"zhao_categories\":12,\"zhao_venues\":39,\"zhao_events\":55,\"zhao_banners\":3,\"zhao_videos\":4}",
+      "新库未导入用户/订单/评价/收藏/上传及历史生成行",
+      "重复导入不覆盖既有ID的管理员修改，不新增重复内容",
+      "仅隔离实例12表均有可验证记录；测试用户不可登录、上传行不是实际上传证据",
+      "MySQL真实外键拒绝不存在的分类",
+      "MySQL真实CHECK拒绝负价格",
+      "MySQL真实CHECK拒绝超出1—6的预约人数",
+      "MySQL真实CHECK拒绝不存在的支付订单状态",
+      "MySQL真实CHECK拒绝超出1—5的评分",
+      "MySQL真实唯一索引拒绝同一订单第二条评价",
+      "MySQL真实唯一索引拒绝同用户重复幂等键",
+      "MySQL真实引用约束保护有订单或轮播的内容",
+      "公开结构快照与V1—V4重建的全部列/类型/空值/默认值一致",
+      "仅已核实的隔离实例通过SQL正常关闭，正式3306/8081未停止"
+    ],
+    "zhaoIsolation": "same source JAR; separate disposable processes and data; SQL schema replay, Flyway disabled only for this test; not another course runtime or original 8081 restart"
+  },
+  "zhaoCloudCalls": 0
+}
