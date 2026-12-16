@@ -19,6 +19,8 @@
 
 已存在且内容不同的同名交付文件先复制到项目私有storage备份，再更新；不删除桌面其他文件。源码包不包含报告草稿、本人视频、node_modules、target、storage、.env或本机口令。演出素材MP4属于网站原资源，不是本人演示视频，必须保留。
 
+本轮包检查/桌面核验结果不再嵌入其所检查的源码ZIP，避免文件哈希自引用后立即失效；这些结果在Git的completion/package相关目录与delivery目录查看，外层delivery-manifest记录实际交付哈希。其余接口、还原、JUnit、页面证据仍随源码提供。
+
 ## 新电脑还原完整测试资料
 
 1. 解压源码，安装JDK17、Maven、MySQL和Redis，先不要在旧项目库上执行导出。根README与`docs/runtime-guide.md`是唯一运行步骤。

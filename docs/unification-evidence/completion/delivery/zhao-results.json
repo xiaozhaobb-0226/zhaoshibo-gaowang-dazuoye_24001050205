@@ -23,7 +23,7 @@
                        "School-named SQL is the tested safe full-table export",
                        "Required project instructions exist at source archive root"
                    ],
-    "zhaoSourceBytes":  34696204,
-    "zhaoSourceSha256":  "c5ce4b886e6ddb6b36e985b88de049e8cba4881d6b1dea07dbd686bfd3f517ad",
+    "zhaoSourceBytes":  34691244,
+    "zhaoSourceSha256":  "717cd536a63e90a3e1b53d63def448d9f767a9346571922071e59cb0f38a012d",
     "zhaoScope":  "Actual desktop files and current source byte/secret comparison; no business writes, model calls or remote upload. Evidence is generated after package creation."
 }

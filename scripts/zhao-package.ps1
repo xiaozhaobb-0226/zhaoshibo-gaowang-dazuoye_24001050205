@@ -28,6 +28,7 @@ foreach ($zhaoFolder in @('admin', 'css', 'js', 'assests', 'scripts', 'backend/j
 foreach ($zhaoItem in Get-ChildItem -LiteralPath (Join-Path $zhaoRoot 'docs/unification-evidence') -Recurse -File) {
     $zhaoRelative = $zhaoItem.FullName.Substring($zhaoRoot.Length + 1).Replace('\', '/')
     if ($zhaoItem.Name -eq 'zhao-inventory.json') { continue }
+    if ($zhaoRelative -match '^docs/unification-evidence/completion/(?:delivery|package[^/]*)/') { continue }
     if ($zhaoItem.Extension -in @('.json', '.md') -or $zhaoRelative.StartsWith('docs/unification-evidence/completion/') -or $zhaoRelative -match '^docs/unification-evidence/step-09/zhao-(?:ai-live|effects)-[^/]+\.jpg$|^docs/unification-evidence/step-08/zhao-(?:chrome|edge)-swagger\.png$') { zhaoAddFile $zhaoRelative }
 }
 Get-ChildItem -LiteralPath (Join-Path $zhaoRoot 'docs') -Filter '*.md' -File | Where-Object { $_.Name -notmatch '^project-report|^stage-|^ai-prompts|^report-' } | ForEach-Object { zhaoAddFile ('docs/' + $_.Name) }
