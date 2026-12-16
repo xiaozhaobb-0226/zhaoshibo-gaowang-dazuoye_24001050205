@@ -24,8 +24,13 @@ function zhaoAddTree([string]$zhaoRelative) {
     foreach ($zhaoItem in $zhaoChildren | Where-Object { !$_.PSIsContainer }) { zhaoAddFile $zhaoItem.FullName.Substring($zhaoRoot.Length + 1) }
 }
 Get-ChildItem -LiteralPath $zhaoRoot -Filter '*.html' -File | ForEach-Object { zhaoAddFile $_.Name }
-foreach ($zhaoFolder in @('admin', 'css', 'js', 'assests', 'scripts', 'backend/java/src', 'backend/java/database', 'docs/references', 'docs/visual-upgrade-evidence/final', 'docs/media-library-evidence', 'docs/unification-evidence')) { zhaoAddTree $zhaoFolder }
-Get-ChildItem -LiteralPath (Join-Path $zhaoRoot 'docs') -Filter '*.md' -File | ForEach-Object { zhaoAddFile ('docs/' + $_.Name) }
+foreach ($zhaoFolder in @('admin', 'css', 'js', 'assests', 'scripts', 'backend/java/src', 'backend/java/database', 'docs/references', 'docs/media-library-evidence')) { zhaoAddTree $zhaoFolder }
+foreach ($zhaoItem in Get-ChildItem -LiteralPath (Join-Path $zhaoRoot 'docs/unification-evidence') -Recurse -File) {
+    $zhaoRelative = $zhaoItem.FullName.Substring($zhaoRoot.Length + 1).Replace('\', '/')
+    if ($zhaoItem.Name -eq 'zhao-inventory.json') { continue }
+    if ($zhaoItem.Extension -in @('.json', '.md') -or $zhaoRelative.StartsWith('docs/unification-evidence/completion/') -or $zhaoRelative -match '^docs/unification-evidence/step-09/zhao-(?:ai-live|effects)-[^/]+\.jpg$|^docs/unification-evidence/step-08/zhao-(?:chrome|edge)-swagger\.png$') { zhaoAddFile $zhaoRelative }
+}
+Get-ChildItem -LiteralPath (Join-Path $zhaoRoot 'docs') -Filter '*.md' -File | Where-Object { $_.Name -notmatch '^project-report|^stage-|^ai-prompts|^report-' } | ForEach-Object { zhaoAddFile ('docs/' + $_.Name) }
 foreach ($zhaoFile in @('README.md', 'docs/zhao-unified.postman_collection.json', 'agents.md', '.gitignore', '.gitattributes', '.env.java.example', '.env.example', 'backend/java/pom.xml', 'backend/java/data/zhao-damai-public.json', 'backend/java/data/zhao-media-library.json', 'backend/java/data/zhao-video-library.json', 'backend/java/data/zhao-data-policy.json', '24001050205-zhaoshibo-interface.md', '24001050205-zhaoshibo-database.md', '24001050205-zhaoshibo-prompt.md')) { zhaoAddFile $zhaoFile }
 zhaoAddFile 'backend/java/data/zhao-catalog-enrichment.json'
 $zhaoPrivateValues = [Collections.Generic.List[string]]::new()
@@ -53,7 +58,7 @@ try {
     try {
         foreach ($zhaoEntry in $zhaoMap.Keys) { [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zhaoArchive, $zhaoMap[$zhaoEntry], $zhaoEntry, [IO.Compression.CompressionLevel]::Optimal) | Out-Null }
     } finally { $zhaoArchive.Dispose() }
-    if ((Get-Item -LiteralPath $zhaoPartial).Length -ge 50MB) { throw '源码包超过50MiB，请审查交付素材；未生成成功zip。' }
+    if ((Get-Item -LiteralPath $zhaoPartial).Length -ge 50000000) { throw '源码包达到50,000,000字节，请精简重复证据而不删除原素材；未生成成功zip。' }
     Move-Item -LiteralPath $zhaoPartial -Destination $zhaoTarget -ErrorAction Stop
 } catch {
     if (Test-Path -LiteralPath $zhaoPartial) { Remove-Item -LiteralPath $zhaoPartial -Force }

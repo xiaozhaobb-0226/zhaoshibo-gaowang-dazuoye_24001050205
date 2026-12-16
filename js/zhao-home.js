@@ -94,7 +94,9 @@ function zhaoCreateCard(zhaoItem, zhaoIsMovie = false) {
 
 function zhaoRenderTrack(zhaoSelector, zhaoItems, zhaoIsMovie) {
   const zhaoTrack = zhaoSelect(zhaoSelector);
-  zhaoTrack.replaceChildren(...zhaoItems.map((zhaoItem) => zhaoCreateCard(zhaoItem, zhaoIsMovie)));
+  const zhaoPriority = zhaoIsMovie ? ['avengers-5', 'les-miserables', 'hidden-love', 'clayface'] : ['crosstalk-deyunshe-dalian', 'music-vienna-new-year', 'concert-anpu-tide-zhuji', 'dance-notre-dame-de-paris', 'concert-music-and-moon-2027'];
+  const zhaoRank = zhaoItem => { const zhaoIndex = zhaoPriority.findIndex(zhaoName => zhaoItem.zhaoImage === 'zhao-poster-' + (zhaoIsMovie ? 'movie-' : '') + zhaoName + '.jpg'); return zhaoIndex < 0 ? zhaoPriority.length : zhaoIndex; };
+  zhaoTrack.replaceChildren(...[...zhaoItems].sort((zhaoLeft, zhaoRight) => zhaoRank(zhaoLeft) - zhaoRank(zhaoRight)).map((zhaoItem) => zhaoCreateCard(zhaoItem, zhaoIsMovie)));
   if (!zhaoItems.length) zhaoTrack.append(zhaoElement('div', 'zhao-empty', '暂时没有符合条件的内容，换个分类或关键词试试吧。'));
   zhaoTrack.scrollLeft = 0;
 }

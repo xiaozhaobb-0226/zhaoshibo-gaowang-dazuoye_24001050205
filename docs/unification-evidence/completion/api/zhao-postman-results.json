@@ -1,0 +1,388 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoExecutedAt": "2026-12-16T07:44:59.285Z"
+  },
+  "zhaoVersion": "12.41.2",
+  "zhaoRequests": [
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/auth/login",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": false,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/files",
+      "zhaoStatus": 400,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/system",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": false,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/categories",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": false,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/home",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": false,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/banners",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": false,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/ai/status",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": false,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/admin/options",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/admin/stat/overview",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/events?size=1",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": false,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/events/search?size=1",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": false,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/venues?size=1",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": false,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/venues/search?size=1",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": false,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/videos?size=1",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": false,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/ai/chat",
+      "zhaoStatus": 503,
+      "zhaoAuthenticated": false,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/categories",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoRoute": "/api/admin/categories/zhao-course-api",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/admin/categories?kw=%E5%8A%9F%E8%83%BD%E9%AA%8C%E6%94%B6&size=1",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/admin/categories/zhao-course-api",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/venues",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoRoute": "/api/admin/venues/zhao-course-venue",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/venues/zhao-course-venue",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": false,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/events",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoRoute": "/api/admin/events/zhao-course-event",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/events/zhao-course-event",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": false,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/banners",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoRoute": "/api/admin/banners/zhao-course-banner",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/videos",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoRoute": "/api/admin/videos/zhao-course-video",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/users",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoRoute": "/api/admin/users/664243c4bb1ff84d9ab096b51ef906ca",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/auth/register",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": false,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/auth/login",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": false,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/me",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoRoute": "/api/me/profile",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/me/favorites",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/me/favorites",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "DELETE",
+      "zhaoRoute": "/api/me/favorites/zhao-course-event",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/me/favorites",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/orders",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/orders?size=1",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/orders/ae774a040ad5478931770ae9a2908b15",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/orders/ae774a040ad5478931770ae9a2908b15/cancel",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/orders",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoRoute": "/api/admin/orders/711651ae16cb2a489422aab813da7821/status",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoRoute": "/api/admin/orders/711651ae16cb2a489422aab813da7821/status",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/reviews",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/reviews?event=zhao-course-event&size=1",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": false,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoRoute": "/api/me/password",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/auth/login",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": false,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/auth/logout",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/categories",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    },
+    {
+      "zhaoMethod": "DELETE",
+      "zhaoRoute": "/api/admin/categories/zhao-course-delete",
+      "zhaoStatus": 200,
+      "zhaoAuthenticated": true,
+      "zhaoExecutedInPostman": true
+    }
+  ],
+  "zhaoExecutedInPostman": true,
+  "zhaoFullCollectionRun": false,
+  "zhaoScope": "individual actual desktop Send requests; optional loopback recorder transparently forwards to the disposable backend; sensitive editors masked in screenshots; no collection runner claim",
+  "zhaoUniqueOperations": 47,
+  "zhaoCloudCalls": 0,
+  "zhaoAiChatResult": "503 with no key in disposable instance; real successful Java responses are preserved in step-09"
+}

@@ -1,0 +1,26 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoExecutedAt": "2026-12-16T07:43:12.765Z"
+  },
+  "zhaoMethod": "POST",
+  "zhaoRoute": "/api/admin/files",
+  "zhaoStatus": 200,
+  "zhaoRequest": {
+    "zhaoFile": "actual local JPEG multipart bytes"
+  },
+  "zhaoResponse": {
+    "code": 0,
+    "message": "ok",
+    "data": {
+      "zhaoId": "da0090238b4245e0db8fd1221b3a7cc8",
+      "zhaoUserId": "2b694a342ea435968e644aeeba4fbbc7",
+      "zhaoFilename": "zhao-upload-f17a846c3fec4194b1a307718c7e7902.png",
+      "zhaoSize": 399952,
+      "zhaoCreatedAt": "2026-12-16T15:43:12.7502119"
+    }
+  },
+  "zhaoScope": "actual binary HTTP upload to disposable backend, not a Postman screenshot; Postman negative empty-file400 is separately preserved"
+}

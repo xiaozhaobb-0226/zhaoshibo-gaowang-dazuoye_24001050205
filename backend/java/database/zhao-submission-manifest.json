@@ -1,0 +1,34 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoExecutedAt": "2026-12-16T07:45:01.539Z"
+  },
+  "zhaoTableRows": {
+    "zhao_users": 3,
+    "zhao_categories": 13,
+    "zhao_venues": 40,
+    "zhao_events": 56,
+    "zhao_banners": 4,
+    "zhao_orders": 2,
+    "zhao_reviews": 1,
+    "zhao_favorites": 1,
+    "zhao_files": 1,
+    "zhao_videos": 5,
+    "zhao_sample_orders": 1,
+    "zhao_sample_reviews": 1
+  },
+  "zhaoFlywayRows": 4,
+  "zhaoPasswordsUsable": false,
+  "zhaoSource": "actual disposable API execution and labelled legacy constraint rows, not a dump of the original 3306 database",
+  "zhaoSqlSha256": "b9dc1459671deb9d89490446374bbfb5c53e31e9c2bb2ecb2b6373b04725ac71",
+  "zhaoFiles": [
+    {
+      "zhaoFilename": "zhao-upload-f17a846c3fec4194b1a307718c7e7902.png",
+      "zhaoBytes": 399952,
+      "zhaoSha256": "247725a30d705c023f6a37cdbf69f25e998e3ce1c1d7a2adefb3624d19da62f5"
+    }
+  ],
+  "zhaoRestoreVerified": true
+}

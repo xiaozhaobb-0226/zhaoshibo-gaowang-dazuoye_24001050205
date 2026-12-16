@@ -32,16 +32,19 @@ function zhaoCommerceHome(zhaoData) {
       zhaoUI.zhaoCarouselPlayback(zhaoBannerSection, zhaoPause, () => { zhaoIndex = (zhaoIndex + 1) % zhaoBanners.length; zhaoRender(); }, '精选轮播');
     }
   }
-  document.querySelector('#zhao-home-featured').replaceChildren(zhaoBannerSection);
+  document.querySelector('#zhao-home-carousel').replaceChildren(zhaoBannerSection);
   const zhaoPicks = zhaoUI.zhaoNode('section', 'zhao-home-picks'); zhaoPicks.setAttribute('aria-label', '演出灵感');
-  const zhaoAffordable = [...zhaoData.zhaoEvents].filter((zhaoItem) => zhaoUI.zhaoHasPrice(zhaoItem)).sort((zhaoFirst, zhaoSecond) => zhaoFirst.zhaoPrice - zhaoSecond.zhaoPrice)[0];
-  for (const [zhaoTitle, zhaoText, zhaoItem, zhaoHref] of [['精选现场', '下一场心动，即刻发现', zhaoData.zhaoEvents[0], 'list.html'], ['轻松观演', '按价格发现合适的演出', zhaoAffordable, 'list.html?sort=price']]) {
+  const zhaoFirst = zhaoData.zhaoEvents.find(zhaoItem => zhaoItem.zhaoImage === 'zhao-poster-live-the-samans-resource-season-2.jpg') || zhaoData.zhaoEvents[0];
+  const zhaoSecond = zhaoData.zhaoEvents.find(zhaoItem => zhaoItem.zhaoImage === 'zhao-poster-concert-music-and-moon-2027.jpg') || zhaoData.zhaoEvents[1];
+  for (const [zhaoTitle, zhaoText, zhaoItem] of [['演出播报站', '演出资料 · 发现好现场', zhaoFirst], ['今日精选', '原海报资料 · 档期待核实', zhaoSecond]]) {
     if (!zhaoItem) continue;
-    const zhaoLink = zhaoUI.zhaoNode('a', 'zhao-home-pick'); zhaoLink.href = zhaoHref;
-    const zhaoCopy = zhaoUI.zhaoNode('div'); zhaoCopy.append(zhaoUI.zhaoNode('h2', '', zhaoTitle), zhaoUI.zhaoNode('p', '', zhaoText), zhaoUI.zhaoNode('span', '', '去发现 ›'));
-    zhaoLink.append(zhaoCopy, zhaoUI.zhaoImage(zhaoItem)); zhaoPicks.append(zhaoLink);
+    const zhaoLink = zhaoUI.zhaoNode('a', 'zhao-home-pick'); zhaoLink.href = 'detail.html?id=' + encodeURIComponent(zhaoItem.zhaoId);
+    const zhaoHeading = zhaoUI.zhaoNode('h2', '', zhaoTitle), zhaoArrow = zhaoUI.zhaoNode('span', 'zhao-pick-arrow', '→');
+    const zhaoRow = zhaoUI.zhaoNode('div', 'zhao-pick-row'), zhaoCopy = zhaoUI.zhaoNode('div', 'zhao-pick-copy');
+    zhaoCopy.append(zhaoUI.zhaoNode('h3', '', zhaoItem.zhaoTitle), zhaoUI.zhaoNode('p', '', zhaoText), zhaoUI.zhaoNode('span', 'zhao-pick-action', '查看资料 ›'));
+    zhaoRow.append(zhaoUI.zhaoImage(zhaoItem), zhaoCopy); zhaoLink.append(zhaoHeading, zhaoArrow, zhaoRow); zhaoPicks.append(zhaoLink);
   }
-  zhaoBannerSection.after(zhaoPicks);
+  document.querySelector('#zhao-home-featured').replaceChildren(zhaoPicks);
   if (typeof zhaoStartCanvas === 'function') zhaoStartCanvas(zhaoBannerSection);
   document.querySelector('.zhao-footer p').textContent = 'Spring Boot · MySQL · Redis | 本系统预约，不提供官方出票或支付';
 }

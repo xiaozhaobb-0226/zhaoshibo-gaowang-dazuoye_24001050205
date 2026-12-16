@@ -35,17 +35,20 @@ async function zhaoEffects(zhaoBrowser, zhaoName) {
     zhaoPass(zhaoTransition.zhaoDuration.includes('0.2s') && zhaoTransition.zhaoEasing.includes('ease') && zhaoTransition.zhaoTransform.endsWith('-2)'), zhaoName + ' 动效2：实际卡片hover，0.2秒ease上移2px');
     const zhaoAnimation = await zhaoPage.locator('.zhao-card').first().evaluate((zhaoNode) => { const zhaoStyle = getComputedStyle(zhaoNode); return [zhaoStyle.animationName, zhaoStyle.animationDuration, zhaoStyle.animationTimingFunction]; });
     zhaoAssert.deepEqual(zhaoAnimation, ['zhao-card-in', '0.35s', 'ease']); zhaoPass(true, zhaoName + ' 动效3：实际渲染卡片animation 0.35秒ease');
+    await zhaoPage.setViewportSize({ width: 390, height: 600 });
     await zhaoPage.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
     await zhaoPage.locator('#zhao-back-top').waitFor(); await zhaoPause(zhaoPage);
     const zhaoOffscreen = await zhaoPage.evaluate(() => zhaoArcCount); await zhaoPause(zhaoPage);
     zhaoPass(await zhaoPage.evaluate(() => zhaoArcCount) === zhaoOffscreen, zhaoName + ' Canvas离屏后停止绘制');
     await zhaoPage.locator('#zhao-back-top').click(); await zhaoPage.waitForFunction(() => scrollY < 5);
     zhaoPass(await zhaoPage.locator('#zhao-back-top').isHidden(), zhaoName + ' JS6：超过180px显示返回顶部，点击实际回到顶部');
+    await zhaoPage.setViewportSize({ width: 390, height: 844 });
     await zhaoPage.emulateMedia({ reducedMotion: 'reduce' }); await zhaoPause(zhaoPage);
     const zhaoReduced = await zhaoPage.evaluate(() => ({ zhaoCount: zhaoArcCount, zhaoBehavior: zhaoUI.zhaoScrollBehavior(), zhaoAnimation: getComputedStyle(document.querySelector('.zhao-card')).animationName, zhaoTransition: getComputedStyle(document.querySelector('.zhao-home-pick')).transitionDuration }));
     await zhaoPause(zhaoPage);
     zhaoPass(await zhaoPage.evaluate(() => zhaoArcCount) === zhaoReduced.zhaoCount && zhaoReduced.zhaoBehavior === 'instant' && zhaoReduced.zhaoAnimation === 'none' && zhaoReduced.zhaoTransition === '0s', zhaoName + ' 减少动态：Canvas停帧、animation/transition关闭、滚动无平滑动画');
     await zhaoPage.emulateMedia({ reducedMotion: 'no-preference' }); await zhaoPause(zhaoPage);
+    await zhaoPage.locator('.zhao-web-banners').scrollIntoViewIfNeeded(); await zhaoPause(zhaoPage);
     zhaoPass(await zhaoPage.evaluate(() => zhaoArcCount) > zhaoReduced.zhaoCount, zhaoName + ' 动态偏好恢复后Canvas继续绘制');
     if (zhaoName === 'Chrome') await zhaoShot(zhaoPage, 'zhao-effects-home');
 

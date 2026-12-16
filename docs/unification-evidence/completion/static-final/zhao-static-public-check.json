@@ -1,0 +1,30 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoExecutedAt": "2026-12-16T07:57:09.020Z"
+  },
+  "zhaoScannedFiles": 850,
+  "zhaoHeaderFiles": 201,
+  "zhaoMissingHeaders": [],
+  "zhaoChinesePaths": [],
+  "zhaoDeclarationExceptions": [],
+  "zhaoDeclarationScope": "JS declaration token scan only; not a semantic analysis of every parameter, property, Java override or third-party identifier",
+  "zhaoAcceptancePasswordsLeaked": 0,
+  "zhaoPublicClone": {
+    "zhaoVerified": false,
+    "zhaoScope": "set ZHAO_PUBLIC_CLONE to a newly anonymously cloned repository; no network claim by default"
+  },
+  "zhaoRequestExamples": {
+    "zhaoOperations": 47,
+    "zhaoSavedResponseExamples": 47,
+    "zhaoEmptyJsonBodies": 0,
+    "zhaoScope": "collection structure only; separate Markdown and HTTP evidence may contain examples, but this is not a complete runnable collection or a GUI execution claim"
+  },
+  "zhaoCommits": 50,
+  "zhaoBusinessWrites": 0,
+  "zhaoCloudCalls": 0,
+  "zhaoOriginalDataAssetsConfigsUnchanged": true,
+  "zhaoConclusion": "technical checks are not a full course pass; outstanding documentary, submission, data-policy and teacher-assessed requirements remain"
+}

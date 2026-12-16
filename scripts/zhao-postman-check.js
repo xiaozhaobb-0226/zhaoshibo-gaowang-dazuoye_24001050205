@@ -7,7 +7,7 @@ const zhaoChild = require('node:child_process');
 const zhaoAssert = require('node:assert/strict');
 const { zhaoMysql, zhaoShanghaiDate } = require('./zhao-data-utils');
 
-async function zhaoPostmanCheck(zhaoRuntime, zhaoToken, zhaoDirectory, zhaoPass) {
+async function zhaoPostmanCheck(zhaoRuntime, zhaoToken, zhaoDirectory, zhaoPass, zhaoOptions = {}) {
   const { chromium: zhaoChromium } = require(process.env.ZHAO_PLAYWRIGHT_MODULE || zhaoPath.join(process.env.TEMP, 'zhao-damai-browser-check/node_modules/playwright'));
   const zhaoHome = zhaoPath.join(process.env.LOCALAPPDATA, 'Postman');
   const zhaoVersion = zhaoFs.readdirSync(zhaoHome).filter((zhaoName) => /^app-\d+\.\d+\.\d+$/u.test(zhaoName)).sort((zhaoLeft, zhaoRight) => zhaoRight.localeCompare(zhaoLeft, undefined, { numeric: true }))[0];
@@ -37,27 +37,34 @@ async function zhaoPostmanCheck(zhaoRuntime, zhaoToken, zhaoDirectory, zhaoPass)
     await zhaoPage.getByText('Open Lightweight API Client', { exact: true }).click();
     await zhaoPage.getByRole('button', { name: 'Send', exact: true }).waitFor();
     await zhaoPage.setViewportSize({ width: 1280, height: 950 });
-    const zhaoImport = async (zhaoMethod, zhaoRoute, zhaoBody, zhaoAuthenticated = false) => {
+    const zhaoImport = async (zhaoMethod, zhaoRoute, zhaoBody, zhaoAuthenticated = false, zhaoRequestOptions = {}) => {
       await zhaoPage.getByText('Import', { exact: true }).click();
-      const zhaoCurl = 'curl -X ' + zhaoMethod + ' "' + zhaoRuntime.zhaoBase + zhaoRoute + '"' + (zhaoAuthenticated ? ' -H "Authorization: Bearer ' + zhaoToken + '"' : '') + (zhaoBody ? ' -H "Content-Type: application/json" --data-raw \'' + JSON.stringify(zhaoBody) + '\'' : '');
+      const zhaoCurl = 'curl -X ' + zhaoMethod + ' "' + zhaoRuntime.zhaoBase + zhaoRoute + '"' + (zhaoAuthenticated ? ' -H "Authorization: Bearer ' + (zhaoRequestOptions.zhaoToken || zhaoToken) + '"' : '') + (zhaoRequestOptions.zhaoFile ? ' -F "zhaoFile=@' + zhaoRequestOptions.zhaoFile.replaceAll('\\', '/') + '"' : zhaoBody ? ' -H "Content-Type: application/json" --data-raw \'' + JSON.stringify(zhaoBody) + '\'' : '');
       const zhaoPaste = zhaoPage.getByPlaceholder('Paste cURL to import...'); await zhaoPaste.fill(zhaoCurl); await zhaoPaste.press('Enter');
       await zhaoPaste.waitFor({ state: 'hidden', timeout: 25000 });
       await zhaoPage.locator('.public-DraftEditor-content[contenteditable="true"]:visible').waitFor();
     };
-    const zhaoSend = async (zhaoMethod, zhaoRoute, zhaoExpected, zhaoBody, zhaoAuthenticated = false, zhaoShot = '') => {
-      await zhaoImport(zhaoMethod, zhaoRoute, zhaoBody, zhaoAuthenticated);
+    const zhaoSend = async (zhaoMethod, zhaoRoute, zhaoExpected, zhaoBody, zhaoAuthenticated = false, zhaoShot = '', zhaoRequestOptions = {}) => {
+      await zhaoImport(zhaoMethod, zhaoRoute, zhaoBody, zhaoAuthenticated, zhaoRequestOptions);
+      if (zhaoOptions.zhaoPrepareRequest) await zhaoOptions.zhaoPrepareRequest(zhaoPage, zhaoRequestOptions);
       await zhaoPage.getByRole('button', { name: 'Send', exact: true }).click();
-      await zhaoPage.locator('[data-testid="response-code"]:visible').filter({ hasText: String(zhaoExpected) }).waitFor();
+      await zhaoPage.locator('[data-testid="response-code"]:visible').waitFor();
       zhaoAssert.equal((await zhaoPage.locator('[data-testid="response-code"]:visible').innerText()).trim(), String(zhaoExpected));
       const zhaoText = (await zhaoPage.locator('.monaco-editor:visible .view-lines').last().innerText()).replace(/\u00a0/gu, ' ');
       zhaoAssert.match(zhaoText, /"code"\s*:/u);
       zhaoRequests.push({ zhaoMethod, zhaoRoute, zhaoStatus: zhaoExpected, zhaoAuthenticated, zhaoExecutedInPostman: true });
       if (zhaoShot) {
         const zhaoTip = zhaoPage.getByText('Got it', { exact: true }); if (await zhaoTip.isVisible()) await zhaoTip.click();
-        await zhaoPage.screenshot({ path: zhaoPath.join(zhaoDirectory, zhaoShot) });
+        const zhaoSensitive = /password/iu.test(JSON.stringify(zhaoBody || {})) || zhaoRoute === '/api/auth/login';
+        await zhaoPage.screenshot({ path: zhaoPath.join(zhaoDirectory, zhaoShot), ...(/\.jpg$/u.test(zhaoShot) ? { type: 'jpeg', quality: 55 } : {}), ...(zhaoSensitive ? { mask: [zhaoPage.locator('.monaco-editor')], maskColor: '#29364a' } : {}) });
       }
       zhaoPass(true, '真实Postman轻量客户端发送 ' + zhaoMethod + ' ' + zhaoRoute + ' → ' + zhaoExpected);
+      return zhaoOptions.zhaoReadResponse ? zhaoOptions.zhaoReadResponse() : undefined;
     };
+    if (zhaoOptions.zhaoExercise) {
+      await zhaoOptions.zhaoExercise(zhaoSend);
+      return { zhaoVersion: zhaoVersion.slice(4), zhaoRequests, zhaoExecutedInPostman: true, zhaoFullCollectionRun: false, zhaoScope: 'individual actual desktop Send requests; optional loopback recorder transparently forwards to the disposable backend; sensitive editors masked in screenshots; no collection runner claim' };
+    }
     await zhaoSend('GET', '/api/events?size=1', 200);
     const zhaoEventId = zhaoMysql('SELECT zhao_id FROM zhao_events ORDER BY zhao_id LIMIT 1', zhaoRuntime.zhaoConfig);
     await zhaoSend('GET', '/api/events/' + zhaoEventId, 200);

@@ -1,0 +1,22 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16"
+  },
+  "zhaoChecks": [
+    "同一源码在临时构建目录完成Maven单元测试和JAR，不替换占用中的正式JAR",
+    "同一Java在全新隔离库实际执行Flyway四迁移，再导入公开资料",
+    "同一JAR在独立MySQL/Redis/HTTP端口运行，随机临时凭据且模型密钥为空",
+    "导出的完整SQL在全新隔离库启动同一JAR，Flyway实际校验通过并创建自己的新管理员",
+    "四条迁移历史无重复执行或校验和篡改",
+    "导出账号仍全部禁用，不复用本机管理员或公开通用口令",
+    "还原后八个后台实体真实API均读取非空数据库记录",
+    "还原的实际上传图片可经同一静态资源路径读取，不是只有虚构文件表行",
+    "仅本轮临时Java/Redis/MySQL已停止，秘密配置已移除，原8081/3306/6379不停止",
+    "原12表/71素材/私有配置不变，仅本轮还原服务停止，模型0次"
+  ],
+  "zhaoPassed": true,
+  "zhaoOriginalDataAssetsConfigsUnchanged": true,
+  "zhaoCloudCalls": 0
+}

@@ -1,0 +1,18 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoExecutedAt": "2026-12-16T07:46:00.764Z"
+  },
+  "zhaoPassed": false,
+  "zhaoRequestedLiveAi": false,
+  "zhaoCloudAttempts": 0,
+  "zhaoCompletedChecks": [
+    "Chrome JS1：圆点切换实际轮播，独立工具另验6秒/播放/暂停",
+    "Chrome 动效1：真实Canvas连续帧绘制14粒子",
+    "Chrome 动效2：实际卡片hover，0.2秒ease上移2px",
+    "Chrome 动效3：实际渲染卡片animation 0.35秒ease"
+  ],
+  "zhaoError": "Chrome Canvas离屏后停止绘制"
+}

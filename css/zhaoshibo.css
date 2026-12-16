@@ -1,4 +1,31 @@
 /* 姓名：赵士渤；学号：24001050205；时间：2026-12-16 */
+.zhao-home-reference[data-zhao-platform="java"] .zhao-header { padding: 6px 10px 4px 7px; background: #fff; }
+.zhao-home-reference[data-zhao-platform="java"] .zhao-search { height: 38px; border-width: 2px; border-radius: 11px; }
+.zhao-home-reference[data-zhao-platform="java"] .zhao-assistant { flex-basis: 39px; height: 39px; }
+.zhao-home-reference[data-zhao-platform="java"] .zhao-search-submit { padding: 5px 12px; border-radius: 8px; }
+.zhao-home-reference[data-zhao-platform="java"] .zhao-categories { padding: 9px 2px 14px; margin: 0 -10px 9px; row-gap: 15px; border-radius: 0; }
+.zhao-home-reference[data-zhao-platform="java"] .zhao-category-icon { width: 35px; height: 35px; }
+.zhao-home-reference[data-zhao-platform="java"] .zhao-category { gap: 5px; font-size: clamp(10px, 3vw, 14px); }
+.zhao-home-reference[data-zhao-platform="java"] .zhao-main { padding-inline: 10px; }
+.zhao-home-reference .zhao-home-picks { gap: 8px; margin-bottom: 9px; }
+.zhao-home-reference .zhao-home-pick { display: block; position: relative; padding: 10px; min-height: 110px; border: 0; border-radius: 13px; background: linear-gradient(145deg, #ffe8e5, #fff 75%); }
+.zhao-home-reference .zhao-home-pick:nth-child(2) { background: linear-gradient(145deg, #ffede4, #fff 75%); }
+.zhao-home-reference .zhao-home-pick h2 { margin: 0 20px 8px 0; font-size: clamp(15px, 4.4vw, 21px); font-style: italic; font-weight: 900; }
+.zhao-home-reference .zhao-home-pick .zhao-pick-arrow { position: absolute; right: 10px; top: 12px; border-radius: 5px; padding: 0 3px; background: #222; color: white; font-size: 13px; }
+.zhao-home-reference .zhao-pick-row { display: flex; gap: 7px; align-items: stretch; min-width: 0; }
+.zhao-home-reference .zhao-pick-row img { flex: 0 0 45px; width: 45px; height: 61px; object-fit: cover; border-radius: 7px; }
+.zhao-home-reference .zhao-pick-copy { flex: 1; min-width: 0; }
+.zhao-home-reference .zhao-pick-copy h3 { margin: 0; font-size: 12px; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.zhao-home-reference .zhao-home-pick p { margin: 4px 0; font-size: 9px; line-height: 1.4; }
+.zhao-home-reference .zhao-home-pick .zhao-pick-action { display: block; padding: 3px 4px; border-radius: 4px; color: #ad4a22; background: linear-gradient(100deg, #ffe8de, #fff1ce); font-size: 10px; }
+.zhao-home-reference[data-zhao-platform="java"] .zhao-section { padding: 11px 0; margin-bottom: 9px; border: 0; border-radius: 14px; }
+.zhao-home-reference[data-zhao-platform="java"] .zhao-card-track { grid-auto-columns: calc((100% - 32px) / 4.35); gap: 7px; padding-inline: 11px; }
+.zhao-home-reference .zhao-card-title { font-size: 12px; line-height: 1.5; min-height: 36px; margin-top: 7px; }
+.zhao-home-reference .zhao-card-tag { font-size: 9px; padding: 2px 3px; }
+.zhao-home-reference .zhao-card-price.zhao-price-pending strong { font-size: 11px; letter-spacing: 0; white-space: nowrap; }
+.zhao-home-reference .zhao-buy-button { min-width: 0; padding: 3px 9px; font-size: 12px; }
+.zhao-home-reference .zhao-section-heading { margin-bottom: 9px; }
+.zhao-home-reference[data-zhao-platform="java"] .zhao-web-banners { margin-top: 12px; }
 .zhao-web-main { padding: 18px; display: grid; gap: 16px; padding-bottom: 120px; }
 .zhao-web-header { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 20px; background: #fff4ed; }
 .zhao-web-header h1 { font-size: 22px; }

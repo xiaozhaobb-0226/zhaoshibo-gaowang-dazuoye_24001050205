@@ -61,13 +61,16 @@ async function zhaoIsolatedRuntime(zhaoPass, zhaoExercise, zhaoOptions = {}) {
   zhaoAssert.ok(zhaoUnit.every((zhaoItem) => zhaoItem.errors === 0 && zhaoItem.failures === 0)); zhaoPass(true, '同一源码在临时构建目录完成Maven单元测试和JAR，不替换占用中的正式JAR');
   const zhaoSetupChecks = [];
   await zhaoRestoreCheck((zhaoOk, zhaoText) => { zhaoAssert.ok(zhaoOk, zhaoText); zhaoSetupChecks.push(zhaoText); }, async (zhaoConfig, zhaoWork) => {
-    zhaoMysql('DELETE FROM zhao_sample_reviews; DELETE FROM zhao_sample_orders; DELETE FROM zhao_files; DELETE FROM zhao_favorites; DELETE FROM zhao_reviews; DELETE FROM zhao_orders; DELETE FROM zhao_users;', zhaoConfig);
+    if (zhaoOptions.zhaoFreshFlyway) {
+      zhaoMysql('CREATE DATABASE zhao_delivery_runtime CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci', zhaoConfig);
+      zhaoConfig.zhaoDatabase = 'zhao_delivery_runtime';
+    } else zhaoMysql('DELETE FROM zhao_sample_reviews; DELETE FROM zhao_sample_orders; DELETE FROM zhao_files; DELETE FROM zhao_favorites; DELETE FROM zhao_reviews; DELETE FROM zhao_orders; DELETE FROM zhao_users;', zhaoConfig);
     const zhaoRedisPort = await zhaoPort(), zhaoHttpPort = await zhaoPort(); zhaoAssert.ok(![3306, 6379, 8081].includes(zhaoHttpPort) && ![3306, 6379, 8081, zhaoHttpPort].includes(zhaoRedisPort));
     const zhaoRedisPassword = zhaoCrypto.randomBytes(24).toString('hex'), zhaoAdminPassword = 'Zhao' + zhaoCrypto.randomBytes(20).toString('hex'), zhaoJwtSecret = zhaoCrypto.randomBytes(32).toString('base64');
     const zhaoRedisFile = zhaoPath.join(zhaoWork, 'zhao-redis.conf'), zhaoPrivate = zhaoPath.join(zhaoWork, 'zhao-test.properties');
     zhaoSecureFile(zhaoRedisFile, 'bind 127.0.0.1\nport ' + zhaoRedisPort + '\nprotected-mode yes\nrequirepass ' + zhaoRedisPassword + '\nsave ""\nappendonly no\ndir "' + zhaoWork.replaceAll('\\', '/') + '"\n');
     const zhaoEscape = (zhaoValue) => String(zhaoValue).replaceAll('\\', '/').replace(/[^\x20-\x7e]/gu, (zhaoCharacter) => '\\u' + zhaoCharacter.charCodeAt(0).toString(16).padStart(4, '0'));
-    zhaoSecureFile(zhaoPrivate, ['server.address=127.0.0.1', 'server.port=' + zhaoHttpPort, 'spring.datasource.url=jdbc:mysql://127.0.0.1:' + zhaoConfig.zhaoPort + '/zhao_damai_web?serverTimezone=Asia/Shanghai', 'spring.datasource.username=root', 'spring.datasource.password=' + zhaoConfig.zhaoPassword, 'spring.datasource.hikari.maximum-pool-size=3', 'spring.flyway.enabled=false', 'spring.data.redis.host=127.0.0.1', 'spring.data.redis.port=' + zhaoRedisPort, 'spring.data.redis.password=' + zhaoRedisPassword, 'zhao.jwt-secret=' + zhaoJwtSecret, 'zhao.bootstrap.username=zhaoStage06Admin', 'zhao.bootstrap.password=' + zhaoAdminPassword, 'zhao.root=' + zhaoEscape(zhaoRoot), 'zhao.uploads=' + zhaoEscape(zhaoPath.join(zhaoWork, 'uploads')), 'zhao.ai.key=', 'zhao.examples-enabled=false', 'logging.file.name=' + zhaoEscape(zhaoPath.join(zhaoWork, 'zhao-http.log'))].join('\n') + '\n');
+    zhaoSecureFile(zhaoPrivate, ['server.address=127.0.0.1', 'server.port=' + zhaoHttpPort, 'spring.datasource.url=jdbc:mysql://127.0.0.1:' + zhaoConfig.zhaoPort + '/' + zhaoConfig.zhaoDatabase + '?serverTimezone=Asia/Shanghai', 'spring.datasource.username=root', 'spring.datasource.password=' + zhaoConfig.zhaoPassword, 'spring.datasource.hikari.maximum-pool-size=3', 'spring.flyway.enabled=' + Boolean(zhaoOptions.zhaoFreshFlyway), 'spring.data.redis.host=127.0.0.1', 'spring.data.redis.port=' + zhaoRedisPort, 'spring.data.redis.password=' + zhaoRedisPassword, 'zhao.jwt-secret=' + zhaoJwtSecret, 'zhao.bootstrap.username=zhaoStage06Admin', 'zhao.bootstrap.password=' + zhaoAdminPassword, 'zhao.root=' + zhaoEscape(zhaoRoot), 'zhao.uploads=' + zhaoEscape(zhaoPath.join(zhaoWork, 'uploads')), 'zhao.ai.key=', 'zhao.examples-enabled=false', 'logging.file.name=' + zhaoEscape(zhaoPath.join(zhaoWork, 'zhao-http.log'))].join('\n') + '\n');
     if (zhaoOptions.zhaoLegacyFlagProbe) zhaoFs.appendFileSync(zhaoPrivate, 'zhao.examples-enabled=true\n');
     const zhaoLogs = zhaoFs.openSync(zhaoPath.join(zhaoWork, 'zhao-process.log'), 'a'); let zhaoApp, zhaoRedisProcess, zhaoRedisReady = false;
     try {
@@ -80,8 +83,14 @@ async function zhaoIsolatedRuntime(zhaoPass, zhaoExercise, zhaoOptions = {}) {
       const zhaoBase = 'http://127.0.0.1:' + zhaoHttpPort; let zhaoReady = false;
       for (let zhaoIndex = 0; zhaoIndex < 100; zhaoIndex += 1) { if (zhaoApp.exitCode !== null) break; try { const zhaoResponse = await fetch(zhaoBase + '/api/system', { signal: AbortSignal.timeout(1000) }); if (zhaoResponse.ok && Number(zhaoMysql("SELECT COUNT(*) FROM zhao_users WHERE zhao_role='admin'", zhaoConfig)) === 1) { zhaoReady = true; break; } } catch {} await new Promise((zhaoResolve) => setTimeout(zhaoResolve, 500)); }
       zhaoAssert.ok(zhaoReady, '独立Java未就绪，正式8081未停止；请核对私有测试日志');
+      if (zhaoOptions.zhaoFreshFlyway) {
+        zhaoAssert.equal(zhaoMysql('SELECT COUNT(*) FROM flyway_schema_history WHERE success=1', zhaoConfig), '4');
+        zhaoMysql(zhaoFs.readFileSync(zhaoPath.join(zhaoRoot, 'backend/java/database/zhao-public-data.sql'), 'utf8'), zhaoConfig);
+        zhaoPass(true, '同一Java在全新隔离库实际执行Flyway四迁移，再导入公开资料');
+      }
       zhaoPass(true, '同一JAR在独立MySQL/Redis/HTTP端口运行，随机临时凭据且模型密钥为空');
       await zhaoExercise({ zhaoBase, zhaoConfig, zhaoAdminUsername: 'zhaoStage06Admin', zhaoAdminPassword, zhaoJwtSecret,
+        zhaoJar: zhaoPath.join(zhaoBuild, 'target/zhao-damai-web-1.0.0.jar'), zhaoPropertiesFile: zhaoPrivate, zhaoWork,
         zhaoUploads: zhaoPath.join(zhaoWork, 'uploads'), zhaoLogPath: zhaoPath.join(zhaoWork, 'zhao-http.log'),
         zhaoRedis: (...zhaoCommand) => zhaoRedis(zhaoRedisPort, zhaoRedisPassword, ...zhaoCommand),
         zhaoRedisRestart: async () => {
@@ -99,6 +108,6 @@ async function zhaoIsolatedRuntime(zhaoPass, zhaoExercise, zhaoOptions = {}) {
     }
   });
   zhaoPass(true, '仅本轮临时Java/Redis/MySQL已停止，秘密配置已移除，原8081/3306/6379不停止');
-  return { zhaoUnit, zhaoSetupChecks, zhaoIsolation: 'same source JAR; separate disposable processes and data; SQL schema replay, Flyway disabled only for this test; not another course runtime or original 8081 restart' };
+  return { zhaoUnit, zhaoSetupChecks, zhaoIsolation: zhaoOptions.zhaoFreshFlyway ? 'same source JAR; separate disposable processes; actual Flyway V1-V4 on a fresh database followed by public data import; original 8081 unchanged' : 'same source JAR; separate disposable processes and data; SQL schema replay, Flyway disabled only for this test; not another course runtime or original 8081 restart' };
 }
 module.exports = { zhaoIsolatedRuntime };

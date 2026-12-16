@@ -1,0 +1,93 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16"
+  },
+  "zhaoPassed": true,
+  "zhaoChecks": [
+    {
+      "zhaoBrowser": "Chrome",
+      "zhaoLayoutOrder": [
+        {
+          "zhaoSelector": ".zhao-header",
+          "zhaoTop": 0
+        },
+        {
+          "zhaoSelector": ".zhao-categories",
+          "zhaoTop": 49
+        },
+        {
+          "zhaoSelector": ".zhao-home-picks",
+          "zhaoTop": 211
+        },
+        {
+          "zhaoSelector": ".zhao-shows",
+          "zhaoTop": 348
+        },
+        {
+          "zhaoSelector": ".zhao-movies",
+          "zhaoTop": 592
+        },
+        {
+          "zhaoSelector": ".zhao-web-banners",
+          "zhaoTop": 846
+        }
+      ],
+      "zhaoCategories": 10,
+      "zhaoBottomItems": 5,
+      "zhaoOriginalImages": [
+        "assests/images/zhao-poster-crosstalk-deyunshe-dalian.jpg",
+        "assests/images/zhao-poster-music-vienna-new-year.jpg",
+        "assests/images/zhao-poster-concert-anpu-tide-zhuji.jpg",
+        "assests/images/zhao-poster-dance-notre-dame-de-paris.jpg",
+        "assests/images/zhao-poster-concert-music-and-moon-2027.jpg"
+      ],
+      "zhaoFeaturedUrlHasId": true,
+      "zhaoReferenceNotLoadedAsPageImage": true,
+      "zhaoOverflow": false
+    },
+    {
+      "zhaoBrowser": "Edge",
+      "zhaoLayoutOrder": [
+        {
+          "zhaoSelector": ".zhao-header",
+          "zhaoTop": 0
+        },
+        {
+          "zhaoSelector": ".zhao-categories",
+          "zhaoTop": 49
+        },
+        {
+          "zhaoSelector": ".zhao-home-picks",
+          "zhaoTop": 211
+        },
+        {
+          "zhaoSelector": ".zhao-shows",
+          "zhaoTop": 348
+        },
+        {
+          "zhaoSelector": ".zhao-movies",
+          "zhaoTop": 592
+        },
+        {
+          "zhaoSelector": ".zhao-web-banners",
+          "zhaoTop": 846
+        }
+      ],
+      "zhaoCategories": 10,
+      "zhaoBottomItems": 5,
+      "zhaoOriginalImages": [
+        "assests/images/zhao-poster-crosstalk-deyunshe-dalian.jpg",
+        "assests/images/zhao-poster-music-vienna-new-year.jpg",
+        "assests/images/zhao-poster-concert-anpu-tide-zhuji.jpg",
+        "assests/images/zhao-poster-dance-notre-dame-de-paris.jpg",
+        "assests/images/zhao-poster-concert-music-and-moon-2027.jpg"
+      ],
+      "zhaoFeaturedUrlHasId": true,
+      "zhaoReferenceNotLoadedAsPageImage": true,
+      "zhaoOverflow": false
+    }
+  ],
+  "zhaoScope": "DOM order, original local posters and real detail navigation; no invented visual similarity percentage or teacher score"
+}

@@ -1,0 +1,30 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16"
+  },
+  "zhaoPassed": true,
+  "zhaoChecks": [
+    "47条调试请求均有非空业务字段和实际保存响应",
+    "真实Postman53次逐项Send覆盖47唯一操作，不冒称集合运行器",
+    "53次请求响应各有真实软件截图定位",
+    "根接口文档47项参数/请求/响应完整逐项对应",
+    "集合保护VM验证 GET http://127.0.0.1:8081/api/events（不是软件脚本执行证据）",
+    "集合保护VM验证 POST http://127.0.0.1:8081/api/orders（不是软件脚本执行证据）",
+    "集合保护VM验证 POST http://127.0.0.1:18081/api/orders（不是软件脚本执行证据）",
+    "集合保护VM验证 POST http://127.0.0.1:18081/api/orders（不是软件脚本执行证据）",
+    "集合保护VM验证 GET https://outside.invalid/api/events（不是软件脚本执行证据）",
+    "集合保护VM验证 POST http://127.0.0.1:18081/api/ai/chat（不是软件脚本执行证据）",
+    "全12表均有安全交付测试数据",
+    "导出SQL哈希一致且无可登录BCrypt哈希",
+    "完整SQL实际还原、Flyway校验和应用启动已有成功证据",
+    "完整JUnit集成显式执行1项，0跳过0错误0失败",
+    "完整JUnit的270细分断言不是270个测试方法",
+    "参考首页结构、原海报、真实id跳转和双浏览器验证已有证据",
+    "新首页改造后191前台回归通过",
+    "轮播移位后30项控制回归通过",
+    "43交互动效实际回归通过，云端请求0"
+  ],
+  "zhaoScope": "cross-check actual current evidence, generated documentation, safe SQL and collection guards; not a new GUI/API run or teacher acceptance"
+}

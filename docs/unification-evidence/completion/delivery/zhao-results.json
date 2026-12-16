@@ -1,0 +1,29 @@
+{
+    "zhaoMeta":  {
+                     "zhaoAuthor":  "赵士渤",
+                     "zhaoStudentId":  "24001050205",
+                     "zhaoDate":  "2026-12-16"
+                 },
+    "zhaoPassed":  true,
+    "zhaoChecks":  [
+                       "Eight requested deliverables plus manifest; no personal report/video",
+                       "Exact delivered bytes/hash: 24001050205-赵士渤.zip",
+                       "Exact delivered bytes/hash: 24001050205-赵士渤-prompt.md",
+                       "Exact delivered bytes/hash: 24001050205-赵士渤-interface.md",
+                       "Exact delivered bytes/hash: 24001050205-赵士渤-database.md",
+                       "Exact delivered bytes/hash: 24001050205-赵士渤.sql",
+                       "Exact delivered bytes/hash: README.md",
+                       "Exact delivered bytes/hash: agents.md",
+                       "Exact delivered bytes/hash: submission-guide.md",
+                       "Strict decimal 50MB limit passed",
+                       "All 71 original local assets retained",
+                       "Runtime secrets and excluded reports absent",
+                       "Every delivered ZIP entry matches current source SHA256",
+                       "No exact current local configuration secrets or twelve acceptance passwords in ZIP",
+                       "School-named SQL is the tested safe full-table export",
+                       "Required project instructions exist at source archive root"
+                   ],
+    "zhaoSourceBytes":  34693652,
+    "zhaoSourceSha256":  "b2368613d30b24802110536f6c3d35d4f8c086ed880a3b8ac2817675ce2052c6",
+    "zhaoScope":  "Actual desktop files and current source byte/secret comparison; no business writes, model calls or remote upload. Evidence is generated after package creation."
+}

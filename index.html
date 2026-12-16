@@ -15,7 +15,7 @@
   <script src="js/zhao-commerce.js" defer></script>
   <script src="js/zhao-home.js" defer></script>
 </head>
-<body data-zhao-home-state="loading">
+<body class="zhao-home-reference" data-zhao-home-state="loading">
   <div class="zhao-app">
     <header class="zhao-header">
       <button class="zhao-assistant" type="button" data-zhao-action="assistant" aria-label="打开AI观演小助手">
@@ -58,6 +58,8 @@
         <div class="zhao-section-heading"><h2 id="zhao-movies-heading"><svg class="zhao-heading-icon" aria-hidden="true"><use href="#icon-video_camera_"></use></svg><span>电影资料</span></h2><button class="zhao-see-all" type="button" data-zhao-action="all-movies">全部<span aria-hidden="true">›</span></button></div>
         <div class="zhao-card-track zhao-movie-track" id="zhao-movie-track" aria-label="电影列表" tabindex="0"></div>
       </section>
+
+      <div id="zhao-home-carousel"></div>
 
       <section class="zhao-discovery" aria-labelledby="zhao-discovery-heading">
         <div class="zhao-discovery-heading"><div><span>YOUR NEXT LIVE</span><h2 id="zhao-discovery-heading">下一场，去现场</h2></div><a href="list.html">探索全部 ›</a></div>
