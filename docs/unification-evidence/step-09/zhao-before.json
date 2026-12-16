@@ -1,0 +1,12 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16"
+  },
+  "zhaoScope": "isolated browser response-body abort fixture; no cloud request",
+  "zhaoResult": {
+    "zhaoName": "Error",
+    "zhaoMessage": "接口响应异常，请稍后重试。"
+  }
+}

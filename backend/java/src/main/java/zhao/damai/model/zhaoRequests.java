@@ -38,5 +38,5 @@ public final class zhaoRequests {
     public record zhaoAiHistory(@NotBlank @Pattern(regexp = "user|assistant") String zhaoRole,
                                 @NotBlank @Size(max = 3000) String zhaoContent) {}
     public record zhaoAiMessage(@NotBlank @Size(max = 1000) String zhaoMessage,
-                                @Size(max = 8) java.util.List<@jakarta.validation.Valid zhaoAiHistory> zhaoHistory) {}
+                                @Size(max = 8) java.util.List<@NotNull @jakarta.validation.Valid zhaoAiHistory> zhaoHistory) {}
 }

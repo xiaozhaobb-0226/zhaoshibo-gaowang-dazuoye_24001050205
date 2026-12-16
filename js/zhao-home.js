@@ -209,7 +209,7 @@ function zhaoHandleTab(zhaoTab) {
   if (zhaoTab === 'live') { location.replace('live.html'); return; }
   zhaoState.zhaoActiveItem = null;
   zhaoSetDetailUrl(null);
-  if (zhaoTab === 'home') { zhaoResetFilters(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  if (zhaoTab === 'home') { zhaoResetFilters(); window.scrollTo({ top: 0, behavior: zhaoUI.zhaoScrollBehavior() }); return; }
 }
 
 function zhaoBindEvents() {
@@ -253,12 +253,12 @@ function zhaoBindEvents() {
     if (zhaoEvent.clientX < zhaoBounds.left || zhaoEvent.clientX > zhaoBounds.right || zhaoEvent.clientY < zhaoBounds.top || zhaoEvent.clientY > zhaoBounds.bottom) zhaoSelect('#zhao-dialog').close();
   });
   zhaoSelect('#zhao-dialog').addEventListener('close', () => { zhaoState.zhaoActiveItem = null; zhaoSetDetailUrl(null); });
-  zhaoSelect('#zhao-back-top').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  zhaoSelect('#zhao-back-top').addEventListener('click', () => window.scrollTo({ top: 0, behavior: zhaoUI.zhaoScrollBehavior() }));
   window.addEventListener('scroll', () => { zhaoSelect('#zhao-back-top').hidden = window.scrollY < 180; }, { passive: true });
   document.querySelectorAll('.zhao-card-track').forEach((zhaoTrack) => zhaoTrack.addEventListener('keydown', (zhaoEvent) => {
     if (zhaoEvent.target !== zhaoTrack || !['ArrowLeft', 'ArrowRight'].includes(zhaoEvent.key)) return;
     zhaoEvent.preventDefault();
-    zhaoTrack.scrollBy({ left: zhaoEvent.key === 'ArrowRight' ? 150 : -150, behavior: 'smooth' });
+    zhaoTrack.scrollBy({ left: zhaoEvent.key === 'ArrowRight' ? 150 : -150, behavior: zhaoUI.zhaoScrollBehavior() });
   }));
 }
 

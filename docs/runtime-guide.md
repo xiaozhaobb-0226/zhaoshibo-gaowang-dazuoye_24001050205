@@ -100,4 +100,4 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/zhao-package.ps1
 
 打包白名单包含前后台源码、资源、维护工具、根文档、docs根Markdown、参考图、最终页面/媒体/统一改造证据；为控制体积不复制所有历史截图和原课程文档，完整历史仍在Git仓库。无`node_modules`、`target`、`storage`、`.git`、运行数据库、日志、真实密钥；拒绝白名单目录内的链接/危险文件，检查50MiB上限，失败不留下成功命名的zip。输出包和临时解压验证目录都只在被忽略的storage内。
 
-这是当前统一改造增量源码快照，不等于最终交付。第9—10项、本人报告审定、本人1—3分钟MP4和答辩仍按计划完成；课程网盘外层文件名可按要求，但不是两套源码。数据来源/严格公开恢复见`docs/data-unification.md`；接口/账号统一见`docs/interface-unification.md`，后台闭环见`docs/admin-business-unification.md`，第8项55专项/37单元与本轮再次授权重启后的12项原8081复核见`docs/backend-specialist-validation.md`。第3项当时受阻记录保留，当前同一脚本实际冷启动已补证，不重置运行库或消耗模型额度。
+这是当前统一改造增量源码快照，不等于最终交付。第9项交互/动效/真实AI验收见`docs/interaction-ai-validation.md`：46专项/49单元，同一8081实际两轮模型200，另行授权重启后生效；不保证供应商永久免费。第10项、本人报告审定、本人1—3分钟MP4和答辩仍待完成。数据来源/严格公开恢复见`docs/data-unification.md`；接口/账号统一见`docs/interface-unification.md`，后台闭环见`docs/admin-business-unification.md`，第8项记录见`docs/backend-specialist-validation.md`。第3项当时受阻记录保留；启动本身不重置运行库或自动调用模型，用户发送问答才可能产生模型用量。

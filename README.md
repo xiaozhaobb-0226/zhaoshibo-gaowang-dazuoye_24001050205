@@ -43,9 +43,10 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/zhao-start-java.
 6. 接口/账号/JWT/401/403：已统一47操作及根接口设计，81项接口/登录专项、29单元和现有8081重启后15项检查通过，见`docs/interface-unification.md`。
 7. 后台及预约评价闭环：60项隔离HTTP/Chrome/Edge专项、29单元、授权重启后的20项8081复核通过；详见`docs/admin-business-unification.md`。
 8. 后端技术专项：55项实际HTTP/Swagger/Redis/上传/Postman检查、37单元通过；修复日志漏记及数据服务超时误报500，授权重启后12项8081复核、191前台/30轮播回归通过，见`docs/backend-specialist-validation.md`。
-9. 第9—10项动效/真实AI与最终交付仍按计划推进，不因页面可用就认定课程全部完成。
+9. 交互/动效/真实AI：46专项、49单元及重启后191前台/30轮播通过；修复停止误报、减少动态滚动和模型响应兼容，8081真实两轮问答200，见`docs/interaction-ai-validation.md`。
+10. 最终全量回归、报告/导出、源码包与发布、本人材料仍按计划推进，不因页面可用就认定课程全部完成。
 
-现行完整设计统一见`24001050205-zhaoshibo-database.md`和`24001050205-zhaoshibo-interface.md`，docs下Java设计页仅保留索引。真实模型成功证据、最终报告、本人MP4、答辩和最终公开发布仍须据实验收；报告草稿不等于本人审定。
+现行完整设计统一见`24001050205-zhaoshibo-database.md`和`24001050205-zhaoshibo-interface.md`，docs下Java设计页仅保留索引。第9项真实模型请求/回答/页面截图见`docs/unification-evidence/step-09/`，不替代旧Node证据或保证永久可用；最终报告、本人MP4、答辩和最终公开发布仍须据实验收。
 
 ## 一个源码包与验证
 

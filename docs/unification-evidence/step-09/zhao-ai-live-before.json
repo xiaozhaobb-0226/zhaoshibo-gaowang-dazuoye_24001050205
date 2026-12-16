@@ -1,0 +1,28 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoExecutedAt": "2026-12-16T06:06:23.685Z"
+  },
+  "zhaoCalls": [
+    {
+      "zhaoAt": "2026-12-16T06:06:23.685Z",
+      "zhaoMethod": "POST",
+      "zhaoPath": "/api/ai/chat",
+      "zhaoStatus": 502,
+      "zhaoRequest": {
+        "zhaoMessage": "请用三句话说明这个系统是否提供大麦官方出票、支付，以及如何确认活动票价。不要虚构。",
+        "zhaoHistory": []
+      },
+      "zhaoResponse": {
+        "code": 502,
+        "message": "模型连接或响应格式异常，请稍后重试",
+        "data": null
+      },
+      "zhaoScope": "actual Chrome -> existing 8081 Spring Boot -> configured HTTPS model; no intercepted response or direct browser provider request"
+    }
+  ],
+  "zhaoProviderModelVersion": "Only configured model identifier is returned; underlying deployment/version is not independently verified.",
+  "zhaoScope": "Original 8081 failure before step09 protocol repair; preserved, not a success record."
+}

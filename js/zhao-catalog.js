@@ -55,7 +55,7 @@ async function zhaoCatalogLoad(zhaoSaveHistory = false) {
     const zhaoPages = Math.ceil(zhaoData.zhaoTotal / zhaoCatalogState.zhaoSize);
     const zhaoPagination = zhaoUI.zhaoSelect('#zhao-pagination');
     if (zhaoPages > 1) for (let zhaoPage = 1; zhaoPage <= zhaoPages; zhaoPage += 1) {
-      const zhaoButton = zhaoUI.zhaoButton(String(zhaoPage), () => { zhaoCatalogState.zhaoPage = zhaoPage; zhaoCatalogLoad(); zhaoResults.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      const zhaoButton = zhaoUI.zhaoButton(String(zhaoPage), () => { zhaoCatalogState.zhaoPage = zhaoPage; zhaoCatalogLoad(); zhaoResults.scrollIntoView({ behavior: zhaoUI.zhaoScrollBehavior(), block: 'start' }); });
       zhaoButton.setAttribute('aria-label', '第' + zhaoPage + '页');
       if (zhaoPage === zhaoData.zhaoPage) zhaoButton.setAttribute('aria-current', 'page');
       zhaoPagination.append(zhaoButton);

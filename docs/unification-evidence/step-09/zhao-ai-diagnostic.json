@@ -1,0 +1,11 @@
+{
+  "zhaoMeta": { "zhaoAuthor": "赵士渤", "zhaoStudentId": "24001050205", "zhaoDate": "2026-12-16" },
+  "zhaoScope": "Actual independent Java17 JShell HTTPS diagnostic, not the application or browser success evidence. Summary transcribed from observed tool output; no private headers or key saved.",
+  "zhaoQuestion": "Does this system provide official ticketing?",
+  "zhaoSystemScope": "Request a JSON object with zhaoAnswer string and zhaoEventIds array; state no official ticketing or payment.",
+  "zhaoHttpStatus": 200,
+  "zhaoObservedModel": "glm-4-flash-250414",
+  "zhaoObservedMessageContent": "{\"answer\":\"No, this system does not provide official ticketing or payment.\"}",
+  "zhaoUsage": { "zhaoPromptTokens": 93, "zhaoCompletionTokens": 24 },
+  "zhaoInference": "HTTPS and the configured key can work; a live response used an answer alias rather than the requested zhaoAnswer schema. The earlier application 502 exact raw content was not retained, so its precise parse failure is not claimed."
+}

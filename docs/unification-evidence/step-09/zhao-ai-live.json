@@ -1,0 +1,78 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoExecutedAt": "2026-12-16T06:15:29.955Z"
+  },
+  "zhaoCalls": [
+    {
+      "zhaoAt": "2026-12-16T06:15:26.627Z",
+      "zhaoMethod": "POST",
+      "zhaoPath": "/api/ai/chat",
+      "zhaoStatus": 200,
+      "zhaoRequest": {
+        "zhaoMessage": "请用三句话说明这个系统是否提供大麦官方出票、支付，以及如何确认活动票价。不要虚构。",
+        "zhaoHistory": []
+      },
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoRequestId": "f62840b2-0b0d-4853-b59d-b4d8ee20f41b",
+          "zhaoUsage": {
+            "zhaoOutputTokens": 36,
+            "zhaoInputTokens": 12723
+          },
+          "zhaoNotice": "已调用实际模型；回答仅作参考，不构成售票承诺。",
+          "zhaoAnswer": "本系统不提供大麦官方出票或支付服务。活动票价需要前往官方渠道确认，因为本系统仅提供公开资料和想看收藏功能。",
+          "zhaoEvents": [],
+          "zhaoResponseFormat": "plain-text",
+          "zhaoMode": "llm",
+          "zhaoDurationMs": 3239,
+          "zhaoModel": "glm-4-flash-250414"
+        }
+      },
+      "zhaoScope": "actual Chrome -> existing 8081 Spring Boot -> configured HTTPS model; no intercepted response or direct browser provider request"
+    },
+    {
+      "zhaoAt": "2026-12-16T06:15:29.955Z",
+      "zhaoMethod": "POST",
+      "zhaoPath": "/api/ai/chat",
+      "zhaoStatus": 200,
+      "zhaoRequest": {
+        "zhaoMessage": "本地海报资料“浅水 SHALLOWEND「容器」巡演·大连站”票价尚未核实，数值占位0能否当作免费？请仅依据资料说明，不能替我提交订单。",
+        "zhaoHistory": [
+          {
+            "zhaoRole": "user",
+            "zhaoContent": "请用三句话说明这个系统是否提供大麦官方出票、支付，以及如何确认活动票价。不要虚构。"
+          },
+          {
+            "zhaoRole": "assistant",
+            "zhaoContent": "本系统不提供大麦官方出票或支付服务。活动票价需要前往官方渠道确认，因为本系统仅提供公开资料和想看收藏功能。"
+          }
+        ]
+      },
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoRequestId": "aec3b07e-4a08-465b-a58d-ae1de3d9762b",
+          "zhaoUsage": {
+            "zhaoOutputTokens": 49,
+            "zhaoInputTokens": 12803
+          },
+          "zhaoNotice": "已调用实际模型；回答仅作参考，不构成售票承诺。",
+          "zhaoAnswer": "根据提供的资料，“浅水 SHALLOWEND「容器」巡演·大连站”的票价尚未核实，数值占位0不代表免费。在未核实票价之前，不应将其视为免费票，也不应提交订单。",
+          "zhaoEvents": [],
+          "zhaoResponseFormat": "plain-text",
+          "zhaoMode": "llm",
+          "zhaoDurationMs": 3262,
+          "zhaoModel": "glm-4-flash-250414"
+        }
+      },
+      "zhaoScope": "actual Chrome -> existing 8081 Spring Boot -> configured HTTPS model; no intercepted response or direct browser provider request"
+    }
+  ],
+  "zhaoProviderModelVersion": "Only configured model identifier is returned; underlying deployment/version is not independently verified."
+}

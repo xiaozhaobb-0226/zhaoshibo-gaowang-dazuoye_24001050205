@@ -35,6 +35,7 @@ async function zhaoReady(zhaoPage, zhaoFile) {
   if (zhaoFile === 'assistant.html') await zhaoPage.waitForFunction(() => /服务端已配置|待配置/u.test(document.querySelector('#zhao-ai-mode-title').textContent));
 }
 async function zhaoShot(zhaoPage, zhaoName) {
+  if (process.env.ZHAO_SKIP_SCREENSHOTS === 'true') return;
   await zhaoPage.evaluate(async () => {
     const zhaoImages = [...document.images].filter((zhaoImage) => { const zhaoBounds = zhaoImage.getBoundingClientRect(); return zhaoBounds.top < innerHeight && zhaoBounds.bottom > 0 && zhaoBounds.left < innerWidth && zhaoBounds.right > 0; });
     await Promise.all(zhaoImages.map((zhaoImage) => { zhaoImage.loading = 'eager'; return Promise.race([zhaoImage.decode().catch(() => {}), new Promise((zhaoResolve) => setTimeout(zhaoResolve, 5000))]); }));

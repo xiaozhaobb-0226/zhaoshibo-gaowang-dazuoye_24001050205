@@ -1,4 +1,4 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-16
 'use strict';
 const zhaoFs = require('node:fs');
 const zhaoPath = require('node:path');
@@ -73,7 +73,12 @@ async function zhaoCollect() {
     zhaoDocChecks.push('评分项名称逐项对应原始评分表，正文项目内文件路径全部存在');
   }
   const zhaoResult = { zhaoMeta: { zhaoAuthor: '赵士渤', zhaoStudentId: '24001050205', zhaoDate: '2026-12-15', zhaoExecutedAt: new Date().toISOString(), zhaoGitBase: zhaoChild.execFileSync('git', ['rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim() }, zhaoSources: zhaoSource, zhaoDatabase: zhaoDb, zhaoRuntime: { zhaoPlatform: zhaoSystem.zhaoPlatform, zhaoExamplesEnabled: zhaoSystem.zhaoExamplesEnabled, zhaoFrontendPages: zhaoPages, zhaoAdminPages: zhaoAdmin, zhaoPageStructures, zhaoBusinessPaths: new Set(zhaoOperations.map((zhaoOperation) => zhaoOperation.zhaoPath)).size, zhaoBusinessOperations: zhaoOperations.length, zhaoOperations, zhaoHomeEvents: zhaoHome.zhaoEvents.length, zhaoHomeMovies: zhaoHome.zhaoMovies.length, zhaoVideos: zhaoVideos.zhaoTotal, zhaoUnauthorizedStatus: 401, zhaoInvalidPageStatus: 400, zhaoMissingDetailStatus: 404, zhaoAiConfigured: zhaoAi.zhaoConfigured, zhaoAiMode: zhaoAi.zhaoMode, zhaoAiModel: zhaoAi.zhaoModel }, zhaoExistingEvidence: zhaoEvidence, zhaoExistingJunit: zhaoJunit, zhaoPromptEntriesAtCheck: zhaoPromptCount, zhaoDocumentationChecks: zhaoDocChecks, zhaoNoBusinessWrites: true, zhaoCloudCalls: 0, zhaoPassed: true };
-  zhaoFs.mkdirSync(zhaoDirectory, { recursive: true }); zhaoFs.writeFileSync(zhaoPath.join(zhaoDirectory, 'zhao-inventory.json'), JSON.stringify(zhaoResult, null, 2) + '\n');
+  zhaoResult.zhaoMeta.zhaoDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  if (!process.argv.includes('--verify') || process.env.ZHAO_EVIDENCE_DIR) {
+    const zhaoOutput = zhaoPath.join(zhaoDirectory, 'zhao-inventory.json');
+    zhaoAssert.ok(process.env.ZHAO_EVIDENCE_DIR || !zhaoFs.existsSync(zhaoOutput), '已有历史清单，设置ZHAO_EVIDENCE_DIR为新目录后保存；--verify默认只校验不写证据');
+    zhaoFs.mkdirSync(zhaoDirectory, { recursive: true }); zhaoFs.writeFileSync(zhaoOutput, JSON.stringify(zhaoResult, null, 2) + '\n');
+  }
   console.log(JSON.stringify({ zhaoReadOnly: true, zhaoFrontend: zhaoPages.length, zhaoAdmin: zhaoAdmin.length, zhaoBusinessTables: zhaoDb.zhaoTables.filter((zhaoName) => zhaoName.startsWith('zhao_')).length, zhaoPaths: zhaoResult.zhaoRuntime.zhaoBusinessPaths, zhaoOperations: zhaoOperations.length, zhaoCounts: zhaoDb.zhaoCounts, zhaoDesignScoreItems: zhaoSource.zhaoDesignGuide.zhaoScoring.length, zhaoPromptEntries: zhaoPromptCount, zhaoCloudCalls: 0 }));
 }
 if (require.main === module) zhaoCollect().catch((zhaoError) => { console.error(zhaoError.message); process.exitCode = 1; });

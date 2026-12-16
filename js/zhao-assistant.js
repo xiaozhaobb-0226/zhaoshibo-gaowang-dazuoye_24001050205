@@ -23,7 +23,7 @@ function zhaoAiMessage(zhaoRole, zhaoText) {
   return { zhaoArticle, zhaoCopy };
 }
 
-function zhaoAiScroll(zhaoNode) { zhaoNode.scrollIntoView({ block: 'end', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); }
+function zhaoAiScroll(zhaoNode) { zhaoNode.scrollIntoView({ block: 'end', behavior: zhaoUI.zhaoScrollBehavior() }); }
 
 async function zhaoAiCheckStatus() {
   const zhaoVersion = ++zhaoAiState.zhaoStatusVersion;
@@ -41,11 +41,12 @@ async function zhaoAiCheckStatus() {
     zhaoUI.zhaoSelect('#zhao-ai-suggestions').replaceChildren(...(zhaoData.zhaoSuggestions || ['第一次看演出要注意什么？', '如何登录并收藏喜欢的演出？', '本系统如何提交和取消预约？']).map((zhaoQuestion) => zhaoUI.zhaoButton(zhaoQuestion + ' ↗', () => { zhaoAiInput.value = zhaoQuestion; zhaoAiInput.dispatchEvent(new Event('input')); zhaoAiInput.focus(); }, 'zhao-ai-suggestion')));
     if (!zhaoAiState.zhaoBusy) zhaoUI.zhaoSelect('#zhao-ai-status').textContent = zhaoData.zhaoConfigured ? '就绪 · 输入问题后发送' : '未配置模型，发送会收到明确说明';
   } catch {
+    if (zhaoVersion !== zhaoAiState.zhaoStatusVersion) return;
     zhaoAiState.zhaoConfiguration = null;
     zhaoUI.zhaoSelect('.zhao-ai-mode').classList.remove('zhao-ai-is-configured');
     zhaoTitle.textContent = '无法检查配置'; zhaoDescription.textContent = '请确认项目后端服务已启动，点击“检查”重试。';
     zhaoUI.zhaoSelect('#zhao-ai-status').textContent = '连接状态未知，请重试';
-  } finally { zhaoUI.zhaoSelect('#zhao-ai-refresh').disabled = false; }
+  } finally { if (zhaoVersion === zhaoAiState.zhaoStatusVersion) zhaoUI.zhaoSelect('#zhao-ai-refresh').disabled = false; }
 }
 
 async function zhaoAiAsk(zhaoQuestion) {
@@ -76,6 +77,7 @@ async function zhaoAiAsk(zhaoQuestion) {
     }
     const zhaoDetails = zhaoUI.zhaoNode('details', 'zhao-ai-request-details');
     zhaoDetails.append(zhaoUI.zhaoNode('summary', '', '查看本次调用说明'), zhaoUI.zhaoNode('p', '', zhaoData.zhaoNotice), zhaoUI.zhaoNode('p', '', '请求编号：' + zhaoData.zhaoRequestId), zhaoUI.zhaoNode('p', '', '输入/输出Token：' + (zhaoData.zhaoUsage.zhaoInputTokens ?? '未提供') + ' / ' + (zhaoData.zhaoUsage.zhaoOutputTokens ?? '未提供')));
+    if (zhaoData.zhaoResponseFormat) zhaoDetails.append(zhaoUI.zhaoNode('p', '', zhaoData.zhaoResponseFormat === 'json' ? '返回格式：结构化JSON' : '返回格式：模型原文（不生成推荐卡片）'));
     zhaoReply.zhaoCopy.append(zhaoDetails);
     zhaoAiState.zhaoHistory.push({ zhaoRole: 'user', zhaoContent: zhaoQuestion }, { zhaoRole: 'assistant', zhaoContent: zhaoData.zhaoAnswer.slice(0, 2000) });
     zhaoAiState.zhaoHistory = zhaoAiState.zhaoHistory.slice(-8);

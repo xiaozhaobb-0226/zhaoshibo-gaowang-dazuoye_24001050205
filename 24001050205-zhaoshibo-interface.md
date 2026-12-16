@@ -143,7 +143,11 @@
 
 ## 8. AI接口边界
 
-`GET /api/ai/status`只返回配置状态/服务模式，无密钥；`POST /api/ai/chat`体为`zhaoMessage`（1—1000字符）、可选`zhaoHistory`（最多8条，角色user/assistant、每条≤3000）。模型只由Java服务端请求；未配置/上游失败如实报错。此步骤云端请求0次，Postman集合主动阻止调用；不能用浏览器拦截夹具或旧Node答复冒充当前真实模型成功。
+`GET /api/ai/status`只返回配置状态/服务模式，无密钥；`POST /api/ai/chat`体为`zhaoMessage`（1—1000字符）、可选`zhaoHistory`（最多8条，角色user/assistant、每条≤3000），合计≤9000字符，问题和历史均拒绝疑似密钥。模型仅由Java服务端HTTPS请求，无前端密钥；公开目录白名单最多80项，未知价为null，不发送账号/订单/评价/库存。完整上游响应最多30秒、128KiB，未配置503、上游连接/格式错误502、超时504，限流429。
+
+成功`data`含`zhaoAnswer`、`zhaoEvents`（只保留公开上下文内ID、最多4条）、`zhaoMode=llm`、`zhaoModel`（配置标识）、`zhaoDurationMs`、`zhaoRequestId`、`zhaoNotice`、`zhaoUsage`（输入/输出Token，缺失为null）、`zhaoResponseFormat`（json/plain-text）。兼容模型JSON/字段别名/围栏或纯文本；纯文本只展示模型原文，不推测推荐。格式损坏、空回答、截断、非法推荐仍明确拒绝；不会生成本地替代答案。
+
+第9项用户知悉额度后，同一8081实际两轮HTTP200，原失败/独立诊断另存，见`docs/interaction-ai-validation.md`及`docs/unification-evidence/step-09/`。两次实际为纯文本，不冒称真实模型推荐卡片。Postman集合仍主动阻止云端调用；隔离夹具及旧Node记录不充当前成功证据，不保证模型永久可用或免费。
 
 ## 9. 第6项接口专项证据（保留原记录）
 

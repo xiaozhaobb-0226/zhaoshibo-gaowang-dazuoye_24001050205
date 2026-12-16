@@ -37,6 +37,7 @@ const zhaoUI = {
     }
   },
   zhaoSelect(zhaoSelector) { return document.querySelector(zhaoSelector); },
+  zhaoScrollBehavior() { return matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'; },
   zhaoNode(zhaoTag, zhaoClass = '', zhaoText = '') {
     const zhaoNode = document.createElement(zhaoTag);
     zhaoNode.className = zhaoClass;
@@ -126,7 +127,7 @@ const zhaoUI = {
     if (zhaoResponse.status === 401 && zhaoUrl.pathname !== '/api/auth/login') this.zhaoExpire(zhaoSession?.zhaoToken);
     if (zhaoResponse.status === 403 && document.body.hasAttribute('data-zhao-admin') && zhaoUrl.pathname.startsWith('/api/admin/')) document.dispatchEvent(new Event('zhao-auth-denied'));
     let zhaoPayload;
-    try { zhaoPayload = await zhaoResponse.json(); } catch { zhaoPayload = null; }
+    try { zhaoPayload = await zhaoResponse.json(); } catch (zhaoError) { if (zhaoError.name === 'AbortError') throw zhaoError; zhaoPayload = null; }
     if (!zhaoResponse.ok || !zhaoPayload || zhaoPayload.code !== 0 || !Object.hasOwn(zhaoPayload, 'data')) {
       const zhaoMessage = typeof zhaoPayload?.message === 'string' ? zhaoPayload.message : zhaoResponse.status === 401 ? '登录已失效，请重新登录。' : zhaoResponse.status === 403 ? '当前账号无权执行此操作。' : '接口响应异常，请稍后重试。';
       const zhaoError = new Error(zhaoMessage);

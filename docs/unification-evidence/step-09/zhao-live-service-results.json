@@ -1,0 +1,44 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoExecutedAt": "2026-12-16T06:25:18.519Z"
+  },
+  "zhaoPassed": true,
+  "zhaoChecks": [
+    "Final 8081 process contains same-item null-history validation update",
+    "Original MySQL and Redis processes not restarted",
+    "Current AI status configured without private values",
+    "Invalid AI request 1 rejected400 before upstream; no cloud call",
+    "Invalid AI request 2 rejected400 before upstream; no cloud call",
+    "Invalid AI request 3 rejected400 before upstream; no cloud call",
+    "Invalid AI request 4 rejected400 before upstream; no cloud call",
+    "Invalid AI request 5 rejected400 before upstream; no cloud call",
+    "Invalid AI request 6 rejected400 before upstream; no cloud call",
+    "Invalid AI request 7 rejected400 before upstream; no cloud call",
+    "Same43 business paths and47 operations; no fault-injection endpoints",
+    "Whole-step12 tables/71 assets/private configs unchanged from initial baseline",
+    "Exact private secret-value scan of tracked/unignored candidates passed; no values recorded"
+  ],
+  "zhaoOldPid": 21632,
+  "zhaoAiSuccessfulPid": 39360,
+  "zhaoFinalPid": 42560,
+  "zhaoServices": [
+    {
+      "LocalPort": 3306,
+      "OwningProcess": 8992
+    },
+    {
+      "LocalPort": 8081,
+      "OwningProcess": 42560
+    },
+    {
+      "LocalPort": 6379,
+      "OwningProcess": 26316
+    }
+  ],
+  "zhaoSameItemSecondRestart": "After isolated final validation, same startup script applies null-history400 fix; no additional real model call",
+  "zhaoCloudCalls": 0,
+  "zhaoBusinessWrites": 0
+}
