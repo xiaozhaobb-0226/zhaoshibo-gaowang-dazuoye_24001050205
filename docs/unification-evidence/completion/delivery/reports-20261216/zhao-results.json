@@ -1,0 +1,39 @@
+{
+    "zhaoMeta":  {
+                     "zhaoAuthor":  "赵士渤",
+                     "zhaoStudentId":  "24001050205",
+                     "zhaoDate":  "2026-12-16"
+                 },
+    "zhaoPassed":  true,
+    "zhaoChecks":  [
+                       "Eight source/material deliverables; personal video not included",
+                       "Two separately delivered original-template reports in DOCX/PDF; personal video still pending",
+                       "Report path stays in requested delivery directory",
+                       "Report matches verified bytes and SHA256: 24001050205-赵士渤.docx",
+                       "Report path stays in requested delivery directory",
+                       "Report matches verified bytes and SHA256: 24001050205-赵士渤.pdf",
+                       "Report path stays in requested delivery directory",
+                       "Report matches verified bytes and SHA256: Web架构技术/24001050205赵士渤-项目报告.docx",
+                       "Report path stays in requested delivery directory",
+                       "Report matches verified bytes and SHA256: Web架构技术/24001050205赵士渤-项目报告.pdf",
+                       "Exact delivered bytes/hash: 24001050205-赵士渤.zip",
+                       "Exact delivered bytes/hash: 24001050205-赵士渤-prompt.md",
+                       "Exact delivered bytes/hash: 24001050205-赵士渤-interface.md",
+                       "Exact delivered bytes/hash: 24001050205-赵士渤-database.md",
+                       "Exact delivered bytes/hash: 24001050205-赵士渤.sql",
+                       "Exact delivered bytes/hash: README.md",
+                       "Exact delivered bytes/hash: agents.md",
+                       "Exact delivered bytes/hash: submission-guide.md",
+                       "Strict decimal 50MB limit passed",
+                       "All 71 original assets retained with original SHA256",
+                       "All twelve new source-backed covers retained",
+                       "Runtime secrets and excluded reports absent",
+                       "Every delivered ZIP entry matches current source SHA256",
+                       "No exact current local configuration secrets or twelve acceptance passwords in ZIP",
+                       "School-named SQL is the tested safe full-table export",
+                       "Required project instructions exist at source archive root"
+                   ],
+    "zhaoSourceBytes":  36831988,
+    "zhaoSourceSha256":  "99f06e19d0253550548c9567d06fc4054b963edada08ff0045bb8107995f1879",
+    "zhaoScope":  "Actual desktop files and current source byte/secret comparison; no business writes, model calls or remote upload. Evidence is generated after package creation."
+}

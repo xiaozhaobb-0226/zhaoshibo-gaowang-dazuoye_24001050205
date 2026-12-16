@@ -49,7 +49,7 @@ foreach ($zhaoPrivateFile in @('.env.java.properties', '.env')) {
 }
 foreach ($zhaoEntry in @($zhaoMap.Keys)) {
     if ($zhaoEntry -match '(?:^|/)(?:node_modules|target|storage|\.git)(?:/|$)' -or ($zhaoEntry -match '(?:^|/)\.env(?:\.[^/]*)?$' -and $zhaoEntry -notin @('.env.example', '.env.java.example')) -or $zhaoEntry -match '\.(?:log|tmp|partial|sqlite|db|jar|class)$') { throw "不安全的打包项：$zhaoEntry" }
-    if ([IO.Path]::GetExtension($zhaoEntry) -in @('.html', '.js', '.css', '.json', '.md', '.sql', '.java', '.xml', '.properties', '.ps1', '.example')) {
+    if ([IO.Path]::GetExtension($zhaoEntry) -in @('.html', '.js', '.css', '.json', '.md', '.sql', '.java', '.xml', '.properties', '.ps1', '.py', '.example')) {
         $zhaoText = [IO.File]::ReadAllText($zhaoMap[$zhaoEntry], [Text.Encoding]::UTF8)
         foreach ($zhaoSecret in $zhaoPrivateValues) { if ($zhaoText.Contains($zhaoSecret)) { throw "检测到本机秘密值：$zhaoEntry" } }
     }

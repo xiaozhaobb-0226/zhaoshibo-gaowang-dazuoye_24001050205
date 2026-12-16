@@ -7,7 +7,15 @@ $zhaoDesktop = Join-Path ([Environment]::GetFolderPath('Desktop')) '24001050205-
 $zhaoManifest = Get-Content -LiteralPath (Join-Path $zhaoDesktop 'delivery-manifest.json') -Encoding UTF8 -Raw | ConvertFrom-Json
 $zhaoChecks = [Collections.Generic.List[string]]::new()
 function zhaoPass([bool]$zhaoOk, [string]$zhaoText) { if (!$zhaoOk) { throw $zhaoText }; $zhaoChecks.Add($zhaoText); Write-Output ('PASS ' + $zhaoText) }
-zhaoPass ($zhaoManifest.zhaoFiles.Count -eq 8 -and $zhaoManifest.zhaoReportsAndPersonalVideoIncluded -eq $false) 'Eight requested deliverables plus manifest; no personal report/video'
+zhaoPass ($zhaoManifest.zhaoFiles.Count -eq 8 -and $zhaoManifest.zhaoReportsAndPersonalVideoIncluded -eq $false) 'Eight source/material deliverables; personal video not included'
+if ($zhaoManifest.zhaoReportsIncluded) {
+    zhaoPass ($zhaoManifest.zhaoReportFiles.Count -eq 4 -and $zhaoManifest.zhaoPersonalVideoIncluded -eq $false) 'Two separately delivered original-template reports in DOCX/PDF; personal video still pending'
+    foreach ($zhaoReport in $zhaoManifest.zhaoReportFiles) {
+        $zhaoReportPath = [IO.Path]::GetFullPath((Join-Path $zhaoDesktop $zhaoReport.zhaoName))
+        zhaoPass ($zhaoReportPath.StartsWith([IO.Path]::GetFullPath($zhaoDesktop) + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) 'Report path stays in requested delivery directory'
+        zhaoPass ((Test-Path -LiteralPath $zhaoReportPath -PathType Leaf) -and (Get-Item -LiteralPath $zhaoReportPath).Length -eq $zhaoReport.zhaoBytes -and (Get-FileHash -LiteralPath $zhaoReportPath -Algorithm SHA256).Hash -eq $zhaoReport.zhaoSha256) ('Report matches verified bytes and SHA256: ' + $zhaoReport.zhaoName)
+    }
+}
 foreach ($zhaoFile in $zhaoManifest.zhaoFiles) {
     if ([IO.Path]::GetFileName($zhaoFile.zhaoName) -ne $zhaoFile.zhaoName) { throw 'Unsafe manifest path' }
     $zhaoPath = Join-Path $zhaoDesktop $zhaoFile.zhaoName

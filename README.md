@@ -48,9 +48,9 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/zhao-start-java.
 7. 后台及预约评价闭环：60项隔离HTTP/Chrome/Edge专项、29单元、授权重启后的20项8081复核通过；详见`docs/admin-business-unification.md`。
 8. 后端技术专项：55项实际HTTP/Swagger/Redis/上传/Postman检查、37单元通过；修复日志漏记及数据服务超时误报500，授权重启后12项8081复核、191前台/30轮播回归通过，见`docs/backend-specialist-validation.md`。
 9. 交互/动效/真实AI：46专项、49单元及重启后191前台/30轮播通过；修复停止误报、减少动态滚动和模型响应兼容，8081真实两轮问答200，见`docs/interaction-ai-validation.md`。
-10. 技术与交付收尾：47操作/53次真实Postman Send、全表安全SQL与新库启动、49单元和完整JUnit集成1项（270细分断言）、参考首页还原及严格体积打包已补；见`docs/completion-summary.md`。报告/本人视频按要求排除，仓库改名因目标占用由用户明确暂缓，本人选题/答辩/学校上传另行完成。
+10. 技术与交付收尾：47操作/53次真实Postman Send、全表安全SQL与新库启动、49单元和完整JUnit集成1项（270细分断言）、参考首页还原及严格体积打包已补；见`docs/completion-summary.md`。原交付按要求排除报告/视频；用户随后授权填写两份原模板，成品与验证见`docs/course-report-delivery.md`，本人视频仍待录制。仓库改名因目标占用暂缓，本人选题/答辩/学校上传另行完成。
 
-现行完整设计统一见`24001050205-zhaoshibo-database.md`和`24001050205-zhaoshibo-interface.md`，docs下Java设计页仅保留索引。第9项真实模型请求/回答/页面截图见`docs/unification-evidence/step-09/`，不替代旧Node证据或保证永久可用；最终报告、本人MP4、答辩和最终公开发布仍须据实验收。
+现行完整设计统一见`24001050205-zhaoshibo-database.md`和`24001050205-zhaoshibo-interface.md`，docs下Java设计页仅保留索引。第9项真实模型请求/回答/页面截图见`docs/unification-evidence/step-09/`，不替代旧Node证据或保证永久可用；两份报告已按实际材料填写并需本人审定，本人MP4、答辩和学校提交另行完成。
 
 ## 一个源码包与验证
 
@@ -58,7 +58,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/zhao-start-java.
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/zhao-package.ps1
 ```
 
-内部快照输出到`backend/java/storage/deliveries/`；包内README和源文件不替换，保留原71份及12份新增来源图片，共83份本地素材，排除秘密、编译物、运行库、日志与报告草稿；严格小于50,000,000字节。安全全表SQL只含独立临时库明确测试数据，不带可登录口令；恢复及九项提交清单对照见`docs/submission-guide.md`。本次用户再次确认报告和本人演示视频单独补交，不用网站视频代替。
+内部快照输出到`backend/java/storage/deliveries/`；包内README和源文件不替换，保留原71份及12份新增来源图片，共83份本地素材，排除秘密、编译物、运行库、日志与报告二进制；严格小于50,000,000字节。安全全表SQL只含独立临时库明确测试数据，不带可登录口令；恢复及九项提交清单对照见`docs/submission-guide.md`。报告作为ZIP外单独成品，本人视频仍待补，不能用网站视频代替。
 
 按学校名称整理到用户指定桌面目录，执行：
 
@@ -66,7 +66,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/zhao-package.ps1
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/zhao-deliver.ps1
 ```
 
-生成`24001050205-赵士渤.zip`及同名前缀提示词/接口/数据库文档、SQL、根README/agents与哈希清单；不包含报告或本人视频。已有同名不同内容先私有备份，不删除原项目或其他桌面文件。该README在桌面外层为概况副本，实际启动需先解压源码ZIP。
+上面命令只生成源码及配套材料。报告已填写时再执行`scripts/zhao-deliver-reports.py`，校验后把两课程DOCX/PDF加入桌面目录并单列哈希；不把报告塞进50MB源码ZIP，不包含本人视频。已有同名不同内容先私有备份，不删除原项目或其他桌面文件。该README在桌面外层为概况副本，实际启动需先解压源码ZIP。
 
 `mvn -f backend/java/pom.xml test`执行默认单元测试；真实数据库集成、浏览器测试另按对应专项说明执行，不擅自覆盖旧证据或用户数据。Node只用于可选资料维护/核验脚本，不作为另一个业务后台。
 

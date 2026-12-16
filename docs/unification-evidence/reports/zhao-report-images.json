@@ -1,0 +1,445 @@
+{
+    "zhaoMeta":  {
+                     "zhaoAuthor":  "赵士渤",
+                     "zhaoStudentId":  "24001050205",
+                     "zhaoClass":  "计算机24001",
+                     "zhaoDate":  "2026-12-16"
+                 },
+    "zhaoReports":  [
+                        {
+                            "zhaoTemplate":  "高级网页设计I 三级项目报告2026.doc",
+                            "zhaoImages":  [
+                                               {
+                                                   "zhaoFile":  "C:\\Users\\25013\\Desktop\\大麦网\\首页.jpg",
+                                                   "zhaoSha256":  "23d741d9eda7b89fc81782f7dc0c9f6491aaa0a8ac63d61587039e8486c5260b",
+                                                   "zhaoWidthPoints":  195.0,
+                                                   "zhaoHeightPoints":  399.67
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\home.png",
+                                                   "zhaoSha256":  "82c65a658813629d97dce5c78ca22958c392258da048e347040771daa1d2c49c",
+                                                   "zhaoWidthPoints":  186.86,
+                                                   "zhaoHeightPoints":  405.0
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\list.png",
+                                                   "zhaoSha256":  "54308d18dbae0291dd0b9352b30bea7f2fb0f9dd6844eb361ce236eae2118f20",
+                                                   "zhaoWidthPoints":  186.86,
+                                                   "zhaoHeightPoints":  405.0
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\search.png",
+                                                   "zhaoSha256":  "13854f0c98cc8bd238fe8832ae5f0749f9fc512386867d8cc9433a52f7b67573",
+                                                   "zhaoWidthPoints":  186.86,
+                                                   "zhaoHeightPoints":  405.0
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\detail.png",
+                                                   "zhaoSha256":  "3ffa22727638541e5ed6abbc7540ef95370734cc2bbb80a906d95b81598dd26a",
+                                                   "zhaoWidthPoints":  186.86,
+                                                   "zhaoHeightPoints":  405.0
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\profile.png",
+                                                   "zhaoSha256":  "c485480e3f7e2d656a90f0adc37f912cbcabda5012379911802c3e84d655d4d7",
+                                                   "zhaoWidthPoints":  186.86,
+                                                   "zhaoHeightPoints":  405.0
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\orders.png",
+                                                   "zhaoSha256":  "50f9f3a7b75109a7e674032ba56c9f68405a9f71636a7b06d4a3ffb2b553d02b",
+                                                   "zhaoWidthPoints":  186.86,
+                                                   "zhaoHeightPoints":  405.0
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\login.png",
+                                                   "zhaoSha256":  "3eb7ecb5133556da7082d9f54f56cff5eb172e64f40eec4a6de6b542da5ed4a1",
+                                                   "zhaoWidthPoints":  186.86,
+                                                   "zhaoHeightPoints":  405.0
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\register.png",
+                                                   "zhaoSha256":  "b904a28aa27b45c63567631f7bbb4c71949693660483b7dd2486cf37e1840adc",
+                                                   "zhaoWidthPoints":  186.86,
+                                                   "zhaoHeightPoints":  405.0
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\venues.png",
+                                                   "zhaoSha256":  "8361138048c35d6caacad1e38ee8a9b07e2cc3e515c8e9d332a28859737fdd9e",
+                                                   "zhaoWidthPoints":  186.86,
+                                                   "zhaoHeightPoints":  405.0
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\vip.png",
+                                                   "zhaoSha256":  "4f63cc24c88d4bc4cac68fbed910cb792d509bb08f32f02fa886e35b3bfce3ee",
+                                                   "zhaoWidthPoints":  186.86,
+                                                   "zhaoHeightPoints":  405.0
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\live.png",
+                                                   "zhaoSha256":  "8d71f09b4f003fec9749d45d89d6f9892445400b26d6cd3985a28b126c37393b",
+                                                   "zhaoWidthPoints":  186.86,
+                                                   "zhaoHeightPoints":  405.0
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\about.png",
+                                                   "zhaoSha256":  "d2b8bb8e7a1181b5a167a6e4db4aadd5f3f7d8add0083ab2d553cb45d26f68b7",
+                                                   "zhaoWidthPoints":  186.86,
+                                                   "zhaoHeightPoints":  405.0
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\assistant.png",
+                                                   "zhaoSha256":  "072ca2a735245e54a1f15975cfd2013ec2bf268d1b78a9d1b384450b372eb1fd",
+                                                   "zhaoWidthPoints":  186.86,
+                                                   "zhaoHeightPoints":  405.0
+                                               },
+                                               {
+                                                   "zhaoFile":  "docs\\unification-evidence\\step-09\\zhao-ai-live-1.jpg",
+                                                   "zhaoSha256":  "d9acf61275550528285e4ae067bd2b33e61f2b61faf47e69df88986c5cbb9117",
+                                                   "zhaoWidthPoints":  187.14,
+                                                   "zhaoHeightPoints":  405.0
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\directory.png",
+                                                   "zhaoSha256":  "7fda7ae0c8b3016251150103ee4b061f79bf3416c3f9b8653ae21d790dfd0d37",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  336.2
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\code-prompt.png",
+                                                   "zhaoSha256":  "ed2990383b9a00815a1e02898f5d657ba05b0e7210aeaaec0fd4cfc322d9b749",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  336.2
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\console-database-crop.png",
+                                                   "zhaoSha256":  "0c2a54efdd7caa2c3ccdd652d7f0d55efaea7175d22626c267453d03c354d64d",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  228.43
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\database-er.png",
+                                                   "zhaoSha256":  "8300382950c8e1ee0f35e300080290e0bfc93678947f71b86ca72bae0e750868",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  271.06
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\swagger.png",
+                                                   "zhaoSha256":  "55e5195709c4e3ac480faf8931b75a867795ad0cb8f2f05ee524226ef52b1bed",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  262.66
+                                               },
+                                               {
+                                                   "zhaoFile":  "docs\\unification-evidence\\completion\\api\\zhao-postman-01.jpg",
+                                                   "zhaoSha256":  "88c41157a9c331e9e2e88e0348cbf7d6d7cbf7ac23d4f5d4a515cbd06485881f",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  304.3
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\network-headers.png",
+                                                   "zhaoSha256":  "61ebc454368c81bb4bdacf43474d770ebabc29ba3e4d60ba4a94ae1f8d7aae27",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  256.25
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\admin-index.png",
+                                                   "zhaoSha256":  "4b4877beb14b25c74489d48f5a78487b728f34e2457b76ec0c787f64af1166f2",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  262.66
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\admin-chart.png",
+                                                   "zhaoSha256":  "576c86077e4a1ab34836e8a332eb3adc71666853e686f3d161272332ab0cbba4",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  262.66
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\admin-events.png",
+                                                   "zhaoSha256":  "64c3f043bcc2a7556ae0b95551c74d67a4def39ae24c35bdc872e94bb3768bd0",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  262.66
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\console-git-crop.png",
+                                                   "zhaoSha256":  "27e39a39ef0f36ac223d6d1ec8f9cf04dabb09c7335a7730b6312093bfab8142",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  228.43
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\ai-codex.png",
+                                                   "zhaoSha256":  "be9f6437f794469e4b7eb93da5065c517e6fc9524d3586b6a0ef748ba13fad48",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  281.14
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\code-errors.png",
+                                                   "zhaoSha256":  "ae80978331e3d2c567269d0eaf09fdb1aa5dd64b2e85cfdebe6e1780c3ec4d92",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  336.2
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\console-public-git-crop.png",
+                                                   "zhaoSha256":  "d2cc26ad5ace1a1a4f1044ff512a3d992460e86328ee31af082ef1e970fbff31",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  91.11
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\carousel-canvas.png",
+                                                   "zhaoSha256":  "a3fce08121765f1d829648759c3170f692a804966c0ee44e4b91220cc6d37357",
+                                                   "zhaoWidthPoints":  186.86,
+                                                   "zhaoHeightPoints":  405.0
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\search-history.png",
+                                                   "zhaoSha256":  "250876ee8a7fdb700b271d05802b572939988a8f6244d817121a351d55a9cd6e",
+                                                   "zhaoWidthPoints":  186.86,
+                                                   "zhaoHeightPoints":  405.0
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\validation.png",
+                                                   "zhaoSha256":  "deec0be35ede52260da8c47bf0a306c7e20540a5a72b2bc523e7323cf444ec84",
+                                                   "zhaoWidthPoints":  186.86,
+                                                   "zhaoHeightPoints":  405.0
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\back-top.png",
+                                                   "zhaoSha256":  "d7b1f8bbcb12fd25c95cc009d4b76ad304f6dc13912b16e797d6ae5c4c22c3a6",
+                                                   "zhaoWidthPoints":  186.86,
+                                                   "zhaoHeightPoints":  405.0
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\console-unit-crop.png",
+                                                   "zhaoSha256":  "1d475c689ccb43b0e7c1aeab4db6bc809e104994204eb8da895ecf3f96b1ec53",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  228.43
+                                               }
+                                           ],
+                            "zhaoOriginalPartsUnchanged":  [
+                                                               "_rels/.rels",
+                                                               "word/footnotes.xml",
+                                                               "word/endnotes.xml",
+                                                               "word/header1.xml",
+                                                               "word/footer1.xml",
+                                                               "word/footer2.xml",
+                                                               "word/_rels/header1.xml.rels",
+                                                               "word/media/image1.png",
+                                                               "word/theme/theme1.xml",
+                                                               "word/settings.xml",
+                                                               "word/numbering.xml",
+                                                               "word/styles.xml",
+                                                               "word/webSettings.xml",
+                                                               "word/fontTable.xml",
+                                                               "docProps/core.xml",
+                                                               "docProps/app.xml",
+                                                               "docProps/custom.xml"
+                                                           ]
+                        },
+                        {
+                            "zhaoTemplate":  "大作业报告模板.docx",
+                            "zhaoImages":  [
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\code-pom.png",
+                                                   "zhaoSha256":  "def3713ec2f3aad28ae0aa2055a2ceca2ad4c904473e6b36739f7ee70846da0a",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  336.2
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\home.png",
+                                                   "zhaoSha256":  "82c65a658813629d97dce5c78ca22958c392258da048e347040771daa1d2c49c",
+                                                   "zhaoWidthPoints":  186.86,
+                                                   "zhaoHeightPoints":  405.0
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\code-mapper.png",
+                                                   "zhaoSha256":  "96321391ca08a0a9c7c453ed12a42a4853c6cbaefe0383feb1241d60bfc88b38",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  336.2
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\code-crud.png",
+                                                   "zhaoSha256":  "11711b1435ce3176707123c3d9adb8aa2c91bf2938e304af01ad56dea777b9e6",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  336.2
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\admin-events.png",
+                                                   "zhaoSha256":  "64c3f043bcc2a7556ae0b95551c74d67a4def39ae24c35bdc872e94bb3768bd0",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  262.66
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\code-result.png",
+                                                   "zhaoSha256":  "08b0b34583a51727074a4c56edeb0a606f577088617b8d5c6f793f564be32e70",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  336.2
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\code-validation.png",
+                                                   "zhaoSha256":  "4424f01077fcd1d4408143a9aecf2de47513bd2420cf86fe4cde61c2dbbb0c60",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  336.2
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\code-errors.png",
+                                                   "zhaoSha256":  "ae80978331e3d2c567269d0eaf09fdb1aa5dd64b2e85cfdebe6e1780c3ec4d92",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  336.2
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\code-log.png",
+                                                   "zhaoSha256":  "fe98f09b29004c624f5dad239e33ce02f5ea24578c7d210854286c88d99ad79c",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  336.2
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\console-logs-crop.png",
+                                                   "zhaoSha256":  "1f47ede3ac5c9d4e92a6facedb2fe38125edb5272a6d7d4225818d8934d52c4e",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  228.43
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\swagger.png",
+                                                   "zhaoSha256":  "55e5195709c4e3ac480faf8931b75a867795ad0cb8f2f05ee524226ef52b1bed",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  262.66
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\code-jwt.png",
+                                                   "zhaoSha256":  "7218150f197afbfd02384530c613ac25d736fe8498157b2259627ce7de9ebd80",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  336.2
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\code-cache.png",
+                                                   "zhaoSha256":  "f3628dca3d912ddbc42a9f5b4a75ec7921bfc7bdd3bd202469ef7a6b17bb6c65",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  336.2
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\console-cache-crop.png",
+                                                   "zhaoSha256":  "835f356974b0bf9c04f055a6b97a372ef7c8f13d91dc59129b409cc3ae67120a",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  228.43
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\code-upload.png",
+                                                   "zhaoSha256":  "a5589ac4089e1cf9e6f0c8b3f1aded9b1eed2bc46857bd850dbf0922e1c7c5da",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  336.2
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\upload-evidence.png",
+                                                   "zhaoSha256":  "2a369383d745e7699495c67859bc2abe74b72bc75e32637b12c2006018fd5edf",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  273.33
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\orders.png",
+                                                   "zhaoSha256":  "50f9f3a7b75109a7e674032ba56c9f68405a9f71636a7b06d4a3ffb2b553d02b",
+                                                   "zhaoWidthPoints":  186.86,
+                                                   "zhaoHeightPoints":  405.0
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\architecture.png",
+                                                   "zhaoSha256":  "6243adcff0418982dc3781d562955be555db2ff9fb28d37a67e411fe00c0f801",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  185.71
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\database-er.png",
+                                                   "zhaoSha256":  "8300382950c8e1ee0f35e300080290e0bfc93678947f71b86ca72bae0e750868",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  271.06
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\console-database-crop.png",
+                                                   "zhaoSha256":  "0c2a54efdd7caa2c3ccdd652d7f0d55efaea7175d22626c267453d03c354d64d",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  228.43
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\code-prompt.png",
+                                                   "zhaoSha256":  "ed2990383b9a00815a1e02898f5d657ba05b0e7210aeaaec0fd4cfc322d9b749",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  336.2
+                                               },
+                                               {
+                                                   "zhaoFile":  "docs\\unification-evidence\\step-09\\zhao-ai-live-1.jpg",
+                                                   "zhaoSha256":  "d9acf61275550528285e4ae067bd2b33e61f2b61faf47e69df88986c5cbb9117",
+                                                   "zhaoWidthPoints":  187.14,
+                                                   "zhaoHeightPoints":  405.0
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\network-headers.png",
+                                                   "zhaoSha256":  "61ebc454368c81bb4bdacf43474d770ebabc29ba3e4d60ba4a94ae1f8d7aae27",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  256.25
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\detail.png",
+                                                   "zhaoSha256":  "3ffa22727638541e5ed6abbc7540ef95370734cc2bbb80a906d95b81598dd26a",
+                                                   "zhaoWidthPoints":  186.86,
+                                                   "zhaoHeightPoints":  405.0
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\admin-index.png",
+                                                   "zhaoSha256":  "4b4877beb14b25c74489d48f5a78487b728f34e2457b76ec0c787f64af1166f2",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  262.66
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\code-unit.png",
+                                                   "zhaoSha256":  "b1b9dc0eb7566ff12e4b08bf056704ecb280003778ccd6c4997dc92b2f749d5e",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  336.2
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\console-unit-crop.png",
+                                                   "zhaoSha256":  "1d475c689ccb43b0e7c1aeab4db6bc809e104994204eb8da895ecf3f96b1ec53",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  228.43
+                                               },
+                                               {
+                                                   "zhaoFile":  "docs\\unification-evidence\\completion\\api\\zhao-postman-01.jpg",
+                                                   "zhaoSha256":  "88c41157a9c331e9e2e88e0348cbf7d6d7cbf7ac23d4f5d4a515cbd06485881f",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  304.3
+                                               },
+                                               {
+                                                   "zhaoFile":  "backend\\java\\storage\\report-work\\images\\admin-chart.png",
+                                                   "zhaoSha256":  "576c86077e4a1ab34836e8a332eb3adc71666853e686f3d161272332ab0cbba4",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  262.66
+                                               },
+                                               {
+                                                   "zhaoFile":  "docs\\unification-evidence\\step-08\\zhao-postman-validation.png",
+                                                   "zhaoSha256":  "71445e3419d90f95aa30e6b147f4cf6d773b08214708afe6e65f51d599d2b31b",
+                                                   "zhaoWidthPoints":  410.0,
+                                                   "zhaoHeightPoints":  304.3
+                                               }
+                                           ],
+                            "zhaoOriginalPartsUnchanged":  [
+                                                               "_rels/",
+                                                               "_rels/.rels",
+                                                               "docProps/",
+                                                               "docProps/app.xml",
+                                                               "docProps/core.xml",
+                                                               "docProps/custom.xml",
+                                                               "word/",
+                                                               "word/_rels/",
+                                                               "word/_rels/header1.xml.rels",
+                                                               "word/fontTable.xml",
+                                                               "word/footer1.xml",
+                                                               "word/footer2.xml",
+                                                               "word/header1.xml",
+                                                               "word/media/",
+                                                               "word/media/image1.png",
+                                                               "word/numbering.xml",
+                                                               "word/settings.xml",
+                                                               "word/styles.xml",
+                                                               "word/theme/",
+                                                               "word/theme/theme1.xml"
+                                                           ]
+                        }
+                    ]
+}
