@@ -1,4 +1,4 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-16
 'use strict';
 
 const zhaoAdminState = { zhaoEntity: document.body.dataset.zhaoAdmin, zhaoUser: null, zhaoPage: 1, zhaoSize: 5, zhaoKeyword: '', zhaoController: null, zhaoEditing: null, zhaoOptions: null, zhaoSaving: false, zhaoEditorVersion: 0 };
@@ -288,6 +288,7 @@ function zhaoAdminBindManager() {
 
 async function zhaoAdminInit() {
   document.addEventListener('zhao-auth-expired', zhaoAdminHide);
+  document.addEventListener('zhao-auth-denied', zhaoAdminDenied);
   try {
     if (typeof zhaoAdminJavaConfigure === 'function') await zhaoAdminJavaConfigure();
     if (!await zhaoAdminVerify()) return;

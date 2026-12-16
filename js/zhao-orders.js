@@ -46,7 +46,7 @@ async function zhaoOrdersLoad() {
     const zhaoPrev = zhaoUI.zhaoButton('上一页', () => { zhaoOrderState.zhaoPage -= 1; zhaoOrdersLoad(); }); zhaoPrev.disabled = zhaoOrderState.zhaoPage === 1;
     const zhaoNext = zhaoUI.zhaoButton('下一页', () => { zhaoOrderState.zhaoPage += 1; zhaoOrdersLoad(); }); zhaoNext.disabled = zhaoOrderState.zhaoPage * 6 >= zhaoData.zhaoTotal;
     zhaoUI.zhaoSelect('#zhao-order-pages').replaceChildren(zhaoPrev, zhaoNext);
-  } catch (zhaoError) { if (zhaoError.zhaoStatus === 401) zhaoUI.zhaoLogin(true); else zhaoUI.zhaoError(zhaoStatus, zhaoError, zhaoOrdersLoad); }
+  } catch (zhaoError) { if (zhaoError.zhaoStatus !== 401) zhaoUI.zhaoError(zhaoStatus, zhaoError, zhaoOrdersLoad); }
   finally { zhaoOrderState.zhaoBusy = false; zhaoList.setAttribute('aria-busy', 'false'); }
 }
 zhaoUI.zhaoSelect('#zhao-order-search').addEventListener('submit', (zhaoEvent) => { zhaoEvent.preventDefault(); zhaoOrderState.zhaoPage = 1; zhaoOrderState.zhaoKeyword = zhaoUI.zhaoSelect('#zhao-order-keyword').value.trim(); zhaoOrdersLoad(); });

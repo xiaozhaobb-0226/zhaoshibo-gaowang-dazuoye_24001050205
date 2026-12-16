@@ -23,7 +23,7 @@ async function zhaoDetailFavorite(zhaoButton) {
     zhaoButton.setAttribute('aria-pressed', String(zhaoDetailState.zhaoFavorite));
     zhaoUI.zhaoToast(zhaoDetailState.zhaoFavorite ? '已保存到账号收藏' : '已取消想看');
   } catch (zhaoError) {
-    if (zhaoError.zhaoStatus === 401) { zhaoUI.zhaoLogin(); return; }
+    if (zhaoError.zhaoStatus === 401) return;
     zhaoUI.zhaoToast(zhaoError.message || '网络异常，收藏未更改');
   } finally { zhaoButton.disabled = false; }
 }

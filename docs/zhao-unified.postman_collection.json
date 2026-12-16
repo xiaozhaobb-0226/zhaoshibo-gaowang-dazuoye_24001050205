@@ -1,0 +1,1719 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoNotice": "当前唯一Java接口集合；默认阻止所有写请求和AI调用，无有效密码/JWT，不是Postman实际执行证据。"
+  },
+  "info": {
+    "name": "赵士渤大麦 · 统一Java接口（47操作）",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "8081为本机日常入口；隔离验证需自行改成本人的临时端口。先执行只读列表取得实际ID。写请求默认锁定，确认隔离实例后单独开启，不在正式库批量运行。缺少的业务请求体参考根接口文档与Swagger，不用空对象冒充完整用例。口令只在本人Postman临时变量/Vault填写，导出前清除，不提交环境文件。AI请求始终被集合守卫阻止。"
+  },
+  "variable": [
+    {
+      "key": "zhaoBaseUrl",
+      "value": "http://127.0.0.1:8081"
+    },
+    {
+      "key": "zhaoAllowWrites",
+      "value": "false"
+    },
+    {
+      "key": "zhaoEntity",
+      "value": "categories"
+    },
+    {
+      "key": "zhaoToken",
+      "value": ""
+    },
+    {
+      "key": "zhaoUsername",
+      "value": ""
+    },
+    {
+      "key": "zhaoPassword",
+      "value": ""
+    },
+    {
+      "key": "zhaoRegisterUsername",
+      "value": ""
+    },
+    {
+      "key": "zhaoRegisterPassword",
+      "value": ""
+    },
+    {
+      "key": "zhaoRegisterEmail",
+      "value": ""
+    },
+    {
+      "key": "zhaoContactEmail",
+      "value": ""
+    },
+    {
+      "key": "zhaoCurrentPassword",
+      "value": ""
+    },
+    {
+      "key": "zhaoNewPassword",
+      "value": ""
+    },
+    {
+      "key": "zhaoEventId",
+      "value": ""
+    },
+    {
+      "key": "zhaoVenueId",
+      "value": ""
+    },
+    {
+      "key": "zhaoOrderId",
+      "value": ""
+    },
+    {
+      "key": "zhaoRecordId",
+      "value": ""
+    },
+    {
+      "key": "zhaoManagedCategoryId",
+      "value": ""
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const zhaoBase = pm.variables.get('zhaoBaseUrl') || '';",
+          "const zhaoBlock = (zhaoReason) => { pm.execution.skipRequest(); throw new Error(zhaoReason); };",
+          "if (!(new RegExp('^http://(127[.]0[.]0[.]1|localhost):[0-9]+/?$')).test(zhaoBase)) zhaoBlock('Only an explicitly configured local project service is allowed');",
+          "if (pm.request.method !== 'GET' && pm.variables.get('zhaoAllowWrites') !== 'true') zhaoBlock('Writes are blocked; use only your disposable test database and explicitly set zhaoAllowWrites=true');",
+          "if (pm.request.url.toString().includes('/api/ai/chat')) zhaoBlock('Cloud model calls are intentionally excluded from this collection run');"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "同一服务公开读取",
+      "item": [
+        {
+          "name": "GET /api/ai/status · AI配置状态，不返回密钥",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": "{{zhaoBaseUrl}}/api/ai/status",
+            "description": "AI配置状态，不返回密钥。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/banners · 启用的轮播图",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": "{{zhaoBaseUrl}}/api/banners",
+            "description": "启用的轮播图。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/categories · 分类列表，Redis缓存60秒",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": "{{zhaoBaseUrl}}/api/categories",
+            "description": "分类列表，Redis缓存60秒。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/events/{zhaoId} · 按URL编号查询完整内容",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": "{{zhaoBaseUrl}}/api/events/{{zhaoEventId}}",
+            "description": "按URL编号查询完整内容。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/events/search · 演出列表及关键词搜索、筛选、分页",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": "{{zhaoBaseUrl}}/api/events/search?kw=%E6%BC%94&page=1&size=2",
+            "description": "演出列表及关键词搜索、筛选、分页。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/events · 演出列表及关键词搜索、筛选、分页",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": "{{zhaoBaseUrl}}/api/events?page=1&size=2&kind=all",
+            "description": "演出列表及关键词搜索、筛选、分页。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });",
+                  "if (pm.response.code === 200 && pm.response.json().data.zhaoList.length) pm.variables.set('zhaoEventId', pm.response.json().data.zhaoList[0].zhaoId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/home · 首页演出、电影及轮播数据",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": "{{zhaoBaseUrl}}/api/home",
+            "description": "首页演出、电影及轮播数据。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/reviews · 真实已完成订单的评价列表",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": "{{zhaoBaseUrl}}/api/reviews",
+            "description": "真实已完成订单的评价列表。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/system · 系统运行方式和业务范围",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": "{{zhaoBaseUrl}}/api/system",
+            "description": "系统运行方式和业务范围。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/venues/{zhaoId} · 场馆详情",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": "{{zhaoBaseUrl}}/api/venues/{{zhaoVenueId}}",
+            "description": "场馆详情。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/venues/search · 场馆列表及搜索分页",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": "{{zhaoBaseUrl}}/api/venues/search",
+            "description": "场馆列表及搜索分页。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/venues · 场馆列表及搜索分页",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": "{{zhaoBaseUrl}}/api/venues",
+            "description": "场馆列表及搜索分页。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/videos · 有来源及授权说明的本地真实演出影像",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": "{{zhaoBaseUrl}}/api/videos",
+            "description": "有来源及授权说明的本地真实演出影像。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "需JWT的只读接口（401/403也是有效鉴权结果）",
+      "item": [
+        {
+          "name": "GET /api/admin/{zhaoEntity}/{zhaoId} · 后台读取实体完整信息",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zhaoToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": "{{zhaoBaseUrl}}/api/admin/{{zhaoEntity}}/{{zhaoRecordId}}",
+            "description": "后台读取实体完整信息。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/admin/{zhaoEntity} · 后台实体列表、搜索与MyBatis-Plus分页",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zhaoToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": "{{zhaoBaseUrl}}/api/admin/{{zhaoEntity}}",
+            "description": "后台实体列表、搜索与MyBatis-Plus分页。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/admin/options · 表单分类、场馆、内容和本地图片选项",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zhaoToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": "{{zhaoBaseUrl}}/api/admin/options",
+            "description": "表单分类、场馆、内容和本地图片选项。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/admin/stat/overview · 数据库聚合统计，驱动前台仪表盘",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zhaoToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": "{{zhaoBaseUrl}}/api/admin/stat/overview",
+            "description": "数据库聚合统计，驱动前台仪表盘。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/me/favorites · 本人想看收藏",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zhaoToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": "{{zhaoBaseUrl}}/api/me/favorites",
+            "description": "本人想看收藏。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/me · 获取当前用户",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zhaoToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": "{{zhaoBaseUrl}}/api/me",
+            "description": "获取当前用户。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/orders/{zhaoId} · 本人订单详情，防止越权读取",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zhaoToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": "{{zhaoBaseUrl}}/api/orders/{{zhaoOrderId}}",
+            "description": "本人订单详情，防止越权读取。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/orders · 本人订单列表、搜索和分页",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zhaoToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": "{{zhaoBaseUrl}}/api/orders",
+            "description": "本人订单列表、搜索和分页。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "手动解锁的写操作契约（禁止正式库批量执行）",
+      "item": [
+        {
+          "name": "DELETE /api/admin/{zhaoEntity}/{zhaoId} · 删除可删除实体，引用约束保护业务数据",
+          "request": {
+            "method": "DELETE",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zhaoToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": "{{zhaoBaseUrl}}/api/admin/{{zhaoEntity}}/{{zhaoRecordId}}",
+            "description": "删除可删除实体，引用约束保护业务数据。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /api/admin/banners/{zhaoId} · 编辑轮播图",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zhaoToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{zhaoBaseUrl}}/api/admin/banners/{{zhaoRecordId}}",
+            "description": "编辑轮播图。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/admin/banners · 新增轮播图",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zhaoToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{zhaoBaseUrl}}/api/admin/banners",
+            "description": "新增轮播图。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /api/admin/categories/{zhaoId} · 编辑分类并清除Redis缓存",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zhaoToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{zhaoBaseUrl}}/api/admin/categories/{{zhaoManagedCategoryId}}",
+            "description": "编辑分类并清除Redis缓存。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"zhaoName\": \"隔离接口分类已修改\",\n  \"zhaoSort\": 9001\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/admin/categories · 新增分类",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zhaoToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{zhaoBaseUrl}}/api/admin/categories",
+            "description": "新增分类。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"zhaoId\": \"{{zhaoManagedCategoryId}}\",\n  \"zhaoName\": \"隔离接口分类\",\n  \"zhaoSort\": 9000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /api/admin/events/{zhaoId} · 编辑内容，按行锁与订单名额操作互斥",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zhaoToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{zhaoBaseUrl}}/api/admin/events/{{zhaoEventId}}",
+            "description": "编辑内容，按行锁与订单名额操作互斥。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/admin/events · 新增有来源信息的演出内容",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zhaoToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{zhaoBaseUrl}}/api/admin/events",
+            "description": "新增有来源信息的演出内容。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/admin/files · 上传图片：内容校验、重编码、UUID命名",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zhaoToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": "{{zhaoBaseUrl}}/api/admin/files",
+            "description": "上传图片：内容校验、重编码、UUID命名。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "zhaoFile",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /api/admin/orders/{zhaoId}/status · 确认、完成或取消真实预约订单",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zhaoToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{zhaoBaseUrl}}/api/admin/orders/{{zhaoOrderId}}/status",
+            "description": "确认、完成或取消真实预约订单。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"zhaoStatus\": \"confirmed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /api/admin/users/{zhaoId} · 编辑用户及角色状态",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zhaoToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{zhaoBaseUrl}}/api/admin/users/{{zhaoRecordId}}",
+            "description": "编辑用户及角色状态。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/admin/users · 管理员新增用户，BCrypt密码存储",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zhaoToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{zhaoBaseUrl}}/api/admin/users",
+            "description": "管理员新增用户，BCrypt密码存储。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /api/admin/venues/{zhaoId} · 编辑场馆",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zhaoToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{zhaoBaseUrl}}/api/admin/venues/{{zhaoVenueId}}",
+            "description": "编辑场馆。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/admin/venues · 新增有来源的真实场馆",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zhaoToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{zhaoBaseUrl}}/api/admin/venues",
+            "description": "新增有来源的真实场馆。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /api/admin/videos/{zhaoId} · 编辑本地视频资料",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zhaoToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{zhaoBaseUrl}}/api/admin/videos/{{zhaoRecordId}}",
+            "description": "编辑本地视频资料。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/admin/videos · 新增具有来源与授权的本地视频",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zhaoToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{zhaoBaseUrl}}/api/admin/videos",
+            "description": "新增具有来源与授权的本地视频。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/ai/chat · 服务端真实模型问答，密钥不进入前端",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{zhaoBaseUrl}}/api/ai/chat",
+            "description": "服务端真实模型问答，密钥不进入前端。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/auth/login · 登录并建立Redis会话，返回JWT",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{zhaoBaseUrl}}/api/auth/login",
+            "description": "登录并建立Redis会话，返回JWT。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"zhaoUsername\": \"{{zhaoUsername}}\",\n  \"zhaoPassword\": \"{{zhaoPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });",
+                  "if (pm.response.code === 200) { const zhaoData = pm.response.json().data; pm.variables.set('zhaoToken', zhaoData.zhaoToken); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/auth/logout · 注销当前JWT会话",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zhaoToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": "{{zhaoBaseUrl}}/api/auth/logout",
+            "description": "注销当前JWT会话。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/auth/register · 注册普通用户",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{zhaoBaseUrl}}/api/auth/register",
+            "description": "注册普通用户。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"zhaoUsername\": \"{{zhaoRegisterUsername}}\",\n  \"zhaoPassword\": \"{{zhaoRegisterPassword}}\",\n  \"zhaoEmail\": \"{{zhaoRegisterEmail}}\",\n  \"zhaoDisplayName\": \"隔离接口验证账号\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /api/me/favorites/{zhaoId} · 取消本人想看收藏",
+          "request": {
+            "method": "DELETE",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zhaoToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": "{{zhaoBaseUrl}}/api/me/favorites/{{zhaoRecordId}}",
+            "description": "取消本人想看收藏。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/me/favorites · 添加想看收藏",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zhaoToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{zhaoBaseUrl}}/api/me/favorites",
+            "description": "添加想看收藏。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"zhaoEventId\": \"{{zhaoEventId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /api/me/password · 验证旧密码修改本人密码，所有旧JWT因密码指纹变化失效",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zhaoToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{zhaoBaseUrl}}/api/me/password",
+            "description": "验证旧密码修改本人密码，所有旧JWT因密码指纹变化失效。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"zhaoCurrentPassword\": \"{{zhaoCurrentPassword}}\",\n  \"zhaoNewPassword\": \"{{zhaoNewPassword}}\",\n  \"zhaoConfirmPassword\": \"{{zhaoNewPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /api/me/profile · 修改本人昵称和联系邮箱，验证当前密码；不代表邮箱已验证",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zhaoToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{zhaoBaseUrl}}/api/me/profile",
+            "description": "修改本人昵称和联系邮箱，验证当前密码；不代表邮箱已验证。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"zhaoDisplayName\": \"本人填写昵称\",\n  \"zhaoEmail\": \"{{zhaoContactEmail}}\",\n  \"zhaoCurrentPassword\": \"{{zhaoCurrentPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/orders/{zhaoId}/cancel · 取消本人待确认订单并归还名额",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zhaoToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": "{{zhaoBaseUrl}}/api/orders/{{zhaoOrderId}}/cancel",
+            "description": "取消本人待确认订单并归还名额。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/orders · 创建实际预约订单，事务扣减名额，幂等重试",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zhaoToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{zhaoBaseUrl}}/api/orders",
+            "description": "创建实际预约订单，事务扣减名额，幂等重试。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"zhaoEventId\": \"{{zhaoEventId}}\",\n  \"zhaoQuantity\": 1,\n  \"zhaoRequestKey\": \"{{$guid}}\",\n  \"zhaoNote\": \"仅本人有权组织的隔离测试，非支付出票\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/reviews · 对本人已完成订单提交一次评价",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zhaoToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{zhaoBaseUrl}}/api/reviews",
+            "description": "对本人已完成订单提交一次评价。契约目录，不代表按顺序可直接批量执行；所有写请求须在本人隔离实例中显式解锁，填写真实请求字段。管理通用实体只允许events/categories/venues/users/banners/orders/reviews/videos。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"zhaoOrderId\": \"{{zhaoOrderId}}\",\n  \"zhaoRating\": 5,\n  \"zhaoContent\": \"仅隔离测试，不发布为实际用户口碑\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status agrees with unified JSON', function () { const zhaoBody = pm.response.json(); pm.expect(zhaoBody).to.have.all.keys('code', 'message', 'data'); pm.expect(zhaoBody.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

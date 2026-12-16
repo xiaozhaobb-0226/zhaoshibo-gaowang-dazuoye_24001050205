@@ -36,6 +36,7 @@ zhaoAuthForm.addEventListener('submit', async (zhaoEvent) => {
     zhaoEmail.value = zhaoEmail.value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(zhaoEmail.value) || zhaoEmail.value.length > 100) zhaoEmail.setCustomValidity('请输入不超过100字符的有效联系邮箱');
     const zhaoDisplayName = zhaoUI.zhaoSelect('#zhao-display-name'); zhaoDisplayName.value = zhaoDisplayName.value.trim();
+    if (zhaoDisplayName.value.length < 2) zhaoDisplayName.setCustomValidity('昵称至少2个字符');
     if (!/^(?=.{8,72}$)(?=.*[A-Za-z])(?=.*[0-9])[\x21-\x7e]+$/.test(zhaoAuthPassword.value)) zhaoAuthPassword.setCustomValidity('密码须为8–72位可见ASCII字符，包含字母和数字');
     if (zhaoUI.zhaoSelect('#zhao-confirm').value !== zhaoAuthPassword.value) zhaoUI.zhaoSelect('#zhao-confirm').setCustomValidity('两次输入的密码不一致');
   }
@@ -48,10 +49,8 @@ zhaoAuthForm.addEventListener('submit', async (zhaoEvent) => {
     const zhaoData = await zhaoUI.zhaoRequest('/api/auth/' + (zhaoAuthRegister ? 'register' : 'login'), { method: 'POST', body: JSON.stringify(zhaoBody) });
     zhaoAuthPassword.value = '';
     if (zhaoAuthRegister) { location.replace('login.html?registered=1&return=' + encodeURIComponent(zhaoAuthReturn)); return; }
-    zhaoUI.zhaoClearSession();
-    const zhaoStorage = zhaoUI.zhaoSelect('#zhao-remember').checked ? localStorage : sessionStorage;
-    if (!zhaoUI.zhaoWrite('zhao-session', { zhaoToken: zhaoData.zhaoToken, zhaoExpiresAt: zhaoData.zhaoExpiresAt }, zhaoStorage)) {
-      await fetch('/api/auth/logout', { method: 'POST', headers: { Authorization: 'Bearer ' + zhaoData.zhaoToken } });
+    if (!zhaoUI.zhaoSaveSession(zhaoData, zhaoUI.zhaoSelect('#zhao-remember').checked)) {
+      await fetch('/api/auth/logout', { method: 'POST', headers: { Authorization: 'Bearer ' + zhaoData.zhaoToken }, redirect: 'error', cache: 'no-store' }).catch(() => {});
       throw new Error('浏览器禁用了存储，无法保持登录。请允许站点存储后重试。');
     }
     await zhaoUI.zhaoRequest('/api/me');

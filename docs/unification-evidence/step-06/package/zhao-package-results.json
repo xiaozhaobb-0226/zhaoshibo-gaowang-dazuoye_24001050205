@@ -1,0 +1,29 @@
+{
+    "zhaoMeta":  {
+                     "zhaoAuthor":  "赵士渤",
+                     "zhaoStudentId":  "24001050205",
+                     "zhaoDate":  "2026-12-16",
+                     "zhaoExecutedAt":  "2026-12-16T04:45:08.4366970Z"
+                 },
+    "zhaoPassed":  true,
+    "zhaoCheckCount":  12,
+    "zhaoChecks":  [
+                       "Actual single source package is below 50 MiB",
+                       "Archive entry names are unique",
+                       "No secrets, runtime directories or unsafe paths",
+                       "Every archive entry matches its source SHA256",
+                       "All 71 original assets are included",
+                       "Unified policy and four-video manifest included",
+                       "Historical generated business manifest excluded",
+                       "SQL LF checkout policy included",
+                       "Current unified Java request collection included",
+                       "SQL file has stable LF bytes: zhao-public-schema.sql",
+                       "SQL file has stable LF bytes: zhao-public-data.sql",
+                       "Both exported SQL hashes match manifest in actual package"
+                   ],
+    "zhaoPackageName":  "24001050205-zhaoshibo-damai-source-20261216-124506-362.zip",
+    "zhaoBytes":  45003589,
+    "zhaoEntries":  364,
+    "zhaoPackageSha256":  "e912779b9691accb1724f15a44b16a665429986851efddfad7e15748aee2d0fe",
+    "zhaoScope":  "Actual package byte comparison; no Maven, browser, auth, cloud or business writes. Package predates this generated check result."
+}

@@ -9,7 +9,7 @@ const { zhaoPrivateProperty } = require('./zhao-damai-utils');
 const zhaoRoot = zhaoPath.resolve(__dirname, '..'), zhaoBase = 'http://127.0.0.1:8081';
 const zhaoDirectory = zhaoPath.resolve(process.env.ZHAO_EVIDENCE_DIR || zhaoPath.join(zhaoRoot, 'docs/unification-evidence/step-04'));
 const zhaoChecks = [], zhaoExternal = [], zhaoStaticFailures = [], zhaoErrors = [];
-let zhaoToken, zhaoStage = 'setup';
+let zhaoToken, zhaoSessionValue, zhaoStage = 'setup';
 function zhaoPass(zhaoCondition, zhaoText) { zhaoAssert.ok(zhaoCondition, zhaoText); zhaoChecks.push(zhaoText); }
 const zhaoHash = (zhaoBytes) => zhaoCrypto.createHash('sha256').update(zhaoBytes).digest('hex');
 function zhaoDatabase() {
@@ -58,14 +58,15 @@ async function zhaoRun() {
   for (const zhaoFile of zhaoFs.readdirSync(zhaoPath.join(zhaoRoot, 'js')).filter((zhaoName) => zhaoName.endsWith('.js'))) zhaoAssert.equal(zhaoChild.spawnSync(process.execPath, ['--check', zhaoPath.join(zhaoRoot, 'js', zhaoFile)], { windowsHide: true }).status, 0, zhaoFile);
   zhaoChecks.push('全部前台脚本语法通过');
   const zhaoPrivate = zhaoFs.readFileSync(zhaoPath.join(zhaoRoot, '.env.java.properties'), 'utf8');
-  zhaoToken = (await zhaoApi('/api/auth/login', { method: 'POST', body: JSON.stringify({ zhaoUsername: zhaoPrivateProperty(zhaoPrivate, 'zhao.bootstrap.username'), zhaoPassword: zhaoPrivateProperty(zhaoPrivate, 'zhao.bootstrap.password') }) })).zhaoToken;
+  zhaoSessionValue = await zhaoApi('/api/auth/login', { method: 'POST', body: JSON.stringify({ zhaoUsername: zhaoPrivateProperty(zhaoPrivate, 'zhao.bootstrap.username'), zhaoPassword: zhaoPrivateProperty(zhaoPrivate, 'zhao.bootstrap.password') }) });
+  zhaoToken = zhaoSessionValue.zhaoToken;
   try {
     const { chromium: zhaoChromium } = require(process.env.ZHAO_PLAYWRIGHT_MODULE || zhaoPath.join(process.env.TEMP, 'zhao-damai-browser-check/node_modules/playwright'));
     for (const [zhaoBrowserName, zhaoExecutable] of [['Chrome', process.env.LOCALAPPDATA + '/Google/Chrome/Application/chrome.exe'], ['Edge', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe']]) {
       const zhaoBrowser = await zhaoChromium.launch({ executablePath: zhaoExecutable, headless: true, args: ['--autoplay-policy=no-user-gesture-required'] });
       try {
         const zhaoContext = await zhaoBrowser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
-        await zhaoContext.addInitScript((zhaoValue) => { localStorage.removeItem('zhao-session'); sessionStorage.removeItem('zhao-session'); if (location.pathname === '/orders.html') sessionStorage.setItem('zhao-session', JSON.stringify({ zhaoToken: zhaoValue })); }, zhaoToken);
+        await zhaoContext.addInitScript((zhaoValue) => { localStorage.removeItem('zhao-session'); sessionStorage.removeItem('zhao-session'); if (location.pathname === '/orders.html') sessionStorage.setItem('zhao-session', JSON.stringify({ zhaoToken: zhaoValue.zhaoToken, zhaoExpiresAt: zhaoValue.zhaoExpiresAt })); }, zhaoSessionValue);
         await zhaoContext.route('**/api/ai/chat', (zhaoRoute) => zhaoRoute.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ code: 503, message: '验收保护：本轮不调用模型', data: null }) }));
         const zhaoPage = await zhaoContext.newPage();
         zhaoPage.on('pageerror', (zhaoError) => zhaoErrors.push(zhaoBrowserName + ': ' + zhaoError.message));
@@ -155,7 +156,7 @@ async function zhaoRun() {
         zhaoPass(!(await zhaoPage.locator('#zhao-order-status').innerText()).includes('故障诊断'), zhaoBrowserName + ' 订单重试恢复同一接口数据');
         const zhaoAccountContext = await zhaoBrowser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
         try {
-          await zhaoAccountContext.addInitScript((zhaoValue) => sessionStorage.setItem('zhao-session', JSON.stringify({ zhaoToken: zhaoValue })), zhaoToken);
+          await zhaoAccountContext.addInitScript((zhaoValue) => sessionStorage.setItem('zhao-session', JSON.stringify({ zhaoToken: zhaoValue.zhaoToken, zhaoExpiresAt: zhaoValue.zhaoExpiresAt })), zhaoSessionValue);
           const zhaoAccountPage = await zhaoAccountContext.newPage(); zhaoAccountPage.on('pageerror', (zhaoError) => zhaoErrors.push(zhaoBrowserName + ' 账号页：' + zhaoError.message));
           for (const zhaoWidth of [320, 390, 560, 1280]) {
             await zhaoAccountPage.setViewportSize({ width: zhaoWidth, height: 844 }); await zhaoAccountPage.goto(zhaoBase + '/profile.html'); await zhaoAccountPage.locator('.zhao-account-settings').waitFor();

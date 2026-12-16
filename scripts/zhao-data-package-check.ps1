@@ -31,6 +31,7 @@ try {
     zhaoPass ($zhaoNames -contains 'backend/java/data/zhao-data-policy.json' -and $zhaoNames -contains 'backend/java/data/zhao-video-library.json') 'Unified policy and four-video manifest included'
     zhaoPass ($zhaoNames -notcontains 'backend/java/data/zhao-showcase.json') 'Historical generated business manifest excluded'
     zhaoPass ($zhaoNames -contains '.gitattributes') 'SQL LF checkout policy included'
+    zhaoPass ($zhaoNames -contains 'docs/zhao-unified.postman_collection.json') 'Current unified Java request collection included'
     foreach ($zhaoFile in @('zhao-public-schema.sql', 'zhao-public-data.sql')) {
         $zhaoBytes = [IO.File]::ReadAllText((Join-Path $zhaoRoot ('backend/java/database/' + $zhaoFile)), [Text.Encoding]::UTF8)
         zhaoPass (!$zhaoBytes.Contains("`r")) ('SQL file has stable LF bytes: ' + $zhaoFile)
@@ -44,7 +45,7 @@ try {
         zhaoPackageSha256 = (Get-FileHash -LiteralPath $zhaoPackage.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
         zhaoScope = 'Actual package byte comparison; no Maven, browser, auth, cloud or business writes. Package predates this generated check result.'
     }
-    $zhaoDirectory = Join-Path $zhaoRoot 'docs/unification-evidence/step-05'
+    $zhaoDirectory = if ($env:ZHAO_EVIDENCE_DIR) { [IO.Path]::GetFullPath($env:ZHAO_EVIDENCE_DIR) } else { Join-Path $zhaoRoot 'docs/unification-evidence/step-05' }
     [IO.Directory]::CreateDirectory($zhaoDirectory) | Out-Null
     [IO.File]::WriteAllText((Join-Path $zhaoDirectory 'zhao-package-results.json'), ($zhaoResult | ConvertTo-Json -Depth 8) + "`n", [Text.UTF8Encoding]::new($false))
 } finally { $zhaoArchive.Dispose() }

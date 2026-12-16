@@ -1,0 +1,340 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoNotice": "当前唯一Java接口集合；默认阻止所有写请求和AI调用，无有效密码/JWT，不是Postman实际执行证据。"
+  },
+  "zhaoPaths": 43,
+  "zhaoOperationCount": 47,
+  "zhaoOperations": [
+    {
+      "zhaoMethod": "DELETE",
+      "zhaoRoute": "/api/admin/{zhaoEntity}/{zhaoId}",
+      "zhaoSummary": "删除可删除实体，引用约束保护业务数据",
+      "zhaoAuth": "admin"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/admin/{zhaoEntity}/{zhaoId}",
+      "zhaoSummary": "后台读取实体完整信息",
+      "zhaoAuth": "admin"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/admin/{zhaoEntity}",
+      "zhaoSummary": "后台实体列表、搜索与MyBatis-Plus分页",
+      "zhaoAuth": "admin"
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoRoute": "/api/admin/banners/{zhaoId}",
+      "zhaoSummary": "编辑轮播图",
+      "zhaoAuth": "admin"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/banners",
+      "zhaoSummary": "新增轮播图",
+      "zhaoAuth": "admin"
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoRoute": "/api/admin/categories/{zhaoId}",
+      "zhaoSummary": "编辑分类并清除Redis缓存",
+      "zhaoAuth": "admin"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/categories",
+      "zhaoSummary": "新增分类",
+      "zhaoAuth": "admin"
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoRoute": "/api/admin/events/{zhaoId}",
+      "zhaoSummary": "编辑内容，按行锁与订单名额操作互斥",
+      "zhaoAuth": "admin"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/events",
+      "zhaoSummary": "新增有来源信息的演出内容",
+      "zhaoAuth": "admin"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/files",
+      "zhaoSummary": "上传图片：内容校验、重编码、UUID命名",
+      "zhaoAuth": "admin"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/admin/options",
+      "zhaoSummary": "表单分类、场馆、内容和本地图片选项",
+      "zhaoAuth": "admin"
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoRoute": "/api/admin/orders/{zhaoId}/status",
+      "zhaoSummary": "确认、完成或取消真实预约订单",
+      "zhaoAuth": "admin"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/admin/stat/overview",
+      "zhaoSummary": "数据库聚合统计，驱动前台仪表盘",
+      "zhaoAuth": "admin"
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoRoute": "/api/admin/users/{zhaoId}",
+      "zhaoSummary": "编辑用户及角色状态",
+      "zhaoAuth": "admin"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/users",
+      "zhaoSummary": "管理员新增用户，BCrypt密码存储",
+      "zhaoAuth": "admin"
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoRoute": "/api/admin/venues/{zhaoId}",
+      "zhaoSummary": "编辑场馆",
+      "zhaoAuth": "admin"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/venues",
+      "zhaoSummary": "新增有来源的真实场馆",
+      "zhaoAuth": "admin"
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoRoute": "/api/admin/videos/{zhaoId}",
+      "zhaoSummary": "编辑本地视频资料",
+      "zhaoAuth": "admin"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/videos",
+      "zhaoSummary": "新增具有来源与授权的本地视频",
+      "zhaoAuth": "admin"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/ai/chat",
+      "zhaoSummary": "服务端真实模型问答，密钥不进入前端",
+      "zhaoAuth": "public"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/ai/status",
+      "zhaoSummary": "AI配置状态，不返回密钥",
+      "zhaoAuth": "public"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/auth/login",
+      "zhaoSummary": "登录并建立Redis会话，返回JWT",
+      "zhaoAuth": "public"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/auth/logout",
+      "zhaoSummary": "注销当前JWT会话",
+      "zhaoAuth": "user"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/auth/register",
+      "zhaoSummary": "注册普通用户",
+      "zhaoAuth": "public"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/banners",
+      "zhaoSummary": "启用的轮播图",
+      "zhaoAuth": "public"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/categories",
+      "zhaoSummary": "分类列表，Redis缓存60秒",
+      "zhaoAuth": "public"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/events/{zhaoId}",
+      "zhaoSummary": "按URL编号查询完整内容",
+      "zhaoAuth": "public"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/events/search",
+      "zhaoSummary": "演出列表及关键词搜索、筛选、分页",
+      "zhaoAuth": "public"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/events",
+      "zhaoSummary": "演出列表及关键词搜索、筛选、分页",
+      "zhaoAuth": "public"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/home",
+      "zhaoSummary": "首页演出、电影及轮播数据",
+      "zhaoAuth": "public"
+    },
+    {
+      "zhaoMethod": "DELETE",
+      "zhaoRoute": "/api/me/favorites/{zhaoId}",
+      "zhaoSummary": "取消本人想看收藏",
+      "zhaoAuth": "user"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/me/favorites",
+      "zhaoSummary": "本人想看收藏",
+      "zhaoAuth": "user"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/me/favorites",
+      "zhaoSummary": "添加想看收藏",
+      "zhaoAuth": "user"
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoRoute": "/api/me/password",
+      "zhaoSummary": "验证旧密码修改本人密码，所有旧JWT因密码指纹变化失效",
+      "zhaoAuth": "user"
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoRoute": "/api/me/profile",
+      "zhaoSummary": "修改本人昵称和联系邮箱，验证当前密码；不代表邮箱已验证",
+      "zhaoAuth": "user"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/me",
+      "zhaoSummary": "获取当前用户",
+      "zhaoAuth": "user"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/orders/{zhaoId}/cancel",
+      "zhaoSummary": "取消本人待确认订单并归还名额",
+      "zhaoAuth": "user"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/orders/{zhaoId}",
+      "zhaoSummary": "本人订单详情，防止越权读取",
+      "zhaoAuth": "user"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/orders",
+      "zhaoSummary": "本人订单列表、搜索和分页",
+      "zhaoAuth": "user"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/orders",
+      "zhaoSummary": "创建实际预约订单，事务扣减名额，幂等重试",
+      "zhaoAuth": "user"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/reviews",
+      "zhaoSummary": "真实已完成订单的评价列表",
+      "zhaoAuth": "public"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/reviews",
+      "zhaoSummary": "对本人已完成订单提交一次评价",
+      "zhaoAuth": "user"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/system",
+      "zhaoSummary": "系统运行方式和业务范围",
+      "zhaoAuth": "public"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/venues/{zhaoId}",
+      "zhaoSummary": "场馆详情",
+      "zhaoAuth": "public"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/venues/search",
+      "zhaoSummary": "场馆列表及搜索分页",
+      "zhaoAuth": "public"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/venues",
+      "zhaoSummary": "场馆列表及搜索分页",
+      "zhaoAuth": "public"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/videos",
+      "zhaoSummary": "有来源及授权说明的本地真实演出影像",
+      "zhaoAuth": "public"
+    }
+  ],
+  "zhaoCollectionRequests": 47,
+  "zhaoUnfilledBodiesRequireManualInput": true,
+  "zhaoExecutedInPostman": false,
+  "zhaoGuardChecks": [
+    {
+      "zhaoMethod": "GET",
+      "zhaoBase": "http://127.0.0.1:8081",
+      "zhaoAllowWrites": "false",
+      "zhaoRoute": "/api/events",
+      "zhaoSkipped": false,
+      "zhaoPassed": true
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoBase": "http://127.0.0.1:8081",
+      "zhaoAllowWrites": "false",
+      "zhaoRoute": "/api/auth/login",
+      "zhaoSkipped": true,
+      "zhaoPassed": true
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoBase": "http://127.0.0.1:8081",
+      "zhaoAllowWrites": "true",
+      "zhaoRoute": "/api/ai/chat",
+      "zhaoSkipped": true,
+      "zhaoPassed": true
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoBase": "https://outside.invalid",
+      "zhaoAllowWrites": "false",
+      "zhaoRoute": "/api/events",
+      "zhaoSkipped": true,
+      "zhaoPassed": true
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoBase": "http://127.0.0.1:18081",
+      "zhaoAllowWrites": "true",
+      "zhaoRoute": "/api/auth/login",
+      "zhaoSkipped": false,
+      "zhaoPassed": true
+    }
+  ],
+  "zhaoGuardScope": "five Node VM fixtures, not Postman execution; requires pm.execution.skipRequest() support; other clients not verified"
+}

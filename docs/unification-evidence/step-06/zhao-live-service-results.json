@@ -1,0 +1,94 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoExecutedAt": "2026-12-16T04:38:47.654Z"
+  },
+  "zhaoPassed": true,
+  "zhaoCheckCount": 15,
+  "zhaoChecks": [
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/",
+      "zhaoStatus": 200
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/login.html",
+      "zhaoStatus": 200
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/js/zhao-common.js",
+      "zhaoStatus": 200
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/swagger-ui.html",
+      "zhaoStatus": 200
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/system",
+      "zhaoStatus": 200
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/categories",
+      "zhaoStatus": 200
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/me",
+      "zhaoStatus": 401
+    },
+    {
+      "zhaoMethod": "PUT",
+      "zhaoRoute": "/api/me/profile",
+      "zhaoStatus": 401
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/orders",
+      "zhaoStatus": 401
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/reviews",
+      "zhaoStatus": 401
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/admin/options",
+      "zhaoStatus": 401
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/%61dmin/options",
+      "zhaoStatus": 401
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/%61pi/admin/options",
+      "zhaoStatus": 401
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/ai/status",
+      "zhaoStatus": 200
+    },
+    {
+      "zhaoRoute": "/v3/api-docs",
+      "zhaoOperations": 47
+    }
+  ],
+  "zhaoRestartAuthorization": "用户再次明确要求：你来帮我进行重启操作",
+  "zhaoPreviousVerifiedPid": 7764,
+  "zhaoCurrentPid": 3572,
+  "zhaoRestartedUsing": "scripts/zhao-start-java.ps1",
+  "zhaoExistingMySqlRedisNotStopped": true,
+  "zhaoFlyway": "V1-V4 validated, schema version 4, no migration necessary; observed actual startup",
+  "zhaoRestartBuildSkipsTests": true,
+  "zhaoScope": "Actual existing 8081 after explicitly authorized restart; no login, business writes or LLM calls"
+}

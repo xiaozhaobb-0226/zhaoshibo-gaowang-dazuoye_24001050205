@@ -88,7 +88,8 @@ const zhaoUI = {
     for (const zhaoStorageName of ['sessionStorage', 'localStorage']) {
       try {
         const zhaoSession = this.zhaoRead('zhao-session', null, window[zhaoStorageName]);
-        if (zhaoSession && typeof zhaoSession.zhaoToken === 'string' && /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(zhaoSession.zhaoToken) && zhaoSession.zhaoToken.length < 2048) return zhaoSession;
+        if (zhaoSession && typeof zhaoSession.zhaoToken === 'string' && /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(zhaoSession.zhaoToken) && zhaoSession.zhaoToken.length < 2048 && Number.isFinite(zhaoSession.zhaoExpiresAt) && zhaoSession.zhaoExpiresAt > Date.now()) return zhaoSession;
+        window[zhaoStorageName].removeItem('zhao-session');
       } catch { continue; }
     }
     return null;
@@ -98,22 +99,37 @@ const zhaoUI = {
       try { window[zhaoStorageName].removeItem('zhao-session'); } catch { continue; }
     }
   },
+  zhaoSaveSession(zhaoSession, zhaoRemember) {
+    if (!zhaoSession || typeof zhaoSession.zhaoToken !== 'string' || !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(zhaoSession.zhaoToken) || zhaoSession.zhaoToken.length >= 2048 || !Number.isFinite(zhaoSession.zhaoExpiresAt) || zhaoSession.zhaoExpiresAt <= Date.now()) throw new Error('登录响应不完整，请重新登录。');
+    this.zhaoClearSession();
+    try { return this.zhaoWrite('zhao-session', { zhaoToken: zhaoSession.zhaoToken, zhaoExpiresAt: zhaoSession.zhaoExpiresAt }, zhaoRemember ? localStorage : sessionStorage); } catch { return false; }
+  },
+  zhaoExpire(zhaoToken) {
+    const zhaoCurrent = this.zhaoSession();
+    if (zhaoCurrent && zhaoCurrent.zhaoToken !== zhaoToken) return;
+    this.zhaoClearSession();
+    document.dispatchEvent(new Event('zhao-auth-expired'));
+    if (!this.zhaoRedirecting) { this.zhaoRedirecting = true; this.zhaoLogin(true); }
+  },
+  zhaoPrivatePage() {
+    return ['/profile.html', '/orders.html'].includes(location.pathname) || document.body.hasAttribute('data-zhao-admin');
+  },
   async zhaoRequest(zhaoPath, zhaoOptions = {}) {
-    const zhaoHeaders = { ...zhaoOptions.headers };
+    const zhaoUrl = new URL(zhaoPath, location.href);
+    if (zhaoUrl.origin !== location.origin || !zhaoUrl.pathname.startsWith('/api/') || zhaoUrl.username || zhaoUrl.password || zhaoUrl.hash) throw new Error('只允许调用本项目同源接口。');
+    const zhaoHeaders = new Headers(zhaoOptions.headers);
     const zhaoSession = this.zhaoSession();
-    if (zhaoSession) zhaoHeaders.Authorization = 'Bearer ' + zhaoSession.zhaoToken;
-    if (zhaoOptions.body && !(zhaoOptions.body instanceof FormData)) zhaoHeaders['Content-Type'] = 'application/json';
-    const zhaoResponse = await fetch(zhaoPath, { ...zhaoOptions, headers: zhaoHeaders });
-    const zhaoPayload = await zhaoResponse.json();
-    if (!zhaoResponse.ok || zhaoPayload.code !== 0) {
-      if (zhaoResponse.status === 401 && !zhaoPath.startsWith('/api/auth/login')) {
-        this.zhaoClearSession();
-        if (document.body.hasAttribute('data-zhao-admin')) {
-          document.dispatchEvent(new Event('zhao-auth-expired'));
-        }
-        this.zhaoLogin(true);
-      }
-      const zhaoError = new Error(zhaoPayload.message || '接口请求失败');
+    zhaoHeaders.delete('Authorization');
+    if (zhaoSession) zhaoHeaders.set('Authorization', 'Bearer ' + zhaoSession.zhaoToken);
+    if (zhaoOptions.body && !(zhaoOptions.body instanceof FormData)) zhaoHeaders.set('Content-Type', 'application/json');
+    const zhaoResponse = await fetch(zhaoUrl.pathname + zhaoUrl.search, { ...zhaoOptions, headers: zhaoHeaders, redirect: 'error', cache: 'no-store' });
+    if (zhaoResponse.status === 401 && zhaoUrl.pathname !== '/api/auth/login') this.zhaoExpire(zhaoSession?.zhaoToken);
+    if (zhaoResponse.status === 403 && document.body.hasAttribute('data-zhao-admin') && zhaoUrl.pathname.startsWith('/api/admin/')) document.dispatchEvent(new Event('zhao-auth-denied'));
+    let zhaoPayload;
+    try { zhaoPayload = await zhaoResponse.json(); } catch { zhaoPayload = null; }
+    if (!zhaoResponse.ok || !zhaoPayload || zhaoPayload.code !== 0 || !Object.hasOwn(zhaoPayload, 'data')) {
+      const zhaoMessage = typeof zhaoPayload?.message === 'string' ? zhaoPayload.message : zhaoResponse.status === 401 ? '登录已失效，请重新登录。' : zhaoResponse.status === 403 ? '当前账号无权执行此操作。' : '接口响应异常，请稍后重试。';
+      const zhaoError = new Error(zhaoMessage);
       zhaoError.zhaoStatus = zhaoResponse.status;
       throw zhaoError;
     }
@@ -122,7 +138,7 @@ const zhaoUI = {
   zhaoSafeReturn(zhaoValue) {
     try {
       const zhaoUrl = new URL(zhaoValue || 'profile.html', location.origin + '/');
-      const zhaoAllowed = ['index.html', 'venues.html', 'vip.html', 'live.html', 'profile.html', 'list.html', 'detail.html', 'login.html', 'register.html', 'search.html', 'about.html', 'assistant.html', 'orders.html', 'admin/index.html', 'admin/events.html', 'admin/categories.html', 'admin/users.html', 'admin/venues.html', 'admin/commerce.html'];
+      const zhaoAllowed = ['index.html', 'venues.html', 'vip.html', 'live.html', 'profile.html', 'list.html', 'detail.html', 'search.html', 'about.html', 'assistant.html', 'orders.html', 'admin/index.html', 'admin/events.html', 'admin/categories.html', 'admin/users.html', 'admin/venues.html', 'admin/commerce.html'];
       if (zhaoUrl.origin === location.origin && zhaoAllowed.includes(zhaoUrl.pathname.slice(1))) return zhaoUrl.pathname.slice(1) + zhaoUrl.search;
     } catch { return 'profile.html'; }
     return 'profile.html';
@@ -182,4 +198,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const zhaoRect = zhaoDialog.getBoundingClientRect();
     if (zhaoEvent.clientX < zhaoRect.left || zhaoEvent.clientX > zhaoRect.right || zhaoEvent.clientY < zhaoRect.top || zhaoEvent.clientY > zhaoRect.bottom) zhaoDialog.close();
   });
+});
+
+window.addEventListener('storage', (zhaoEvent) => {
+  if (zhaoEvent.storageArea !== localStorage || (zhaoEvent.key !== 'zhao-session' && zhaoEvent.key !== null)) return;
+  if (zhaoUI.zhaoPrivatePage()) {
+    document.dispatchEvent(new Event('zhao-auth-expired'));
+    location.reload();
+  }
+});
+window.addEventListener('pageshow', (zhaoEvent) => {
+  if (zhaoEvent.persisted && zhaoUI.zhaoPrivatePage()) location.reload();
 });

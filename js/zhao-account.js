@@ -1,4 +1,4 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-16
 'use strict';
 
 function zhaoAccountEdit(zhaoUser, zhaoMode) {
@@ -32,7 +32,7 @@ function zhaoAccountEdit(zhaoUser, zhaoMode) {
       if (zhaoPasswordMode) { zhaoUI.zhaoClearSession(); location.replace('login.html?passwordChanged=1&return=profile.html'); }
       else { zhaoDialog.close(); await zhaoPlatformProfile(); }
     } catch (zhaoError) {
-      if (zhaoError.zhaoStatus === 401) { zhaoDialog.close(); zhaoUI.zhaoLogin(); return; }
+      if (zhaoError.zhaoStatus === 401) { zhaoDialog.close(); return; }
       zhaoMessage.textContent = zhaoError.message || '保存失败，请重试';
     } finally { zhaoForm.querySelectorAll('input[type=password]').forEach((zhaoInput) => { zhaoInput.value = ''; }); zhaoSubmit.disabled = false; zhaoClose.disabled = false; }
   });

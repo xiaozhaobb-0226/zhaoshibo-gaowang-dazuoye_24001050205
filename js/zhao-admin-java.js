@@ -1,12 +1,8 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-16
 'use strict';
 
 async function zhaoAdminJavaConfigure() {
-  const zhaoResponse = await fetch('/api/system');
-  if (!zhaoResponse.ok) return false;
-  const zhaoPayload = await zhaoResponse.json();
-  if (zhaoPayload.data?.zhaoPlatform !== 'java') return false;
-  document.body.dataset.zhaoPlatform = 'java';
+  await zhaoUI.zhaoReady();
   zhaoAdminDefinitions.events.zhaoFields = zhaoAdminDefinitions.events.zhaoFields.filter((zhaoField) => !['zhaoAction', 'zhaoWant', 'zhaoPresale'].includes(zhaoField.zhaoName));
   zhaoAdminDefinitions.events.zhaoFields.push(
     zhaoAdminField('zhaoPriceKnown', '票价已经核实（取消则显示票价待核实）', 'checkbox', { zhaoRequired: false, zhaoDefault: true, zhaoHint: '仅有海报或尚未公布价格时取消，不把数据库占位0元当作免费。价格未核实不能开放预约，也不参与价格筛选。' }),

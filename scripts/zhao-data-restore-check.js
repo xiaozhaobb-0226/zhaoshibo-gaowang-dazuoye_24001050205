@@ -18,7 +18,7 @@ async function zhaoFreePort() {
 function zhaoColumns(zhaoConfig) {
   return zhaoMysql("SELECT CONCAT(TABLE_NAME,':',COLUMN_NAME,':',COLUMN_TYPE,':',IS_NULLABLE,':',COALESCE(COLUMN_DEFAULT,'<NULL>')) FROM information_schema.columns WHERE TABLE_SCHEMA=DATABASE() ORDER BY TABLE_NAME,ORDINAL_POSITION", zhaoConfig);
 }
-async function zhaoRestoreCheck(zhaoPass) {
+async function zhaoRestoreCheck(zhaoPass, zhaoExercise) {
   const zhaoWork = zhaoFs.mkdtempSync(zhaoPath.join(zhaoOs.tmpdir(), 'zhao-isolated-mysql-'));
   const zhaoData = zhaoPath.join(zhaoWork, 'data'); zhaoFs.mkdirSync(zhaoData);
   const zhaoExecutable = process.env.ZHAO_MYSQLD || 'C:/Program Files/MySQL/MySQL Server 9.2/bin/mysqld.exe';
@@ -84,6 +84,7 @@ async function zhaoRestoreCheck(zhaoPass) {
     zhaoMysql('CREATE DATABASE zhao_schema_reference CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci', zhaoConfig);
     zhaoMysql(zhaoFs.readFileSync(zhaoPath.join(zhaoRoot, 'backend/java/database/zhao-public-schema.sql'), 'utf8'), zhaoReference);
     zhaoPass(zhaoColumns(zhaoConfig) === zhaoColumns(zhaoReference), '公开结构快照与V1—V4重建的全部列/类型/空值/默认值一致');
+    if (zhaoExercise) await zhaoExercise(zhaoConfig, zhaoWork);
     return { zhaoPublicRowsRestored: zhaoCounts, zhaoFixtureTableCount: Object.keys(zhaoFixtureCounts).length, zhaoLiveDatabaseTouched: false, zhaoScope: 'separate local MySQL data directory and random loopback port; SQL constraints only, not real accounts/orders/reviews/uploads/auth or HTTP evidence' };
   } finally {
     if (zhaoServer && zhaoServer.exitCode === null) {

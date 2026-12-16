@@ -1,4 +1,4 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-16
 package zhao.damai.config;
 
 import com.baomidou.mybatisplus.annotation.DbType;
@@ -65,6 +65,7 @@ public class zhaoConfiguration implements WebMvcConfigurer {
                 String zhaoPath = zhaoMatched == null ? zhaoRequest.getRequestURI() : zhaoMatched.toString();
                 if (zhaoPath.startsWith("/api/")) zhaoResponse.setHeader("Cache-Control", "no-store");
                 if (zhaoPath.startsWith("/api/admin/")) zhaoSecurity.getObject().zhaoAdmin(zhaoRequest);
+                else if (zhao.damai.security.zhaoAccess.zhaoNeedsUser(zhaoPath, zhaoRequest.getMethod())) zhaoSecurity.getObject().zhaoUser(zhaoRequest);
                 Object zhaoVariables = zhaoRequest.getAttribute(HandlerMapping.URI_TEMPLATE_VARIABLES_ATTRIBUTE);
                 Object zhaoEntity = zhaoVariables instanceof java.util.Map<?,?> zhaoMap ? zhaoMap.get("zhaoEntity") : null;
                 if (!zhaoExamplesEnabled && (zhaoPath.startsWith("/api/examples/") || zhaoPath.startsWith("/api/admin/sample-") || "sample-orders".equals(zhaoEntity) || "sample-reviews".equals(zhaoEntity))) throw new zhao.damai.web.zhaoFailure(404, "当前模式未开放此资源");

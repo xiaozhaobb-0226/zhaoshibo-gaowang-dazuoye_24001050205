@@ -1,0 +1,432 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoExecutedAt": "2026-12-16T04:42:00.852Z"
+  },
+  "zhaoExamples": [
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/system",
+      "zhaoRequest": null,
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoStorage": "MySQL",
+          "zhaoPlatform": "java",
+          "zhaoNotice": "本系统存储用户实际录入的数据和预约订单，不对接官方出票或支付；旧教学资料不自动导入。",
+          "zhaoExamplesEnabled": false
+        }
+      },
+      "zhaoScope": "actual isolated Java/MySQL/Redis response; credentials redacted"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/categories",
+      "zhaoRequest": null,
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoList": [
+            {
+              "zhaoId": "concert",
+              "zhaoName": "演唱会",
+              "zhaoSort": 1
+            },
+            {
+              "zhaoId": "theater",
+              "zhaoName": "话剧音乐剧",
+              "zhaoSort": 2
+            },
+            {
+              "zhaoId": "movie",
+              "zhaoName": "电影",
+              "zhaoSort": 3
+            },
+            {
+              "zhaoId": "park",
+              "zhaoName": "景点乐园",
+              "zhaoSort": 4
+            },
+            {
+              "zhaoId": "sport",
+              "zhaoName": "体育电竞",
+              "zhaoSort": 5
+            },
+            {
+              "zhaoId": "festival",
+              "zhaoName": "音乐节",
+              "zhaoSort": 6
+            },
+            {
+              "zhaoId": "live",
+              "zhaoName": "Livehouse",
+              "zhaoSort": 7
+            },
+            {
+              "zhaoId": "dance",
+              "zhaoName": "舞蹈舞剧",
+              "zhaoSort": 8
+            },
+            {
+              "zhaoId": "comedy",
+              "zhaoName": "喜剧脱口秀",
+              "zhaoSort": 9
+            },
+            {
+              "zhaoId": "crosstalk",
+              "zhaoName": "相声曲艺",
+              "zhaoSort": 10
+            },
+            {
+              "zhaoId": "music",
+              "zhaoName": "音乐会",
+              "zhaoSort": 11
+            },
+            {
+              "zhaoId": "family",
+              "zhaoName": "儿童亲子",
+              "zhaoSort": 20
+            }
+          ]
+        }
+      },
+      "zhaoScope": "actual isolated Java/MySQL/Redis response; credentials redacted"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/events?size=2",
+      "zhaoRequest": null,
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoTotal": 39,
+          "zhaoSize": 2,
+          "zhaoPage": 1,
+          "zhaoList": [
+            {
+              "zhaoId": "zhao-archive-live-shallowend-rongqi-dalian",
+              "zhaoCategory": "live",
+              "zhaoVenueId": null,
+              "zhaoKind": "event",
+              "zhaoTitle": "浅水 SHALLOWEND「容器」巡演·大连站",
+              "zhaoTag": "Livehouse",
+              "zhaoImage": "zhao-poster-live-shallowend-rongqi-dalian.jpg",
+              "zhaoPrice": 0,
+              "zhaoPriceKnown": false,
+              "zhaoCity": "大连",
+              "zhaoVenue": "",
+              "zhaoDate": null,
+              "zhaoSchedule": "档期待核实，以官方公告为准",
+              "zhaoDescription": "本地海报资料：浅水 SHALLOWEND「容器」巡演·大连站\n\n这张图片由项目所有者提供，原文件保留在assests/images中。此条目恢复素材浏览、分类搜索、详情和想看收藏，不将海报标题当作实时官方票务。\n\n票价、实际档期和场馆未完成独立核验；数据库中的价格0仅为数值占位，页面显示“票价待核实”，不表示免费。电影海报同样不代表已经上映或正在预售。\n\n本系统不开放此资料的预约、支付或出票。后续可由管理员补充可核验的官方来源、价格和档期。",
+              "zhaoBadge": "海报资料",
+              "zhaoStock": 0,
+              "zhaoSaleEnabled": false,
+              "zhaoSourceUrl": "https://gitee.com/xiaozhaobb/zhaoshibo0205-gaowang/blob/main/assests/images/zhao-poster-index.md",
+              "zhaoOfficialUrl": "",
+              "zhaoSourceNote": "用户原有本地海报及资源索引，标题仅用于素材识别；未独立核验实际档期、票价或票务授权。未迁移旧教学价格、库存或订单。"
+            },
+            {
+              "zhaoId": "zhao-archive-concert-anpu-tide-zhuji",
+              "zhaoCategory": "concert",
+              "zhaoVenueId": null,
+              "zhaoKind": "event",
+              "zhaoTitle": "隔离库管理员修改保留校验",
+              "zhaoTag": "演唱会",
+              "zhaoImage": "zhao-poster-concert-anpu-tide-zhuji.jpg",
+              "zhaoPrice": 0,
+              "zhaoPriceKnown": false,
+              "zhaoCity": "诸暨",
+              "zhaoVenue": "",
+              "zhaoDate": null,
+              "zhaoSchedule": "档期待核实，以官方公告为准",
+              "zhaoDescription": "本地海报资料：安溥·潮水箴言·诸暨\n\n这张图片由项目所有者提供，原文件保留在assests/images中。此条目恢复素材浏览、分类搜索、详情和想看收藏，不将海报标题当作实时官方票务。\n\n票价、实际档期和场馆未完成独立核验；数据库中的价格0仅为数值占位，页面显示“票价待核实”，不表示免费。电影海报同样不代表已经上映或正在预售。\n\n本系统不开放此资料的预约、支付或出票。后续可由管理员补充可核验的官方来源、价格和档期。",
+              "zhaoBadge": "海报资料",
+              "zhaoStock": 0,
+              "zhaoSaleEnabled": false,
+              "zhaoSourceUrl": "https://gitee.com/xiaozhaobb/zhaoshibo0205-gaowang/blob/main/assests/images/zhao-poster-index.md",
+              "zhaoOfficialUrl": "",
+              "zhaoSourceNote": "用户原有本地海报及资源索引，标题仅用于素材识别；未独立核验实际档期、票价或票务授权。未迁移旧教学价格、库存或订单。"
+            }
+          ]
+        }
+      },
+      "zhaoScope": "actual isolated Java/MySQL/Redis response; credentials redacted"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/events/search?kw=%E6%BC%94&size=2",
+      "zhaoRequest": null,
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoTotal": 16,
+          "zhaoSize": 2,
+          "zhaoPage": 1,
+          "zhaoList": [
+            {
+              "zhaoId": "zhao-archive-live-shallowend-rongqi-dalian",
+              "zhaoCategory": "live",
+              "zhaoVenueId": null,
+              "zhaoKind": "event",
+              "zhaoTitle": "浅水 SHALLOWEND「容器」巡演·大连站",
+              "zhaoTag": "Livehouse",
+              "zhaoImage": "zhao-poster-live-shallowend-rongqi-dalian.jpg",
+              "zhaoPrice": 0,
+              "zhaoPriceKnown": false,
+              "zhaoCity": "大连",
+              "zhaoVenue": "",
+              "zhaoDate": null,
+              "zhaoSchedule": "档期待核实，以官方公告为准",
+              "zhaoDescription": "本地海报资料：浅水 SHALLOWEND「容器」巡演·大连站\n\n这张图片由项目所有者提供，原文件保留在assests/images中。此条目恢复素材浏览、分类搜索、详情和想看收藏，不将海报标题当作实时官方票务。\n\n票价、实际档期和场馆未完成独立核验；数据库中的价格0仅为数值占位，页面显示“票价待核实”，不表示免费。电影海报同样不代表已经上映或正在预售。\n\n本系统不开放此资料的预约、支付或出票。后续可由管理员补充可核验的官方来源、价格和档期。",
+              "zhaoBadge": "海报资料",
+              "zhaoStock": 0,
+              "zhaoSaleEnabled": false,
+              "zhaoSourceUrl": "https://gitee.com/xiaozhaobb/zhaoshibo0205-gaowang/blob/main/assests/images/zhao-poster-index.md",
+              "zhaoOfficialUrl": "",
+              "zhaoSourceNote": "用户原有本地海报及资源索引，标题仅用于素材识别；未独立核验实际档期、票价或票务授权。未迁移旧教学价格、库存或订单。"
+            },
+            {
+              "zhaoId": "zhao-archive-music-hong-kong-classics",
+              "zhaoCategory": "music",
+              "zhaoVenueId": null,
+              "zhaoKind": "event",
+              "zhaoTitle": "港乐经典金曲演唱会",
+              "zhaoTag": "音乐会",
+              "zhaoImage": "zhao-poster-music-hong-kong-classics.jpg",
+              "zhaoPrice": 0,
+              "zhaoPriceKnown": false,
+              "zhaoCity": "",
+              "zhaoVenue": "",
+              "zhaoDate": null,
+              "zhaoSchedule": "档期待核实，以官方公告为准",
+              "zhaoDescription": "本地海报资料：港乐经典金曲演唱会\n\n这张图片由项目所有者提供，原文件保留在assests/images中。此条目恢复素材浏览、分类搜索、详情和想看收藏，不将海报标题当作实时官方票务。\n\n票价、实际档期和场馆未完成独立核验；数据库中的价格0仅为数值占位，页面显示“票价待核实”，不表示免费。电影海报同样不代表已经上映或正在预售。\n\n本系统不开放此资料的预约、支付或出票。后续可由管理员补充可核验的官方来源、价格和档期。",
+              "zhaoBadge": "海报资料",
+              "zhaoStock": 0,
+              "zhaoSaleEnabled": false,
+              "zhaoSourceUrl": "https://gitee.com/xiaozhaobb/zhaoshibo0205-gaowang/blob/main/assests/images/zhao-poster-index.md",
+              "zhaoOfficialUrl": "",
+              "zhaoSourceNote": "用户原有本地海报及资源索引，标题仅用于素材识别；未独立核验实际档期、票价或票务授权。未迁移旧教学价格、库存或订单。"
+            }
+          ]
+        }
+      },
+      "zhaoScope": "actual isolated Java/MySQL/Redis response; credentials redacted"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/venues?size=2",
+      "zhaoRequest": null,
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoTotal": 25,
+          "zhaoSize": 2,
+          "zhaoPage": 1,
+          "zhaoList": [
+            {
+              "zhaoId": "zhao-damai-venue-0d1df0a18ad308faf0dc",
+              "zhaoType": "venue",
+              "zhaoName": "十渡拒马乐园",
+              "zhaoCity": "北京",
+              "zhaoDistrict": "",
+              "zhaoBrand": "",
+              "zhaoAddress": "",
+              "zhaoHours": "",
+              "zhaoDescription": "大麦公开首页在2026-12-15T07:29:48.345Z列有此场馆及相关活动。来源提供了名称与城市，未提供可核验的街道地址、开放时间或设施，故这些字段留空，不使用虚构地址或距离。",
+              "zhaoSourceUrl": "https://www.damai.cn/"
+            },
+            {
+              "zhaoId": "zhao-damai-venue-281a34d37e564e8a11f3",
+              "zhaoType": "venue",
+              "zhaoName": "北京展览馆剧场",
+              "zhaoCity": "北京",
+              "zhaoDistrict": "",
+              "zhaoBrand": "",
+              "zhaoAddress": "",
+              "zhaoHours": "",
+              "zhaoDescription": "大麦公开首页在2026-12-15T07:29:48.345Z列有此场馆及相关活动。来源提供了名称与城市，未提供可核验的街道地址、开放时间或设施，故这些字段留空，不使用虚构地址或距离。",
+              "zhaoSourceUrl": "https://www.damai.cn/"
+            }
+          ]
+        }
+      },
+      "zhaoScope": "actual isolated Java/MySQL/Redis response; credentials redacted"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/videos?size=2",
+      "zhaoRequest": null,
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoTotal": 4,
+          "zhaoSize": 2,
+          "zhaoPage": 1,
+          "zhaoList": [
+            {
+              "zhaoId": "zhao-video-dvids-668714",
+              "zhaoTitle": "真实影像｜圣迭戈管乐团演奏片段",
+              "zhaoDescription": "原作：Marine Band San Diego。原来源记录为2019年3月26日的管乐演奏，非大麦在售活动现场，不关联本项目票务。仅作非商业课程影像欣赏。The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.",
+              "zhaoFilename": "zhao-dvids-668714.mp4",
+              "zhaoPoster": "zhao-dvids-668714.jpg",
+              "zhaoSourceUrl": "https://www.dvidshub.net/video/668714/marine-band-san-diego",
+              "zhaoCreator": "Sgt Shekinah Lowe / Marine Band San Diego；来源：DVIDS",
+              "zhaoLicense": "原页标记Public Domain；遵守来源非商业使用及非背书限制",
+              "zhaoLicenseUrl": "https://www.dvidshub.net/about/copyright",
+              "zhaoActive": true,
+              "zhaoSort": 1
+            },
+            {
+              "zhaoId": "zhao-video-dvids-703607",
+              "zhaoTitle": "音乐会影像｜管乐团与合唱舞台",
+              "zhaoDescription": "原作USAF Concert Band and Singing Sergeants B-roll，记录管乐团与合唱团的排演和舞台片段。 完整片段经移动端压缩，未更换原声；非大麦在售活动现场，不关联本项目票务。仅作非商业课程影像欣赏，第三方音乐等权利不因原页标签而自动消失。The appearance of U.S. Department of War visual information does not imply or constitute endorsement.",
+              "zhaoFilename": "zhao-dvids-703607-mobile.mp4",
+              "zhaoPoster": "zhao-dvids-703607.jpg",
+              "zhaoSourceUrl": "https://www.dvidshub.net/video/703607/usaf-concert-band-and-singing-sergeants-b-roll",
+              "zhaoCreator": "Senior Master Sgt. Dennis Hoffmann / Joint Base Anacostia-Bolling；来源：DVIDS",
+              "zhaoLicense": "来源标记Public Domain；仅作非商业课程欣赏，保留第三方音乐/肖像权和禁止背书等限制",
+              "zhaoLicenseUrl": "https://www.dvidshub.net/about/copyright",
+              "zhaoActive": true,
+              "zhaoSort": 2
+            }
+          ]
+        }
+      },
+      "zhaoScope": "actual isolated Java/MySQL/Redis response; credentials redacted"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/events/zhao-archive-live-shallowend-rongqi-dalian",
+      "zhaoRequest": null,
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoId": "zhao-archive-live-shallowend-rongqi-dalian",
+          "zhaoCategory": "live",
+          "zhaoVenueId": null,
+          "zhaoKind": "event",
+          "zhaoTitle": "浅水 SHALLOWEND「容器」巡演·大连站",
+          "zhaoTag": "Livehouse",
+          "zhaoImage": "zhao-poster-live-shallowend-rongqi-dalian.jpg",
+          "zhaoPrice": 0,
+          "zhaoPriceKnown": false,
+          "zhaoCity": "大连",
+          "zhaoVenue": "",
+          "zhaoDate": null,
+          "zhaoSchedule": "档期待核实，以官方公告为准",
+          "zhaoDescription": "本地海报资料：浅水 SHALLOWEND「容器」巡演·大连站\n\n这张图片由项目所有者提供，原文件保留在assests/images中。此条目恢复素材浏览、分类搜索、详情和想看收藏，不将海报标题当作实时官方票务。\n\n票价、实际档期和场馆未完成独立核验；数据库中的价格0仅为数值占位，页面显示“票价待核实”，不表示免费。电影海报同样不代表已经上映或正在预售。\n\n本系统不开放此资料的预约、支付或出票。后续可由管理员补充可核验的官方来源、价格和档期。",
+          "zhaoBadge": "海报资料",
+          "zhaoStock": 0,
+          "zhaoSaleEnabled": false,
+          "zhaoSourceUrl": "https://gitee.com/xiaozhaobb/zhaoshibo0205-gaowang/blob/main/assests/images/zhao-poster-index.md",
+          "zhaoOfficialUrl": "",
+          "zhaoSourceNote": "用户原有本地海报及资源索引，标题仅用于素材识别；未独立核验实际档期、票价或票务授权。未迁移旧教学价格、库存或订单。"
+        }
+      },
+      "zhaoScope": "actual isolated Java/MySQL/Redis response; credentials redacted"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/me",
+      "zhaoRequest": null,
+      "zhaoStatus": 401,
+      "zhaoResponse": {
+        "code": 401,
+        "message": "请先登录",
+        "data": null
+      },
+      "zhaoScope": "actual isolated Java/MySQL/Redis response; credentials redacted"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/auth/login",
+      "zhaoRequest": {
+        "zhaoUsername": "zhaoStage06Admin",
+        "zhaoPassword": "[redacted]"
+      },
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoUser": {
+            "zhaoId": "119c434a020dbda10fc453e2f9fce076",
+            "zhaoUsername": "zhaoStage06Admin",
+            "zhaoEmail": null,
+            "zhaoDisplayName": "项目管理员",
+            "zhaoRole": "admin",
+            "zhaoActive": true,
+            "zhaoCreatedAt": "2026-12-16T12:41:44.378"
+          },
+          "zhaoExpiresAt": 1797424905533,
+          "zhaoToken": "[redacted]"
+        }
+      },
+      "zhaoScope": "actual isolated Java/MySQL/Redis response; credentials redacted"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/admin/users",
+      "zhaoRequest": null,
+      "zhaoStatus": 403,
+      "zhaoResponse": {
+        "code": 403,
+        "message": "需要管理员权限",
+        "data": null
+      },
+      "zhaoScope": "actual isolated Java/MySQL/Redis response; credentials redacted"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/events?page=0",
+      "zhaoRequest": null,
+      "zhaoStatus": 400,
+      "zhaoResponse": {
+        "code": 400,
+        "message": "page必须为正整数",
+        "data": null
+      },
+      "zhaoScope": "actual isolated Java/MySQL/Redis response; credentials redacted"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/events?size=51",
+      "zhaoRequest": null,
+      "zhaoStatus": 400,
+      "zhaoResponse": {
+        "code": 400,
+        "message": "size超过范围",
+        "data": null
+      },
+      "zhaoScope": "actual isolated Java/MySQL/Redis response; credentials redacted"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/events?minPrice=10&maxPrice=1",
+      "zhaoRequest": null,
+      "zhaoStatus": 400,
+      "zhaoResponse": {
+        "code": 400,
+        "message": "最低价不能高于最高价",
+        "data": null
+      },
+      "zhaoScope": "actual isolated Java/MySQL/Redis response; credentials redacted"
+    }
+  ]
+}

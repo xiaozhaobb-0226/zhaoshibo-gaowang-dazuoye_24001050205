@@ -1,7 +1,18 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-16
 'use strict';
 const zhaoCommerceState = { zhaoPage: 1, zhaoReady: false, zhaoBusy: false };
 const zhaoCommerceEntity = () => zhaoUI.zhaoSelect('#zhao-commerce-entity').value;
+
+function zhaoCommerceHide() {
+  zhaoCommerceState.zhaoReady = false;
+  zhaoUI.zhaoSelect('#zhao-commerce-search').hidden = true;
+  zhaoUI.zhaoSelect('#zhao-commerce-results').replaceChildren();
+  zhaoUI.zhaoSelect('#zhao-commerce-pages').replaceChildren();
+  document.querySelectorAll('dialog[open]').forEach((zhaoDialog) => zhaoDialog.close());
+}
+document.addEventListener('zhao-auth-expired', zhaoCommerceHide);
+document.addEventListener('zhao-auth-denied', () => { zhaoCommerceHide(); zhaoUI.zhaoSelect('#zhao-commerce-status').textContent = '403 · 当前账号不是管理员'; });
+zhaoCommerceHide();
 
 async function zhaoCommerceSupplement(zhaoItem = null) {
   const zhaoEntity = zhaoCommerceEntity();
@@ -111,7 +122,7 @@ async function zhaoCommerceLoad() {
 async function zhaoCommerceInit() {
   if (!zhaoUI.zhaoSession()) { zhaoUI.zhaoLogin(true); return; }
   try {
-    const zhaoSystem = await zhaoUI.zhaoRequest('/api/system');
+    const zhaoSystem = await zhaoUI.zhaoReady();
     const zhaoEntities = [['videos', '真实演出影像']];
     if (zhaoSystem.zhaoExamplesEnabled) zhaoEntities.push(['sample-orders', '课程订单样例（独立）'], ['sample-reviews', '课程评价样例（独立）']);
     for (const [zhaoValue, zhaoText] of zhaoEntities) { const zhaoOption = zhaoUI.zhaoNode('option', '', zhaoText); zhaoOption.value = zhaoValue; zhaoUI.zhaoSelect('#zhao-commerce-entity').append(zhaoOption); }
@@ -119,7 +130,7 @@ async function zhaoCommerceInit() {
     if ([...zhaoUI.zhaoSelect('#zhao-commerce-entity').options].some((zhaoOption) => zhaoOption.value === zhaoInitialEntity)) zhaoUI.zhaoSelect('#zhao-commerce-entity').value = zhaoInitialEntity;
     const zhaoUser = await zhaoUI.zhaoRequest('/api/me');
     if (zhaoUser.zhaoRole !== 'admin') { zhaoUI.zhaoSelect('#zhao-commerce-status').textContent = '403 · 当前账号不是管理员'; return; }
-    zhaoCommerceState.zhaoReady = true; zhaoUI.zhaoSelect('#zhao-commerce-account').textContent = zhaoUser.zhaoDisplayName;
+    zhaoCommerceState.zhaoReady = true; zhaoUI.zhaoSelect('#zhao-commerce-search').hidden = false; zhaoUI.zhaoSelect('#zhao-commerce-account').textContent = zhaoUser.zhaoDisplayName;
     zhaoUI.zhaoSelect('#zhao-commerce-search').addEventListener('submit', (zhaoEvent) => { zhaoEvent.preventDefault(); zhaoCommerceState.zhaoPage = 1; zhaoCommerceLoad(); });
     zhaoUI.zhaoSelect('#zhao-commerce-entity').addEventListener('change', () => { zhaoCommerceState.zhaoPage = 1; zhaoCommerceLoad(); });
     zhaoUI.zhaoSelect('#zhao-commerce-add').addEventListener('click', () => zhaoCommerceEntity() === 'banners' ? zhaoCommerceBanner() : zhaoCommerceSupplement()); await zhaoCommerceLoad();
