@@ -34,7 +34,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/zhao-start-java.
 
 ## 统一改造进度
 
-两份课程原件的最终逐项对照与扣分风险见`docs/final-course-audit.md`；即使排除报告和演示视频，仍有接口逐项材料、交付及本人/教师确认事项，不能据下列功能进度认定课程要求已全部完成。
+两份原件逐项审查见`docs/final-course-audit.md`；随后整改的逐项闭合、测试和仍需本人/教师确认事项见`docs/completion-summary.md`。原审查不回填成当时已完成，技术修复不等于代理替本人答辩或教师签字。
 
 按已审查的十项计划逐项完成，记录见`docs/unification-plan.md`：
 
@@ -47,7 +47,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/zhao-start-java.
 7. 后台及预约评价闭环：60项隔离HTTP/Chrome/Edge专项、29单元、授权重启后的20项8081复核通过；详见`docs/admin-business-unification.md`。
 8. 后端技术专项：55项实际HTTP/Swagger/Redis/上传/Postman检查、37单元通过；修复日志漏记及数据服务超时误报500，授权重启后12项8081复核、191前台/30轮播回归通过，见`docs/backend-specialist-validation.md`。
 9. 交互/动效/真实AI：46专项、49单元及重启后191前台/30轮播通过；修复停止误报、减少动态滚动和模型响应兼容，8081真实两轮问答200，见`docs/interaction-ai-validation.md`。
-10. 最终全量回归、报告/导出、源码包与发布、本人材料仍按计划推进，不因页面可用就认定课程全部完成。
+10. 技术与交付收尾：47操作/53次真实Postman Send、全表安全SQL与新库启动、49单元和完整JUnit集成1项（270细分断言）、参考首页还原及严格体积打包已补；见`docs/completion-summary.md`。报告/本人视频按要求排除，仓库改名因目标占用由用户明确暂缓，本人选题/答辩/学校上传另行完成。
 
 现行完整设计统一见`24001050205-zhaoshibo-database.md`和`24001050205-zhaoshibo-interface.md`，docs下Java设计页仅保留索引。第9项真实模型请求/回答/页面截图见`docs/unification-evidence/step-09/`，不替代旧Node证据或保证永久可用；最终报告、本人MP4、答辩和最终公开发布仍须据实验收。
 
@@ -57,7 +57,15 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/zhao-start-java.
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/zhao-package.ps1
 ```
 
-输出到`backend/java/storage/deliveries/`，统一命名`24001050205-zhaoshibo-damai-source-时间.zip`，没有课程版本参数。包内README和源文件不替换，保留本地素材，排除秘密、编译物、运行库、日志和上传；小于50MiB。现阶段包是增量源码快照，最终提交留第10项。
+内部快照输出到`backend/java/storage/deliveries/`；包内README和源文件不替换，保留全部71本地素材，排除秘密、编译物、运行库、日志与报告草稿；严格小于50,000,000字节。安全全表SQL只含独立临时库明确测试数据，不带可登录口令；恢复见`docs/submission-guide.md`。
+
+按学校名称整理到用户指定桌面目录，执行：
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/zhao-deliver.ps1
+```
+
+生成`24001050205-赵士渤.zip`及同名前缀提示词/接口/数据库文档、SQL、根README/agents与哈希清单；不包含报告或本人视频。已有同名不同内容先私有备份，不删除原项目或其他桌面文件。该README在桌面外层为概况副本，实际启动需先解压源码ZIP。
 
 `mvn -f backend/java/pom.xml test`执行默认单元测试；真实数据库集成、浏览器测试另按对应专项说明执行，不擅自覆盖旧证据或用户数据。Node只用于可选资料维护/核验脚本，不作为另一个业务后台。
 

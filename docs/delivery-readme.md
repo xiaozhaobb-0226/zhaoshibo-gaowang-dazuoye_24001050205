@@ -22,12 +22,12 @@ SOURCE E:/your-project/backend/java/database/zhao-public-data.sql;
 
 ## 范围与待办
 
-源码包小于50MiB；不含`.env`、`.env.java.properties`、`node_modules`、`target`、`storage`、日志、运行数据库或本机上传。新电脑需要自行安全配置，不复制他人密钥。未配AI时如实显示不可用，本次打包不消耗模型额度。
+源码包按严格小于50,000,000字节检查；不含`.env`、`.env.java.properties`、`node_modules`、`target`、`storage`、日志、运行库或本机私有上传。新电脑自行安全配置，不复制他人密钥。另含独立临时库实际验收后脱敏、禁用账号的全表SQL及一张对应的真实重编码上传图片；这是明确测试交付，不是导出原3306私有库。未配AI时如实显示不可用，本次打包不消耗模型额度。
 
-包内保留原三份根文档、不暗中改写；第5/6项已统一根`24001050205-zhaoshibo-database.md`与`24001050205-zhaoshibo-interface.md`，分别是现行完整设计。当前47操作调试集合`docs/zhao-unified.postman_collection.json`随包，无凭据、默认禁写/AI；需要支持pm.execution.skipRequest()的Postman，其他客户端未验证。第7项移除历史样例运行入口/开关但保留历史表，60项隔离业务专项及授权重启后20项8081复核通过；详情见`docs/admin-business-unification.md`。历史报告、真实模型及最终交付缺项仍见`docs/dual-course-audit.md`，不把中间包说成全部通过。
+包内保留同一三份根文档，不在打包时暗中替换。根数据库/接口文档是当前完整设计。47操作集合已补每条请求/实际响应，真实Postman逐项Send证据在`docs/unification-evidence/completion/api/`；上传Postman缺文件400与实际二进制HTTP200分别记录，AI隔离503不当作成功问答。集合默认禁写/AI，不声称能按排列顺序无条件批量运行。后台60项专项和第9项实际问答证据继续保留，现行收尾见`docs/completion-summary.md`。
 
-公开导出数量及SHA256见`backend/java/database/zhao-public-export.json`。`node scripts/zhao-data-check.js`只读正式库并用独立临时MySQL验证恢复/重复导入/约束，本次31项通过；不是正式库写入或真实订单/上传证据。数据分类、价格状态和4视频清单见`docs/data-unification.md`。
+公开导出数量及SHA256见`backend/java/database/zhao-public-export.json`。原第5项数据检查31条，当前新增公开资料后32条，只读正式库并用独立临时MySQL验证恢复/重复导入/约束。全表交付SQL另见`zhao-submission.sql`及manifest，包含实际Flyway历史与明确身份的验收数据；完整还原及实际冷启动见`docs/unification-evidence/completion/restore/`，不能混用导出或覆盖现有库。
 
 报告草稿待本人按学校模板审定，本人连续语音/出镜的1—3分钟MP4和答辩不能由演出视频或自动报告代替。学校不同课程的网盘外层文件名可按要求整理，但使用同一源码；完整历史证据在原Git仓库，包内仅选取当前设计/媒体/统一改造证据以控制体积。
 
-2026-12-16第8项后端专项与第9项交互/真实AI已完成对应验收，分别见`docs/backend-specialist-validation.md`与`docs/interaction-ai-validation.md`；本轮授权数据填充另见`docs/test-data-guide.md`。历史数量/失败记录不回填。47操作集合是契约目录，不冒称10条Postman请求覆盖全部条目或脚本。第10项最终发布/本人报告审定/MP4/答辩仍待继续。
+2026-12-16后续整改另追加47操作/53次实际Postman Send、全12表安全资料导出与还原启动、49单元和完整JUnit1项（270细分断言）无跳过、参考首页还原及严格体积交付。旧10条Postman、失败/旧数量保留原时间范围，不回填成当时已全量通过。学校命名及桌面清单见`docs/submission-guide.md`；本人报告/视频、选题/答辩及学校网盘上传不代签完成。
