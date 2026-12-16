@@ -1,0 +1,39 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoExecutedAt": "2026-12-16T05:16:57.179Z"
+  },
+  "zhaoPassed": true,
+  "zhaoChecks": [
+    "8081已由新项目进程监听，原PID3572已更换",
+    "MySQL8992及Redis26316仍为原进程，未重启其他服务",
+    "原8081实际加载第7项新系统说明，不是旧JAR",
+    "新8081 Swagger为43业务路径且无历史样例模型/专属路由",
+    "同一脚本clean package生成JAR，不残留已删除Mapper或嵌套实体字节码",
+    "匿名管理401及已移除404均为统一JSON且no-store",
+    "原管理员账号登录仍有效，没有重置账号/密码",
+    "新8081同一JWT只读管理实体：events",
+    "新8081同一JWT只读管理实体：categories",
+    "新8081同一JWT只读管理实体：venues",
+    "新8081同一JWT只读管理实体：users",
+    "新8081同一JWT只读管理实体：orders",
+    "新8081同一JWT只读管理实体：reviews",
+    "新8081同一JWT只读管理实体：videos",
+    "新8081同一JWT只读管理实体：banners",
+    "新8081历史样例写入方法已移除405、读取404，不再只是旧模式开关拦截",
+    "新8081实际执行trim后评价长度400，无订单/评价写入",
+    "正式预约/评价保持原真实空态，未导入隔离测试记录",
+    "原Flyway四次迁移保留，重启未增加迁移或重置结构",
+    "重启和只读/拒绝请求后正式12表/71素材/私有配置与重启前一致"
+  ],
+  "zhaoCheckCount": 20,
+  "zhaoOldPid": 3572,
+  "zhaoNewPid": 42624,
+  "zhaoUserAuthorizedRestart": true,
+  "zhaoLaunchScript": "scripts/zhao-start-java.ps1",
+  "zhaoCloudCalls": 0,
+  "zhaoOriginalDataAssetsConfigsUnchanged": true,
+  "zhaoScope": "actual original 8081 after separately authorized restart; no business rows created; this verification tool does not restart services"
+}

@@ -9,6 +9,7 @@ function zhaoAdminLink(zhaoTitle, zhaoHref, zhaoClass = '') {
 }
 
 function zhaoAdminHide() {
+  zhaoAdminState.zhaoController?.abort(); zhaoAdminState.zhaoEditorVersion += 1;
   zhaoUI.zhaoSelect('#zhao-admin-workspace').hidden = true;
   document.querySelectorAll('dialog[open]').forEach((zhaoDialog) => zhaoDialog.close());
 }
@@ -78,7 +79,7 @@ async function zhaoAdminDashboard() {
       const zhaoCard = zhaoAdminLink('', '/admin/' + zhaoEntity + '.html', 'zhao-admin-stat-card');
       zhaoCard.append(zhaoUI.zhaoNode('span', '', zhaoTitle), zhaoUI.zhaoNode('strong', '', String(zhaoData.zhaoTotals[zhaoKey])), zhaoUI.zhaoNode('small', '', '查看与管理 ›')); return zhaoCard;
     });
-    if (document.body.dataset.zhaoPlatform === 'java') for (const [zhaoTitle, zhaoKey, zhaoEntity] of [['预约订单', 'zhaoOrders', 'orders'], ['观演评价', 'zhaoReviews', 'reviews']]) {
+    for (const [zhaoTitle, zhaoKey, zhaoEntity] of [['预约订单', 'zhaoOrders', 'orders'], ['观演评价', 'zhaoReviews', 'reviews']]) {
       const zhaoCard = zhaoAdminLink('', '/admin/commerce.html?entity=' + zhaoEntity, 'zhao-admin-stat-card');
       zhaoCard.append(zhaoUI.zhaoNode('span', '', zhaoTitle), zhaoUI.zhaoNode('strong', '', String(zhaoData.zhaoTotals[zhaoKey])), zhaoUI.zhaoNode('small', '', '查看与管理 ›')); zhaoStats.push(zhaoCard);
     }
@@ -112,7 +113,7 @@ function zhaoAdminRow(zhaoItem) {
   } else if (zhaoAdminState.zhaoEntity === 'users') {
     zhaoRow.append(zhaoAdminCell(zhaoItem.zhaoDisplayName, zhaoItem.zhaoUsername), zhaoAdminCell(zhaoItem.zhaoEmail), zhaoAdminCell(zhaoItem.zhaoRole === 'admin' ? '管理员' : '普通用户', zhaoItem.zhaoActive ? '启用' : '已禁用'), zhaoAdminCell(new Date(zhaoItem.zhaoCreatedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })));
   } else {
-    zhaoRow.append(zhaoAdminCell(zhaoItem.zhaoName, zhaoItem.zhaoType === 'cinema' ? '影院' : '演出场馆'), zhaoAdminCell(zhaoItem.zhaoCity, zhaoItem.zhaoDistrict), zhaoAdminCell(zhaoItem.zhaoSourceUrl || zhaoItem.zhaoBrand, zhaoItem.zhaoAddress), document.body.dataset.zhaoPlatform === 'java' ? zhaoAdminCell(zhaoItem.zhaoHours) : zhaoAdminCell('¥' + zhaoItem.zhaoPrice + '起', zhaoItem.zhaoDistance + 'km（演示）'));
+    zhaoRow.append(zhaoAdminCell(zhaoItem.zhaoName, zhaoItem.zhaoType === 'cinema' ? '影院' : '演出场馆'), zhaoAdminCell(zhaoItem.zhaoCity, zhaoItem.zhaoDistrict), zhaoAdminCell(zhaoItem.zhaoSourceUrl || zhaoItem.zhaoBrand, zhaoItem.zhaoAddress), zhaoAdminCell(zhaoItem.zhaoHours));
   }
   const zhaoActions = zhaoUI.zhaoNode('td', 'zhao-admin-row-actions');
   const zhaoEdit = zhaoUI.zhaoButton('编辑', () => zhaoAdminOpenEditor(zhaoItem.zhaoId), 'zhao-admin-edit'); zhaoEdit.setAttribute('aria-label', '编辑' + (zhaoItem.zhaoTitle || zhaoItem.zhaoName || zhaoItem.zhaoUsername));
@@ -131,6 +132,7 @@ async function zhaoAdminLoad() {
   history.replaceState(null, '', location.pathname + '?' + zhaoParams);
   try {
     const zhaoData = await zhaoUI.zhaoRequest('/api/admin/' + zhaoAdminState.zhaoEntity + '?' + zhaoParams, { signal: zhaoController.signal });
+    if (zhaoController.signal.aborted) return;
     const zhaoPages = Math.max(1, Math.ceil(zhaoData.zhaoTotal / zhaoAdminState.zhaoSize));
     if (zhaoAdminState.zhaoPage > zhaoPages) { zhaoAdminState.zhaoPage = zhaoPages; return zhaoAdminLoad(); }
     zhaoUI.zhaoSelect('#zhao-admin-table-body').replaceChildren(...zhaoData.zhaoList.map(zhaoAdminRow));
@@ -138,7 +140,7 @@ async function zhaoAdminLoad() {
     const zhaoPrevious = zhaoUI.zhaoButton('上一页', () => { zhaoAdminState.zhaoPage -= 1; zhaoAdminLoad(); }); zhaoPrevious.id = 'zhao-admin-prev'; zhaoPrevious.disabled = zhaoData.zhaoPage <= 1;
     const zhaoNext = zhaoUI.zhaoButton('下一页', () => { zhaoAdminState.zhaoPage += 1; zhaoAdminLoad(); }); zhaoNext.id = 'zhao-admin-next'; zhaoNext.disabled = zhaoData.zhaoPage >= zhaoPages;
     zhaoUI.zhaoSelect('#zhao-admin-pagination').append(zhaoPrevious, zhaoUI.zhaoNode('span', '', zhaoData.zhaoPage + ' / ' + zhaoPages), zhaoNext);
-  } catch (zhaoError) { zhaoAdminError(zhaoStatus, zhaoError, zhaoAdminLoad); }
+  } catch (zhaoError) { if (!zhaoController.signal.aborted) zhaoAdminError(zhaoStatus, zhaoError, zhaoAdminLoad); }
   finally { if (zhaoAdminState.zhaoController === zhaoController) zhaoWrapper.setAttribute('aria-busy', 'false'); }
 }
 
@@ -209,20 +211,12 @@ function zhaoAdminCollect() {
   const zhaoBody = {};
   for (const zhaoField of zhaoAdminDefinition.zhaoFields) {
     const zhaoInput = zhaoUI.zhaoSelect('#zhao-field-' + zhaoField.zhaoName);
-    if (zhaoInput.disabled && document.body.dataset.zhaoPlatform !== 'java') continue;
     let zhaoValue = zhaoField.zhaoType === 'checkbox' ? zhaoInput.checked : zhaoInput.value;
     if (zhaoField.zhaoType !== 'password' && typeof zhaoValue === 'string') zhaoValue = zhaoValue.trim();
     if (zhaoField.zhaoName === 'zhaoPassword' && !zhaoValue) continue;
     if (zhaoField.zhaoName === 'zhaoId' && (!zhaoValue || zhaoAdminState.zhaoEditing)) continue;
     if (zhaoField.zhaoType === 'number') zhaoValue = zhaoValue === '' ? null : Number(zhaoValue);
     if (['zhaoDate', 'zhaoVenueId'].includes(zhaoField.zhaoName) && !zhaoValue) zhaoValue = null;
-    if (['zhaoOffers', 'zhaoServices'].includes(zhaoField.zhaoName)) {
-      zhaoValue = zhaoValue.split(/[\n,，]/).map((zhaoText) => zhaoText.trim()).filter(Boolean);
-      if (zhaoValue.length > 20 || zhaoValue.some((zhaoText) => zhaoText.length > 40)) throw new Error(zhaoField.zhaoLabel + '最多20项，每项不超过40字');
-    }
-    if (['zhaoAction', 'zhaoWant'].includes(zhaoField.zhaoName) && !zhaoValue) continue;
-    if (document.body.dataset.zhaoPlatform === 'java' && zhaoField.zhaoName === 'zhaoDate' && !zhaoValue) zhaoValue = null;
-    if (document.body.dataset.zhaoPlatform !== 'java' && zhaoAdminState.zhaoEntity === 'users' && zhaoAdminState.zhaoEditing && zhaoValue === zhaoAdminState.zhaoEditing[zhaoField.zhaoName]) continue;
     zhaoBody[zhaoField.zhaoName] = zhaoValue;
   }
   return zhaoBody;

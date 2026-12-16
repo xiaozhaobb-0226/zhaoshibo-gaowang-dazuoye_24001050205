@@ -28,8 +28,8 @@ async function zhaoRun() {
   try {
   const zhaoHome = await zhaoApi('GET', '/api/home'), zhaoVenueData = await zhaoApi('GET', '/api/venues?size=1');
   for (const zhaoUrl of ['/api/examples/orders', '/api/examples/reviews']) await zhaoApi('GET', zhaoUrl, null, null, 404);
-  for (const zhaoMethod of ['GET', 'POST', 'PUT', 'DELETE']) await zhaoApi(zhaoMethod, '/api/admin/sample-orders' + (['PUT', 'DELETE'].includes(zhaoMethod) ? '/zhao-not-real' : ''), ['POST', 'PUT'].includes(zhaoMethod) ? {} : null, zhaoAdmin, 404);
-  await zhaoApi('POST', '/api/admin/sample-orders', {}, null, 401); zhaoPass('正式模式在后端拦截样例读写，管理员鉴权仍先执行');
+  for (const zhaoMethod of ['GET', 'POST', 'PUT', 'DELETE']) await zhaoApi(zhaoMethod, '/api/admin/sample-orders' + (['PUT', 'DELETE'].includes(zhaoMethod) ? '/zhao-not-real' : ''), ['POST', 'PUT'].includes(zhaoMethod) ? {} : null, zhaoAdmin, ['POST', 'PUT'].includes(zhaoMethod) ? 405 : 404);
+  await zhaoApi('GET', '/api/admin/sample-orders', null, null, 401); zhaoPass('历史样例已移除，404/405不提供读写；匹配管理路由仍先鉴权');
   for (const zhaoUrl of ['/api/admin/sample-orders;zhao', '/api/%61dmin/sample-orders', '/%61pi/admin/sample-reviews', '/api/admin/sample-%6frders']) await zhaoApi('GET', zhaoUrl, null, zhaoAdmin, 404);
   zhaoPass('正式样例隔离按Spring匹配路由与解码后的实体名生效，不能用编码或矩阵参数绕过');
   const zhaoOpenApi = await (await fetch(zhaoBase + '/v3/api-docs')).json(); zhaoAssert.ok(Object.keys(zhaoOpenApi.paths).every((zhaoName) => !zhaoName.startsWith('/api/examples/') && !zhaoName.startsWith('/api/admin/sample-'))); zhaoPass('正式Swagger不包含样例专属接口');

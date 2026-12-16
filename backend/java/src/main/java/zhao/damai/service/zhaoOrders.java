@@ -1,4 +1,4 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-16
 package zhao.damai.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
@@ -52,11 +52,13 @@ public class zhaoOrders {
         return zhaoOrder;
     }
     @Transactional public zhaoReview zhaoReview(String zhaoUserId, zhaoReviewCreate zhaoBody) {
+        String zhaoContent = zhaoBody.zhaoContent().trim();
+        zhaoRequire(zhaoContent.length() >= 2 && zhaoContent.length() <= 1000, 400, "评价去除首尾空白后须2-1000字");
         zhaoOrder zhaoOrder = zhaoOrders.zhaoLock(zhaoBody.zhaoOrderId());
         zhaoRequire(zhaoOrder != null && zhaoOrder.zhaoUserId.equals(zhaoUserId), 404, "订单不存在");
         zhaoRequire(zhaoOrder.zhaoStatus.equals("completed"), 409, "只有已完成的本人预约订单可以评价");
         zhaoReview zhaoReview = new zhaoReview(); zhaoReview.zhaoOrderId = zhaoOrder.zhaoId; zhaoReview.zhaoUserId = zhaoUserId; zhaoReview.zhaoEventId = zhaoOrder.zhaoEventId;
-        zhaoReview.zhaoRating = zhaoBody.zhaoRating(); zhaoReview.zhaoContent = zhaoBody.zhaoContent().trim(); zhaoReview.zhaoCreatedAt = LocalDateTime.now();
+        zhaoReview.zhaoRating = zhaoBody.zhaoRating(); zhaoReview.zhaoContent = zhaoContent; zhaoReview.zhaoCreatedAt = LocalDateTime.now();
         zhaoReviews.insert(zhaoReview); return zhaoReview;
     }
 }

@@ -1,4 +1,4 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-16
 package zhao.damai;
 
 import io.jsonwebtoken.JwtException;
@@ -17,16 +17,11 @@ import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class zhaoUnitTest {
-    @Test void zhaoFormalOpenApiExcludesOptionalExamples() {
-        var zhaoPaths = new io.swagger.v3.oas.models.Paths();
-        for (String zhaoPath : List.of("/api/events", "/api/examples/orders", "/api/examples/reviews", "/api/admin/sample-orders", "/api/admin/sample-reviews/{zhaoId}")) zhaoPaths.addPathItem(zhaoPath, new io.swagger.v3.oas.models.PathItem());
-        var zhaoComponents = new io.swagger.v3.oas.models.Components();
-        zhaoComponents.addSchemas("zhaoSampleOrder", new io.swagger.v3.oas.models.media.Schema<>());
-        zhaoComponents.addSchemas("zhaoEvent", new io.swagger.v3.oas.models.media.Schema<>());
-        var zhaoApi = new io.swagger.v3.oas.models.OpenAPI().paths(zhaoPaths).components(zhaoComponents);
-        new zhao.damai.config.zhaoConfiguration(null, ".", "backend/java/storage/uploads").zhaoVisibleOperations().customise(zhaoApi);
-        assertEquals(Set.of("/api/events"), zhaoApi.getPaths().keySet());
-        assertEquals(Set.of("zhaoEvent"), zhaoApi.getComponents().getSchemas().keySet());
+    @Test void zhaoOnlyActiveTablesHaveRuntimeEntities() {
+        var zhaoTables = Arrays.stream(zhao.damai.model.zhaoEntities.class.getDeclaredClasses())
+            .map(zhaoClass -> zhaoClass.getAnnotation(com.baomidou.mybatisplus.annotation.TableName.class))
+            .filter(Objects::nonNull).map(com.baomidou.mybatisplus.annotation.TableName::value).collect(java.util.stream.Collectors.toSet());
+        assertEquals(Set.of("zhao_users", "zhao_categories", "zhao_venues", "zhao_events", "zhao_banners", "zhao_orders", "zhao_reviews", "zhao_favorites", "zhao_files", "zhao_videos"), zhaoTables);
     }
 
     @Test void zhaoAccountEditRequiresPasswordAndValidContact() {
@@ -53,13 +48,10 @@ class zhaoUnitTest {
             zhaoVideo.zhaoFilename = "../../secret.mp4"; assertFalse(zhaoFactory.getValidator().validate(zhaoVideo).isEmpty());
         }
     }
-    @Test void zhaoSamplesCannotRepresentPaidOrders() {
-        try (var zhaoFactory = Validation.buildDefaultValidatorFactory()) {
-            var zhaoOrder = new zhaoSampleOrder(); zhaoOrder.zhaoTitle = "课程订单样例"; zhaoOrder.zhaoParticipant = "样例观众";
-            zhaoOrder.zhaoQuantity = 1; zhaoOrder.zhaoUnitPrice = java.math.BigDecimal.ONE; zhaoOrder.zhaoStatus = "completed"; zhaoOrder.zhaoNote = "课程样例，非真实交易";
-            assertTrue(zhaoOrder.zhaoSample()); assertTrue(zhaoFactory.getValidator().validate(zhaoOrder).isEmpty());
-            zhaoOrder.zhaoStatus = "paid"; assertFalse(zhaoFactory.getValidator().validate(zhaoOrder).isEmpty());
-        }
+    @Test void zhaoReviewChecksTrimmedLengthBeforePersistence() {
+        var zhaoService = new zhao.damai.service.zhaoOrders(null, null, null);
+        var zhaoError = assertThrows(zhaoFailure.class, () -> zhaoService.zhaoReview("zhao-user", new zhaoReviewCreate("zhao-order", 5, " a ")));
+        assertEquals(400, zhaoError.zhaoStatus);
     }
     @Test void zhaoMalformedMultipartUsesUnified400() {
         var zhaoReply = new zhaoErrors().zhaoMultipart();

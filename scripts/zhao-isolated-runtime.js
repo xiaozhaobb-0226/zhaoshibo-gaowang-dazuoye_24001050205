@@ -47,7 +47,7 @@ async function zhaoWaitExit(zhaoProcess) {
     zhaoProcess.once('exit', () => { clearTimeout(zhaoTimer); zhaoResolve(); });
   });
 }
-async function zhaoIsolatedRuntime(zhaoPass, zhaoExercise) {
+async function zhaoIsolatedRuntime(zhaoPass, zhaoExercise, zhaoOptions = {}) {
   const zhaoBuild = zhaoFs.mkdtempSync(zhaoPath.join(zhaoOs.tmpdir(), 'zhao-interface-build-'));
   zhaoFs.cpSync(zhaoPath.join(zhaoRoot, 'backend/java/src'), zhaoPath.join(zhaoBuild, 'src'), { recursive: true }); zhaoFs.copyFileSync(zhaoPath.join(zhaoRoot, 'backend/java/pom.xml'), zhaoPath.join(zhaoBuild, 'pom.xml'));
   const zhaoBuilt = zhaoChild.spawnSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', "& mvn.cmd -q test package; exit $LASTEXITCODE"], { cwd: zhaoBuild, windowsHide: true, encoding: 'utf8', timeout: 180000, maxBuffer: 2 * 1024 * 1024, env: { ...process.env, ZHAO_JAVA_INTEGRATION: 'false' } });
@@ -67,6 +67,7 @@ async function zhaoIsolatedRuntime(zhaoPass, zhaoExercise) {
     zhaoSecureFile(zhaoRedisFile, 'bind 127.0.0.1\nport ' + zhaoRedisPort + '\nprotected-mode yes\nrequirepass ' + zhaoRedisPassword + '\nsave ""\nappendonly no\ndir "' + zhaoWork.replaceAll('\\', '/') + '"\n');
     const zhaoEscape = (zhaoValue) => String(zhaoValue).replaceAll('\\', '/').replace(/[^\x20-\x7e]/gu, (zhaoCharacter) => '\\u' + zhaoCharacter.charCodeAt(0).toString(16).padStart(4, '0'));
     zhaoSecureFile(zhaoPrivate, ['server.address=127.0.0.1', 'server.port=' + zhaoHttpPort, 'spring.datasource.url=jdbc:mysql://127.0.0.1:' + zhaoConfig.zhaoPort + '/zhao_damai_web?serverTimezone=Asia/Shanghai', 'spring.datasource.username=root', 'spring.datasource.password=' + zhaoConfig.zhaoPassword, 'spring.datasource.hikari.maximum-pool-size=3', 'spring.flyway.enabled=false', 'spring.data.redis.host=127.0.0.1', 'spring.data.redis.port=' + zhaoRedisPort, 'spring.data.redis.password=' + zhaoRedisPassword, 'zhao.jwt-secret=' + zhaoJwtSecret, 'zhao.bootstrap.username=zhaoStage06Admin', 'zhao.bootstrap.password=' + zhaoAdminPassword, 'zhao.root=' + zhaoEscape(zhaoRoot), 'zhao.uploads=' + zhaoEscape(zhaoPath.join(zhaoWork, 'uploads')), 'zhao.ai.key=', 'zhao.examples-enabled=false', 'logging.file.name=' + zhaoEscape(zhaoPath.join(zhaoWork, 'zhao-http.log'))].join('\n') + '\n');
+    if (zhaoOptions.zhaoLegacyFlagProbe) zhaoFs.appendFileSync(zhaoPrivate, 'zhao.examples-enabled=true\n');
     const zhaoLogs = zhaoFs.openSync(zhaoPath.join(zhaoWork, 'zhao-process.log'), 'a'); let zhaoApp, zhaoRedisProcess, zhaoRedisReady = false;
     try {
       const zhaoSpawn = (zhaoExecutable, zhaoArgs, zhaoEnv) => { const zhaoProcess = zhaoChild.spawn(zhaoExecutable, zhaoArgs, { cwd: zhaoWork, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], env: zhaoEnv || process.env }); zhaoProcess.stdout.on('data', (zhaoChunk) => zhaoFs.writeSync(zhaoLogs, zhaoChunk)); zhaoProcess.stderr.on('data', (zhaoChunk) => zhaoFs.writeSync(zhaoLogs, zhaoChunk)); return zhaoProcess; };

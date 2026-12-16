@@ -1,0 +1,179 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoExecutedAt": "2026-12-16T05:10:38.628Z"
+  },
+  "zhaoExamples": [
+    {
+      "zhaoMethod": "PUT",
+      "zhaoRoute": "/api/admin/events/zhao-business-event",
+      "zhaoStatus": 400,
+      "zhaoResponse": {
+        "code": 400,
+        "message": "价格未核实的内容不能开放预约",
+        "data": null
+      },
+      "zhaoScope": "actual disposable Java/MySQL/Redis HTTP; test fixture, not real business or Postman screenshot"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/admin/files",
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoId": "3c2281d1b9737faa8265bed255b5578b",
+          "zhaoUserId": "c1128a5bddc373c50878896550fc0a32",
+          "zhaoFilename": "zhao-upload-2145cf19e9954089957dfbafea562c3c.png",
+          "zhaoSize": 399952,
+          "zhaoCreatedAt": "2026-12-16T13:10:26.0354869"
+        }
+      },
+      "zhaoScope": "actual disposable Java/MySQL/Redis HTTP; test fixture, not real business or Postman screenshot"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/orders",
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoId": "5fee22da36fbffbfa9f6cde9967ad789",
+          "zhaoUserId": "8acfa67c6113e8524fd293d9c7e59714",
+          "zhaoEventId": "zhao-business-event",
+          "zhaoTitle": "隔离闭环预约活动",
+          "zhaoImage": "zhao-upload-2145cf19e9954089957dfbafea562c3c.png",
+          "zhaoQuantity": 2,
+          "zhaoUnitPrice": 12.5,
+          "zhaoAmount": 25,
+          "zhaoStatus": "submitted",
+          "zhaoNote": "隔离HTTP业务闭环",
+          "zhaoCreatedAt": "2026-12-16T13:10:26.3069723",
+          "zhaoUpdatedAt": "2026-12-16T13:10:26.3069723"
+        }
+      },
+      "zhaoScope": "actual disposable Java/MySQL/Redis HTTP; test fixture, not real business or Postman screenshot"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/reviews",
+      "zhaoStatus": 400,
+      "zhaoResponse": {
+        "code": 400,
+        "message": "评价去除首尾空白后须2-1000字",
+        "data": null
+      },
+      "zhaoScope": "actual disposable Java/MySQL/Redis HTTP; test fixture, not real business or Postman screenshot"
+    },
+    {
+      "zhaoMethod": "POST",
+      "zhaoRoute": "/api/reviews",
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoId": "1e6cb13e03066af3f93da0227098c4f5",
+          "zhaoOrderId": "6a583bbeeb4f4487945883f017ff64ab",
+          "zhaoUserId": "8acfa67c6113e8524fd293d9c7e59714",
+          "zhaoEventId": "zhao-business-event",
+          "zhaoRating": 5,
+          "zhaoContent": "隔离测试真实接口评价，不是实际观演口碑",
+          "zhaoCreatedAt": "2026-12-16T13:10:26.4320412"
+        }
+      },
+      "zhaoScope": "actual disposable Java/MySQL/Redis HTTP; test fixture, not real business or Postman screenshot"
+    },
+    {
+      "zhaoMethod": "GET",
+      "zhaoRoute": "/api/admin/stat/overview",
+      "zhaoStatus": 200,
+      "zhaoResponse": {
+        "code": 0,
+        "message": "ok",
+        "data": {
+          "zhaoCategories": [
+            {
+              "zhaoId": "concert",
+              "zhaoName": "演唱会",
+              "zhaoCount": 11
+            },
+            {
+              "zhaoId": "theater",
+              "zhaoName": "话剧音乐剧",
+              "zhaoCount": 6
+            },
+            {
+              "zhaoId": "movie",
+              "zhaoName": "电影",
+              "zhaoCount": 4
+            },
+            {
+              "zhaoId": "park",
+              "zhaoName": "景点乐园",
+              "zhaoCount": 0
+            },
+            {
+              "zhaoId": "sport",
+              "zhaoName": "体育电竞",
+              "zhaoCount": 7
+            },
+            {
+              "zhaoId": "festival",
+              "zhaoName": "音乐节",
+              "zhaoCount": 0
+            },
+            {
+              "zhaoId": "live",
+              "zhaoName": "Livehouse",
+              "zhaoCount": 2
+            },
+            {
+              "zhaoId": "dance",
+              "zhaoName": "舞蹈舞剧",
+              "zhaoCount": 2
+            },
+            {
+              "zhaoId": "comedy",
+              "zhaoName": "喜剧脱口秀",
+              "zhaoCount": 0
+            },
+            {
+              "zhaoId": "crosstalk",
+              "zhaoName": "相声曲艺",
+              "zhaoCount": 1
+            },
+            {
+              "zhaoId": "music",
+              "zhaoName": "音乐会",
+              "zhaoCount": 3
+            },
+            {
+              "zhaoId": "family",
+              "zhaoName": "儿童亲子",
+              "zhaoCount": 7
+            },
+            {
+              "zhaoId": "zhao-business-category",
+              "zhaoName": "隔离闭环分类已核对",
+              "zhaoCount": 1
+            }
+          ],
+          "zhaoTotals": {
+            "zhaoOrders": 2,
+            "zhaoUsers": 2,
+            "zhaoReviews": 1,
+            "zhaoVenues": 26,
+            "zhaoCategories": 13,
+            "zhaoEvents": 44
+          }
+        }
+      },
+      "zhaoScope": "actual disposable Java/MySQL/Redis HTTP; test fixture, not real business or Postman screenshot"
+    }
+  ]
+}

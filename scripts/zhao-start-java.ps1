@@ -36,7 +36,7 @@ if (Test-Path -LiteralPath '.env') {
         }
     }
 }
-& $zhaoMaven -f backend/java/pom.xml -B -ntp -DskipTests package
+& $zhaoMaven -f backend/java/pom.xml -B -ntp -DskipTests clean package
 if ($LASTEXITCODE -ne 0) { throw 'Java构建失败，请查看上方错误。' }
 Write-Host "统一入口：http://127.0.0.1:$zhaoPort；后台：/admin/index.html；接口文档：/swagger-ui.html"
 & $zhaoJava '-Dfile.encoding=UTF-8' -jar backend/java/target/zhao-damai-web-1.0.0.jar "--server.port=$zhaoPort"

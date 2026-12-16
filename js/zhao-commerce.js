@@ -58,7 +58,8 @@ async function zhaoCommerceDetail(zhaoItem, zhaoContent, zhaoNotices, zhaoAction
       }
     } catch { zhaoNotices.append(zhaoUI.zhaoNode('li', '', '官方详情链接格式异常，请自行前往来源网站核对。')); }
   }
-  const zhaoCanReserve = zhaoItem.zhaoSaleEnabled && zhaoUI.zhaoHasPrice(zhaoItem) && zhaoItem.zhaoStock > 0;
+  const zhaoToday = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  const zhaoCanReserve = zhaoItem.zhaoSaleEnabled && zhaoUI.zhaoHasPrice(zhaoItem) && zhaoItem.zhaoStock > 0 && zhaoItem.zhaoDate && zhaoItem.zhaoDate >= zhaoToday;
   const zhaoReserve = zhaoUI.zhaoButton(zhaoCanReserve ? '提交预约' : '暂未开放预约', () => {
     if (!zhaoUI.zhaoSession()) { zhaoUI.zhaoLogin(); return; }
     const zhaoForm = zhaoUI.zhaoNode('form', 'zhao-web-form');
@@ -80,9 +81,25 @@ async function zhaoCommerceDetail(zhaoItem, zhaoContent, zhaoNotices, zhaoAction
   }, 'zhao-primary-button');
   zhaoReserve.id = 'zhao-reserve'; zhaoReserve.disabled = !zhaoCanReserve; zhaoActions.replaceChildren(zhaoFavorite, zhaoReserve);
   const zhaoReviews = zhaoUI.zhaoNode('section', 'zhao-surface'); zhaoReviews.append(zhaoUI.zhaoNode('h2', '', '观演评价')); zhaoContent.append(zhaoReviews);
-  try {
-    const zhaoData = await zhaoUI.zhaoRequest('/api/reviews?event=' + encodeURIComponent(zhaoItem.zhaoId));
-    if (!zhaoData.zhaoTotal) zhaoReviews.append(zhaoUI.zhaoNode('p', 'zhao-muted', '暂无评价，完成本人预约后可在我的订单中提交。'));
-    for (const zhaoReview of zhaoData.zhaoList) zhaoReviews.append(zhaoUI.zhaoNode('h3', '', zhaoReview.zhaoAuthor + ' · ' + '★'.repeat(zhaoReview.zhaoRating)), zhaoUI.zhaoNode('p', '', zhaoReview.zhaoContent));
-  } catch (zhaoError) { zhaoReviews.append(zhaoUI.zhaoNode('p', '', zhaoError.message)); }
+  const zhaoStatus = zhaoUI.zhaoNode('p'), zhaoList = zhaoUI.zhaoNode('div'), zhaoPages = zhaoUI.zhaoNode('nav');
+  zhaoStatus.setAttribute('role', 'status'); zhaoPages.setAttribute('aria-label', '评价分页'); zhaoReviews.append(zhaoStatus, zhaoList, zhaoPages);
+  let zhaoController;
+  const zhaoLoadReviews = async (zhaoPage = 1) => {
+    zhaoController?.abort(); const zhaoCurrent = new AbortController(); zhaoController = zhaoCurrent;
+    zhaoStatus.textContent = '正在加载评价…'; zhaoList.replaceChildren(); zhaoPages.replaceChildren();
+    try {
+      const zhaoData = await zhaoUI.zhaoRequest('/api/reviews?' + new URLSearchParams({ event: zhaoItem.zhaoId, page: String(zhaoPage), size: '6' }), { signal: zhaoCurrent.signal });
+      if (zhaoCurrent.signal.aborted) return;
+      const zhaoTotalPages = Math.max(1, Math.ceil(zhaoData.zhaoTotal / 6));
+      if (zhaoPage > zhaoTotalPages) return zhaoLoadReviews(zhaoTotalPages);
+      zhaoStatus.textContent = zhaoData.zhaoTotal ? '共 ' + zhaoData.zhaoTotal + ' 条评价' : '暂无评价，完成本人预约后可在我的订单中提交。';
+      for (const zhaoReview of zhaoData.zhaoList) zhaoList.append(zhaoUI.zhaoNode('h3', '', zhaoReview.zhaoAuthor + ' · ' + '★'.repeat(zhaoReview.zhaoRating)), zhaoUI.zhaoNode('p', '', zhaoReview.zhaoContent));
+      if (zhaoTotalPages > 1) {
+        const zhaoPrevious = zhaoUI.zhaoButton('上一页', () => zhaoLoadReviews(zhaoPage - 1)), zhaoNext = zhaoUI.zhaoButton('下一页', () => zhaoLoadReviews(zhaoPage + 1));
+        zhaoPrevious.disabled = zhaoPage <= 1; zhaoNext.disabled = zhaoPage >= zhaoTotalPages;
+        zhaoPages.append(zhaoPrevious, zhaoUI.zhaoNode('span', '', zhaoPage + ' / ' + zhaoTotalPages), zhaoNext);
+      }
+    } catch (zhaoError) { if (!zhaoCurrent.signal.aborted) zhaoUI.zhaoError(zhaoStatus, zhaoError, () => zhaoLoadReviews(zhaoPage)); }
+  };
+  await zhaoLoadReviews();
 }

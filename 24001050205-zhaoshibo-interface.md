@@ -86,7 +86,7 @@
 | GET | `/api/venues` | 场馆列表及搜索分页 | 公开 |
 | GET | `/api/videos` | 有来源及授权说明的本地真实演出影像 | 公开 |
 
-通用管理实体白名单：`events/categories/venues/users/banners/orders/reviews/videos`。订单通过状态操作保留记录，不物理删除；真实评价由本人已完成订单产生，后台不伪造新增口碑。历史两表保留数据但当前不开放；可启用的历史样例服务/后台残留完整移除留第7项，本文件不提供开启入口或第二套版本说明。
+通用管理实体白名单：`events/categories/venues/users/banners/orders/reviews/videos`。订单通过状态操作保留记录，不物理删除；真实评价由本人已完成订单产生，后台不伪造新增口碑。第7项已移除历史样例路由、Mapper、运行实体、开关和后台表单；两张历史表及既有数据保留，不计真实统计、不导出。`/api/system.zhaoExamplesEnabled`固定false，仅兼容既有调用者，旧配置true也不能重新启用；未匹配方法按普通已移除路由404/405处理。详见`docs/admin-business-unification.md`。
 
 ## 4. 列表、搜索与URL详情
 
@@ -99,7 +99,7 @@
 | GET /api/videos | page/size；本地影像文件名、封面、创作者、来源和使用限制，不冒充具体在售演出现场 |
 | GET /api/reviews | page/size/event；返回真实已完成订单评价、作者昵称/内容标题；真实表空则真实空态 |
 | GET /api/orders | JWT本人，page/size/kw；金额/标题/图片是预约时快照 |
-| GET /api/admin/{zhaoEntity} | 管理员，page/size/kw；内容实体支持对应内容筛选，普通账号403 |
+| GET /api/admin/{zhaoEntity} | 管理员，page/size/kw；按内容/轮播/订单/视频标题、用户名、评价正文或分类/场馆名称搜索；不支持前台专属价格/分类筛选，普通账号403 |
 
 金额为JSON数字/数据库DECIMAL元，不沿用旧SQLite整数分说明。`zhaoPriceKnown`为真正JSON boolean；false时0仅占位，不能显示免费；价格筛选及price排序排除未知价。minPrice/maxPrice为0—1000000、最多2位小数，最低不能超过最高。档期`zhaoSchedule`为原文，`zhaoDate`可null；`zhaoVenueId`可null。`zhaoSourceUrl/zhaoOfficialUrl/zhaoSourceNote`保存来源与快照限制，不代表实时在售或官方授权。完整字段见根数据库设计。
 

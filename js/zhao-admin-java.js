@@ -3,7 +3,7 @@
 
 async function zhaoAdminJavaConfigure() {
   await zhaoUI.zhaoReady();
-  zhaoAdminDefinitions.events.zhaoFields = zhaoAdminDefinitions.events.zhaoFields.filter((zhaoField) => !['zhaoAction', 'zhaoWant', 'zhaoPresale'].includes(zhaoField.zhaoName));
+  if (zhaoAdminDefinitions.events.zhaoFields.some((zhaoField) => zhaoField.zhaoName === 'zhaoSourceUrl')) return;
   zhaoAdminDefinitions.events.zhaoFields.push(
     zhaoAdminField('zhaoPriceKnown', '票价已经核实（取消则显示票价待核实）', 'checkbox', { zhaoRequired: false, zhaoDefault: true, zhaoHint: '仅有海报或尚未公布价格时取消，不把数据库占位0元当作免费。价格未核实不能开放预约，也不参与价格筛选。' }),
     zhaoAdminField('zhaoSchedule', '完整档期（保留起止日期与时间）', 'text', { zhaoRequired: false, zhaoMax: 200, zhaoHint: '原始公开档期，如2026.12.31-2027.01.01；不把多日演出误写成只有一场。' }),
@@ -13,7 +13,6 @@ async function zhaoAdminJavaConfigure() {
     zhaoAdminField('zhaoStock', '本系统可预约名额', 'number', { zhaoMin: 0, zhaoMax: 1000000, zhaoDefault: 0, zhaoHint: '不是官方票务库存；仅由实际组织者授权后填写，默认0。编辑时填写当前可用名额。' }),
     zhaoAdminField('zhaoSaleEnabled', '开放本系统预约（须有授权及活动日期）', 'checkbox', { zhaoRequired: false, zhaoDefault: false })
   );
-  zhaoAdminDefinitions.venues.zhaoFields = zhaoAdminDefinitions.venues.zhaoFields.filter((zhaoField) => !['zhaoDistance', 'zhaoPrice', 'zhaoMemberPrice', 'zhaoRecommended', 'zhaoOffers', 'zhaoServices'].includes(zhaoField.zhaoName));
   zhaoAdminDefinitions.venues.zhaoFields.push(zhaoAdminField('zhaoSourceUrl', '真实场馆资料来源（HTTPS）', 'url', { zhaoMax: 1000 }));
   const zhaoAddress = zhaoAdminDefinitions.venues.zhaoFields.find((zhaoField) => zhaoField.zhaoName === 'zhaoAddress');
   zhaoAddress.zhaoRequired = false; zhaoAddress.zhaoHint = '来源未提供可核验街道地址时留空，前台明确提示待补充，不填写虚构地址。';
@@ -30,20 +29,23 @@ async function zhaoAdminJavaConfigure() {
 }
 
 function zhaoAdminJavaUpload(zhaoSelect) {
-  if (document.body.dataset.zhaoPlatform !== 'java') return;
   const zhaoInput = zhaoUI.zhaoNode('input'); zhaoInput.type = 'file'; zhaoInput.accept = 'image/png,image/jpeg'; zhaoInput.id = 'zhao-file-upload';
   const zhaoLabel = zhaoUI.zhaoNode('label', '', '上传本地图片（PNG/JPEG ≤5MB）'); zhaoLabel.htmlFor = zhaoInput.id;
   const zhaoMessage = zhaoUI.zhaoNode('p'); zhaoMessage.setAttribute('role', 'status');
   zhaoInput.addEventListener('change', async () => {
     const zhaoFile = zhaoInput.files[0]; if (!zhaoFile) return;
     if (zhaoFile.size > 5 * 1024 * 1024) { zhaoMessage.textContent = '文件不能超过5MB'; return; }
+    const zhaoVersion = zhaoAdminState.zhaoEditorVersion, zhaoSave = zhaoUI.zhaoSelect('#zhao-admin-save');
+    zhaoSave.disabled = true;
     zhaoInput.disabled = true; zhaoMessage.textContent = '正在校验和上传…';
     try {
       const zhaoForm = new FormData(); zhaoForm.append('zhaoFile', zhaoFile);
       const zhaoData = await zhaoUI.zhaoRequest('/api/admin/files', { method: 'POST', body: zhaoForm });
+      if (!zhaoSelect.isConnected || zhaoVersion !== zhaoAdminState.zhaoEditorVersion) return;
       const zhaoOption = zhaoUI.zhaoNode('option', '', zhaoData.zhaoFilename); zhaoOption.value = zhaoData.zhaoFilename; zhaoSelect.append(zhaoOption); zhaoSelect.value = zhaoData.zhaoFilename; zhaoSelect.dispatchEvent(new Event('change'));
       zhaoMessage.textContent = '图片已保存，可继续填写并保存内容。';
-    } catch (zhaoError) { zhaoMessage.textContent = zhaoError.message; } finally { zhaoInput.disabled = false; }
+    } catch (zhaoError) { zhaoMessage.textContent = zhaoError.message; }
+    finally { zhaoInput.disabled = false; if (zhaoSelect.isConnected && zhaoVersion === zhaoAdminState.zhaoEditorVersion && !zhaoAdminState.zhaoSaving) zhaoSave.disabled = false; }
   });
   zhaoSelect.parentElement.append(zhaoLabel, zhaoInput, zhaoMessage);
 }

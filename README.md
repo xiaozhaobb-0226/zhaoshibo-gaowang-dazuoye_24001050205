@@ -27,7 +27,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/zhao-start-java.
 - 同一MySQL库`zhao_damai_web`，Redis键前缀`zhao:web:`；查看数据库见`docs/workbench-guide.md`。
 - 43条内容＝27条公开目录快照＋16项原海报档案，25场馆、3轮播、4段有来源/使用限制的真实视频。原`assests/`全部71个文件保留；不删除原演出海报，第三方图标不改。
 - 未核实的海报档期/票价不冒充实时在售或免费，默认不开放资料活动预约；有合法组织权限后才可设置本系统预约。
-- 真实订单/评价为空时保留真实空态，不补造交易。历史样例仍有源码/结构残留，矩阵G03尚未关闭，不提供第二套运行版本。
+- 真实订单/评价为空时保留真实空态，不补造交易。第7项已移除历史样例运行代码/开关/入口；两张历史表及既有行保留，不混入真实业务。用户再次授权后同一脚本已重启8081，并通过20项当前服务复核。
 - 不是大麦官方平台，不提供官方选座、支付、出票、付费会员权益或未核实的票务库存。
 - 媒体来源与保留说明：`docs/media-library.md`；公开数据重建：`docs/delivery-readme.md`。
 
@@ -41,7 +41,8 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/zhao-start-java.
 4. 前台页面与资料展示：已统一，191项Chrome/Edge前台及30项轮播检查；保留13页、71素材，未知票价/失败/空态如实展示，见`docs/frontend-unification.md`。
 5. 数据库/字段/来源：已统一根数据库设计、数据政策、4视频清单与严格公开导出；31项数据/隔离MySQL＋11项实际源码包检查通过，12正式表和71素材未改，见`docs/data-unification.md`。
 6. 接口/账号/JWT/401/403：已统一47操作及根接口设计，81项接口/登录专项、29单元和现有8081重启后15项检查通过，见`docs/interface-unification.md`。
-7. 第7—10项全部业务闭环、专项测试、动效/真实AI与最终交付：仍按计划推进，不因前台可用就认定课程全部完成。
+7. 后台及预约评价闭环：60项隔离HTTP/Chrome/Edge专项、29单元、授权重启后的20项8081复核通过；详见`docs/admin-business-unification.md`。
+8. 第8—10项专项测试、动效/真实AI与最终交付仍按计划推进，不因页面可用就认定课程全部完成。
 
 现行完整设计统一见`24001050205-zhaoshibo-database.md`和`24001050205-zhaoshibo-interface.md`，docs下Java设计页仅保留索引。真实模型成功证据、最终报告、本人MP4、答辩和最终公开发布仍须据实验收；报告草稿不等于本人审定。
 

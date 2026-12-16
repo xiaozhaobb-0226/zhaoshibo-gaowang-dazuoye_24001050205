@@ -60,7 +60,7 @@
 | D09 | 动画设计 | ≥3处，Canvas/transition/animation至少2种；说明时长/缓动/触发 | `js/zhao-motion.js`、`css/zhaoshibo.css`；第7节 | Canvas实际帧、减少动态效果及页面效果已有回归 | 部分满足；G07：报告缺完整参数表；步骤9/10 |
 | D10 | 数据与接口设计 | 真实路径A，JSON/fetch，≥5接口含列表/详情/搜索，统一响应 | GET /api/home、/api/events、/api/events/search、/api/events/{id}等；`backend/java/src/main/java/zhao/damai/web/zhaoResult.java` | 第5/6项统一根设计，实际47操作/脱敏列表详情搜索及400/401/403，正式库保持 | 现行契约与调用已有证据；G06实际Postman运行留第8项，全部业务仍第7项 |
 | D11 | 登录与注册 | 独立两页及接口、校验、状态保持；加密/验证码至少一项 | `login.html`、`register.html`、`js/zhao-auth.js`、`js/zhao-common.js`；auth/me接口；BCrypt | 第6项81接口/双浏览器专项、29单元，真实JWT/Redis/改密/禁用/角色失效，现有8081已重启生效 | 已复验；无需公开注册管理员，不把邮箱未验证说成已验证；全部课程仍按后续验收 |
-| D12 | 后台管理 | ≥3实体完整CRUD+搜索+分页，覆盖前台字段，后台未登录拦截 | `admin/events.html`、分类/用户/场馆页及业务页；`js/zhao-admin.js`；`backend/java/src/main/java/zhao/damai/web/zhaoAdminController.java` | 当前匿名401；既有前后台158检查及集成记录，不是本轮重跑 | 部分满足；G03/G11；步骤6/7逐实体重新验收 |
+| D12 | 后台管理 | ≥3实体完整CRUD+搜索+分页，覆盖前台字段，后台未登录拦截 | `admin/events.html`、分类/用户/场馆页及业务页；`js/zhao-admin.js`；`backend/java/src/main/java/zhao/damai/web/zhaoAdminController.java` | 第7项实际四实体CRUD、八实体搜索分页，双浏览器原生表单、上传/统计/预约评价闭环通过；8081授权重启复核 | 本项实现与专项已通过；第8/10项完整专项和交付继续核验，不替代教师评分 |
 | D13 | 图表设计 | 后台仪表盘由真实统计接口驱动、图表数据一致可读 | `admin/index.html`、`js/zhao-admin.js`；GET /api/admin/stat/overview | 实际为原生SVG+数据表，不是ECharts；既有浏览器/集成证据 | 已有证据；步骤7比对MySQL与图表，不把样例计入 |
 | D14 | LLM调用 | 至少1项真实模型功能，说明目的/方式/效果，留运行/请求证据 | `assistant.html`、`js/zhao-assistant.js`；POST /api/ai/chat；`backend/java/src/main/java/zhao/damai/web/zhaoAiController.java` | 只确认配置状态与代理代码；当前服务成功调用证据未齐 | 待验收；G05/G09；步骤9，真实调用前告知用户 |
 | D15 | 开发过程记录 | ≥10真实提示词、根接口/数据库文档、请求响应示例及可重建数据 | 根三份记录、`docs/java-api.md`、`docs/java-database.md`、Flyway和公开SQL | 核验时已有32条提示词；根两文档仍为旧SQLite主体，Postman仍指3000 | 部分满足；G02/G06/G08；步骤5/6/8/10 |
@@ -76,22 +76,22 @@ W01—W15按原文评分主题顺序，原文件没有给出这些主题的分�
 
 | 编号 | 评分主题 | 同一项目的实现与核验入口 | 当前结论 / 下一步 |
 | --- | --- | --- | --- |
-| W01 | 功能设计 | 同一账号：资料发现→收藏→有权安排的活动预约→确认/完成→本人评价；`backend/java/src/main/java/zhao/damai/service/zhaoOrders.java` | 代码/既有集成有链路；无真实交易不补造；G08，步骤7 |
+| W01 | 功能设计 | 同一账号：资料发现→收藏→有权安排的活动预约→确认/完成→本人评价；`backend/java/src/main/java/zhao/damai/service/zhaoOrders.java` | 第7项60专项含双浏览器完整预约/评价闭环；正式经营数据不补造，教师实际数据口径仍G08 |
 | W02 | 代码结构 | Controller/DTO/Service/Mapper/Model/Config/Security分层，原生前端独立；`backend/java/pom.xml` | Java17、Spring Boot、MyBatis/MP、MySQL、Redis已核对；G01/G11，步骤3/8 |
 | W03 | 接口设计 | POST/PUT/DELETE/GET、code/message/data；`docs/java-api.md`与Swagger | 当前43路径/47操作；根文档/请求集合待更新，G02/G06，步骤6/8 |
 | W04 | 数据库设计 | 用户/演出/轮播/订单/评价5核心表；其余分类/场馆/收藏/上传/视频，Flyway V1—V4、外键/唯一约束 | 当前12表，其中10正常、2历史样例；G03/G08，步骤5 |
-| W05 | MyBatis-Plus框架使用 | BaseMapper CRUD、QueryWrapper、分页拦截器；MyBatis注解行锁；`backend/java/src/main/java/zhao/damai/mapper/zhaoEventMapper.java` | 既有CRUD证据；步骤7/8逐实体重新演示增删改查、搜索和分页 |
+| W05 | MyBatis-Plus框架使用 | BaseMapper CRUD、QueryWrapper、分页拦截器；MyBatis注解行锁；`backend/java/src/main/java/zhao/damai/mapper/zhaoEventMapper.java` | 第7项四实体实际完整CRUD及八实体不同记录分页/搜索通过，Chrome/Edge原生表单亦实测；第8项继续专项展示 |
 | W06 | swagger使用 | /swagger-ui.html、/v3/api-docs，本地webjar及Bearer说明 | 本轮读OpenAPI核数；既有UI资源证据；步骤8打开交互页展示 |
-| W07 | 文件上传 | 演出表单PNG/JPEG≤5MB、文件元数据、UUID及落盘回滚；`backend/java/src/main/java/zhao/damai/service/zhaoFiles.java` | 源码及旧上传边界证据；步骤8复测400/413/415和正常图片引用 |
+| W07 | 文件上传 | 演出表单PNG/JPEG≤5MB、文件元数据、UUID及落盘回滚；`backend/java/src/main/java/zhao/damai/service/zhaoFiles.java` | 第7项实际API/双浏览器上传→文件表→选项→内容→资源链路及无效图400通过；第8项继续完整400/413/415边界 |
 | W08 | JWT | 登录签发→Bearer→Redis会话/角色→注销/改密失效；`backend/java/src/main/java/zhao/damai/security/zhaoJwt.java`、`backend/java/src/main/java/zhao/damai/security/zhaoSecurity.java` | 第1项账号回归有证据；步骤6/8复测401/403、篡改和失效 |
 | W09 | Redis使用 | 分类60秒缓存，事务提交后失效；会话/限流另用Redis；`backend/java/src/main/java/zhao/damai/service/zhaoCatalog.java` | 旧集成含真实缓存验证；本项不读会话键或改缓存，步骤8展示TTL/失效 |
 | W10 | 后端参数校验 | Jakarta Validation、未知字段拒绝、关联/业务状态校验；`backend/java/src/main/java/zhao/damai/model/zhaoRequests.java` | 本轮page=0返回400；步骤8重新演示直接请求非法参数而非仅浏览器校验 |
 | W11 | 异常处理 | `backend/java/src/main/java/zhao/damai/web/zhaoErrors.java` | 本轮401/400/404统一响应；旧证据含上传和409/500等；步骤8完整复测，不伪称注入磁盘故障 |
 | W12 | 日志记录 | `backend/java/src/main/java/zhao/damai/config/zhaoConfiguration.java`记录方法/清洗路径/状态/耗时，日志被忽略 | 代码已核对；本项不导出运行日志；步骤8本人展示新请求日志，不录口令或JWT |
-| W13 | 单元测试 | `backend/java/src/test/java/zhao/damai/zhaoUnitTest.java`27个@Test，另有HTTP集成测试 | 本机既有Surefire计数27+1、集成记录270细分断言；本轮未重跑；步骤8实际运行并更新证据 |
+| W13 | 单元测试 | `backend/java/src/test/java/zhao/damai/zhaoUnitTest.java`27个@Test、zhaoAccessTest 2个；另有大HTTP集成 | 第7项同源码临时Maven实际29单元通过，大JUnit集成1条跳过；60HTTP/浏览器专项另算，非“60单元”；第8项继续专项展示 |
 | W14 | Git提交 | 当前用户指定origin、已推送规范增量提交、保留原历史 | 提交数充足不等于发布已最终验收；仓库名多出后缀待确认，G10，步骤10 |
 | W15 | 附加功能 | 本人资料/改密、收藏、幂等预约、防超卖事务、来源视频、AI指南 | 各功能是否加分由教师决定；G05/G09，步骤7/9 |
-| W16 | 硬门槛与真实性 | ≥5核心业务表、≥16接口、有AI辅助生成前台且与后端匹配；不得虚构业务或用模拟数据冒充真实 | 表数/接口/页面量达标；27公开目录+16海报档案+4视频有来源，价格未知明确标识；样例开关/源码和历史材料仍须统一，G03/G04 |
+| W16 | 硬门槛与真实性 | ≥5核心业务表、≥16接口、有AI辅助生成前台且与后端匹配；不得虚构业务或用模拟数据冒充真实 | 表数/接口/页面量达标；27公开目录+16海报档案+4视频有来源；第7项已移除样例运行开关/代码并在8081生效，历史表不删，报告/实际模型/最终交付继续验收 |
 
 ## 5. 用户十项现场演示对应
 
@@ -118,15 +118,15 @@ W01—W15按原文评分主题顺序，原文件没有给出这些主题的分�
 | --- | --- | --- | --- | --- |
 | G01 | 高 | 第3项统一单一启动/打包；第6项用户再次授权后实际停止核实的旧进程、用同一脚本重启8081，Flyway校验无新迁移，15项当前服务复核通过，旧受阻记录保留 | 3/6已验证、10待办 | 冷启动现已补证；继续校订历史报告和最终源码包，不恢复第二套业务服务 |
 | G02 | 高 | 第5/6项已统一根数据库/接口/提示词为同一MySQL/Java契约，docs下Java页仅索引；43路径/47操作有实际OpenAPI及脱敏示例。旧报告仍待更新 | 5/6现行设计已完成，10报告待办 | 根设计不再以SQLite/3000为现行主体；继续校订报告和最终交付，不把旧历史测试当本次运行 |
-| G03 | 高 | 第4项已删除前台样例渲染函数及订单调用，不再提供前台入口；服务端`zhao.examples-enabled`、样例DTO/路由及后台代码仍有残留，历史数据未擅自删 | 4前台已清、5/7/10待办 | 当前运行/交付不提供可启用的虚构业务模式；既有历史数据不冒充真实，保留与隔离方案明确；复核相关403/404 |
-| G04 | 高 | 第5项逐条核对43内容字段/场馆关系、4视频来源/哈希，集中字段政策和独立视频清单；27快照显式known=true，16海报仍未知价0/false，71素材不改；不是重新联网核价/授权保证 | 4/5已统一，7后台待办 | 继续核对后台编辑与业务字段；新资料须来源可核验，不编造授权、日期或价格，不能称当前在售 |
+| G03 | 高 | 第7项移除历史开关/路由/Mapper/运行实体/后台入口，旧配置true在隔离JAR也无法恢复；两历史表行不删，兼容字段固定false；授权后同一脚本clean重启8081，实际JAR无旧类，20项当前服务复核通过 | 7源码/隔离/8081已关闭运行缺陷，10历史报告待同步 | 最终交付继续校订历史报告，包内不含旧字节码；历史表不冒充真实，不再恢复第二套运行模式 |
+| G04 | 高 | 第5项逐条核对43内容字段/场馆关系、4视频来源/哈希，第7项实际验收后台字段编辑、可空关联/日期、未知价禁止预约；27快照known=true、16海报未知价，71素材保留 | 4/5/7已验，10最终复核 | 新资料仍须来源可核验，测试字段不冒充真实授权；不是重新联网核价或当前在售保证 |
 | G05 | 高 | 第4项已修复前台未知价格/城市兜底，删除旧test模式展示，非llm回复明确拒绝；双浏览器渲染夹具通过，没有向模型提问 | 4前台已修、6/9链路待验 | 继续验收同一真实模型链路、失败/重试与返回字段；本次渲染夹具不是模型成功证据，不提前关闭G09 |
 | G06 | 高 | 第6项从实际OpenAPI生成当前47操作集合和真实隔离HTTP脱敏示例，新集合随包，旧stage02仅历史。预请求五个Node VM夹具通过，部分body需手填；不是实际Postman执行截图 | 6契约已统一，8软件运行待办 | 使用支持skipRequest的Postman在隔离实例真实执行目标请求并截图；其他客户端兼容须实测，不拼造窗口或将47契约条目当47完成用例 |
 | G07 | 中 | 报告稿仍写27活动/1视频/V1—V3和独立账号；虽有逐页图，缺完整“六效果用途/触发”“三动效时长/缓动/触发”对照 | 9、10 | 按当前统一代码更新报告、13页截图、参考图/提示词截图，补参数表，并由本人按学校模板审定 |
-| G08 | 高 | 第5项用独立MySQL实际恢复公开资料并在12表放隔离SQL约束夹具，实例已关闭；正式订单/评价仍0，未混入历史生成行。SQL测试不是HTTP业务/上传证据 | 5数据约束已验，7/8/10待办 | 继续隔离验证预约/订单/完成后评价/上传等HTTP闭环并清理；若要求静态测试库/真实经营数据，本人确认教师口径或提供合法实际资料 |
+| G08 | 高 | 第7项实际通过60项HTTP/Chrome/Edge闭环，包括真实上传、幂等/并发预约、取消归还、后台确认完成、本人评价与公开详情/审核删除；临时实例已停，授权重启8081/20项复核通过，正式订单/评价不填造 | 5数据约束及7业务通过，8/10专项待办 | 隔离夹具不是实际经营记录；若教师要求随包静态测试库或真实经营数据，本人仍需确认口径/提供合法资料；最终完整回归继续 |
 | G09 | 高 | AI只读状态已配置，不等于当前统一服务实际成功调用；旧Node实测不得移作证据 | 9 | 用户知悉调用后，用同一助手获得真实成功响应，保存脱敏运行/请求截图及模型返回记录；失败则保留实际失败，不能标通过 |
 | G10 | 高 | 本人最终MP4/最终报告审定/答辩尚未核验；Gitee名称`zhaoshibo0205-gaowang`与B“姓名全拼+末四位”示例不完全一致，公开clone需最终复核 | 10、本人/教师 | 同一源码最终匿名可clone；仓库名由本人确认教师接受或授权调整，不擅自改远端；完成学校命名的源码/报告/视频/网盘提交和本人答辩 |
-| G11 | 中 | 第1/3项恢复运行和打包，第4项完成前台服务/导航/样式及191+30检查；不等于后台旧分支、全库命名、全部CRUD或教师相似度已验收 | 3/4已有专项，6/7/8/10待办 | 核对剩余后台平台分支、第三方与自有命名边界，执行业务完整回归并最终复核交付，不删用户素材 |
+| G11 | 中 | 第7项清除后台旧Node字段/距离/密码分支，60项后台闭环与29单元通过；授权重启后的8081又通过191前台/30轮播，不删除71素材；不替代教师相似度评分 | 3—7已有专项，8/10待办 | 最终统一命名/第三方边界和全量交付继续核验，不把中间专项当全部课程通过 |
 
 ### 不作为本轮承诺的事情
 

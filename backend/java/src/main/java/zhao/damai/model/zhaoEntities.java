@@ -1,4 +1,4 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-16
 package zhao.damai.model;
 
 import com.baomidou.mybatisplus.annotation.*;
@@ -21,25 +21,6 @@ public final class zhaoEntities {
         @NotBlank @Size(max = 1000) @Pattern(regexp = "https://[^\\s]+") public String zhaoLicenseUrl;
         @NotNull public Boolean zhaoActive = true;
         @NotNull @Min(0) @Max(10000) public Integer zhaoSort = 0;
-    }
-    @TableName("zhao_sample_orders")
-    public static class zhaoSampleOrder extends zhaoRecord {
-        @NotBlank @Size(max = 200) public String zhaoTitle;
-        @NotBlank @Size(max = 60) public String zhaoParticipant;
-        @NotNull @Min(1) @Max(6) public Integer zhaoQuantity;
-        @NotNull @DecimalMin("0") @DecimalMax("1000000") @Digits(integer = 7, fraction = 2) public BigDecimal zhaoUnitPrice;
-        @NotBlank @Pattern(regexp = "submitted|confirmed|completed|cancelled") public String zhaoStatus;
-        @NotBlank @Size(max = 500) public String zhaoNote;
-        @com.fasterxml.jackson.annotation.JsonProperty(value = "zhaoSample", access = com.fasterxml.jackson.annotation.JsonProperty.Access.READ_ONLY)
-        public boolean zhaoSample() { return true; }
-    }
-    @TableName("zhao_sample_reviews")
-    public static class zhaoSampleReview extends zhaoRecord {
-        @NotBlank @Size(max = 64) public String zhaoOrderId;
-        @NotNull @Min(1) @Max(5) public Integer zhaoRating;
-        @NotBlank @Size(min = 2, max = 1000) public String zhaoContent;
-        @com.fasterxml.jackson.annotation.JsonProperty(value = "zhaoSample", access = com.fasterxml.jackson.annotation.JsonProperty.Access.READ_ONLY)
-        public boolean zhaoSample() { return true; }
     }
     public static class zhaoRecord {
         @TableId(type = IdType.ASSIGN_UUID)

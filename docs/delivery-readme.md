@@ -24,7 +24,7 @@ SOURCE E:/your-project/backend/java/database/zhao-public-data.sql;
 
 源码包小于50MiB；不含`.env`、`.env.java.properties`、`node_modules`、`target`、`storage`、日志、运行数据库或本机上传。新电脑需要自行安全配置，不复制他人密钥。未配AI时如实显示不可用，本次打包不消耗模型额度。
 
-包内保留原三份根文档、不暗中改写；第5/6项已统一根`24001050205-zhaoshibo-database.md`与`24001050205-zhaoshibo-interface.md`，分别是现行完整设计。当前47操作调试集合`docs/zhao-unified.postman_collection.json`随包，无凭据、默认禁写/AI；需要支持pm.execution.skipRequest()的Postman，其他客户端未验证。历史说明/样例残留、真实模型与其他缺项见`docs/dual-course-audit.md`，不把中间包说成全部通过。
+包内保留原三份根文档、不暗中改写；第5/6项已统一根`24001050205-zhaoshibo-database.md`与`24001050205-zhaoshibo-interface.md`，分别是现行完整设计。当前47操作调试集合`docs/zhao-unified.postman_collection.json`随包，无凭据、默认禁写/AI；需要支持pm.execution.skipRequest()的Postman，其他客户端未验证。第7项移除历史样例运行入口/开关但保留历史表，60项隔离业务专项及授权重启后20项8081复核通过；详情见`docs/admin-business-unification.md`。历史报告、真实模型及最终交付缺项仍见`docs/dual-course-audit.md`，不把中间包说成全部通过。
 
 公开导出数量及SHA256见`backend/java/database/zhao-public-export.json`。`node scripts/zhao-data-check.js`只读正式库并用独立临时MySQL验证恢复/重复导入/约束，本次31项通过；不是正式库写入或真实订单/上传证据。数据分类、价格状态和4视频清单见`docs/data-unification.md`。
 

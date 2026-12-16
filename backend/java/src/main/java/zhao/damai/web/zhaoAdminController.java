@@ -1,4 +1,4 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-16
 package zhao.damai.web;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
@@ -30,16 +30,14 @@ public class zhaoAdminController {
     private final zhaoOrderMapper zhaoOrders;
     private final zhaoReviewMapper zhaoReviews;
     private final zhaoVideoMapper zhaoVideos;
-    private final zhaoSampleOrderMapper zhaoSampleOrders;
-    private final zhaoSampleReviewMapper zhaoSampleReviews;
     private final zhaoOrders zhaoOrderService;
     private final zhaoSecurity zhaoSecurity;
     private final BCryptPasswordEncoder zhaoPasswords;
     private final zhaoFiles zhaoFiles;
     @org.springframework.beans.factory.annotation.Value("${zhao.root}") private String zhaoRoot;
-    public zhaoAdminController(zhaoCatalog zhaoCatalog, zhaoUserMapper zhaoUsers, zhaoOrderMapper zhaoOrders, zhaoReviewMapper zhaoReviews, zhaoVideoMapper zhaoVideos, zhaoSampleOrderMapper zhaoSampleOrders, zhaoSampleReviewMapper zhaoSampleReviews, zhaoOrders zhaoOrderService, zhaoSecurity zhaoSecurity, BCryptPasswordEncoder zhaoPasswords, zhaoFiles zhaoFiles) {
+    public zhaoAdminController(zhaoCatalog zhaoCatalog, zhaoUserMapper zhaoUsers, zhaoOrderMapper zhaoOrders, zhaoReviewMapper zhaoReviews, zhaoVideoMapper zhaoVideos, zhaoOrders zhaoOrderService, zhaoSecurity zhaoSecurity, BCryptPasswordEncoder zhaoPasswords, zhaoFiles zhaoFiles) {
         this.zhaoCatalog = zhaoCatalog; this.zhaoUsers = zhaoUsers; this.zhaoOrders = zhaoOrders; this.zhaoReviews = zhaoReviews; this.zhaoOrderService = zhaoOrderService; this.zhaoSecurity = zhaoSecurity; this.zhaoPasswords = zhaoPasswords; this.zhaoFiles = zhaoFiles;
-        this.zhaoVideos = zhaoVideos; this.zhaoSampleOrders = zhaoSampleOrders; this.zhaoSampleReviews = zhaoSampleReviews;
+        this.zhaoVideos = zhaoVideos;
     }
     private BaseMapper<?> zhaoMapper(String zhaoEntity) {
         return switch (zhaoEntity) {
@@ -51,8 +49,6 @@ public class zhaoAdminController {
             case "orders" -> zhaoOrders;
             case "reviews" -> zhaoReviews;
             case "videos" -> zhaoVideos;
-            case "sample-orders" -> zhaoSampleOrders;
-            case "sample-reviews" -> zhaoSampleReviews;
             default -> throw new zhaoFailure(404, "管理实体不存在");
         };
     }
@@ -62,7 +58,7 @@ public class zhaoAdminController {
     public zhaoResult zhaoList(@PathVariable String zhaoEntity, @RequestParam Map<String,String> zhaoParams) {
         QueryWrapper zhaoQuery = new QueryWrapper(); String zhaoKeyword = zhaoCatalog.zhaoText(zhaoParams, "kw");
         if (!zhaoKeyword.isEmpty()) {
-            String zhaoColumn = switch(zhaoEntity) { case "events", "banners", "orders", "videos", "sample-orders" -> "zhao_title"; case "users" -> "zhao_username"; case "reviews", "sample-reviews" -> "zhao_content"; default -> "zhao_name"; };
+            String zhaoColumn = switch(zhaoEntity) { case "events", "banners", "orders", "videos" -> "zhao_title"; case "users" -> "zhao_username"; case "reviews" -> "zhao_content"; default -> "zhao_name"; };
             zhaoQuery.like(zhaoColumn, zhaoKeyword);
         }
         zhaoQuery.orderByAsc("zhao_id");
@@ -95,21 +91,6 @@ public class zhaoAdminController {
     @PostMapping("/videos") @Transactional public zhaoResult zhaoAddVideo(@Valid @RequestBody zhaoVideo zhaoItem) { zhaoVideoCheck(zhaoItem); return zhaoSave(zhaoVideos, zhaoItem, null); }
     @Operation(summary = "编辑本地视频资料")
     @PutMapping("/videos/{zhaoId}") @Transactional public zhaoResult zhaoEditVideo(@PathVariable String zhaoId, @Valid @RequestBody zhaoVideo zhaoItem) { zhaoVideoCheck(zhaoItem); return zhaoSave(zhaoVideos, zhaoItem, zhaoId); }
-    @Operation(summary = "新增独立课程订单样例，不写入真实订单")
-    @PostMapping("/sample-orders") @Transactional public zhaoResult zhaoAddSampleOrder(@Valid @RequestBody zhaoSampleOrder zhaoItem) { return zhaoSave(zhaoSampleOrders, zhaoItem, null); }
-    @Operation(summary = "编辑独立课程订单样例")
-    @PutMapping("/sample-orders/{zhaoId}") @Transactional public zhaoResult zhaoEditSampleOrder(@PathVariable String zhaoId, @Valid @RequestBody zhaoSampleOrder zhaoItem) {
-        zhaoRequire(zhaoItem.zhaoStatus.equals("completed") || zhaoSampleReviews.selectCount(new QueryWrapper<zhaoSampleReview>().eq("zhao_order_id", zhaoId)) == 0, 409, "已有样例评价的样例订单须保持已完成");
-        return zhaoSave(zhaoSampleOrders, zhaoItem, zhaoId);
-    }
-    private void zhaoSampleReviewCheck(zhaoSampleReview zhaoItem) {
-        zhaoSampleOrder zhaoOrder = zhaoSampleOrders.selectById(zhaoItem.zhaoOrderId);
-        zhaoRequire(zhaoOrder != null && zhaoOrder.zhaoStatus.equals("completed"), 400, "样例评价须关联已完成的样例订单，不得关联真实订单");
-    }
-    @Operation(summary = "新增明确标记的课程评价样例")
-    @PostMapping("/sample-reviews") @Transactional public zhaoResult zhaoAddSampleReview(@Valid @RequestBody zhaoSampleReview zhaoItem) { zhaoSampleReviewCheck(zhaoItem); return zhaoSave(zhaoSampleReviews, zhaoItem, null); }
-    @Operation(summary = "编辑课程评价样例")
-    @PutMapping("/sample-reviews/{zhaoId}") @Transactional public zhaoResult zhaoEditSampleReview(@PathVariable String zhaoId, @Valid @RequestBody zhaoSampleReview zhaoItem) { zhaoSampleReviewCheck(zhaoItem); return zhaoSave(zhaoSampleReviews, zhaoItem, zhaoId); }
     @Operation(summary = "编辑内容，按行锁与订单名额操作互斥")
     @PutMapping("/events/{zhaoId}") @Transactional public zhaoResult zhaoEditEvent(@PathVariable String zhaoId, @Valid @RequestBody zhaoEvent zhaoItem) {
         zhaoRequire(zhaoCatalog.zhaoEvents.zhaoLock(zhaoId) != null, 404, "内容不存在"); zhaoEventCheck(zhaoItem);
@@ -130,13 +111,15 @@ public class zhaoAdminController {
     @Operation(summary = "编辑轮播图")
     @PutMapping("/banners/{zhaoId}") @Transactional public zhaoResult zhaoEditBanner(@PathVariable String zhaoId, @Valid @RequestBody zhaoBanner zhaoItem) { zhaoBannerCheck(zhaoItem); return zhaoSave(zhaoCatalog.zhaoBanners, zhaoItem, zhaoId); }
     private zhaoResult zhaoUserSave(String zhaoId, zhaoUserEdit zhaoBody, HttpServletRequest zhaoRequest) {
-        zhaoUser zhaoUser = zhaoId == null ? new zhaoUser() : zhaoUsers.selectById(zhaoId); zhaoRequire(zhaoUser != null, 404, "用户不存在");
+        zhaoUser zhaoUser = zhaoId == null ? new zhaoUser() : zhaoUsers.zhaoLock(zhaoId); zhaoRequire(zhaoUser != null, 404, "用户不存在");
+        String zhaoDisplayName = zhaoBody.zhaoDisplayName().trim();
+        zhaoRequire(zhaoDisplayName.length() >= 2, 400, "昵称去除首尾空白后须2-32字");
         zhaoRequire(!Objects.equals(zhaoSecurity.zhaoAdmin(zhaoRequest).zhaoId, zhaoId) || (zhaoBody.zhaoActive() && zhaoBody.zhaoRole().equals("admin")), 409, "不能禁用或降级当前管理员");
         if (zhaoBody.zhaoPassword() != null && !zhaoBody.zhaoPassword().isBlank()) {
             zhaoRequire(zhaoBody.zhaoPassword().matches("(?=.{8,72}$)(?=.*[A-Za-z])(?=.*[0-9])[\\x21-\\x7e]+"), 400, "密码须8-72位且包含字母和数字");
             zhaoUser.zhaoPasswordHash = zhaoPasswords.encode(zhaoBody.zhaoPassword());
         } else zhaoRequire(zhaoId != null, 400, "新用户必须设置密码");
-        zhaoUser.zhaoUsername = zhaoBody.zhaoUsername(); zhaoUser.zhaoEmail = zhaoBody.zhaoEmail(); zhaoUser.zhaoDisplayName = zhaoBody.zhaoDisplayName(); zhaoUser.zhaoRole = zhaoBody.zhaoRole(); zhaoUser.zhaoActive = zhaoBody.zhaoActive();
+        zhaoUser.zhaoUsername = zhaoBody.zhaoUsername(); zhaoUser.zhaoEmail = zhaoBody.zhaoEmail(); zhaoUser.zhaoDisplayName = zhaoDisplayName; zhaoUser.zhaoRole = zhaoBody.zhaoRole(); zhaoUser.zhaoActive = zhaoBody.zhaoActive();
         if (zhaoId == null) zhaoUser.zhaoCreatedAt = LocalDateTime.now();
         return zhaoSave(zhaoUsers, zhaoUser, zhaoId);
     }
