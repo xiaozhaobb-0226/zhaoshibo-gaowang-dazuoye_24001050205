@@ -84,6 +84,10 @@ async function zhaoAdminDashboard() {
       zhaoCard.append(zhaoUI.zhaoNode('span', '', zhaoTitle), zhaoUI.zhaoNode('strong', '', String(zhaoData.zhaoTotals[zhaoKey])), zhaoUI.zhaoNode('small', '', '查看与管理 ›')); zhaoStats.push(zhaoCard);
     }
     zhaoUI.zhaoSelect('#zhao-admin-stats').replaceChildren(...zhaoStats);
+    let zhaoTestNote = zhaoUI.zhaoSelect('#zhao-admin-test-note');
+    if (!zhaoTestNote) { zhaoTestNote = zhaoUI.zhaoNode('p', 'zhao-admin-panel'); zhaoTestNote.id = 'zhao-admin-test-note'; zhaoUI.zhaoSelect('#zhao-admin-stats').after(zhaoTestNote); }
+    zhaoTestNote.hidden = !zhaoData.zhaoCategories.some(zhaoCategory => zhaoCategory.zhaoId === 'zhao-acceptance' && zhaoCategory.zhaoCount > 0);
+    zhaoTestNote.textContent = '当前数据库统计包含功能验收账号、预约与流程评价；这些记录实际入库，但不是观众交易、支付收入或真实演出口碑。可按“功能验收”分类及账号名前缀识别。';
     zhaoAdminRenderChart(zhaoData.zhaoCategories);
     zhaoUI.zhaoSelect('#zhao-admin-chart-time').textContent = '更新时间：' + new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' }) + '（中国标准时间）';
     zhaoStatus.hidden = true;

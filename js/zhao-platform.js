@@ -77,7 +77,7 @@ async function zhaoPlatformProfile() {
   }
   try {
     const [zhaoUser, zhaoFavorites, zhaoOrders] = await Promise.all([zhaoUI.zhaoRequest('/api/me'), zhaoUI.zhaoRequest('/api/me/favorites'), zhaoUI.zhaoRequest('/api/orders?size=1')]);
-    zhaoIdentity.append(zhaoUI.zhaoNode('span', 'zhao-account-badge', zhaoUser.zhaoRole === 'admin' ? '项目管理员' : '观演人'), zhaoUI.zhaoNode('h2', '', zhaoUser.zhaoDisplayName), zhaoUI.zhaoNode('p', '', '账号：' + zhaoUser.zhaoUsername));
+    zhaoIdentity.append(zhaoUI.zhaoNode('span', 'zhao-account-badge', zhaoUser.zhaoRole === 'admin' ? '项目管理员' : zhaoUser.zhaoUsername.startsWith('zhao_acceptance_') ? '功能验收账号' : '观演人'), zhaoUI.zhaoNode('h2', '', zhaoUser.zhaoDisplayName), zhaoUI.zhaoNode('p', '', '账号：' + zhaoUser.zhaoUsername));
     const zhaoStats = zhaoUI.zhaoNode('div', 'zhao-account-stats');
     for (const [zhaoCount, zhaoLabel, zhaoHref] of [[zhaoOrders.zhaoTotal, '我的预约', 'orders.html'], [zhaoFavorites.zhaoTotal, '想看收藏', '#zhao-my-favorites']]) {
       const zhaoLink = zhaoPlatformLink('', zhaoHref); zhaoLink.append(zhaoUI.zhaoNode('strong', '', String(zhaoCount)), zhaoUI.zhaoNode('span', '', zhaoLabel)); zhaoStats.append(zhaoLink);
@@ -112,7 +112,7 @@ async function zhaoPlatformLive() {
   }
   zhaoMain.append(zhaoDiscover);
   const zhaoVideoPanel = zhaoUI.zhaoNode('div'), zhaoReviewPanel = zhaoUI.zhaoNode('section', 'zhao-surface');
-  zhaoReviewPanel.append(zhaoPlatformHeading('观演评价', '我的订单 ›', 'orders.html'), zhaoUI.zhaoNode('p', 'zhao-muted', '用户对本人已完成预约提交的体验，不展示虚构点赞与热度。'));
+  zhaoReviewPanel.append(zhaoPlatformHeading('观演评价', '我的订单 ›', 'orders.html'), zhaoUI.zhaoNode('p', 'zhao-muted', '来自本人已完成的本系统预约。带“功能验收”标识的记录只评价系统流程，并非真实观演口碑；不展示虚构点赞与热度。'));
   zhaoPlatformTabs(zhaoMain, [['现场影像', zhaoVideoPanel], ['观演评价', zhaoReviewPanel]], 'zhao-live-view');
   await zhaoShowcaseVideos(zhaoVideoPanel);
   await zhaoPlatformRecommend(zhaoVideoPanel, '下一场，去现场');

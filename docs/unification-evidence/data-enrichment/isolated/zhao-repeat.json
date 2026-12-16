@@ -1,0 +1,28 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoExecutedAt": "2026-12-16T06:43:19.657Z"
+  },
+  "zhaoPassed": true,
+  "zhaoWrites": 0,
+  "zhaoTotals": {
+    "zhaoOrders": 24,
+    "zhaoEvents": 59,
+    "zhaoCategories": 13,
+    "zhaoVenues": 39,
+    "zhaoReviews": 12,
+    "zhaoUsers": 13
+  },
+  "zhaoCounts": {
+    "zhaoPublicCatalogPlan": 12,
+    "zhaoTestUsers": 12,
+    "zhaoTestOrders": 24,
+    "zhaoWorkflowReviews": 12,
+    "zhaoFavorites": 36
+  },
+  "zhaoNotice": "Records actually created through the same Java/MySQL/JWT business APIs; acceptance accounts and workflow records, not customer ticketing or attendance. Credentials and backup stay private. Repeated execution skips existing records and does not restore edits.",
+  "zhaoCloudCalls": 0,
+  "zhaoOriginalAccountsUnchanged": true
+}

@@ -64,6 +64,19 @@ UNION ALL SELECT 'reviews', COUNT(*) FROM zhao_reviews;
 
 本地海报条目`zhao_price_known=0`，其`zhao_price=0`只是数值占位，不表示免费；仍关闭预约。不要把样例或占位值讲成实际销售。
 
+## 本轮功能验收入库后查看
+
+库仍为`zhao_damai_web`，不重建连接或初始化。刷新Schemas后可执行下列只读查询，不显示密码哈希：
+
+```sql
+SELECT zhao_username, zhao_display_name, zhao_role, zhao_active
+FROM zhao_users WHERE zhao_username LIKE 'zhao_acceptance_%';
+SELECT zhao_status, COUNT(*) AS zhao_count FROM zhao_orders GROUP BY zhao_status;
+SELECT zhao_rating, zhao_content FROM zhao_reviews;
+```
+
+当前12个验收账号、24笔零金额预约（完成12，其余三状态各4）与12条流程评价均实际入库，但不代表真实观众交易/口碑；原管理员未改。账号随机口令只在本机忽略目录，说明见`docs/test-data-guide.md`，勿上传或截图口令文件。
+
 ## 常见问题
 
 - `Access denied`：核对用户名及数据库密码，勿用网页管理员账号；密码特殊字符注意使用原始值。不要因此重置MySQL管理员或删除项目库。

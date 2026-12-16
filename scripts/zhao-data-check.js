@@ -70,16 +70,21 @@ async function zhaoCheck() {
   const zhaoRequest = async (zhaoRoute) => { const zhaoResponse = await fetch(zhaoBase.origin + zhaoRoute, { redirect: 'error', signal: AbortSignal.timeout(15000) }); zhaoAssert.equal(zhaoResponse.status, 200); const zhaoResult = await zhaoResponse.json(); zhaoAssert.equal(zhaoResult.code, 0); return zhaoResult.data; };
   zhaoPass((await zhaoRequest('/api/system')).zhaoPlatform === 'java', '同一8081继续使用Java，无新增业务服务器');
   const zhaoApiEvents = await zhaoRequest('/api/events?kind=all&size=50');
-  zhaoAssert.equal(zhaoApiEvents.zhaoTotal, 43); zhaoAssert.equal(zhaoApiEvents.zhaoList.length, 43);
+  for (let zhaoPage = 2; zhaoApiEvents.zhaoList.length < zhaoApiEvents.zhaoTotal; zhaoPage += 1) {
+    const zhaoNext = await zhaoRequest('/api/events?kind=all&size=50&page=' + zhaoPage);
+    zhaoAssert.ok(zhaoNext.zhaoList.length, '分页不得在总量前提前结束'); zhaoApiEvents.zhaoList.push(...zhaoNext.zhaoList);
+  }
+  zhaoAssert.equal(zhaoApiEvents.zhaoTotal, zhaoPublic.zhao_events.length); zhaoAssert.equal(zhaoApiEvents.zhaoList.length, zhaoPublic.zhao_events.length);
   for (const zhaoEvent of zhaoApiEvents.zhaoList) { zhaoAssert.equal(typeof zhaoEvent.zhaoPriceKnown, 'boolean'); zhaoAssert.equal(zhaoEvent.zhaoPriceKnown, Boolean(zhaoById.get(zhaoEvent.zhaoId).zhao_price_known)); }
-  zhaoPass(true, '列表API返回43条并以JSON boolean提供价格核实状态');
+  zhaoPass(true, '列表API分页完整返回当前数据库资料，并以JSON boolean提供价格核实状态');
+  zhaoPass(!zhaoSql.includes('zhao-acceptance'), '公开SQL不含本机功能验收分类、活动、账号或业务记录');
   const zhaoApiVideos = await zhaoRequest('/api/videos?size=20'); zhaoPass(zhaoApiVideos.zhaoTotal === 4, '视频API保持4条真实本地影像');
   const zhaoRestored = await zhaoRestoreCheck(zhaoPass);
   zhaoAssert.deepEqual(zhaoSnapshot(), zhaoBefore);
   zhaoPass(Object.keys(zhaoBefore.zhaoAssets).length === 71, '正式12表CHECKSUM、71素材、迁移及两份私有配置前后一致');
   const zhaoColumns = zhaoMysql("SELECT JSON_OBJECT('zhaoTable',TABLE_NAME,'zhaoColumn',COLUMN_NAME,'zhaoType',COLUMN_TYPE,'zhaoNullable',IS_NULLABLE,'zhaoDefault',COLUMN_DEFAULT,'zhaoOrdinal',ORDINAL_POSITION) FROM information_schema.columns WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME LIKE 'zhao\\_%' ORDER BY TABLE_NAME,ORDINAL_POSITION").split(/\r?\n/u).filter(Boolean).map((zhaoLine) => JSON.parse(zhaoLine));
   const zhaoConstraints = zhaoMysql("SELECT JSON_OBJECT('zhaoTable',TABLE_NAME,'zhaoName',CONSTRAINT_NAME,'zhaoType',CONSTRAINT_TYPE) FROM information_schema.table_constraints WHERE CONSTRAINT_SCHEMA=DATABASE() AND TABLE_NAME LIKE 'zhao\\_%' ORDER BY TABLE_NAME,CONSTRAINT_NAME").split(/\r?\n/u).filter(Boolean).map((zhaoLine) => JSON.parse(zhaoLine));
-  const zhaoDirectory = zhaoPath.join(zhaoRoot, 'docs/unification-evidence/step-05'); zhaoFs.mkdirSync(zhaoDirectory, { recursive: true });
+  const zhaoDirectory = zhaoPath.resolve(process.env.ZHAO_EVIDENCE_DIR || zhaoPath.join(zhaoRoot, 'docs/unification-evidence/step-05')); zhaoFs.mkdirSync(zhaoDirectory, { recursive: true });
   const zhaoMeta = { zhaoAuthor: '赵士渤', zhaoStudentId: '24001050205', zhaoDate: zhaoShanghaiDate(), zhaoExecutedAt: new Date().toISOString() };
   zhaoFs.writeFileSync(zhaoPath.join(zhaoDirectory, 'zhao-schema-inventory.json'), JSON.stringify({ zhaoMeta, zhaoCounts, zhaoColumns, zhaoConstraints, zhaoScope: 'read-only schema and aggregate counts; no private rows or credentials' }, null, 2) + '\n');
   zhaoFs.writeFileSync(zhaoPath.join(zhaoDirectory, 'zhao-results.json'), JSON.stringify({ zhaoMeta, zhaoPassed: true, zhaoCheckCount: zhaoChecks.length, zhaoChecks, zhaoCounts, zhaoRestored, zhaoCloudCalls: 0, zhaoNetworkSourceCalls: 0, zhaoBusinessWrites: 0, zhaoOriginalRecordsAssetsConfigsUnchanged: true }, null, 2) + '\n');

@@ -13,7 +13,7 @@ function zhaoExport() {
   for (const zhaoTable of zhaoTables) zhaoAssert.match(zhaoTable, /^zhao_[a-z0-9_]+$/u);
   for (const zhaoTable of zhaoPolicy.zhaoPublicTables) zhaoAssert.ok(zhaoPolicy.zhaoActiveTables.includes(zhaoTable) && !zhaoPolicy.zhaoPrivateTables.includes(zhaoTable));
   for (const zhaoTable of zhaoPolicy.zhaoPublicTables) {
-    const zhaoRecords = zhaoRows(zhaoTable, zhaoConfig);
+    const zhaoRecords = zhaoRows(zhaoTable, zhaoConfig).filter(zhaoRecord => !zhaoRecord.zhao_id.startsWith('zhao-acceptance'));
     for (const zhaoRecord of zhaoRecords) {
       zhaoAssert.ok(!/^zhao-(?:test|fixture|isolated)-/u.test(zhaoRecord.zhao_id), '存在隔离测试夹具，拒绝将其导出为公开业务');
       if ('zhao_source_url' in zhaoRecord) {
@@ -30,7 +30,7 @@ function zhaoExport() {
   const zhaoSchema = zhaoDump(['--no-data', '--skip-add-drop-table'], zhaoTables).replace(/\r\n/gu, '\n');
   zhaoAssert.equal((zhaoSchema.match(/^CREATE TABLE `/gmu) || []).length, zhaoTables.length);
   zhaoAssert.ok(!/^\s*(?:INSERT|REPLACE|DROP|TRUNCATE)\s/imu.test(zhaoSchema), '结构快照不得带数据或删除语句');
-  const zhaoRawData = zhaoDump(['--no-create-info', '--skip-add-locks', '--skip-disable-keys', '--skip-extended-insert', '--complete-insert', '--insert-ignore', '--order-by-primary', '--single-transaction'], zhaoPolicy.zhaoPublicTables);
+  const zhaoRawData = zhaoDump(['--no-create-info', '--skip-add-locks', '--skip-disable-keys', '--skip-extended-insert', '--complete-insert', '--insert-ignore', '--order-by-primary', '--single-transaction', "--where=zhao_id NOT LIKE 'zhao-acceptance%'"], zhaoPolicy.zhaoPublicTables);
   const { zhaoSql, zhaoCounts } = zhaoPublicData(zhaoRawData);
   const zhaoSchemaOutput = '-- 姓名：赵士渤；学号：24001050205；时间：' + zhaoShanghaiDate() + '\n-- Schema reference only: 10 active tables and 2 retained historical tables. No row data.\n-- For a new application database use Flyway V1-V4, then import only zhao-public-data.sql.\n' + zhaoSchema.trimEnd() + '\n';
   const zhaoDirectory = zhaoPath.resolve(process.env.ZHAO_EXPORT_DIR || zhaoPath.join(zhaoRoot, 'backend/java/database'));

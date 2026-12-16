@@ -1,0 +1,1021 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoExecutedAt": "2026-12-16T06:49:51.604Z"
+  },
+  "zhaoCounts": {
+    "zhao_banners": 3,
+    "zhao_categories": 13,
+    "zhao_events": 59,
+    "zhao_favorites": 36,
+    "zhao_files": 0,
+    "zhao_orders": 24,
+    "zhao_reviews": 12,
+    "zhao_sample_orders": 12,
+    "zhao_sample_reviews": 6,
+    "zhao_users": 13,
+    "zhao_venues": 39,
+    "zhao_videos": 4
+  },
+  "zhaoColumns": [
+    {
+      "zhaoType": "varchar(64)",
+      "zhaoTable": "zhao_banners",
+      "zhaoColumn": "zhao_id",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 1,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(100)",
+      "zhaoTable": "zhao_banners",
+      "zhaoColumn": "zhao_title",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 2,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(150)",
+      "zhaoTable": "zhao_banners",
+      "zhaoColumn": "zhao_image",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 3,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(64)",
+      "zhaoTable": "zhao_banners",
+      "zhaoColumn": "zhao_event_id",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 4,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "int",
+      "zhaoTable": "zhao_banners",
+      "zhaoColumn": "zhao_sort",
+      "zhaoDefault": "0",
+      "zhaoOrdinal": 5,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "tinyint(1)",
+      "zhaoTable": "zhao_banners",
+      "zhaoColumn": "zhao_active",
+      "zhaoDefault": "1",
+      "zhaoOrdinal": 6,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(64)",
+      "zhaoTable": "zhao_categories",
+      "zhaoColumn": "zhao_id",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 1,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(40)",
+      "zhaoTable": "zhao_categories",
+      "zhaoColumn": "zhao_name",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 2,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "int",
+      "zhaoTable": "zhao_categories",
+      "zhaoColumn": "zhao_sort",
+      "zhaoDefault": "0",
+      "zhaoOrdinal": 3,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(64)",
+      "zhaoTable": "zhao_events",
+      "zhaoColumn": "zhao_id",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 1,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(64)",
+      "zhaoTable": "zhao_events",
+      "zhaoColumn": "zhao_category",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 2,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(64)",
+      "zhaoTable": "zhao_events",
+      "zhaoColumn": "zhao_venue_id",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 3,
+      "zhaoNullable": "YES"
+    },
+    {
+      "zhaoType": "varchar(10)",
+      "zhaoTable": "zhao_events",
+      "zhaoColumn": "zhao_kind",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 4,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(200)",
+      "zhaoTable": "zhao_events",
+      "zhaoColumn": "zhao_title",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 5,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(30)",
+      "zhaoTable": "zhao_events",
+      "zhaoColumn": "zhao_tag",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 6,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(150)",
+      "zhaoTable": "zhao_events",
+      "zhaoColumn": "zhao_image",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 7,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "decimal(10,2)",
+      "zhaoTable": "zhao_events",
+      "zhaoColumn": "zhao_price",
+      "zhaoDefault": "0.00",
+      "zhaoOrdinal": 8,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "tinyint(1)",
+      "zhaoTable": "zhao_events",
+      "zhaoColumn": "zhao_price_known",
+      "zhaoDefault": "1",
+      "zhaoOrdinal": 9,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(40)",
+      "zhaoTable": "zhao_events",
+      "zhaoColumn": "zhao_city",
+      "zhaoDefault": "",
+      "zhaoOrdinal": 10,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(150)",
+      "zhaoTable": "zhao_events",
+      "zhaoColumn": "zhao_venue",
+      "zhaoDefault": "",
+      "zhaoOrdinal": 11,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "date",
+      "zhaoTable": "zhao_events",
+      "zhaoColumn": "zhao_date",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 12,
+      "zhaoNullable": "YES"
+    },
+    {
+      "zhaoType": "varchar(200)",
+      "zhaoTable": "zhao_events",
+      "zhaoColumn": "zhao_schedule",
+      "zhaoDefault": "",
+      "zhaoOrdinal": 13,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "text",
+      "zhaoTable": "zhao_events",
+      "zhaoColumn": "zhao_description",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 14,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(30)",
+      "zhaoTable": "zhao_events",
+      "zhaoColumn": "zhao_badge",
+      "zhaoDefault": "",
+      "zhaoOrdinal": 15,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "int",
+      "zhaoTable": "zhao_events",
+      "zhaoColumn": "zhao_stock",
+      "zhaoDefault": "0",
+      "zhaoOrdinal": 16,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "tinyint(1)",
+      "zhaoTable": "zhao_events",
+      "zhaoColumn": "zhao_sale_enabled",
+      "zhaoDefault": "0",
+      "zhaoOrdinal": 17,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(1000)",
+      "zhaoTable": "zhao_events",
+      "zhaoColumn": "zhao_source_url",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 18,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(1000)",
+      "zhaoTable": "zhao_events",
+      "zhaoColumn": "zhao_official_url",
+      "zhaoDefault": "",
+      "zhaoOrdinal": 19,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(500)",
+      "zhaoTable": "zhao_events",
+      "zhaoColumn": "zhao_source_note",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 20,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "datetime(3)",
+      "zhaoTable": "zhao_events",
+      "zhaoColumn": "zhao_created_at",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 21,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(64)",
+      "zhaoTable": "zhao_favorites",
+      "zhaoColumn": "zhao_id",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 1,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(64)",
+      "zhaoTable": "zhao_favorites",
+      "zhaoColumn": "zhao_user_id",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 2,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(64)",
+      "zhaoTable": "zhao_favorites",
+      "zhaoColumn": "zhao_event_id",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 3,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(64)",
+      "zhaoTable": "zhao_files",
+      "zhaoColumn": "zhao_id",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 1,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(64)",
+      "zhaoTable": "zhao_files",
+      "zhaoColumn": "zhao_user_id",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 2,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(150)",
+      "zhaoTable": "zhao_files",
+      "zhaoColumn": "zhao_filename",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 3,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "bigint",
+      "zhaoTable": "zhao_files",
+      "zhaoColumn": "zhao_size",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 4,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "datetime(3)",
+      "zhaoTable": "zhao_files",
+      "zhaoColumn": "zhao_created_at",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 5,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(64)",
+      "zhaoTable": "zhao_orders",
+      "zhaoColumn": "zhao_id",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 1,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(64)",
+      "zhaoTable": "zhao_orders",
+      "zhaoColumn": "zhao_user_id",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 2,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(64)",
+      "zhaoTable": "zhao_orders",
+      "zhaoColumn": "zhao_event_id",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 3,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(200)",
+      "zhaoTable": "zhao_orders",
+      "zhaoColumn": "zhao_title",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 4,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(150)",
+      "zhaoTable": "zhao_orders",
+      "zhaoColumn": "zhao_image",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 5,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "int",
+      "zhaoTable": "zhao_orders",
+      "zhaoColumn": "zhao_quantity",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 6,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "decimal(10,2)",
+      "zhaoTable": "zhao_orders",
+      "zhaoColumn": "zhao_unit_price",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 7,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "decimal(12,2)",
+      "zhaoTable": "zhao_orders",
+      "zhaoColumn": "zhao_amount",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 8,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(16)",
+      "zhaoTable": "zhao_orders",
+      "zhaoColumn": "zhao_status",
+      "zhaoDefault": "submitted",
+      "zhaoOrdinal": 9,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(64)",
+      "zhaoTable": "zhao_orders",
+      "zhaoColumn": "zhao_request_key",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 10,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(500)",
+      "zhaoTable": "zhao_orders",
+      "zhaoColumn": "zhao_note",
+      "zhaoDefault": "",
+      "zhaoOrdinal": 11,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "datetime(3)",
+      "zhaoTable": "zhao_orders",
+      "zhaoColumn": "zhao_created_at",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 12,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "datetime(3)",
+      "zhaoTable": "zhao_orders",
+      "zhaoColumn": "zhao_updated_at",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 13,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(64)",
+      "zhaoTable": "zhao_reviews",
+      "zhaoColumn": "zhao_id",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 1,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(64)",
+      "zhaoTable": "zhao_reviews",
+      "zhaoColumn": "zhao_order_id",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 2,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(64)",
+      "zhaoTable": "zhao_reviews",
+      "zhaoColumn": "zhao_user_id",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 3,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(64)",
+      "zhaoTable": "zhao_reviews",
+      "zhaoColumn": "zhao_event_id",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 4,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "int",
+      "zhaoTable": "zhao_reviews",
+      "zhaoColumn": "zhao_rating",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 5,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(1000)",
+      "zhaoTable": "zhao_reviews",
+      "zhaoColumn": "zhao_content",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 6,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "datetime(3)",
+      "zhaoTable": "zhao_reviews",
+      "zhaoColumn": "zhao_created_at",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 7,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(64)",
+      "zhaoTable": "zhao_sample_orders",
+      "zhaoColumn": "zhao_id",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 1,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(200)",
+      "zhaoTable": "zhao_sample_orders",
+      "zhaoColumn": "zhao_title",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 2,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(60)",
+      "zhaoTable": "zhao_sample_orders",
+      "zhaoColumn": "zhao_participant",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 3,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "int",
+      "zhaoTable": "zhao_sample_orders",
+      "zhaoColumn": "zhao_quantity",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 4,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "decimal(10,2)",
+      "zhaoTable": "zhao_sample_orders",
+      "zhaoColumn": "zhao_unit_price",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 5,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(20)",
+      "zhaoTable": "zhao_sample_orders",
+      "zhaoColumn": "zhao_status",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 6,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(500)",
+      "zhaoTable": "zhao_sample_orders",
+      "zhaoColumn": "zhao_note",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 7,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(64)",
+      "zhaoTable": "zhao_sample_reviews",
+      "zhaoColumn": "zhao_id",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 1,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(64)",
+      "zhaoTable": "zhao_sample_reviews",
+      "zhaoColumn": "zhao_order_id",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 2,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "int",
+      "zhaoTable": "zhao_sample_reviews",
+      "zhaoColumn": "zhao_rating",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 3,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(1000)",
+      "zhaoTable": "zhao_sample_reviews",
+      "zhaoColumn": "zhao_content",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 4,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(64)",
+      "zhaoTable": "zhao_users",
+      "zhaoColumn": "zhao_id",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 1,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(32)",
+      "zhaoTable": "zhao_users",
+      "zhaoColumn": "zhao_username",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 2,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(100)",
+      "zhaoTable": "zhao_users",
+      "zhaoColumn": "zhao_email",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 3,
+      "zhaoNullable": "YES"
+    },
+    {
+      "zhaoType": "varchar(32)",
+      "zhaoTable": "zhao_users",
+      "zhaoColumn": "zhao_display_name",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 4,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(100)",
+      "zhaoTable": "zhao_users",
+      "zhaoColumn": "zhao_password_hash",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 5,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(10)",
+      "zhaoTable": "zhao_users",
+      "zhaoColumn": "zhao_role",
+      "zhaoDefault": "user",
+      "zhaoOrdinal": 6,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "tinyint(1)",
+      "zhaoTable": "zhao_users",
+      "zhaoColumn": "zhao_active",
+      "zhaoDefault": "1",
+      "zhaoOrdinal": 7,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "datetime(3)",
+      "zhaoTable": "zhao_users",
+      "zhaoColumn": "zhao_created_at",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 8,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(64)",
+      "zhaoTable": "zhao_venues",
+      "zhaoColumn": "zhao_id",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 1,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(10)",
+      "zhaoTable": "zhao_venues",
+      "zhaoColumn": "zhao_type",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 2,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(150)",
+      "zhaoTable": "zhao_venues",
+      "zhaoColumn": "zhao_name",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 3,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(40)",
+      "zhaoTable": "zhao_venues",
+      "zhaoColumn": "zhao_city",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 4,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(40)",
+      "zhaoTable": "zhao_venues",
+      "zhaoColumn": "zhao_district",
+      "zhaoDefault": "",
+      "zhaoOrdinal": 5,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(40)",
+      "zhaoTable": "zhao_venues",
+      "zhaoColumn": "zhao_brand",
+      "zhaoDefault": "",
+      "zhaoOrdinal": 6,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(300)",
+      "zhaoTable": "zhao_venues",
+      "zhaoColumn": "zhao_address",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 7,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(100)",
+      "zhaoTable": "zhao_venues",
+      "zhaoColumn": "zhao_hours",
+      "zhaoDefault": "",
+      "zhaoOrdinal": 8,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "text",
+      "zhaoTable": "zhao_venues",
+      "zhaoColumn": "zhao_description",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 9,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(1000)",
+      "zhaoTable": "zhao_venues",
+      "zhaoColumn": "zhao_source_url",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 10,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(64)",
+      "zhaoTable": "zhao_videos",
+      "zhaoColumn": "zhao_id",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 1,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(200)",
+      "zhaoTable": "zhao_videos",
+      "zhaoColumn": "zhao_title",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 2,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "text",
+      "zhaoTable": "zhao_videos",
+      "zhaoColumn": "zhao_description",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 3,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(150)",
+      "zhaoTable": "zhao_videos",
+      "zhaoColumn": "zhao_filename",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 4,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(150)",
+      "zhaoTable": "zhao_videos",
+      "zhaoColumn": "zhao_poster",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 5,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(1000)",
+      "zhaoTable": "zhao_videos",
+      "zhaoColumn": "zhao_source_url",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 6,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(200)",
+      "zhaoTable": "zhao_videos",
+      "zhaoColumn": "zhao_creator",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 7,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(200)",
+      "zhaoTable": "zhao_videos",
+      "zhaoColumn": "zhao_license",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 8,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "varchar(1000)",
+      "zhaoTable": "zhao_videos",
+      "zhaoColumn": "zhao_license_url",
+      "zhaoDefault": null,
+      "zhaoOrdinal": 9,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "tinyint(1)",
+      "zhaoTable": "zhao_videos",
+      "zhaoColumn": "zhao_active",
+      "zhaoDefault": "1",
+      "zhaoOrdinal": 10,
+      "zhaoNullable": "NO"
+    },
+    {
+      "zhaoType": "int",
+      "zhaoTable": "zhao_videos",
+      "zhaoColumn": "zhao_sort",
+      "zhaoDefault": "0",
+      "zhaoOrdinal": 11,
+      "zhaoNullable": "NO"
+    }
+  ],
+  "zhaoConstraints": [
+    {
+      "zhaoName": "PRIMARY",
+      "zhaoType": "PRIMARY KEY",
+      "zhaoTable": "zhao_banners"
+    },
+    {
+      "zhaoName": "zhao_banners_ibfk_1",
+      "zhaoType": "FOREIGN KEY",
+      "zhaoTable": "zhao_banners"
+    },
+    {
+      "zhaoName": "PRIMARY",
+      "zhaoType": "PRIMARY KEY",
+      "zhaoTable": "zhao_categories"
+    },
+    {
+      "zhaoName": "zhao_name",
+      "zhaoType": "UNIQUE",
+      "zhaoTable": "zhao_categories"
+    },
+    {
+      "zhaoName": "PRIMARY",
+      "zhaoType": "PRIMARY KEY",
+      "zhaoTable": "zhao_events"
+    },
+    {
+      "zhaoName": "zhao_event_price",
+      "zhaoType": "CHECK",
+      "zhaoTable": "zhao_events"
+    },
+    {
+      "zhaoName": "zhao_event_stock",
+      "zhaoType": "CHECK",
+      "zhaoTable": "zhao_events"
+    },
+    {
+      "zhaoName": "zhao_events_ibfk_1",
+      "zhaoType": "FOREIGN KEY",
+      "zhaoTable": "zhao_events"
+    },
+    {
+      "zhaoName": "zhao_events_ibfk_2",
+      "zhaoType": "FOREIGN KEY",
+      "zhaoTable": "zhao_events"
+    },
+    {
+      "zhaoName": "PRIMARY",
+      "zhaoType": "PRIMARY KEY",
+      "zhaoTable": "zhao_favorites"
+    },
+    {
+      "zhaoName": "zhao_favorite_pair",
+      "zhaoType": "UNIQUE",
+      "zhaoTable": "zhao_favorites"
+    },
+    {
+      "zhaoName": "zhao_favorites_ibfk_1",
+      "zhaoType": "FOREIGN KEY",
+      "zhaoTable": "zhao_favorites"
+    },
+    {
+      "zhaoName": "zhao_favorites_ibfk_2",
+      "zhaoType": "FOREIGN KEY",
+      "zhaoTable": "zhao_favorites"
+    },
+    {
+      "zhaoName": "PRIMARY",
+      "zhaoType": "PRIMARY KEY",
+      "zhaoTable": "zhao_files"
+    },
+    {
+      "zhaoName": "zhao_filename",
+      "zhaoType": "UNIQUE",
+      "zhaoTable": "zhao_files"
+    },
+    {
+      "zhaoName": "zhao_files_ibfk_1",
+      "zhaoType": "FOREIGN KEY",
+      "zhaoTable": "zhao_files"
+    },
+    {
+      "zhaoName": "PRIMARY",
+      "zhaoType": "PRIMARY KEY",
+      "zhaoTable": "zhao_orders"
+    },
+    {
+      "zhaoName": "zhao_order_idempotency",
+      "zhaoType": "UNIQUE",
+      "zhaoTable": "zhao_orders"
+    },
+    {
+      "zhaoName": "zhao_order_quantity",
+      "zhaoType": "CHECK",
+      "zhaoTable": "zhao_orders"
+    },
+    {
+      "zhaoName": "zhao_order_status",
+      "zhaoType": "CHECK",
+      "zhaoTable": "zhao_orders"
+    },
+    {
+      "zhaoName": "zhao_orders_ibfk_1",
+      "zhaoType": "FOREIGN KEY",
+      "zhaoTable": "zhao_orders"
+    },
+    {
+      "zhaoName": "zhao_orders_ibfk_2",
+      "zhaoType": "FOREIGN KEY",
+      "zhaoTable": "zhao_orders"
+    },
+    {
+      "zhaoName": "PRIMARY",
+      "zhaoType": "PRIMARY KEY",
+      "zhaoTable": "zhao_reviews"
+    },
+    {
+      "zhaoName": "zhao_order_id",
+      "zhaoType": "UNIQUE",
+      "zhaoTable": "zhao_reviews"
+    },
+    {
+      "zhaoName": "zhao_review_rating",
+      "zhaoType": "CHECK",
+      "zhaoTable": "zhao_reviews"
+    },
+    {
+      "zhaoName": "zhao_reviews_ibfk_1",
+      "zhaoType": "FOREIGN KEY",
+      "zhaoTable": "zhao_reviews"
+    },
+    {
+      "zhaoName": "zhao_reviews_ibfk_2",
+      "zhaoType": "FOREIGN KEY",
+      "zhaoTable": "zhao_reviews"
+    },
+    {
+      "zhaoName": "zhao_reviews_ibfk_3",
+      "zhaoType": "FOREIGN KEY",
+      "zhaoTable": "zhao_reviews"
+    },
+    {
+      "zhaoName": "PRIMARY",
+      "zhaoType": "PRIMARY KEY",
+      "zhaoTable": "zhao_sample_orders"
+    },
+    {
+      "zhaoName": "zhao_sample_price",
+      "zhaoType": "CHECK",
+      "zhaoTable": "zhao_sample_orders"
+    },
+    {
+      "zhaoName": "zhao_sample_quantity",
+      "zhaoType": "CHECK",
+      "zhaoTable": "zhao_sample_orders"
+    },
+    {
+      "zhaoName": "zhao_sample_status",
+      "zhaoType": "CHECK",
+      "zhaoTable": "zhao_sample_orders"
+    },
+    {
+      "zhaoName": "PRIMARY",
+      "zhaoType": "PRIMARY KEY",
+      "zhaoTable": "zhao_sample_reviews"
+    },
+    {
+      "zhaoName": "zhao_order_id",
+      "zhaoType": "UNIQUE",
+      "zhaoTable": "zhao_sample_reviews"
+    },
+    {
+      "zhaoName": "zhao_sample_rating",
+      "zhaoType": "CHECK",
+      "zhaoTable": "zhao_sample_reviews"
+    },
+    {
+      "zhaoName": "zhao_sample_reviews_ibfk_1",
+      "zhaoType": "FOREIGN KEY",
+      "zhaoTable": "zhao_sample_reviews"
+    },
+    {
+      "zhaoName": "PRIMARY",
+      "zhaoType": "PRIMARY KEY",
+      "zhaoTable": "zhao_users"
+    },
+    {
+      "zhaoName": "zhao_email",
+      "zhaoType": "UNIQUE",
+      "zhaoTable": "zhao_users"
+    },
+    {
+      "zhaoName": "zhao_user_role",
+      "zhaoType": "CHECK",
+      "zhaoTable": "zhao_users"
+    },
+    {
+      "zhaoName": "zhao_username",
+      "zhaoType": "UNIQUE",
+      "zhaoTable": "zhao_users"
+    },
+    {
+      "zhaoName": "PRIMARY",
+      "zhaoType": "PRIMARY KEY",
+      "zhaoTable": "zhao_venues"
+    },
+    {
+      "zhaoName": "PRIMARY",
+      "zhaoType": "PRIMARY KEY",
+      "zhaoTable": "zhao_videos"
+    }
+  ],
+  "zhaoScope": "read-only schema and aggregate counts; no private rows or credentials"
+}

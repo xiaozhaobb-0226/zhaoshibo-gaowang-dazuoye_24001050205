@@ -56,7 +56,7 @@ async function zhaoRestoreCheck(zhaoPass, zhaoExercise) {
     const zhaoCounts = {};
     for (const zhaoTable of zhaoPolicy.zhaoPublicTables) zhaoCounts[zhaoTable] = Number(zhaoMysql('SELECT COUNT(*) FROM `' + zhaoTable + '`', zhaoConfig));
     const zhaoExport = JSON.parse(zhaoFs.readFileSync(zhaoPath.join(zhaoRoot, 'backend/java/database/zhao-public-export.json'), 'utf8'));
-    zhaoPass(JSON.stringify(zhaoCounts) === JSON.stringify(zhaoExport.zhaoPublicRows), '公开SQL实际还原数量与导出清单一致：12分类/25场馆/43内容/3轮播/4视频');
+    zhaoPass(JSON.stringify(zhaoCounts) === JSON.stringify(zhaoExport.zhaoPublicRows), '公开SQL实际还原数量与导出清单一致：' + JSON.stringify(zhaoCounts));
     for (const zhaoTable of [...zhaoPolicy.zhaoPrivateTables, ...zhaoPolicy.zhaoHistoricalTables]) zhaoAssert.equal(Number(zhaoMysql('SELECT COUNT(*) FROM `' + zhaoTable + '`', zhaoConfig)), 0);
     zhaoPass(true, '新库未导入用户/订单/评价/收藏/上传及历史生成行');
     const zhaoEventId = zhaoMysql('SELECT zhao_id FROM zhao_events ORDER BY zhao_id LIMIT 1', zhaoConfig);

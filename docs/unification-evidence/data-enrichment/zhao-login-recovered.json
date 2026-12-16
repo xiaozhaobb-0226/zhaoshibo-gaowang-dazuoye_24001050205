@@ -1,0 +1,18 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoExecutedAt": "2026-12-16T07:00:23.416Z"
+  },
+  "zhaoPassed": true,
+  "zhaoNaturalWindowExpired": true,
+  "zhaoLimitConfigurationUnchanged": true,
+  "zhaoDeletedRateKeys": false,
+  "zhaoActualLoginStatus": 200,
+  "zhaoMeVerified": true,
+  "zhaoSessionLoggedOut": true,
+  "zhaoBusinessWrites": 0,
+  "zhaoCloudCalls": 0,
+  "zhaoNotice": "Waited for original auth IP limit to expire naturally. Did not reset Redis, lower limit or modify passwords. Credentials and JWT not saved."
+}

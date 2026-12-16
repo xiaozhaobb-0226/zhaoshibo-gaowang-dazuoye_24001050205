@@ -1,0 +1,828 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoExecutedAt": "2026-12-16T06:53:39.029Z",
+    "zhaoGitBase": "f2d17cc"
+  },
+  "zhaoSources": {
+    "zhaoDesignGuide": {
+      "zhaoFilename": "高级网页设计I 三级项目实验指导书.docx",
+      "zhaoSha256": "f3455d787704c7a780a6e9cb75136f21025cb1aad4f5bff7233fbdbd2c5ef19b",
+      "zhaoExtraction": "read-only DOCX word/document.xml; P编号包含原文空段落",
+      "zhaoParagraphs": [
+        {
+          "zhaoParagraph": 24,
+          "zhaoText": "1．选题：从课程给定题目中选定一个，或自拟题目（自拟须提供原型稿并经任课教师审核）；一人一题，同一授课班内不得重复选题，选题应与前期四级项目内容基本一致。"
+        },
+        {
+          "zhaoParagraph": 25,
+          "zhaoText": "2．端与路径：PC 端、移动端二选一，不要求响应式；后端在路径 A（真实后端 + 真实数据库）、路径 B（BAAS 平台）、路径 C（本地 JSON / mock）中选择一种，路径 C 不作为推荐方案。"
+        },
+        {
+          "zhaoParagraph": 26,
+          "zhaoText": "3．页面：前台页面不少于 8 页（后台管理页单独计算），必须包含首页（一级）、栏目/列表页（二级）、内容/详情页（三级）、登录页、注册页、个人中心（我的），其余页面自选；每页结构完整（页头、主体、页脚），viewport 设置正确。"
+        },
+        {
+          "zhaoParagraph": 27,
+          "zhaoText": "4．数据与接口：主数据（列表页、详情页）由 JSON 驱动，前端接口不少于 5 个，必须包含列表、详情、搜索；接口风格接近 RESTful，响应格式统一。"
+        },
+        {
+          "zhaoParagraph": 28,
+          "zhaoText": "5．交互与动效：JavaScript 效果不少于 6 个（轮播图、tab 选项卡、滚动监听、本地存储、表单校验、搜索过滤等，至少覆盖其中 3 种）；动画不少于 3 处（canvas、transition、animation 至少覆盖 2 种）。"
+        },
+        {
+          "zhaoParagraph": 29,
+          "zhaoText": "6．登录与注册：具备登录、注册页面及对应接口，表单含基本控件与校验，登录状态可保持；密码加密存储、图形验证码等高阶功能至少实现 1 项。"
+        },
+        {
+          "zhaoParagraph": 30,
+          "zhaoText": "7．后台管理：至少管理 3 个实体，每个实体具备增、删、改、查（列表），并包含搜索与分页；覆盖前台列表与详情的主要内容；未登录访问管理接口须被拦截；具备仪表盘，图表由接口真实数据驱动。"
+        },
+        {
+          "zhaoParagraph": 31,
+          "zhaoText": "8．LLM 调用：实际调用大模型能力支持至少 1 项项目功能（路径 C 可前端直连调用），并在报告中说明调用目的、实现方式与效果。"
+        },
+        {
+          "zhaoParagraph": 32,
+          "zhaoText": "9．规范与资源：***类名、变量、函数、表名以本人姓或名的拼音开头；项目根目录提供 agents.md；文件头注释含姓名、学号、时间；**图片、图标、字体全部本地，禁止 CDN，禁止使用带文字的截图充当页面图片。"
+        },
+        {
+          "zhaoParagraph": 33,
+          "zhaoText": "10．发布与提交：使用 Git 管理版本并在 GitHub/Gitee 公开，或在网络平台发布（至少多次发布）；提交源码包、项目报告、演示视频（MP4，1–3 分钟）及开发过程记录（提示词、、agent）。"
+        },
+        {
+          "zhaoParagraph": 43,
+          "zhaoText": "后端环境（按所选路径）：路径 A 使用 Node.js（Express、KOA）等 + MySQL / SQLite；路径 B 使用 Supabase 等 BAAS；路径 C 使用本地 JSON 文件 + fetch 模拟。"
+        },
+        {
+          "zhaoParagraph": 45,
+          "zhaoText": "禁止使用：Vue、React、jQuery、Bootstrap、任何 UI 组件库与 CSS 框架，以及通过 CDN 在线引入的任何资源。"
+        },
+        {
+          "zhaoParagraph": 165,
+          "zhaoText": "（4）接口测试。使用 Apifox / Postman 逐个测试接口，保存请求与响应截图，作为报告与接口文档的依据。"
+        },
+        {
+          "zhaoParagraph": 229,
+          "zhaoText": "9"
+        },
+        {
+          "zhaoParagraph": 230,
+          "zhaoText": "动画"
+        },
+        {
+          "zhaoParagraph": 231,
+          "zhaoText": "canvas"
+        },
+        {
+          "zhaoParagraph": 274,
+          "zhaoText": "√"
+        },
+        {
+          "zhaoParagraph": 277,
+          "zhaoText": "√"
+        },
+        {
+          "zhaoParagraph": 278,
+          "zhaoText": "√"
+        },
+        {
+          "zhaoParagraph": 280,
+          "zhaoText": "详情页评论"
+        },
+        {
+          "zhaoParagraph": 282,
+          "zhaoText": "（4）仪表盘。使用 ECharts 等绘制不少于 1 个图表（如各分类内容数量、近 7 天新增数量），数据必须来自统计接口，不得写死。"
+        },
+        {
+          "zhaoParagraph": 285,
+          "zhaoText": "（1）规范使用 AI。每次向 AI 提问后保存提示词，记录不少于 10 条，记录标明时间、使用的大模型、提示词。"
+        },
+        {
+          "zhaoParagraph": 286,
+          "zhaoText": "（2）LLM 调用。为项目接入至少 1 项大模型能力（如 AI 客服问答、内容摘要、智能推荐、搜索意图识别、声音识别、图像识别等任何一种）；调用方式合理，密钥不暴露在前端；在报告中说明调用目的、实现方式与效果、LLM 功能页面、运行与请求截图。由于API key的免费额度有限，允许只做界面设计，鼓励申请阿里云、火山引擎、七牛网的免费额度。-----尽量与自己所做内容相关的。"
+        },
+        {
+          "zhaoParagraph": 350,
+          "zhaoText": "9"
+        },
+        {
+          "zhaoParagraph": 358,
+          "zhaoText": "11"
+        },
+        {
+          "zhaoParagraph": 362,
+          "zhaoText": "12"
+        },
+        {
+          "zhaoParagraph": 390,
+          "zhaoText": "19"
+        },
+        {
+          "zhaoParagraph": 448,
+          "zhaoText": "序号"
+        },
+        {
+          "zhaoParagraph": 456,
+          "zhaoText": "2"
+        },
+        {
+          "zhaoParagraph": 469,
+          "zhaoText": "数据库文档"
+        }
+      ],
+      "zhaoScoring": [
+        {
+          "zhaoNumber": 1,
+          "zhaoName": "网站总体设计",
+          "zhaoPoints": 5
+        },
+        {
+          "zhaoNumber": 2,
+          "zhaoName": "网站目录结构",
+          "zhaoPoints": 5
+        },
+        {
+          "zhaoNumber": 3,
+          "zhaoName": "项目规范与命名",
+          "zhaoPoints": 5
+        },
+        {
+          "zhaoNumber": 4,
+          "zhaoName": "页面相似度",
+          "zhaoPoints": 5
+        },
+        {
+          "zhaoNumber": 5,
+          "zhaoName": "项目总体风格与美观度",
+          "zhaoPoints": 5
+        },
+        {
+          "zhaoNumber": 6,
+          "zhaoName": "静态资源与图标方案",
+          "zhaoPoints": 5
+        },
+        {
+          "zhaoNumber": 7,
+          "zhaoName": "列表与列表详情",
+          "zhaoPoints": 5
+        },
+        {
+          "zhaoNumber": 8,
+          "zhaoName": "JavaScript效果设计",
+          "zhaoPoints": 5
+        },
+        {
+          "zhaoNumber": 9,
+          "zhaoName": "动画设计",
+          "zhaoPoints": 5
+        },
+        {
+          "zhaoNumber": 10,
+          "zhaoName": "数据与接口设计",
+          "zhaoPoints": 5
+        },
+        {
+          "zhaoNumber": 11,
+          "zhaoName": "登录与注册",
+          "zhaoPoints": 5
+        },
+        {
+          "zhaoNumber": 12,
+          "zhaoName": "后台管理",
+          "zhaoPoints": 5
+        },
+        {
+          "zhaoNumber": 13,
+          "zhaoName": "图表设计",
+          "zhaoPoints": 5
+        },
+        {
+          "zhaoNumber": 14,
+          "zhaoName": "LLM调用",
+          "zhaoPoints": 5
+        },
+        {
+          "zhaoNumber": 15,
+          "zhaoName": "开发过程记录",
+          "zhaoPoints": 5
+        },
+        {
+          "zhaoNumber": 16,
+          "zhaoName": "演示视频和项目报告",
+          "zhaoPoints": 5
+        },
+        {
+          "zhaoNumber": 17,
+          "zhaoName": "项目发布",
+          "zhaoPoints": 5
+        },
+        {
+          "zhaoNumber": 18,
+          "zhaoName": "扩展技术与效果",
+          "zhaoPoints": 5
+        },
+        {
+          "zhaoNumber": 19,
+          "zhaoName": "创新性与实用性",
+          "zhaoPoints": 5
+        },
+        {
+          "zhaoNumber": 20,
+          "zhaoName": "项目问答",
+          "zhaoPoints": 5
+        }
+      ]
+    },
+    "zhaoWebGuide": {
+      "zhaoFilename": "《Web架构技术》大作业要求.doc",
+      "zhaoSha256": "4ea8adfa7303b04d38be0506368db64fa9ba3310e06260afcbf7b8dab3ec576f",
+      "zhaoExtraction": "read-only binary DOC contiguous UTF-16LE text; not Word page-layout extraction",
+      "zhaoRequirements": "验证类\r2、学时安排：\r课上16学时。\r（二）组织形式\r本项目课上实施，每名学生单独完成项目的编写。出现的问题或疑问可在课上或课下和教师进行沟通。教师在课上对完成情况进行点评，重点难点知识及共性问题进行集中讲解。对于学生感兴趣的问题进行扩展，引导学生发挥创意开发不同的实现方案。\r（三）任务描述\r基于Spring Boot、MyBatis、MyBatis-Plus、MySQL、Java、Redis等Web技术设计并实现一个**系统。整个系统至少满足5张核心业务表。其中：核心业务表建议包括用户表、轮播图表、商品表、订单表和评价表等。此外要求同学利用AI生成对应的前台页面功能，前后台功能完全匹配。\r（四）任务描述\r评分项：功能设计，代码结构，接口设计，数据库设计，MyBatis-Plus框架使用（包含增删改查），swagger使用，文件上传，JWT，Redis使用，后端参数校验，异常处理，日志记录，单元测试，Git提交，附加功能。至少包含16个接口。必须有前端页面。同时：在项目中不要看到mock的字样，要求是实际存在的数据，而不是虚拟的。\r（五）成果提交\r大作业成果物包括：项目报告、项目代码、演示视频。上传网盘，命名为学号+姓名+大作业，示例【18201020101张三-大作业.zip.】\r网盘地址：https://disk.neusoft.edu.cn/#s/EFUIitHm\r要求：\r项目报告参考文档【18201020101张三-项目报告.docx】，\r最终项目代码提交到传到个人账户的库中，个人库名称以姓名（英文全拼）+学号后4位即可，例如：xiaozhang0032。\r演示视频内容首先演示系统功能，接着找一个核心业务功能模块讲解后台各层代码，以及异常，后端参数校验，日志记录等内容。\r注：全部同学参加答辩。\r（AI辅助时，需要进行多轮审查。包括进度、接口、技术等应规范知悉。）"
+    }
+  },
+  "zhaoDatabase": {
+    "zhaoReadOnly": true,
+    "zhaoTables": [
+      "flyway_schema_history",
+      "zhao_banners",
+      "zhao_categories",
+      "zhao_events",
+      "zhao_favorites",
+      "zhao_files",
+      "zhao_orders",
+      "zhao_reviews",
+      "zhao_sample_orders",
+      "zhao_sample_reviews",
+      "zhao_users",
+      "zhao_venues",
+      "zhao_videos"
+    ],
+    "zhaoCounts": {
+      "events": 59,
+      "movies": 4,
+      "unknown-price-archives": 28,
+      "venues": 39,
+      "banners": 3,
+      "videos": 4,
+      "users": 13,
+      "orders": 24,
+      "reviews": 12
+    },
+    "zhaoMigrations": [
+      {
+        "zhaoVersion": "1",
+        "zhaoDescription": "zhao business",
+        "zhaoSuccess": true
+      },
+      {
+        "zhaoVersion": "2",
+        "zhaoDescription": "zhao source schedule",
+        "zhaoSuccess": true
+      },
+      {
+        "zhaoVersion": "3",
+        "zhaoDescription": "zhao media examples",
+        "zhaoSuccess": true
+      },
+      {
+        "zhaoVersion": "4",
+        "zhaoDescription": "zhao price availability",
+        "zhaoSuccess": true
+      }
+    ]
+  },
+  "zhaoRuntime": {
+    "zhaoPlatform": "java",
+    "zhaoExamplesEnabled": false,
+    "zhaoFrontendPages": [
+      "about.html",
+      "assistant.html",
+      "detail.html",
+      "index.html",
+      "list.html",
+      "live.html",
+      "login.html",
+      "orders.html",
+      "profile.html",
+      "register.html",
+      "search.html",
+      "venues.html",
+      "vip.html"
+    ],
+    "zhaoAdminPages": [
+      "categories.html",
+      "commerce.html",
+      "events.html",
+      "index.html",
+      "users.html",
+      "venues.html"
+    ],
+    "zhaoPageStructures": [
+      {
+        "zhaoFile": "about.html",
+        "zhaoViewport": true,
+        "zhaoHeader": true,
+        "zhaoMain": true,
+        "zhaoFooter": true,
+        "zhaoSharedCss": true
+      },
+      {
+        "zhaoFile": "assistant.html",
+        "zhaoViewport": true,
+        "zhaoHeader": true,
+        "zhaoMain": true,
+        "zhaoFooter": true,
+        "zhaoSharedCss": true
+      },
+      {
+        "zhaoFile": "detail.html",
+        "zhaoViewport": true,
+        "zhaoHeader": true,
+        "zhaoMain": true,
+        "zhaoFooter": true,
+        "zhaoSharedCss": true
+      },
+      {
+        "zhaoFile": "index.html",
+        "zhaoViewport": true,
+        "zhaoHeader": true,
+        "zhaoMain": true,
+        "zhaoFooter": true,
+        "zhaoSharedCss": true
+      },
+      {
+        "zhaoFile": "list.html",
+        "zhaoViewport": true,
+        "zhaoHeader": true,
+        "zhaoMain": true,
+        "zhaoFooter": true,
+        "zhaoSharedCss": true
+      },
+      {
+        "zhaoFile": "live.html",
+        "zhaoViewport": true,
+        "zhaoHeader": true,
+        "zhaoMain": true,
+        "zhaoFooter": true,
+        "zhaoSharedCss": true
+      },
+      {
+        "zhaoFile": "login.html",
+        "zhaoViewport": true,
+        "zhaoHeader": true,
+        "zhaoMain": true,
+        "zhaoFooter": true,
+        "zhaoSharedCss": true
+      },
+      {
+        "zhaoFile": "orders.html",
+        "zhaoViewport": true,
+        "zhaoHeader": true,
+        "zhaoMain": true,
+        "zhaoFooter": true,
+        "zhaoSharedCss": true
+      },
+      {
+        "zhaoFile": "profile.html",
+        "zhaoViewport": true,
+        "zhaoHeader": true,
+        "zhaoMain": true,
+        "zhaoFooter": true,
+        "zhaoSharedCss": true
+      },
+      {
+        "zhaoFile": "register.html",
+        "zhaoViewport": true,
+        "zhaoHeader": true,
+        "zhaoMain": true,
+        "zhaoFooter": true,
+        "zhaoSharedCss": true
+      },
+      {
+        "zhaoFile": "search.html",
+        "zhaoViewport": true,
+        "zhaoHeader": true,
+        "zhaoMain": true,
+        "zhaoFooter": true,
+        "zhaoSharedCss": true
+      },
+      {
+        "zhaoFile": "venues.html",
+        "zhaoViewport": true,
+        "zhaoHeader": true,
+        "zhaoMain": true,
+        "zhaoFooter": true,
+        "zhaoSharedCss": true
+      },
+      {
+        "zhaoFile": "vip.html",
+        "zhaoViewport": true,
+        "zhaoHeader": true,
+        "zhaoMain": true,
+        "zhaoFooter": true,
+        "zhaoSharedCss": true
+      },
+      {
+        "zhaoFile": "admin/categories.html",
+        "zhaoViewport": true,
+        "zhaoHeader": true,
+        "zhaoMain": true,
+        "zhaoFooter": true,
+        "zhaoSharedCss": true
+      },
+      {
+        "zhaoFile": "admin/commerce.html",
+        "zhaoViewport": true,
+        "zhaoHeader": true,
+        "zhaoMain": true,
+        "zhaoFooter": true,
+        "zhaoSharedCss": true
+      },
+      {
+        "zhaoFile": "admin/events.html",
+        "zhaoViewport": true,
+        "zhaoHeader": true,
+        "zhaoMain": true,
+        "zhaoFooter": true,
+        "zhaoSharedCss": true
+      },
+      {
+        "zhaoFile": "admin/index.html",
+        "zhaoViewport": true,
+        "zhaoHeader": true,
+        "zhaoMain": true,
+        "zhaoFooter": true,
+        "zhaoSharedCss": true
+      },
+      {
+        "zhaoFile": "admin/users.html",
+        "zhaoViewport": true,
+        "zhaoHeader": true,
+        "zhaoMain": true,
+        "zhaoFooter": true,
+        "zhaoSharedCss": true
+      },
+      {
+        "zhaoFile": "admin/venues.html",
+        "zhaoViewport": true,
+        "zhaoHeader": true,
+        "zhaoMain": true,
+        "zhaoFooter": true,
+        "zhaoSharedCss": true
+      }
+    ],
+    "zhaoBusinessPaths": 43,
+    "zhaoBusinessOperations": 47,
+    "zhaoOperations": [
+      {
+        "zhaoMethod": "PUT",
+        "zhaoPath": "/api/me/profile",
+        "zhaoSummary": "修改本人昵称和联系邮箱，验证当前密码；不代表邮箱已验证",
+        "zhaoProtected": true
+      },
+      {
+        "zhaoMethod": "PUT",
+        "zhaoPath": "/api/me/password",
+        "zhaoSummary": "验证旧密码修改本人密码，所有旧JWT因密码指纹变化失效",
+        "zhaoProtected": true
+      },
+      {
+        "zhaoMethod": "PUT",
+        "zhaoPath": "/api/admin/videos/{zhaoId}",
+        "zhaoSummary": "编辑本地视频资料",
+        "zhaoProtected": true
+      },
+      {
+        "zhaoMethod": "PUT",
+        "zhaoPath": "/api/admin/venues/{zhaoId}",
+        "zhaoSummary": "编辑场馆",
+        "zhaoProtected": true
+      },
+      {
+        "zhaoMethod": "PUT",
+        "zhaoPath": "/api/admin/users/{zhaoId}",
+        "zhaoSummary": "编辑用户及角色状态",
+        "zhaoProtected": true
+      },
+      {
+        "zhaoMethod": "PUT",
+        "zhaoPath": "/api/admin/orders/{zhaoId}/status",
+        "zhaoSummary": "确认、完成或取消真实预约订单",
+        "zhaoProtected": true
+      },
+      {
+        "zhaoMethod": "PUT",
+        "zhaoPath": "/api/admin/events/{zhaoId}",
+        "zhaoSummary": "编辑内容，按行锁与订单名额操作互斥",
+        "zhaoProtected": true
+      },
+      {
+        "zhaoMethod": "PUT",
+        "zhaoPath": "/api/admin/categories/{zhaoId}",
+        "zhaoSummary": "编辑分类并清除Redis缓存",
+        "zhaoProtected": true
+      },
+      {
+        "zhaoMethod": "PUT",
+        "zhaoPath": "/api/admin/banners/{zhaoId}",
+        "zhaoSummary": "编辑轮播图",
+        "zhaoProtected": true
+      },
+      {
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/reviews",
+        "zhaoSummary": "真实已完成订单的评价列表",
+        "zhaoProtected": false
+      },
+      {
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/reviews",
+        "zhaoSummary": "对本人已完成订单提交一次评价",
+        "zhaoProtected": true
+      },
+      {
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/orders",
+        "zhaoSummary": "本人订单列表、搜索和分页",
+        "zhaoProtected": true
+      },
+      {
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/orders",
+        "zhaoSummary": "创建实际预约订单，事务扣减名额，幂等重试",
+        "zhaoProtected": true
+      },
+      {
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/orders/{zhaoId}/cancel",
+        "zhaoSummary": "取消本人待确认订单并归还名额",
+        "zhaoProtected": true
+      },
+      {
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/me/favorites",
+        "zhaoSummary": "本人想看收藏",
+        "zhaoProtected": true
+      },
+      {
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/me/favorites",
+        "zhaoSummary": "添加想看收藏",
+        "zhaoProtected": true
+      },
+      {
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/auth/register",
+        "zhaoSummary": "注册普通用户",
+        "zhaoProtected": false
+      },
+      {
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/auth/logout",
+        "zhaoSummary": "注销当前JWT会话",
+        "zhaoProtected": true
+      },
+      {
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/auth/login",
+        "zhaoSummary": "登录并建立Redis会话，返回JWT",
+        "zhaoProtected": false
+      },
+      {
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/ai/chat",
+        "zhaoSummary": "服务端真实模型问答，密钥不进入前端",
+        "zhaoProtected": false
+      },
+      {
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/admin/videos",
+        "zhaoSummary": "新增具有来源与授权的本地视频",
+        "zhaoProtected": true
+      },
+      {
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/admin/venues",
+        "zhaoSummary": "新增有来源的真实场馆",
+        "zhaoProtected": true
+      },
+      {
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/admin/users",
+        "zhaoSummary": "管理员新增用户，BCrypt密码存储",
+        "zhaoProtected": true
+      },
+      {
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/admin/files",
+        "zhaoSummary": "上传图片：内容校验、重编码、UUID命名",
+        "zhaoProtected": true
+      },
+      {
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/admin/events",
+        "zhaoSummary": "新增有来源信息的演出内容",
+        "zhaoProtected": true
+      },
+      {
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/admin/categories",
+        "zhaoSummary": "新增分类",
+        "zhaoProtected": true
+      },
+      {
+        "zhaoMethod": "POST",
+        "zhaoPath": "/api/admin/banners",
+        "zhaoSummary": "新增轮播图",
+        "zhaoProtected": true
+      },
+      {
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/videos",
+        "zhaoSummary": "有来源及授权说明的本地真实演出影像",
+        "zhaoProtected": false
+      },
+      {
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/venues/{zhaoId}",
+        "zhaoSummary": "场馆详情",
+        "zhaoProtected": false
+      },
+      {
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/venues",
+        "zhaoSummary": "场馆列表及搜索分页",
+        "zhaoProtected": false
+      },
+      {
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/venues/search",
+        "zhaoSummary": "场馆列表及搜索分页",
+        "zhaoProtected": false
+      },
+      {
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/system",
+        "zhaoSummary": "系统运行方式和业务范围",
+        "zhaoProtected": false
+      },
+      {
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/orders/{zhaoId}",
+        "zhaoSummary": "本人订单详情，防止越权读取",
+        "zhaoProtected": true
+      },
+      {
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/me",
+        "zhaoSummary": "获取当前用户",
+        "zhaoProtected": true
+      },
+      {
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/home",
+        "zhaoSummary": "首页演出、电影及轮播数据",
+        "zhaoProtected": false
+      },
+      {
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/events/{zhaoId}",
+        "zhaoSummary": "按URL编号查询完整内容",
+        "zhaoProtected": false
+      },
+      {
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/events",
+        "zhaoSummary": "演出列表及关键词搜索、筛选、分页",
+        "zhaoProtected": false
+      },
+      {
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/events/search",
+        "zhaoSummary": "演出列表及关键词搜索、筛选、分页",
+        "zhaoProtected": false
+      },
+      {
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/categories",
+        "zhaoSummary": "分类列表，Redis缓存60秒",
+        "zhaoProtected": false
+      },
+      {
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/banners",
+        "zhaoSummary": "启用的轮播图",
+        "zhaoProtected": false
+      },
+      {
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/ai/status",
+        "zhaoSummary": "AI配置状态，不返回密钥",
+        "zhaoProtected": false
+      },
+      {
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/admin/{zhaoEntity}",
+        "zhaoSummary": "后台实体列表、搜索与MyBatis-Plus分页",
+        "zhaoProtected": true
+      },
+      {
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/admin/{zhaoEntity}/{zhaoId}",
+        "zhaoSummary": "后台读取实体完整信息",
+        "zhaoProtected": true
+      },
+      {
+        "zhaoMethod": "DELETE",
+        "zhaoPath": "/api/admin/{zhaoEntity}/{zhaoId}",
+        "zhaoSummary": "删除可删除实体，引用约束保护业务数据",
+        "zhaoProtected": true
+      },
+      {
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/admin/stat/overview",
+        "zhaoSummary": "数据库聚合统计，驱动前台仪表盘",
+        "zhaoProtected": true
+      },
+      {
+        "zhaoMethod": "GET",
+        "zhaoPath": "/api/admin/options",
+        "zhaoSummary": "表单分类、场馆、内容和本地图片选项",
+        "zhaoProtected": true
+      },
+      {
+        "zhaoMethod": "DELETE",
+        "zhaoPath": "/api/me/favorites/{zhaoId}",
+        "zhaoSummary": "取消本人想看收藏",
+        "zhaoProtected": true
+      }
+    ],
+    "zhaoHomeEvents": 55,
+    "zhaoHomeMovies": 4,
+    "zhaoVideos": 4,
+    "zhaoUnauthorizedStatus": 401,
+    "zhaoInvalidPageStatus": 400,
+    "zhaoMissingDetailStatus": 404,
+    "zhaoAiConfigured": true,
+    "zhaoAiMode": "llm",
+    "zhaoAiModel": "glm-4-flash-250414"
+  },
+  "zhaoExistingEvidence": [
+    {
+      "zhaoFile": "docs/unification-evidence/step-01/zhao-results.json",
+      "zhaoSha256": "cc16c7f9841abb659e0bbe3b283194d1cc994dec3a2611bce7bfdf2d852d9777",
+      "zhaoChecks": 46,
+      "zhaoPassed": true,
+      "zhaoScope": "existing evidence read only; not re-executed during step 02"
+    },
+    {
+      "zhaoFile": "docs/unification-evidence/step-01/carousel/zhao-results.json",
+      "zhaoSha256": "ca8270e0f1d287271ddd79649d8db39d3435e1a845b3da713e61ac6500d7170d",
+      "zhaoChecks": 30,
+      "zhaoPassed": true,
+      "zhaoScope": "existing evidence read only; not re-executed during step 02"
+    },
+    {
+      "zhaoFile": "docs/unification-evidence/step-01/visual/zhao-visual-results.json",
+      "zhaoSha256": "3500953dde4ee242b1b94fad2def678ae13bb2138cf9c70c6f645e353b5c287a",
+      "zhaoChecks": 30,
+      "zhaoPassed": true,
+      "zhaoScope": "existing evidence read only; not re-executed during step 02"
+    },
+    {
+      "zhaoFile": "docs/unification-evidence/step-01/account/zhao-browser-results.json",
+      "zhaoSha256": "0cf6f27f13efc2c305a60db9d1f7ed0535771e72cd8a69187f649fbec36540bc",
+      "zhaoChecks": 26,
+      "zhaoPassed": true,
+      "zhaoScope": "existing evidence read only; not re-executed during step 02"
+    },
+    {
+      "zhaoFile": "docs/media-library-evidence/api/zhao-api-results.json",
+      "zhaoSha256": "b2de19257a1182991efc351842eaa06ebf1276eb3e284378211d51ab14c993f2",
+      "zhaoChecks": 270,
+      "zhaoPassed": true,
+      "zhaoScope": "existing evidence read only; not re-executed during step 02"
+    }
+  ],
+  "zhaoExistingJunit": [
+    {
+      "zhaoName": "zhaoUnitTest",
+      "zhaoAvailable": false
+    },
+    {
+      "zhaoName": "zhaoIntegrationTest",
+      "zhaoAvailable": false
+    }
+  ],
+  "zhaoPromptEntriesAtCheck": 41,
+  "zhaoDocumentationChecks": [
+    "20个高级网页设计评分项、16个Web核验项、11个整改项均唯一",
+    "评分项名称逐项对应原始评分表，正文项目内文件路径全部存在"
+  ],
+  "zhaoNoBusinessWrites": true,
+  "zhaoCloudCalls": 0,
+  "zhaoPassed": true
+}
