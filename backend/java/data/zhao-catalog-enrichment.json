@@ -1,5 +1,10 @@
 {
-  "zhaoMeta": { "zhaoAuthor": "赵士渤", "zhaoStudentId": "24001050205", "zhaoDate": "2026-12-16", "zhaoNotice": "人工核对的公开事实摘要，不复制原文或海报；未知价、地址不推测，历史音乐节非当前售票。" },
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoNotice": "人工核对的公开事实摘要；12条真实配图的来源、性质与摘要见zhao-real-covers.json，使用公开图片不表示获得再分发许可。未知票价不推测，历史音乐节不是当前售票。"
+  },
   "zhaoSources": {
     "zhaoBeijing": "https://whlyj.beijing.gov.cn/ggfw/wh/202009/t20200904_1997492.html",
     "zhaoDisney": "https://www.shanghaidisneyresort.com/",
@@ -8,24 +13,167 @@
     "zhaoGuangzhouFestival": "https://www.gzns.gov.cn/zwgk/zwdt/content/post_10978858.html",
     "zhaoCinema": "https://whlyj.sh.gov.cn/cmsres/58/58faf673f7014d7e9f351127ddbf24b9/06d123d5dd0e819dcec934d9e50bdb2d.pdf"
   },
-  "zhaoColumns": ["zhaoIdSuffix", "zhaoTitle", "zhaoCategory", "zhaoCity", "zhaoVenue", "zhaoDate", "zhaoSchedule", "zhaoSource", "zhaoImage"],
+  "zhaoColumns": [
+    "zhaoIdSuffix",
+    "zhaoTitle",
+    "zhaoCategory",
+    "zhaoCity",
+    "zhaoVenue",
+    "zhaoDate",
+    "zhaoSchedule",
+    "zhaoSource",
+    "zhaoImage"
+  ],
   "zhaoRecords": [
-    ["improv-comedy", "即兴喜剧爆笑之夜精品秀", "comedy", "北京", "北京脱口秀空间剧场", "2026-12-14", "2026年12月14日至20日公示周，具体场次见来源", "zhaoBeijing", "zhao-art-comedy.svg"],
-    ["single-comedy", "单立人喜剧脱口秀专场", "comedy", "北京", "单立人DownTown", "2026-12-14", "2026年12月14日至20日公示周，具体场次见来源", "zhaoBeijing", "zhao-art-comedy.svg"],
-    ["magic-comedy", "沉浸式魔术脱口秀《盒子里的奇迹》", "comedy", "北京", "南阳共享际剧场·绿盒子", "2026-12-17", "2026年12月17日19:30公示场次", "zhaoBeijing", "zhao-art-comedy.svg"],
-    ["deyun-guangde", "德云社相声大会·广德楼戏园", "crosstalk", "北京", "广德楼戏园", "2026-12-14", "2026年12月14日至20日公示周，具体场次见来源", "zhaoBeijing", "zhao-art-stage.svg"],
-    ["laoshe-crosstalk", "老舍茶馆京味儿相声专场", "crosstalk", "北京", "老舍茶馆", "2026-12-18", "2026年12月18日16:30公示场次", "zhaoBeijing", "zhao-art-stage.svg"],
-    ["fayzz-live", "Fayzz + Shanghai Qiutian 巡演2026", "live", "北京", "MAO Livehouse北京(东郎店)", "2026-12-17", "2026年12月17日20:00公示场次", "zhaoBeijing", "zhao-art-stage.svg"],
-    ["xuxiake-dance", "舞剧《徐霞客》", "dance", "北京", "国家大剧院歌剧院", "2026-12-17", "2026年12月17日19:00公示场次", "zhaoBeijing", "zhao-art-stage.svg"],
-    ["chensa-piano", "陈萨钢琴独奏音乐会", "music", "北京", "国家大剧院音乐厅", "2026-12-17", "2026年12月17日19:30公示场次", "zhaoBeijing", "zhao-art-stage.svg"],
-    ["shanghai-disney", "上海迪士尼乐园·游园资料", "park", "上海", "上海迪士尼乐园", null, "开放时间、预约和票务以园区官方当日公告为准", "zhaoDisney", "zhao-art-park.svg"],
-    ["chimelong-paradise", "广州长隆欢乐世界·游园资料", "park", "广州", "长隆欢乐世界", null, "开放时间及适用票种以园区官方公告为准", "zhaoChimelong", "zhao-art-park.svg"],
-    ["beijing-strawberry-2026", "2026北京超级草莓音乐节·历史资料", "festival", "北京", "北京世园飞行营地", "2026-05-02", "2026年5月2日至4日；历史档期，不是当前在售", "zhaoBeijingFestival", "zhao-art-stage.svg"],
-    ["guangzhou-strawberry-2026", "2026广州草莓音乐节·音乐季计划资料", "festival", "广州", "", null, "2026年南沙官方音乐季计划；具体档期、场地未从该来源核实，历史计划非当前售票", "zhaoGuangzhouFestival", "zhao-art-stage.svg"]
+    [
+      "improv-comedy",
+      "即兴喜剧爆笑之夜精品秀",
+      "comedy",
+      "北京",
+      "北京脱口秀空间剧场",
+      "2026-12-14",
+      "2026年12月14日至20日公示周，具体场次见来源",
+      "zhaoBeijing",
+      "zhao-real-improv-comedy-e9ecc7e9aae6.webp"
+    ],
+    [
+      "single-comedy",
+      "单立人喜剧脱口秀专场",
+      "comedy",
+      "北京",
+      "单立人DownTown",
+      "2026-12-14",
+      "2026年12月14日至20日公示周，具体场次见来源",
+      "zhaoBeijing",
+      "zhao-real-single-comedy-d2405bac8877.webp"
+    ],
+    [
+      "magic-comedy",
+      "沉浸式魔术脱口秀《盒子里的奇迹》",
+      "comedy",
+      "北京",
+      "南阳共享际剧场·绿盒子",
+      "2026-12-17",
+      "2026年12月17日19:30公示场次",
+      "zhaoBeijing",
+      "zhao-real-magic-comedy-5e194509aa87.webp"
+    ],
+    [
+      "deyun-guangde",
+      "德云社相声大会·广德楼戏园",
+      "crosstalk",
+      "北京",
+      "广德楼戏园",
+      "2026-12-14",
+      "2026年12月14日至20日公示周，具体场次见来源",
+      "zhaoBeijing",
+      "zhao-real-deyun-guangde-72d8848c0ad6.webp"
+    ],
+    [
+      "laoshe-crosstalk",
+      "老舍茶馆京味儿相声专场",
+      "crosstalk",
+      "北京",
+      "老舍茶馆",
+      "2026-12-18",
+      "2026年12月18日16:30公示场次",
+      "zhaoBeijing",
+      "zhao-real-laoshe-crosstalk-ec9e487fc1cf.webp"
+    ],
+    [
+      "fayzz-live",
+      "Fayzz + Shanghai Qiutian 巡演2026",
+      "live",
+      "北京",
+      "MAO Livehouse北京(东郎店)",
+      "2026-12-17",
+      "2026年12月17日20:00公示场次",
+      "zhaoBeijing",
+      "zhao-real-fayzz-live-0056bb44f75f.webp"
+    ],
+    [
+      "xuxiake-dance",
+      "舞剧《徐霞客》",
+      "dance",
+      "北京",
+      "国家大剧院歌剧院",
+      "2026-12-17",
+      "2026年12月17日19:00公示场次",
+      "zhaoBeijing",
+      "zhao-real-xuxiake-dance-fc8314d0f8fb.webp"
+    ],
+    [
+      "chensa-piano",
+      "陈萨钢琴独奏音乐会",
+      "music",
+      "北京",
+      "国家大剧院音乐厅",
+      "2026-12-17",
+      "2026年12月17日19:30公示场次",
+      "zhaoBeijing",
+      "zhao-real-chensa-piano-d090cdaf5957.webp"
+    ],
+    [
+      "shanghai-disney",
+      "上海迪士尼乐园·游园资料",
+      "park",
+      "上海",
+      "上海迪士尼乐园",
+      null,
+      "开放时间、预约和票务以园区官方当日公告为准",
+      "zhaoDisney",
+      "zhao-real-shanghai-disney-4408372e09a8.webp"
+    ],
+    [
+      "chimelong-paradise",
+      "广州长隆欢乐世界·游园资料",
+      "park",
+      "广州",
+      "长隆欢乐世界",
+      null,
+      "开放时间及适用票种以园区官方公告为准",
+      "zhaoChimelong",
+      "zhao-real-chimelong-paradise-3ddd5cc29e66.webp"
+    ],
+    [
+      "beijing-strawberry-2026",
+      "2026北京超级草莓音乐节·历史资料",
+      "festival",
+      "北京",
+      "北京世园飞行营地",
+      "2026-05-02",
+      "2026年5月2日至4日；历史档期，不是当前在售",
+      "zhaoBeijingFestival",
+      "zhao-real-beijing-strawberry-2026-078f499f175c.webp"
+    ],
+    [
+      "guangzhou-strawberry-2026",
+      "2026广州超级草莓音乐节·历史资料",
+      "festival",
+      "广州",
+      "广州南沙音乐秀场",
+      "2026-09-25",
+      "2026年9月25日至27日；历史档期，不是当前在售",
+      "zhaoGuangzhouFestival",
+      "zhao-real-guangzhou-strawberry-2026-47f7065c222b.webp"
+    ]
   ],
   "zhaoCinemas": [
-    { "zhaoId": "zhao-public-cinema-daguangming", "zhaoName": "大光明电影院", "zhaoCity": "上海" },
-    { "zhaoId": "zhao-public-cinema-guotai", "zhaoName": "国泰电影院", "zhaoCity": "上海" },
-    { "zhaoId": "zhao-public-cinema-poly-tiananmen", "zhaoName": "保利国际影城(天安门店)", "zhaoCity": "北京", "zhaoSource": "zhaoBeijing" }
+    {
+      "zhaoId": "zhao-public-cinema-daguangming",
+      "zhaoName": "大光明电影院",
+      "zhaoCity": "上海"
+    },
+    {
+      "zhaoId": "zhao-public-cinema-guotai",
+      "zhaoName": "国泰电影院",
+      "zhaoCity": "上海"
+    },
+    {
+      "zhaoId": "zhao-public-cinema-poly-tiananmen",
+      "zhaoName": "保利国际影城(天安门店)",
+      "zhaoCity": "北京",
+      "zhaoSource": "zhaoBeijing"
+    }
   ]
 }

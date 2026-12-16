@@ -27,7 +27,10 @@ try {
         if ($zhaoActual -ne (Get-FileHash -LiteralPath $zhaoSource -Algorithm SHA256).Hash) { throw 'Archive bytes differ from source' }
     }
     zhaoPass $true 'Every archive entry matches its source SHA256'
-    zhaoPass (@($zhaoNames | Where-Object { $_.StartsWith('assests/') }).Count -eq 71) 'All 71 original assets are included'
+    $zhaoOriginalAssets = Get-Content -LiteralPath (Join-Path $zhaoRoot 'backend/java/data/zhao-original-assets.json') -Encoding UTF8 -Raw | ConvertFrom-Json
+    $zhaoRealCovers = Get-Content -LiteralPath (Join-Path $zhaoRoot 'backend/java/data/zhao-real-covers.json') -Encoding UTF8 -Raw | ConvertFrom-Json
+    zhaoPass ($zhaoOriginalAssets.zhaoFiles.Count -eq 71 -and @($zhaoOriginalAssets.zhaoFiles | Where-Object { $zhaoNames -notcontains $_.zhaoPath -or (Get-FileHash -LiteralPath (Join-Path $zhaoRoot $_.zhaoPath) -Algorithm SHA256).Hash -ne $_.zhaoSha256 }).Count -eq 0) 'All 71 original assets retained with original SHA256'
+    zhaoPass ($zhaoRealCovers.zhaoRecords.Count -eq 12 -and @($zhaoRealCovers.zhaoRecords | Where-Object { $zhaoNames -notcontains ('assests/images/' + $_.zhaoPatch.zhaoImage) -or (Get-FileHash -LiteralPath (Join-Path $zhaoRoot ('assests/images/' + $_.zhaoPatch.zhaoImage)) -Algorithm SHA256).Hash -ne $_.zhaoSha256 }).Count -eq 0) 'All twelve source-backed new covers and their manifest retained'
     zhaoPass ($zhaoNames -contains 'backend/java/data/zhao-data-policy.json' -and $zhaoNames -contains 'backend/java/data/zhao-video-library.json') 'Unified policy and four-video manifest included'
     zhaoPass ($zhaoNames -notcontains 'backend/java/data/zhao-showcase.json') 'Historical generated business manifest excluded'
     zhaoPass ($zhaoNames -contains '.gitattributes') 'SQL LF checkout policy included'

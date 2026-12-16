@@ -28,12 +28,14 @@ foreach ($zhaoFolder in @('admin', 'css', 'js', 'assests', 'scripts', 'backend/j
 foreach ($zhaoItem in Get-ChildItem -LiteralPath (Join-Path $zhaoRoot 'docs/unification-evidence') -Recurse -File) {
     $zhaoRelative = $zhaoItem.FullName.Substring($zhaoRoot.Length + 1).Replace('\', '/')
     if ($zhaoItem.Name -eq 'zhao-inventory.json') { continue }
-    if ($zhaoRelative -match '^docs/unification-evidence/completion/(?:delivery|package[^/]*)/') { continue }
-    if ($zhaoItem.Extension -in @('.json', '.md') -or $zhaoRelative.StartsWith('docs/unification-evidence/completion/') -or $zhaoRelative -match '^docs/unification-evidence/step-09/zhao-(?:ai-live|effects)-[^/]+\.jpg$|^docs/unification-evidence/step-08/zhao-(?:chrome|edge)-swagger\.png$') { zhaoAddFile $zhaoRelative }
+    if ($zhaoRelative -match '^docs/unification-evidence/(?:completion|real-covers)/(?:delivery|package[^/]*)/') { continue }
+    if ($zhaoItem.Extension -in @('.json', '.md') -or $zhaoRelative.StartsWith('docs/unification-evidence/completion/') -or $zhaoRelative -match '^docs/unification-evidence/step-09/zhao-(?:ai-live|effects)-[^/]+\.jpg$|^docs/unification-evidence/step-08/zhao-(?:chrome|edge)-swagger\.png$|^docs/unification-evidence/real-covers/browser/zhao-(?:list-(?:comedy|festival|park)|chrome-zhao-public-(?:single-comedy|fayzz-live))\.jpg$') { zhaoAddFile $zhaoRelative }
 }
 Get-ChildItem -LiteralPath (Join-Path $zhaoRoot 'docs') -Filter '*.md' -File | Where-Object { $_.Name -notmatch '^project-report|^stage-|^ai-prompts|^report-' } | ForEach-Object { zhaoAddFile ('docs/' + $_.Name) }
 foreach ($zhaoFile in @('README.md', 'docs/zhao-unified.postman_collection.json', 'agents.md', '.gitignore', '.gitattributes', '.env.java.example', '.env.example', 'backend/java/pom.xml', 'backend/java/data/zhao-damai-public.json', 'backend/java/data/zhao-media-library.json', 'backend/java/data/zhao-video-library.json', 'backend/java/data/zhao-data-policy.json', '24001050205-zhaoshibo-interface.md', '24001050205-zhaoshibo-database.md', '24001050205-zhaoshibo-prompt.md')) { zhaoAddFile $zhaoFile }
 zhaoAddFile 'backend/java/data/zhao-catalog-enrichment.json'
+zhaoAddFile 'backend/java/data/zhao-real-covers.json'
+zhaoAddFile 'backend/java/data/zhao-original-assets.json'
 $zhaoPrivateValues = [Collections.Generic.List[string]]::new()
 foreach ($zhaoPrivateFile in @('.env.java.properties', '.env')) {
     $zhaoPrivatePath = Join-Path $zhaoRoot $zhaoPrivateFile

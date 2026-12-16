@@ -1,0 +1,295 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoBaselineGitCommit": "f76c72308998ac4cf78de3614d98ea78ef161ba9",
+    "zhaoNotice": "本轮更新前已提交的71份素材，逐文件从Git对象核验；后续新增图片另有来源清单，不纳入历史基线。"
+  },
+  "zhaoFiles": [
+    {
+      "zhaoPath": "assests/fonts/demo.css",
+      "zhaoSha256": "654cb16861f47d9bdbefbad2badb2cbbbeab2ccba2a1883ea795d9b53811fc69"
+    },
+    {
+      "zhaoPath": "assests/fonts/demo_index.html",
+      "zhaoSha256": "a3d25a7e493ded8827b09d2b50207a8b950184b861faf4df7583d0a809b654b3"
+    },
+    {
+      "zhaoPath": "assests/fonts/iconfont.css",
+      "zhaoSha256": "4f8fa613893506441665cae6c70d4cac8feb65aa527f2e2257f84d4a3c915557"
+    },
+    {
+      "zhaoPath": "assests/fonts/iconfont.js",
+      "zhaoSha256": "efe7cfac879f7f57acac0c7bd55942434df9986ee6927d9d4213b8fb4e2f0d80"
+    },
+    {
+      "zhaoPath": "assests/fonts/iconfont.json",
+      "zhaoSha256": "d4523b485063fa216b37a16db3c5c0d539005ad22300318722145550f8e8f151"
+    },
+    {
+      "zhaoPath": "assests/fonts/iconfont.ttf",
+      "zhaoSha256": "8b9f15d33eaad7200f2255f59bb275a5249e4b9ef746bc21da760907917e61e0"
+    },
+    {
+      "zhaoPath": "assests/fonts/iconfont.woff",
+      "zhaoSha256": "e6f109390a9f0c72c0b3fa43a85d663d8afa5960bad104199089c12403d9e717"
+    },
+    {
+      "zhaoPath": "assests/fonts/iconfont.woff2",
+      "zhaoSha256": "d36b44ed953c72224457daaa7eff1e8c9e2d20f7ba1b29dbd643053b0d9bba47"
+    },
+    {
+      "zhaoPath": "assests/fonts/zhao-navigation.svg",
+      "zhaoSha256": "dbab8f61b142aefda623bcdfdb22bcb1be335ae1161287175afc69cd380090a7"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-art-comedy.svg",
+      "zhaoSha256": "5d08ab24db286ba93c919ed5b89800c2d7c207920417c68292ac9e2032cdf7ac"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-art-park.svg",
+      "zhaoSha256": "1ea02d2ef73720e79d61770e57e429919d7b50b1e69d3ea2e47753a2b57d0235"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-art-sport.svg",
+      "zhaoSha256": "e13b7f79c808976f314be5cb1b1ec6e21f58228e6b10e1078ff97785038afa11"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-art-stage.svg",
+      "zhaoSha256": "839c35bdea3f8bbb86adf0d8450c4dff69d17dce44433b7f6b90aaf6b7ce21b3"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-brand-huixiao.svg",
+      "zhaoSha256": "67214e83d332a321faeb7551631c061c366e4fa62b6d1536b6e7f32fa45debb5"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-brand-yinhe.svg",
+      "zhaoSha256": "8e888a2484982245681bd9fde3b138667b43b4934cb4189f01b737858f053240"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-damai-1051407453406-0f2dd8509ca1.webp",
+      "zhaoSha256": "0f2dd8509ca15c3452c47b30c4e0bea99f665129bba5953bbaacc5838347c39e"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-damai-1086344643580-197e3593f61d.webp",
+      "zhaoSha256": "197e3593f61d1e84d47bedbd35739e3e7e94db88c1866fb65b15d57023e29da2"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-damai-1096202582811-c1ca034ae1dc.webp",
+      "zhaoSha256": "c1ca034ae1dc34e4dccba2055ea8da45d198351880fc29ce132d836c617814db"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-damai-1097456051484-42f568273afc.webp",
+      "zhaoSha256": "42f568273afc05a813a9b2b68dee71bf09d1a7921872726649b0c366c2022b2d"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-damai-1097842849588-fbbd0dcd4b94.webp",
+      "zhaoSha256": "fbbd0dcd4b94cc926408dca9b0377f870c9c2118d180b0b1587e1a986f534719"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-damai-1097867961620-f6c652102bf6.webp",
+      "zhaoSha256": "f6c652102bf68379f17eae384cb5e0d57ef639034a22e0852b98ecbc572f09fa"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-damai-1099226538679-5771a2898d7f.webp",
+      "zhaoSha256": "5771a2898d7f2c2c0f9111a2e1caec03cf7d09558346b18f001dd0fef58afda8"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-damai-1100265010795-2a4036cb0f87.webp",
+      "zhaoSha256": "2a4036cb0f870cf44182bf72711309d8d278e0ed345da0d23f0a296534077eea"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-damai-1100433044141-7cfb20d43c05.webp",
+      "zhaoSha256": "7cfb20d43c05f4b6ab843e0a592dfa0c4f1732ed3b2d49a76c9952165afba8bd"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-damai-1100550009990-05555c7d5369.webp",
+      "zhaoSha256": "05555c7d53693aa8b0c429ee8e96a31623b2602d526bc5dfec2fc15e7b81882e"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-damai-1100586542569-a14d136e60a9.webp",
+      "zhaoSha256": "a14d136e60a927d420016a6c35199a0985d515718ac9334514e5769e1d9f8957"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-damai-1100908207340-be7842a7bec2.webp",
+      "zhaoSha256": "be7842a7bec222f85e8a5711538339f64a107580a3638ad453be12b5d0e8b524"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-damai-1100909577695-906d521761f6.webp",
+      "zhaoSha256": "906d521761f65244f73e236b48c5eb2678bb8a16d35cc5671ed53cd7812ec6af"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-damai-1100927617523-6fe20c0357cd.webp",
+      "zhaoSha256": "6fe20c0357cd98fda2c5fbbc60e7d3389344564386142210db4d8d72e239816d"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-damai-1101221159714-ce63fd06392e.webp",
+      "zhaoSha256": "ce63fd06392e72b2ec30d3ba8fdcd562a3edc301551928dd46588660e5d1dcd6"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-damai-1103156362037-24c2403c2d12.webp",
+      "zhaoSha256": "24c2403c2d123fd93313f55ee68288a7aeb3798cddc353c6f02df03338466315"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-damai-1105081988014-f9cb6fb3aaa6.webp",
+      "zhaoSha256": "f9cb6fb3aaa628ee9773b9bef500df0d41044a24b4a4b0830decadd656356407"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-damai-1105372266936-8f800f36b721.webp",
+      "zhaoSha256": "8f800f36b7218831b3195215130f1147b7b2e74587ce15c8dbf78313cf2d5d0a"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-damai-1105593152798-eba216c3fa62.webp",
+      "zhaoSha256": "eba216c3fa62025735364516842b34196b708e19ec1c8e45b278c47cd3acaad2"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-damai-1105599954484-ea06c9c9b1b1.webp",
+      "zhaoSha256": "ea06c9c9b1b13fe876ac8cb29b30378b3c774bef394541d271b149ee4de3e22b"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-damai-1105918678269-a71a3d15c884.webp",
+      "zhaoSha256": "a71a3d15c8846e13395f46f69480b0f95ba69fc8268bcbd7e59ed9dfa32b8fc6"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-damai-1106125774331-35a8cb303a78.webp",
+      "zhaoSha256": "35a8cb303a785062fa5eefa8615d7c7f9f4efe31e24359e9904be69c94da0694"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-damai-1106487808712-bd0c8eba9904.webp",
+      "zhaoSha256": "bd0c8eba990478fb3d0fe761ccbdf5bf95b96f4fbcfcf5d9bd08fe4b1a1870a7"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-damai-1107333460187-6b6b31a00774.webp",
+      "zhaoSha256": "6b6b31a007746562089aa8cb9542dada8c56563a6f23cdf401c381582161bc8c"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-damai-1107621436914-a342ad3ad057.webp",
+      "zhaoSha256": "a342ad3ad05797d99616158f1b4c1137758e6ea15f65fd7cc8ac5492f67f566d"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-damai-1107838624374-a7edef3f4bd8.webp",
+      "zhaoSha256": "a7edef3f4bd8539dc087ffe7b8159587cdc6874bb9f9eb087d1d75d8241c679f"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-damai-959294549928-dcfbea120dd5.webp",
+      "zhaoSha256": "dcfbea120dd50b5e98e8b7134ec4227b79bc2f644d2117457c7cf7f43bea44a5"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-dvids-668714.jpg",
+      "zhaoSha256": "91b45106d005078af74a36c1ffa80de419db459dc00b091ace38057ecb505ef0"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-dvids-703607.jpg",
+      "zhaoSha256": "513b54fc62269361374824b58c48cf2e1afee4f2022b1b769bf083f9207326e9"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-dvids-826286.jpg",
+      "zhaoSha256": "22dca5e3b0d91efdd5413274dd546f02c67fdc2ec244c7d428194f2a0dea7d31"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-dvids-991108.jpg",
+      "zhaoSha256": "0f36d838383ca8586826ed0fdced325fc6e0f9c61803d14da534e5f3ee559cf6"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-live-stage.svg",
+      "zhaoSha256": "741e296fdca8c353029178211e9376337c72af1d8f40f169919cf6158eec5bc4"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-poster-concert-anpu-tide-zhuji.jpg",
+      "zhaoSha256": "e3aa4743b3d20ddccd15ac0464cfa011db3eaefb2561b85aec9408daa5258fa2"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-poster-concert-kuanian-di25xiaoshi.jpg",
+      "zhaoSha256": "a040612c6273b9a9de494f5284323fa1dd9d6ac4440a494cd4c04d7666684b7e"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-poster-concert-music-and-moon-2027.jpg",
+      "zhaoSha256": "27a0d69fb0179900ee9b0642bd3ee02b177e79342d3e2534306220f9eb55a63e"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-poster-concert-shanyichun-chun-2-0-beijing.jpg",
+      "zhaoSha256": "c3239bcc55bce70dd0b3c6a6429525b273193a5026962b0e7bdb3140d256d27c"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-poster-concert-wangjunkai-kuanian.jpg",
+      "zhaoSha256": "2a4347f847f7898e598cd3e5b43e78b5ace9fc9dfb494605d6399da1fcabac67"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-poster-crosstalk-deyunshe-dalian.jpg",
+      "zhaoSha256": "ad760a528ee4cbcbb19d5a7dd48ec5a8e5bf512d2a59cfcfcf5096c705d01b30"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-poster-dance-notre-dame-de-paris.jpg",
+      "zhaoSha256": "a8434232ca2623582cceb50c29fcccea15f99a8ab450cb340413ba80f9aeb2c6"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-poster-index.md",
+      "zhaoSha256": "933c8122f892b862f277366dad045d465770ff726b899dc2f8cb9aaf1c2cf3a2"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-poster-live-shallowend-rongqi-dalian.jpg",
+      "zhaoSha256": "b04b5e03a57cffc461dc1960f8707649d435ac02acd2fd0b3d772e49afaa18f1"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-poster-live-the-samans-resource-season-2.jpg",
+      "zhaoSha256": "5e1ff1bbbae2275468213be85e73e0a111142094c00c7072927f8a01e467334a"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-poster-movie-avengers-5.jpg",
+      "zhaoSha256": "d6fdab21eb811e6aa80bf1309cdef11e64758b9ef24af9b18a92d922ea18887f"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-poster-movie-clayface.jpg",
+      "zhaoSha256": "f21d1b78870a018b625785810e337368252ea44ccf9f54f0f69f2afb02ade3cd"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-poster-movie-hidden-love.jpg",
+      "zhaoSha256": "eb79e565bd35cf33a23267574accd6e8e639e6c64a136831cc45053749d66501"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-poster-movie-les-miserables.jpg",
+      "zhaoSha256": "2afe1ea97bb4c86f72e4a26888fb90e193747d2b92c6d50c70bd9da79def5aba"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-poster-music-hong-kong-classics.jpg",
+      "zhaoSha256": "ab6521a9249b8eb300232a98ef1e41df09a28be6b35635782526763ec047bb1d"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-poster-music-la-la-land.jpg",
+      "zhaoSha256": "e76e7dfb24337321a719c740b3fc60ab923df6ef62be338372518dac9fb19fa0"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-poster-music-vienna-new-year.jpg",
+      "zhaoSha256": "83debac8e6842778b1b441daa1769f8c7724b49371d4864653c136b13e21b5b0"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-profile-avatar.svg",
+      "zhaoSha256": "f92585f6a82f1652806bfd487b64c6812be209eff49a1f6466508558ea240978"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-profile-icons.svg",
+      "zhaoSha256": "15edbdc9c9bae67433194245b0c76d9f9596c7db679c7ce25989884759c720bc"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-vip-art.svg",
+      "zhaoSha256": "7be09d97858e115f70fb84ac4994f2e81f130e6d67455463d9068303673cd9c0"
+    },
+    {
+      "zhaoPath": "assests/videos/zhao-dvids-668714.mp4",
+      "zhaoSha256": "af15e398cca8229c259e6e29822ccadb755df1606c80f89659d3f46879fb306c"
+    },
+    {
+      "zhaoPath": "assests/videos/zhao-dvids-703607-mobile.mp4",
+      "zhaoSha256": "746f30322d65ed374a2186ba2862814b87bc97a2592bf53c4ae741ca83ee9036"
+    },
+    {
+      "zhaoPath": "assests/videos/zhao-dvids-826286-mobile.mp4",
+      "zhaoSha256": "17809a6c0934cfe5b2fb3a46feb0caf30755292eebd801c075afda0aef8c3ba1"
+    },
+    {
+      "zhaoPath": "assests/videos/zhao-dvids-991108-mobile.mp4",
+      "zhaoSha256": "16c9bfa7f3a651d6f99afc50b3bf53ae58d9bc8bf921f931e367633fcc282fbb"
+    }
+  ]
+}

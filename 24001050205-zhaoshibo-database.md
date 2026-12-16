@@ -3,12 +3,14 @@
 
 本文件是《高级网页设计I》《Web架构技术》同一项目的现行数据库说明；旧Node/SQLite设计仅在Git与有日期的阶段文档追溯，不是另一套运行方案。作者赵士渤，学号24001050205。
 
+2026-12-16真实封面补充：仅通过管理API修改12条`zhao-public-`公开资料的封面、说明和已核实的广州历史档期；其他47条内容及11张表前后不变，无结构变更。公开SQL与安全全表交付SQL同步这12条公开行，独立新库实际启动JAR并验证12张图片字节；不导出正式账号/订单/评价。原71素材另有Git对象哈希基线，12份新增配图见`backend/java/data/zhao-real-covers.json`与`docs/real-covers.md`。
+
 ## 1. 数据库与迁移
 
 - 唯一业务库：`zhao_damai_web`，MySQL、InnoDB、utf8mb4；Java17/Spring Boot/MyBatis-Plus持久化，Redis仅作缓存/会话/限流。
 - 10张正常业务/资源表＋2张保留历史表；`flyway_schema_history`是第三方迁移元数据，不计业务表。五张核心表：用户、内容/商品、轮播、订单、评价，均为实际MySQL表。
 - 新库由Flyway按序执行迁移；已应用迁移不得回改校验和，不手工重复执行结构快照。当前V1—V4均成功。
-- SQL目录：`backend/java/src/main/resources/db/migration/`。V1建9表及11基础分类；V2增加原始档期/官方链接；V3增加视频和2张历史表；V4增加`zhao_price_known`。本次没有改变结构或正式行。
+- SQL目录：`backend/java/src/main/resources/db/migration/`。V1建9表及11基础分类；V2增加原始档期/官方链接；V3增加视频和2张历史表；V4增加`zhao_price_known`。迁移文件保持原样；公开资料行仅按文首记载进行受控更新。
 - `backend/java/database/zhao-public-schema.sql`是实际12表结构参考，不含记录；新应用库先Flyway再显式导入公开data，不把结构快照当迁移。
 - 私有配置只在本机`.env.java.properties`，不复制密码/JWT/数据库备份进文档、源码包或Git。
 

@@ -1,0 +1,131 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoNotice": "真实来源图片，不使用生成插画；系列历史海报、厂牌宣传及场馆照片分别标注，不冒充当周阵容。公开可读不等于获得再分发许可，权利归原权利人，仅作本地课程资料核对，公开商用前另行取得授权。"
+  },
+  "zhaoExecutedAt": "2026-12-16T08:27:23.255Z",
+  "zhaoBackupName": "zhao-before-real-covers-1797409642713.sql",
+  "zhaoBusinessWrites": 12,
+  "zhaoOtherElevenTablesUnchanged": true,
+  "zhaoOtherFortySevenEventsUnchanged": true,
+  "zhaoCloudCalls": 0,
+  "zhaoChanges": [
+    {
+      "zhaoId": "zhao-public-improv-comedy",
+      "zhaoFields": [
+        "zhaoTag",
+        "zhaoImage",
+        "zhaoDescription",
+        "zhaoSourceNote"
+      ]
+    },
+    {
+      "zhaoId": "zhao-public-single-comedy",
+      "zhaoFields": [
+        "zhaoTag",
+        "zhaoImage",
+        "zhaoDescription",
+        "zhaoSourceNote"
+      ]
+    },
+    {
+      "zhaoId": "zhao-public-magic-comedy",
+      "zhaoFields": [
+        "zhaoTag",
+        "zhaoImage",
+        "zhaoDescription",
+        "zhaoSourceNote"
+      ]
+    },
+    {
+      "zhaoId": "zhao-public-deyun-guangde",
+      "zhaoFields": [
+        "zhaoTag",
+        "zhaoImage",
+        "zhaoDescription",
+        "zhaoSourceNote"
+      ]
+    },
+    {
+      "zhaoId": "zhao-public-laoshe-crosstalk",
+      "zhaoFields": [
+        "zhaoTag",
+        "zhaoImage",
+        "zhaoDescription",
+        "zhaoSourceNote"
+      ]
+    },
+    {
+      "zhaoId": "zhao-public-fayzz-live",
+      "zhaoFields": [
+        "zhaoTag",
+        "zhaoImage",
+        "zhaoDescription",
+        "zhaoOfficialUrl",
+        "zhaoSourceNote"
+      ]
+    },
+    {
+      "zhaoId": "zhao-public-xuxiake-dance",
+      "zhaoFields": [
+        "zhaoTag",
+        "zhaoImage",
+        "zhaoDescription",
+        "zhaoSourceNote"
+      ]
+    },
+    {
+      "zhaoId": "zhao-public-chensa-piano",
+      "zhaoFields": [
+        "zhaoTag",
+        "zhaoImage",
+        "zhaoDescription",
+        "zhaoOfficialUrl",
+        "zhaoSourceNote"
+      ]
+    },
+    {
+      "zhaoId": "zhao-public-shanghai-disney",
+      "zhaoFields": [
+        "zhaoTag",
+        "zhaoImage",
+        "zhaoDescription",
+        "zhaoSourceNote"
+      ]
+    },
+    {
+      "zhaoId": "zhao-public-chimelong-paradise",
+      "zhaoFields": [
+        "zhaoTag",
+        "zhaoImage",
+        "zhaoDescription",
+        "zhaoOfficialUrl",
+        "zhaoSourceNote"
+      ]
+    },
+    {
+      "zhaoId": "zhao-public-beijing-strawberry-2026",
+      "zhaoFields": [
+        "zhaoTag",
+        "zhaoImage",
+        "zhaoDescription",
+        "zhaoSourceNote"
+      ]
+    },
+    {
+      "zhaoId": "zhao-public-guangzhou-strawberry-2026",
+      "zhaoFields": [
+        "zhaoTitle",
+        "zhaoTag",
+        "zhaoImage",
+        "zhaoVenue",
+        "zhaoDate",
+        "zhaoSchedule",
+        "zhaoDescription",
+        "zhaoSourceNote"
+      ]
+    }
+  ]
+}

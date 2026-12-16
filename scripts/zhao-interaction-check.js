@@ -149,7 +149,7 @@ async function zhaoRun() {
     try { await zhaoEffects(zhaoBrowser, zhaoName); if (zhaoLive && zhaoName === 'Chrome') await zhaoActualAi(zhaoBrowser); } finally { await zhaoBrowser.close(); }
   }
   zhaoAssert.deepEqual(zhaoSnapshot(), zhaoBefore); zhaoPass(true, '正式12表/71素材/两份私有配置逐项不变，无订单评价账号写入');
-  zhaoFs.writeFileSync(zhaoPath.join(zhaoDirectory, 'zhao-results.json'), JSON.stringify({ zhaoMeta: zhaoMeta(), zhaoPassed: true, zhaoChecks, zhaoCloudAttempts: zhaoAttempts, zhaoActualAiSuccesses: zhaoCalls.filter((zhaoCall) => zhaoCall.zhaoStatus === 200).length, zhaoIsolatedFaults: 'Browser fixtures only; not model success evidence', zhaoBusinessWrites: 0, zhaoAssetsUnchanged: 71, zhaoBusinessTablesUnchanged: 12 }, null, 2) + '\n');
+  zhaoFs.writeFileSync(zhaoPath.join(zhaoDirectory, 'zhao-results.json'), JSON.stringify({ zhaoMeta: zhaoMeta(), zhaoPassed: true, zhaoChecks, zhaoCloudAttempts: zhaoAttempts, zhaoActualAiSuccesses: zhaoCalls.filter((zhaoCall) => zhaoCall.zhaoStatus === 200).length, zhaoIsolatedFaults: 'Browser fixtures only; not model success evidence', zhaoBusinessWrites: 0, zhaoAssetsUnchanged: zhaoBefore.zhaoAssets.length, zhaoBusinessTablesUnchanged: 12 }, null, 2) + '\n');
   console.log('PASS ' + zhaoChecks.length + ' checks; real AI requests: ' + zhaoAttempts);
 }
 zhaoRun().catch((zhaoError) => {

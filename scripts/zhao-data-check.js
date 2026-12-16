@@ -81,7 +81,8 @@ async function zhaoCheck() {
   const zhaoApiVideos = await zhaoRequest('/api/videos?size=20'); zhaoPass(zhaoApiVideos.zhaoTotal === 4, '视频API保持4条真实本地影像');
   const zhaoRestored = await zhaoRestoreCheck(zhaoPass);
   zhaoAssert.deepEqual(zhaoSnapshot(), zhaoBefore);
-  zhaoPass(Object.keys(zhaoBefore.zhaoAssets).length === 71, '正式12表CHECKSUM、71素材、迁移及两份私有配置前后一致');
+  const zhaoOriginalAssets = zhaoJson('backend/java/data/zhao-original-assets.json');
+  zhaoPass(zhaoOriginalAssets.zhaoFiles.length === 71 && zhaoOriginalAssets.zhaoFiles.every(zhaoFile => zhaoBefore.zhaoAssets[zhaoFile.zhaoPath] === zhaoFile.zhaoSha256), '正式12表CHECKSUM、全部素材、迁移及私有配置不变，原71份逐个哈希保留');
   const zhaoColumns = zhaoMysql("SELECT JSON_OBJECT('zhaoTable',TABLE_NAME,'zhaoColumn',COLUMN_NAME,'zhaoType',COLUMN_TYPE,'zhaoNullable',IS_NULLABLE,'zhaoDefault',COLUMN_DEFAULT,'zhaoOrdinal',ORDINAL_POSITION) FROM information_schema.columns WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME LIKE 'zhao\\_%' ORDER BY TABLE_NAME,ORDINAL_POSITION").split(/\r?\n/u).filter(Boolean).map((zhaoLine) => JSON.parse(zhaoLine));
   const zhaoConstraints = zhaoMysql("SELECT JSON_OBJECT('zhaoTable',TABLE_NAME,'zhaoName',CONSTRAINT_NAME,'zhaoType',CONSTRAINT_TYPE) FROM information_schema.table_constraints WHERE CONSTRAINT_SCHEMA=DATABASE() AND TABLE_NAME LIKE 'zhao\\_%' ORDER BY TABLE_NAME,CONSTRAINT_NAME").split(/\r?\n/u).filter(Boolean).map((zhaoLine) => JSON.parse(zhaoLine));
   const zhaoDirectory = zhaoPath.resolve(process.env.ZHAO_EVIDENCE_DIR || zhaoPath.join(zhaoRoot, 'docs/unification-evidence/step-05')); zhaoFs.mkdirSync(zhaoDirectory, { recursive: true });

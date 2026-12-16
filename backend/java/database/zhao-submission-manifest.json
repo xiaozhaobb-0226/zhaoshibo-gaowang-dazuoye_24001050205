@@ -22,7 +22,7 @@
   "zhaoFlywayRows": 4,
   "zhaoPasswordsUsable": false,
   "zhaoSource": "actual disposable API execution and labelled legacy constraint rows, not a dump of the original 3306 database",
-  "zhaoSqlSha256": "b9dc1459671deb9d89490446374bbfb5c53e31e9c2bb2ecb2b6373b04725ac71",
+  "zhaoSqlSha256": "b2a5c982765fb15befce94e36209a82fd264e563f80fbc5204cc68c2d0b6247f",
   "zhaoFiles": [
     {
       "zhaoFilename": "zhao-upload-f17a846c3fec4194b1a307718c7e7902.png",
@@ -30,5 +30,12 @@
       "zhaoSha256": "247725a30d705c023f6a37cdbf69f25e998e3ce1c1d7a2adefb3624d19da62f5"
     }
   ],
-  "zhaoRestoreVerified": true
+  "zhaoRestoreVerified": true,
+  "zhaoMediaRefresh": {
+    "zhaoDate": "2026-12-16",
+    "zhaoRows": 12,
+    "zhaoPreviousSqlSha256": "b9dc1459671deb9d89490446374bbfb5c53e31e9c2bb2ecb2b6373b04725ac71",
+    "zhaoSource": "Only twelve public catalog rows refreshed from the public-only export; no private rows exported. Previous disposable test accounts/orders/reviews retained."
+  },
+  "zhaoMediaRestoreVerifiedAt": "2026-12-16T08:30:15.358Z"
 }

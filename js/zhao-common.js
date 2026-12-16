@@ -152,7 +152,8 @@ const zhaoUI = {
   zhaoImage(zhaoItem, zhaoClass = '') {
     const zhaoImage = this.zhaoNode('img', zhaoClass);
     zhaoImage.src = 'assests/images/' + zhaoItem.zhaoImage;
-    zhaoImage.alt = zhaoItem.zhaoTitle + '海报';
+    zhaoImage.alt = zhaoItem.zhaoTitle + ' · ' + (zhaoItem.zhaoTag || '封面资料');
+    if (zhaoItem.zhaoImage.startsWith('zhao-real-')) zhaoImage.classList.add('zhao-real-cover');
     zhaoImage.width = 180; zhaoImage.height = 240; zhaoImage.loading = 'lazy';
     return zhaoImage;
   },

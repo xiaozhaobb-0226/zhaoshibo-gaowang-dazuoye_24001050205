@@ -5,6 +5,7 @@ const zhaoPath = require('node:path');
 const zhaoNet = require('node:net');
 const zhaoChild = require('node:child_process');
 const zhaoAssert = require('node:assert/strict');
+const zhaoCrypto = require('node:crypto');
 const { zhaoRoot, zhaoMysql, zhaoShanghaiDate } = require('./zhao-data-utils');
 const { zhaoSnapshot } = require('./zhao-business-check');
 const { zhaoIsolatedRuntime } = require('./zhao-isolated-runtime');
@@ -14,8 +15,10 @@ async function zhaoRun() {
   await zhaoIsolatedRuntime(zhaoPass, async zhaoRuntime => {
     const zhaoConfig = { ...zhaoRuntime.zhaoConfig, zhaoDatabase: 'zhao_submission_start' };
     zhaoMysql('CREATE DATABASE zhao_submission_start CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci', zhaoRuntime.zhaoConfig);
-    zhaoMysql(zhaoFs.readFileSync(zhaoPath.join(zhaoRoot, 'backend/java/database/zhao-submission.sql'), 'utf8'), zhaoConfig);
     const zhaoManifest = JSON.parse(zhaoFs.readFileSync(zhaoPath.join(zhaoRoot, 'backend/java/database/zhao-submission-manifest.json'), 'utf8'));
+    const zhaoSql = zhaoFs.readFileSync(zhaoPath.join(zhaoRoot, 'backend/java/database/zhao-submission.sql'), 'utf8');
+    zhaoAssert.equal(zhaoCrypto.createHash('sha256').update(zhaoSql).digest('hex'), zhaoManifest.zhaoSqlSha256);
+    zhaoMysql(zhaoSql, zhaoConfig);
     for (const [zhaoTable, zhaoCount] of Object.entries(zhaoManifest.zhaoTableRows)) zhaoAssert.equal(Number(zhaoMysql('SELECT COUNT(*) FROM `' + zhaoTable + '`', zhaoConfig)), zhaoCount);
     for (const zhaoFile of zhaoManifest.zhaoFiles) zhaoFs.copyFileSync(zhaoPath.join(zhaoRoot, 'backend/java/database/zhao-delivery-images', zhaoFile.zhaoFilename), zhaoPath.join(zhaoRuntime.zhaoUploads, zhaoFile.zhaoFilename));
     const zhaoSocket = zhaoNet.createServer(); await new Promise(zhaoResolve => zhaoSocket.listen(0, '127.0.0.1', zhaoResolve));
@@ -48,14 +51,27 @@ async function zhaoRun() {
       } finally { await fetch(zhaoBase + '/api/auth/logout', { method: 'POST', headers: { Authorization: 'Bearer ' + zhaoToken } }); }
       const zhaoImage = await fetch(zhaoBase + '/assests/images/' + zhaoManifest.zhaoFiles[0].zhaoFilename);
       zhaoPass(zhaoImage.status === 200 && (await zhaoImage.arrayBuffer()).byteLength === zhaoManifest.zhaoFiles[0].zhaoBytes, '还原的实际上传图片可经同一静态资源路径读取，不是只有虚构文件表行');
+      const { zhaoRead, zhaoValidate } = require('./zhao-real-covers'); const zhaoCovers = zhaoRead(); zhaoValidate(zhaoCovers);
+      for (const zhaoCover of zhaoCovers.zhaoRecords) {
+        const zhaoEventReply = await fetch(zhaoBase + '/api/events/' + zhaoCover.zhaoId); zhaoAssert.equal(zhaoEventReply.status, 200);
+        const zhaoEvent = (await zhaoEventReply.json()).data; zhaoAssert.equal(zhaoEvent.zhaoImage, zhaoCover.zhaoPatch.zhaoImage);
+        const zhaoCoverReply = await fetch(zhaoBase + '/assests/images/' + zhaoEvent.zhaoImage); zhaoAssert.equal(zhaoCoverReply.status, 200);
+        zhaoAssert.equal(zhaoCrypto.createHash('sha256').update(Buffer.from(await zhaoCoverReply.arrayBuffer())).digest('hex'), zhaoCover.zhaoSha256);
+      }
+      zhaoPass(true, '全新还原JAR的十二条来源配图经实际详情API与静态图片逐一核对SHA256');
     } finally {
       if (zhaoApp.exitCode === null) { const zhaoExited = new Promise(zhaoResolve => zhaoApp.once('exit', zhaoResolve)); zhaoApp.kill(); await zhaoExited; }
       zhaoFs.closeSync(zhaoLog); zhaoFs.unlinkSync(zhaoProperties);
     }
   }, { zhaoFreshFlyway: true });
   zhaoAssert.deepEqual(zhaoSnapshot(), zhaoBefore);
-  zhaoPass(true, '原12表/71素材/私有配置不变，仅本轮还原服务停止，模型0次');
-  const zhaoDirectory = zhaoPath.join(zhaoRoot, 'docs/unification-evidence/completion/restore'); zhaoFs.mkdirSync(zhaoDirectory, { recursive: true });
+  zhaoPass(true, '原12表/全部现有素材/私有配置不变，仅本轮还原服务停止，模型0次');
+  const zhaoManifestFile = zhaoPath.join(zhaoRoot, 'backend/java/database/zhao-submission-manifest.json');
+  const zhaoManifest = JSON.parse(zhaoFs.readFileSync(zhaoManifestFile, 'utf8'));
+  zhaoManifest.zhaoRestoreVerified = true;
+  zhaoManifest.zhaoMediaRestoreVerifiedAt = new Date().toISOString();
+  zhaoFs.writeFileSync(zhaoManifestFile, JSON.stringify(zhaoManifest, null, 2) + '\n');
+  const zhaoDirectory = zhaoPath.resolve(process.env.ZHAO_EVIDENCE_DIR || zhaoPath.join(zhaoRoot, 'docs/unification-evidence/completion/restore')); zhaoFs.mkdirSync(zhaoDirectory, { recursive: true });
   zhaoFs.writeFileSync(zhaoPath.join(zhaoDirectory, 'zhao-results.json'), JSON.stringify({ zhaoMeta: { zhaoAuthor: '赵士渤', zhaoStudentId: '24001050205', zhaoDate: zhaoShanghaiDate() }, zhaoChecks, zhaoPassed: true, zhaoOriginalDataAssetsConfigsUnchanged: true, zhaoCloudCalls: 0 }, null, 2) + '\n');
 }
 zhaoRun().catch(zhaoError => { console.error(zhaoError.message); process.exitCode = 1; });

@@ -1,0 +1,53 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoExecutedAt": "2026-12-16T08:40:40.346Z",
+    "zhaoGitBase": "f76c723"
+  },
+  "zhaoPassed": true,
+  "zhaoChecks": [
+    "三个PowerShell入口语法通过",
+    "从其他工作目录执行预检可定位同一项目",
+    "非法端口被拒绝：0",
+    "非法端口被拒绝：65536",
+    "非法端口被拒绝：invalid",
+    "8081占用时拒绝二次启动，不结束原服务",
+    "已有配置阻止重复初始化，不提示输入密码或重置账号",
+    "旧课程版本选择参数不再接受",
+    "唯一源码包实际生成成功",
+    "统一源码包小于50MiB",
+    "源码包实际解压成功",
+    "源码包无重名路径",
+    "包内全部文件逐字节对应工作树，不替换README或根文档",
+    "包内无私有配置、编译物、日志、运行库及storage目录",
+    "原71素材哈希一致，全部现有素材及4视频完整随包保留",
+    "统一交付必需文件存在：docs/runtime-guide.md",
+    "统一交付必需文件存在：docs/references/README.md",
+    "统一交付必需文件存在：docs/unification-plan.md",
+    "统一交付必需文件存在：backend/java/database/zhao-public-data.sql",
+    "统一交付必需文件存在：backend/java/data/zhao-media-library.json",
+    "未打包旧生成业务清单或第二套后台",
+    "新解压目录缺少配置时明确失败，不复用原电脑秘密",
+    "无私有配置的新解压目录可再次生成同一类型源码包",
+    "新解压源码实际Maven构建JAR成功，不运行业务/云端请求",
+    "原8081仍为同一Java服务且不启用历史样例",
+    "13个前台页面由同一8081返回200",
+    "12张业务表CHECKSUM前后不变，不保留测试交易",
+    "工作树全部现有素材哈希保持不变",
+    "本机私有配置内容未修改且未导出"
+  ],
+  "zhaoPackage": {
+    "zhaoFilename": "24001050205-zhaoshibo-damai-source-20261216-164027-194.zip",
+    "zhaoBytes": 36772570,
+    "zhaoSha256": "fe3460ce56d57532b6dd71f0afe4b6b1869799b198b9d277e0bc94a088e86b31",
+    "zhaoEntries": 467
+  },
+  "zhaoAssets": 83,
+  "zhaoBusinessTablesUnchanged": true,
+  "zhaoPrivateConfigurationUnchanged": true,
+  "zhaoColdStartVerified": false,
+  "zhaoCloudCalls": 0,
+  "zhaoScope": "step 03 launcher guards, actual package/extract/repack/Maven build; not full business/browser tests; no service restart by this script"
+}

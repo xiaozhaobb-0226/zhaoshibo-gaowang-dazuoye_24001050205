@@ -66,7 +66,8 @@ async function zhaoRun() {
   }
   zhaoChecks.push('包内全部文件逐字节对应工作树，不替换README或根文档');
   zhaoChecks.push('包内无私有配置、编译物、日志、运行库及storage目录');
-  zhaoCheck(zhaoBefore.length === 71 && zhaoBefore.every(([zhaoName, zhaoDigest]) => zhaoEntries.includes(zhaoName) && zhaoHash(zhaoFs.readFileSync(zhaoPath.join(zhaoExtracted, zhaoName))) === zhaoDigest), '全部71个原素材及4视频完整随包保留');
+  const zhaoOriginalAssets = JSON.parse(zhaoFs.readFileSync(zhaoPath.join(zhaoRoot, 'backend/java/data/zhao-original-assets.json'), 'utf8'));
+  zhaoCheck(zhaoOriginalAssets.zhaoFiles.length === 71 && zhaoOriginalAssets.zhaoFiles.every(zhaoFile => zhaoBefore.some(([zhaoName, zhaoDigest]) => zhaoName === zhaoFile.zhaoPath && zhaoDigest === zhaoFile.zhaoSha256)) && zhaoBefore.every(([zhaoName, zhaoDigest]) => zhaoEntries.includes(zhaoName) && zhaoHash(zhaoFs.readFileSync(zhaoPath.join(zhaoExtracted, zhaoName))) === zhaoDigest), '原71素材哈希一致，全部现有素材及4视频完整随包保留');
   for (const zhaoName of ['docs/runtime-guide.md', 'docs/references/README.md', 'docs/unification-plan.md', 'backend/java/database/zhao-public-data.sql', 'backend/java/data/zhao-media-library.json']) zhaoCheck(zhaoEntries.includes(zhaoName), '统一交付必需文件存在：' + zhaoName);
   zhaoCheck(!zhaoEntries.includes('backend/java/data/zhao-showcase.json') && !zhaoEntries.includes('backend/zhao-server.js'), '未打包旧生成业务清单或第二套后台');
   const zhaoMissing = zhaoPowerShell('& $env:ZHAO_CHECK_SCRIPT -zhaoCheckOnly; exit $LASTEXITCODE', { ZHAO_CHECK_SCRIPT: zhaoPath.join(zhaoExtracted, 'scripts/zhao-start-java.ps1') });
@@ -84,7 +85,7 @@ async function zhaoRun() {
   }
   zhaoChecks.push('13个前台页面由同一8081返回200');
   zhaoCheck(zhaoDbBefore === zhaoDatabase(), '12张业务表CHECKSUM前后不变，不保留测试交易');
-  zhaoCheck(JSON.stringify(zhaoBefore) === JSON.stringify(zhaoAssets()), '工作树全部71素材哈希保持不变');
+  zhaoCheck(JSON.stringify(zhaoBefore) === JSON.stringify(zhaoAssets()), '工作树全部现有素材哈希保持不变');
   for (const [zhaoName, zhaoDigest] of Object.entries(zhaoPrivateBefore)) zhaoAssert.equal(zhaoHash(zhaoFs.readFileSync(zhaoPath.join(zhaoRoot, zhaoName))), zhaoDigest, '私有配置发生变化');
   zhaoChecks.push('本机私有配置内容未修改且未导出');
   zhaoFs.mkdirSync(zhaoDirectory, { recursive: true });

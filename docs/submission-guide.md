@@ -3,6 +3,8 @@
 
 赵士渤，24001050205，大麦网；两课程使用同一个原生前端与Spring Boot/MySQL/Redis项目。本次交付不含项目报告、本人演示视频，不把本文件当项目报告。
 
+真实配图补充：当前源码素材共83份＝原71份不变＋12份来源图片，数据库导出已同步并独立还原；还原后不再显示这12条的旧插画。具体来源与系列/厂牌历史海报、艺人/场馆照片的区别见`real-covers.md`。旧交付哈希只对应当时ZIP，新的字节/哈希以本次`delivery-manifest.json`为准。
+
 ## 提交目录
 
 执行`powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/zhao-deliver.ps1`，输出到用户指定的桌面`24001050205-赵士渤`目录。根README与agents在该目录和源码ZIP内均有副本，源码内部仍保留英文命名。学校文件名如下：

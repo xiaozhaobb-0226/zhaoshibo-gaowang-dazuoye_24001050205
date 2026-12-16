@@ -727,6 +727,8 @@ body { color: var(--zhao-ink); background: #eaeaf0; }
 .zhao-catalog-price { color: #ef542b; font-size: 21px; }
 .zhao-detail-hero { align-items: flex-start; padding: 20px; background: radial-gradient(ellipse at top right, #ffe8e8, transparent 70%), linear-gradient(135deg, #fff0de, #fff); }
 .zhao-detail-poster { box-shadow: 0 10px 24px #4a251b18; }
+.zhao-catalog-card img.zhao-real-cover { object-fit: contain; background: #f5f0eb; }
+.zhao-detail-poster.zhao-real-cover { align-self: flex-start; max-height: 55dvh; object-fit: contain; object-position: top; }
 .zhao-detail-hero h2 { font-weight: 700; line-height: 1.65; }
 .zhao-pagination button { min-height: 40px; min-width: 40px; border-radius: 10px; }
 .zhao-bottom-nav { border-top: 1px solid #eae7e8; background: #fffaf9f2; padding-top: 11px; box-shadow: 0 -6px 24px #4e302808; }

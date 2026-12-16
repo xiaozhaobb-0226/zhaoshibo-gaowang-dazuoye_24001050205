@@ -19,7 +19,10 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 $zhaoArchive = [IO.Compression.ZipFile]::OpenRead($zhaoZip)
 try {
     $zhaoNames = @($zhaoArchive.Entries | ForEach-Object {$_.FullName})
-    zhaoPass (@($zhaoNames | Where-Object {$_.StartsWith('assests/')}).Count -eq 71) 'All 71 original local assets retained'
+    $zhaoOriginalAssets = Get-Content -LiteralPath (Join-Path $zhaoRoot 'backend/java/data/zhao-original-assets.json') -Encoding UTF8 -Raw | ConvertFrom-Json
+    $zhaoRealCovers = Get-Content -LiteralPath (Join-Path $zhaoRoot 'backend/java/data/zhao-real-covers.json') -Encoding UTF8 -Raw | ConvertFrom-Json
+    zhaoPass ($zhaoOriginalAssets.zhaoFiles.Count -eq 71 -and @($zhaoOriginalAssets.zhaoFiles | Where-Object { $zhaoNames -notcontains $_.zhaoPath -or (Get-FileHash -LiteralPath (Join-Path $zhaoRoot $_.zhaoPath) -Algorithm SHA256).Hash -ne $_.zhaoSha256 }).Count -eq 0) 'All 71 original assets retained with original SHA256'
+    zhaoPass ($zhaoRealCovers.zhaoRecords.Count -eq 12 -and @($zhaoRealCovers.zhaoRecords | Where-Object { $zhaoNames -notcontains ('assests/images/' + $_.zhaoPatch.zhaoImage) -or (Get-FileHash -LiteralPath (Join-Path $zhaoRoot ('assests/images/' + $_.zhaoPatch.zhaoImage)) -Algorithm SHA256).Hash -ne $_.zhaoSha256 }).Count -eq 0) 'All twelve new source-backed covers retained'
     zhaoPass (@($zhaoNames | Where-Object {$_ -match '(?:^|/)(?:node_modules|target|storage|\.git)(?:/|$)|(?:^|/)\.env(?:\.java\.properties)?$|(?:^|/)project-report|\.(?:docx|pdf)$'}).Count -eq 0) 'Runtime secrets and excluded reports absent'
     $zhaoSecrets = [Collections.Generic.List[string]]::new()
     foreach ($zhaoPrivateFile in @('.env','.env.java.properties')) {
@@ -47,7 +50,7 @@ try {
     zhaoPass ((Get-FileHash -LiteralPath (Join-Path $zhaoDesktop '24001050205-赵士渤.sql') -Algorithm SHA256).Hash -eq (Get-FileHash -LiteralPath $zhaoSqlSource -Algorithm SHA256).Hash) 'School-named SQL is the tested safe full-table export'
     zhaoPass ($zhaoNames -contains 'README.md' -and $zhaoNames -contains 'agents.md') 'Required project instructions exist at source archive root'
 } finally { $zhaoArchive.Dispose() }
-$zhaoEvidence = Join-Path $zhaoRoot 'docs/unification-evidence/completion/delivery'
+$zhaoEvidence = if ($env:ZHAO_EVIDENCE_DIR) { [IO.Path]::GetFullPath($env:ZHAO_EVIDENCE_DIR) } else { Join-Path $zhaoRoot 'docs/unification-evidence/completion/delivery' }
 [IO.Directory]::CreateDirectory($zhaoEvidence) | Out-Null
 $zhaoResult=[ordered]@{zhaoMeta=[ordered]@{zhaoAuthor='赵士渤';zhaoStudentId='24001050205';zhaoDate='2026-12-16'};zhaoPassed=$true;zhaoChecks=@($zhaoChecks.ToArray());zhaoSourceBytes=(Get-Item -LiteralPath $zhaoZip).Length;zhaoSourceSha256=(Get-FileHash -LiteralPath $zhaoZip -Algorithm SHA256).Hash.ToLowerInvariant();zhaoScope='Actual desktop files and current source byte/secret comparison; no business writes, model calls or remote upload. Evidence is generated after package creation.'}
 [IO.File]::WriteAllText((Join-Path $zhaoEvidence 'zhao-results.json'),($zhaoResult|ConvertTo-Json -Depth 8)+"`n",[Text.UTF8Encoding]::new($false))

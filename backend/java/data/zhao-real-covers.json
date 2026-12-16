@@ -1,0 +1,315 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoNotice": "真实来源图片，不使用生成插画；系列历史海报、厂牌宣传及场馆照片分别标注，不冒充当周阵容。公开可读不等于获得再分发许可，权利归原权利人，仅作本地课程资料核对，公开商用前另行取得授权。"
+  },
+  "zhaoRecords": [
+    {
+      "zhaoId": "zhao-public-improv-comedy",
+      "zhaoPage": "https://yanchu.juyoufuli.com/app/performances/50829",
+      "zhaoImageUrl": "https://p0.meituan.net/myvideodistribute/cc091722effd4594771888e2829b5e265856501.png",
+      "zhaoCaption": "公开票务页中标为大笑喜剧“即兴喜剧爆笑之夜精品秀”的系列宣传海报；非本周指定场馆及卡司证明。",
+      "zhaoPatch": {
+        "zhaoTag": "即兴喜剧 · 系列海报",
+        "zhaoDescription": "即兴喜剧没有预先固定的完整台词，演员根据现场情境与观众建议展开表演。北京市活动日历将本系列归为话剧，地点为北京脱口秀空间剧场；本条名称及本周公示仍以北京文旅周公示为依据。\n\n封面采用公开票务页中同名系列的大笑喜剧宣传海报，不是AI插画。系列在不同场地演出，海报不表示其日期、场地或阵容适用于2026年12月14日至20日的全部场次；实际演员及入场规则请向剧场核对。",
+        "zhaoImage": "zhao-real-improv-comedy-e9ecc7e9aae6.webp"
+      },
+      "zhaoOriginalWidth": 1772,
+      "zhaoOriginalHeight": 2362,
+      "zhaoWidth": 900,
+      "zhaoHeight": 1200,
+      "zhaoSha256": "e9ecc7e9aae6322de4cb772593d1638f5de8800ed3ce3b22bdf167c15ea1b51e",
+      "zhaoBytes": 199414,
+      "zhaoOriginalSha256": "47b205a967bac5b0eec565df12cdcf6163e52fd516647f64c11b3e49bb47ad6e",
+      "zhaoCollectedAt": "2026-12-16T08:25:58.983Z",
+      "zhaoRobots": {
+        "zhaoStatus": 404,
+        "zhaoDenied": [],
+        "zhaoSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "zhaoId": "zhao-public-single-comedy",
+      "zhaoPage": "https://hosting.wavpub.cn/danlirencomedy/",
+      "zhaoImageUrl": "https://hosting.wavpub.cn/danlirencomedy/wp-content/uploads/sites/59/2026/09/1-768x1024.png",
+      "zhaoCaption": "单立人喜剧自发布节目站的2026年10至11月演出季宣传海报；仅识别厂牌，不是DownTown本周场次或卡司。",
+      "zhaoPatch": {
+        "zhaoTag": "单立人 · 厂牌历史海报",
+        "zhaoDescription": "北京文旅周公示列有单立人喜剧脱口秀专场，地点为单立人DownTown。脱口秀由演员以个人观察和叙述呈现段子，不同专场的演员、时长与入场规则各不相同，应以当场公告为准。\n\n目前未取得DownTown本周专场的可核验海报，因此采用单立人喜剧自发布节目站上的2026年10至11月演出季宣传图，仅用于识别厂牌。图中北京其他剧场及泸州、成都的旧排期不适用于本条，也不是本周演员名单。",
+        "zhaoImage": "zhao-real-single-comedy-d2405bac8877.webp"
+      },
+      "zhaoOriginalWidth": 768,
+      "zhaoOriginalHeight": 1024,
+      "zhaoWidth": 768,
+      "zhaoHeight": 1024,
+      "zhaoSha256": "d2405bac8877993d7949994bc74d62cb9a37b6a6dee9f7ec5c4fe071874d9ac8",
+      "zhaoBytes": 159352,
+      "zhaoOriginalSha256": "a074eeb2b33a7b5b7d07c5e580bb9b0883b05e54a1354427e928951035b119d9",
+      "zhaoCollectedAt": "2026-12-16T08:26:00.847Z",
+      "zhaoRobots": {
+        "zhaoStatus": 200,
+        "zhaoDenied": [
+          "/wp-admin/"
+        ],
+        "zhaoSha256": "9311bab30d8b5d05f5fa5563a251b8c96b8470873bb77c62d3d17c146d7acab7"
+      }
+    },
+    {
+      "zhaoId": "zhao-public-magic-comedy",
+      "zhaoPage": "https://yanchu.juyoufuli.com/app/performances/75295",
+      "zhaoImageUrl": "https://p0.meituan.net/myvideodistribute/66e4e44e4be91eb603246a57f924ba641489861.jpg",
+      "zhaoCaption": "公开票务页中《盒子里的奇迹》同名系列海报，页面场馆为南阳共享际剧场·绿盒子；演员以当场公告为准。",
+      "zhaoPatch": {
+        "zhaoTag": "魔术脱口秀 · 系列海报",
+        "zhaoDescription": "《盒子里的奇迹》结合魔术与脱口秀，北京市活动日历将其归入曲艺，地点为南阳共享际剧场·绿盒子。观看重点是近距离互动与语言包袱，具体互动方式和入场要求以剧场通知为准。\n\n封面采用公开票务详情页的同名系列海报，该页同时标出了绿盒子场馆。海报呈现系列宣传内容，演员可能轮换，12月具体场次仍以文旅周公示与剧场当场公告交叉核对，不推测当天阵容。",
+        "zhaoImage": "zhao-real-magic-comedy-5e194509aa87.webp"
+      },
+      "zhaoOriginalWidth": 1696,
+      "zhaoOriginalHeight": 2177,
+      "zhaoWidth": 900,
+      "zhaoHeight": 1155,
+      "zhaoSha256": "5e194509aa87b376491e3d06ef0af17bdc48c6cc04ba815bffd50a711098b1bb",
+      "zhaoBytes": 299962,
+      "zhaoOriginalSha256": "b50c4b46bb2e71f8ab6b08daa37020eaf59482342353233baaae7487b680575e",
+      "zhaoCollectedAt": "2026-12-16T08:26:02.402Z",
+      "zhaoRobots": {
+        "zhaoStatus": 404,
+        "zhaoDenied": [],
+        "zhaoSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "zhaoId": "zhao-public-deyun-guangde",
+      "zhaoPage": "https://www.guodegang.org/theater/theater.php?id=4",
+      "zhaoImageUrl": "https://www.guodegang.org/files/deyunshe_new/tc_theater_slide/img/1/10.jpg",
+      "zhaoCaption": "德云社官网广德楼页面的剧场资料照片，不是演员阵容海报。",
+      "zhaoPatch": {
+        "zhaoTag": "德云社 · 剧场照片",
+        "zhaoDescription": "广德楼戏园位于北京前门大栅栏，是具有历史底蕴的戏曲、曲艺演出空间。德云社官网设有广德楼介绍页，可用于核对场馆身份；实际相声节目、演员和演出时间须另查当日公告。\n\n封面取自德云社官网的广德楼资料照片，用真实剧场环境替代通用舞台插画。照片仅说明场所，不表示某位演员一定参加本周演出。",
+        "zhaoImage": "zhao-real-deyun-guangde-72d8848c0ad6.webp"
+      },
+      "zhaoOriginalWidth": 840,
+      "zhaoOriginalHeight": 471,
+      "zhaoWidth": 840,
+      "zhaoHeight": 471,
+      "zhaoSha256": "72d8848c0ad6f5c242ddd5e919b80e1423ad68861839caa2265901428345eb2e",
+      "zhaoBytes": 109062,
+      "zhaoOriginalSha256": "870e43a43526d07e80b72df078777a8e9c85ebc6d64f4df0a324c1b5277bdda2",
+      "zhaoCollectedAt": "2026-12-16T08:26:03.982Z",
+      "zhaoRobots": {
+        "zhaoStatus": 200,
+        "zhaoDenied": [],
+        "zhaoSha256": "1179c80dc51d7123057db94f25bbd62711ba4ee651a51b0153019227b4c83736"
+      }
+    },
+    {
+      "zhaoId": "zhao-public-laoshe-crosstalk",
+      "zhaoPage": "https://www.laoshechaguan.cn/list/",
+      "zhaoImageUrl": "https://s.kankanpiao.com/24/10000/376/p27hfmk01E.png",
+      "zhaoCaption": "公开票务资料页中的“老舍茶馆京味儿相声专场”系列海报；不是当周卡司表，不将该资料站认定为主办方官网。",
+      "zhaoPatch": {
+        "zhaoTag": "京味儿相声 · 系列海报",
+        "zhaoDescription": "老舍茶馆京味儿相声专场以语言表演呈现北京曲艺文化。北京文旅周公示列有2026年12月18日16:30场次，具体节目、演员及茶座安排请向场馆核实。\n\n封面采用公开票务资料页标注为同名相声专场的系列海报，不是AI插画；海报不作为本周阵容或实时价格的证明。不要将茶馆相声专场与话剧《茶馆》或其他综艺节目混为一谈。",
+        "zhaoImage": "zhao-real-laoshe-crosstalk-ec9e487fc1cf.webp"
+      },
+      "zhaoOriginalWidth": 340,
+      "zhaoOriginalHeight": 458,
+      "zhaoWidth": 340,
+      "zhaoHeight": 458,
+      "zhaoSha256": "ec9e487fc1cfb36317e6c955d78d433994c22563090668df0df898342fd93842",
+      "zhaoBytes": 31356,
+      "zhaoOriginalSha256": "fde28dd847e41608bd950973162e51040680aa2e5c3a1424160db795a3febc57",
+      "zhaoCollectedAt": "2026-12-16T08:26:05.587Z",
+      "zhaoRobots": {
+        "zhaoStatus": 200,
+        "zhaoDenied": [],
+        "zhaoSha256": "9d2e40f8e3f74a85c41304468b20459ef96f07f714dfe99626d2e466faabe5ee"
+      }
+    },
+    {
+      "zhaoId": "zhao-public-fayzz-live",
+      "zhaoPage": "https://www.showstart.com/event/313403",
+      "zhaoImageUrl": "https://s2.showstart.com/img/2026/1104/21/00/1cf05745d0c24a0491fa9a442345cbd0_2953_4429_1789633.0x0.jpg",
+      "zhaoCaption": "秀动公开北京站详情页的2026巡演海报，与北京、12月17日及参演乐队对应。",
+      "zhaoPatch": {
+        "zhaoTag": "独立现场 · 北京站海报",
+        "zhaoOfficialUrl": "https://www.showstart.com/event/313403",
+        "zhaoDescription": "Fayzz与Shanghai Qiutian联合巡演2026北京站，秀动公开详情页列出的场地为MAO Livehouse北京东郎店，时间为2026年12月17日20:00。两组乐队共同构成这场独立音乐现场的演出内容。\n\n封面直接对应秀动北京站条目的巡演海报，未套用上海站图片。可沿来源链接继续核对艺人介绍、当晚安排和票务规则；本系统只整理公开资料，不代理售票，也不将快照中的票价当作实时可售价格。",
+        "zhaoImage": "zhao-real-fayzz-live-0056bb44f75f.webp"
+      },
+      "zhaoOriginalWidth": 2953,
+      "zhaoOriginalHeight": 4429,
+      "zhaoWidth": 900,
+      "zhaoHeight": 1350,
+      "zhaoSha256": "0056bb44f75fca9f2878407f55002a79ae9d79dae8029ca1ec0160c0d2b3e07c",
+      "zhaoBytes": 326826,
+      "zhaoOriginalSha256": "f69970ba3e3e0b8da076e7f1712f59bebd00c7d2273dee80b848a12df0acc804",
+      "zhaoCollectedAt": "2026-12-16T08:26:08.658Z",
+      "zhaoRobots": {
+        "zhaoStatus": 404,
+        "zhaoDenied": [],
+        "zhaoSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "zhaoId": "zhao-public-xuxiake-dance",
+      "zhaoPage": "https://www.visitbeijing.com.cn/article/4UR39MkkzGD",
+      "zhaoImageUrl": "https://oss-rs.visitbeijing.com.cn/imageDir/364ba43469b8e1614ae22a8a094fd7d6.png",
+      "zhaoCaption": "北京旅游网一周演出预告中舞剧《徐霞客》的宣传海报，对应12月17日至20日。",
+      "zhaoPatch": {
+        "zhaoTag": "原创舞剧 · 真实海报",
+        "zhaoDescription": "国家大剧院与中央戏剧学院联合呈现原创舞剧《徐霞客》。作品围绕徐霞客的远行展开，通过舞蹈串联旅途、亲情与自然山川，沈培艺特邀出演“山川之灵”。\n\n北京旅游网2026年12月14日至20日演出预告列出本剧12月17日至20日在国家大剧院上演。封面使用该条预告中的同名海报；单场开演时间、演员及剧场安排以国家大剧院公告为准。",
+        "zhaoImage": "zhao-real-xuxiake-dance-fc8314d0f8fb.webp"
+      },
+      "zhaoOriginalWidth": 1080,
+      "zhaoOriginalHeight": 1920,
+      "zhaoWidth": 844,
+      "zhaoHeight": 1500,
+      "zhaoSha256": "fc8314d0f8fb3e8a468423b4d8addf748bb4010fe566442205ec666613ff9c23",
+      "zhaoBytes": 334184,
+      "zhaoOriginalSha256": "cdeeb24590afde0e366c985b96675f3953f46174cf47e876d4e0a00d3f668c3c",
+      "zhaoCollectedAt": "2026-12-16T08:26:11.041Z",
+      "zhaoRobots": {
+        "zhaoStatus": 200,
+        "zhaoDenied": [],
+        "zhaoSha256": "603587120bf7a39aaec16e02e0665735019d2281f3bf16ae1eaa57d532dc5372"
+      }
+    },
+    {
+      "zhaoId": "zhao-public-chensa-piano",
+      "zhaoPage": "https://wap.chncpa.org/",
+      "zhaoImageUrl": "https://www.chncpa.org/ycxm/202611/P020261127588537721339.jpg",
+      "zhaoCaption": "国家大剧院移动官网陈萨钢琴独奏音乐会卡片使用的艺人照片，对应2026年12月17日音乐厅；不是自行生成的人像。",
+      "zhaoPatch": {
+        "zhaoTag": "钢琴独奏 · 官方艺人照片",
+        "zhaoOfficialUrl": "https://m.chncpa.org/product.html?id=10003096",
+        "zhaoDescription": "陈萨钢琴独奏音乐会列于国家大剧院2026年12月17日音乐厅演出目录，是国际钢琴系列的独奏项目。钢琴独奏以一位演奏者对作品的处理为中心，节目单、曲目顺序及返场不应在没有公告的情况下推测。\n\n封面是国家大剧院对应演出卡片使用的真实艺人照片，不是生成的人像、乐器插画或完整节目单海报。观众可通过剧院官方产品页核对曲目、入场要求及当前票务状态；本系统不承诺剩余座位。",
+        "zhaoImage": "zhao-real-chensa-piano-d090cdaf5957.webp"
+      },
+      "zhaoOriginalWidth": 288,
+      "zhaoOriginalHeight": 384,
+      "zhaoWidth": 288,
+      "zhaoHeight": 384,
+      "zhaoSha256": "d090cdaf59576b4d6d6d846bdd0e2ba6bfa50c306e7521531bf2f72baeccfe45",
+      "zhaoBytes": 14702,
+      "zhaoOriginalSha256": "ccdf144d60eca5a7e26eb7fa8966a91e1328d78eb189c37dcb42942195f97ba0",
+      "zhaoCollectedAt": "2026-12-16T08:26:12.846Z",
+      "zhaoRobots": {
+        "zhaoStatus": 404,
+        "zhaoDenied": [],
+        "zhaoSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "zhaoId": "zhao-public-shanghai-disney",
+      "zhaoPage": "https://www.shanghaidisneyresort.com/",
+      "zhaoImageUrl": "https://static.shanghaidisneyresort.com/tridion/prod/en/system/images/attraction_tcm1871-280054.jpg",
+      "zhaoCaption": "上海迪士尼度假区官网“游乐项目”栏目配图，属于园区宣传照片，不是演出海报。",
+      "zhaoPatch": {
+        "zhaoTag": "主题乐园 · 官网照片",
+        "zhaoDescription": "上海迪士尼乐园的体验包含游乐项目、舞台演出、巡游与主题餐饮。适合先按同行成员的身高、年龄及喜好选择项目，再查看当天的演出与运营安排。\n\n封面来自度假区官网游乐项目栏目，展示园区实景而非虚构景区。乐园实行日期和票种相关的入园规则；开放时间、项目维护、预约要求与票价应在出发前通过官网再次确认，本站不代替官方购票或预约。",
+        "zhaoImage": "zhao-real-shanghai-disney-4408372e09a8.webp"
+      },
+      "zhaoOriginalWidth": 793,
+      "zhaoOriginalHeight": 1003,
+      "zhaoWidth": 793,
+      "zhaoHeight": 1003,
+      "zhaoSha256": "4408372e09a8b8f5800ed5729ce819b4adf5b676ace890eec67bf486e8304135",
+      "zhaoBytes": 109906,
+      "zhaoOriginalSha256": "24bae881249482fe1b58220dcd244803e8f10c8d8201f6975b8e7a7a0de867e4",
+      "zhaoCollectedAt": "2026-12-16T08:26:15.287Z",
+      "zhaoRobots": {
+        "zhaoStatus": 200,
+        "zhaoDenied": [],
+        "zhaoSha256": "293cb806523d3ac791eb6cf880c45405e5e432b38c10107ae7b04bc99513274f"
+      }
+    },
+    {
+      "zhaoId": "zhao-public-chimelong-paradise",
+      "zhaoPage": "https://www.chimelong.com/gz/chimelongparadise/",
+      "zhaoImageUrl": "https://cdn.chimelong.com/upload/6af898c8ccb3468d/1cf3e4b957134aea.jpg",
+      "zhaoCaption": "长隆欢乐世界官网公开的园区宣传照片；具体项目是否开放以园区公告为准。",
+      "zhaoPatch": {
+        "zhaoTag": "欢乐世界 · 官网照片",
+        "zhaoOfficialUrl": "https://www.chimelong.com/gz/chimelongparadise/",
+        "zhaoDescription": "广州长隆欢乐世界以游乐设施和主题娱乐体验为主要内容，家庭游客与刺激项目爱好者可根据身高限制、身体状况及排队安排规划游园路线。\n\n封面取自长隆欢乐世界官网园区介绍，不是AI绘制的乐园。园区部分设施可能检修、升级或停止运营，照片不代表画面内所有项目当前开放；入园日期、适用票种、天气及设施公告应以长隆官网当天信息为准。",
+        "zhaoImage": "zhao-real-chimelong-paradise-3ddd5cc29e66.webp"
+      },
+      "zhaoOriginalWidth": 1164,
+      "zhaoOriginalHeight": 456,
+      "zhaoWidth": 900,
+      "zhaoHeight": 353,
+      "zhaoSha256": "3ddd5cc29e66077a9e487d59929134f1a6b136abfad32abf13a071f14b00c043",
+      "zhaoBytes": 33138,
+      "zhaoOriginalSha256": "34aa2cb3ffa31c87ba0b0e4b48568e18493ac1a03c550bd3986fe28e23239724",
+      "zhaoCollectedAt": "2026-12-16T08:26:17.092Z",
+      "zhaoRobots": {
+        "zhaoStatus": 404,
+        "zhaoDenied": [],
+        "zhaoSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "zhaoId": "zhao-public-beijing-strawberry-2026",
+      "zhaoPage": "https://www.beijing.gov.cn/fwcj/calendar/whyc/69e75c1c0441c419453ae890.html",
+      "zhaoImageUrl": "https://www.beijing.gov.cn/fwcj/attachments/61602841366552021176.png",
+      "zhaoCaption": "北京市政府活动日历的2026北京超级草莓音乐节海报；5月2日至4日已经结束。",
+      "zhaoPatch": {
+        "zhaoTag": "草莓音乐节 · 历史海报",
+        "zhaoDescription": "2026北京超级草莓音乐节的官方日历档期为5月2日至4日，地点为北京世园飞行营地，活动结合音乐演出、主题舞台与户外体验。原活动介绍列有每日不同风格的演出安排。\n\n封面采用北京市政府活动日历公开的该届音乐节海报，与年份和城市一致。截至2026年12月16日，该档期已经结束。本条作为历史音乐节资料供浏览收藏，不显示成当前开票活动，也不提供本系统预约。",
+        "zhaoImage": "zhao-real-beijing-strawberry-2026-078f499f175c.webp"
+      },
+      "zhaoOriginalWidth": 1080,
+      "zhaoOriginalHeight": 2743,
+      "zhaoWidth": 591,
+      "zhaoHeight": 1500,
+      "zhaoSha256": "078f499f175cf95a8b59c3b1ce55e0e3d1e8406b8f5372eff55245c3db6d95e6",
+      "zhaoBytes": 149986,
+      "zhaoOriginalSha256": "150cc6c177c36ca1b825e1d92fe50eec569b1c49b7bc4ab33bf467e898f4cca5",
+      "zhaoCollectedAt": "2026-12-16T08:26:18.782Z",
+      "zhaoRobots": {
+        "zhaoStatus": 200,
+        "zhaoDenied": [
+          "/sd"
+        ],
+        "zhaoSha256": "3303c722517919618c28ae5acaddb7876fc7916467f21bb2f9ab684f9a35a0fb"
+      }
+    },
+    {
+      "zhaoId": "zhao-public-guangzhou-strawberry-2026",
+      "zhaoPrevious": {
+        "zhaoTitle": "2026广州草莓音乐节·音乐季计划资料",
+        "zhaoVenue": "",
+        "zhaoDate": null,
+        "zhaoSchedule": "2026年南沙官方音乐季计划；具体档期、场地未从该来源核实，历史计划非当前售票"
+      },
+      "zhaoPage": "https://www.gzns.gov.cn/zwgk/zwdt/content/post_10978858.html",
+      "zhaoImageUrl": "https://www.gzns.gov.cn/img/1/1678/1678924/10978858.png",
+      "zhaoCaption": "广州南沙官方音乐季介绍中的2026广州超级草莓音乐节宣传图；9月25日至27日已是历史档期。",
+      "zhaoPatch": {
+        "zhaoTag": "广州草莓 · 历史海报",
+        "zhaoTitle": "2026广州超级草莓音乐节·历史资料",
+        "zhaoVenue": "广州南沙音乐秀场",
+        "zhaoDate": "2026-09-25",
+        "zhaoSchedule": "2026年9月25日至27日；历史档期，不是当前在售",
+        "zhaoDescription": "广州南沙官方音乐季介绍确认，2026广州超级草莓音乐节于9月25日至27日在广州南沙音乐秀场安排三天活动，并介绍了华语流行、粤语与国际音乐人的不同主题方向。\n\n本轮重新阅读来源后补齐了此前没有提取的日期和场地，不再只写“计划待核实”。封面为同一官方文章中紧邻草莓音乐节介绍的宣传图，不借用其他音乐节照片。截至2026年12月16日该档期已经结束，仅保存历史资料，不制造实时票价和库存。",
+        "zhaoImage": "zhao-real-guangzhou-strawberry-2026-47f7065c222b.webp"
+      },
+      "zhaoOriginalWidth": 221,
+      "zhaoOriginalHeight": 648,
+      "zhaoWidth": 221,
+      "zhaoHeight": 648,
+      "zhaoSha256": "47f7065c222b1905e407e9ca7e33daae6ae2239b732e951b997789242abe83d0",
+      "zhaoBytes": 46014,
+      "zhaoOriginalSha256": "1869d0b25b185fd50dae805b83115be6129284024665c9c735cc92046a815143",
+      "zhaoCollectedAt": "2026-12-16T08:26:20.566Z",
+      "zhaoRobots": {
+        "zhaoStatus": 404,
+        "zhaoDenied": [],
+        "zhaoSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ]
+}

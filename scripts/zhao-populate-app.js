@@ -7,6 +7,7 @@ const zhaoChild = require('node:child_process');
 const zhaoAssert = require('node:assert/strict');
 const { zhaoRoot, zhaoConnection, zhaoMysql, zhaoShanghaiDate } = require('./zhao-data-utils');
 const { zhaoPrivateProperty } = require('./zhao-damai-utils');
+const { zhaoRead: zhaoReadCovers, zhaoValidate: zhaoValidateCovers, zhaoPatch: zhaoCoverPatch } = require('./zhao-real-covers');
 const zhaoManifest = JSON.parse(zhaoFs.readFileSync(zhaoPath.join(zhaoRoot, 'backend/java/data/zhao-catalog-enrichment.json'), 'utf8'));
 const zhaoWork = zhaoPath.resolve(process.env.ZHAO_ACCEPTANCE_DIRECTORY || zhaoPath.join(zhaoRoot, 'backend/java/storage/acceptance'));
 const zhaoStateFile = zhaoPath.join(zhaoWork, 'zhao-progress.json');
@@ -67,13 +68,21 @@ async function zhaoRun(zhaoOptions = {}) {
     const zhaoAdmin = await zhaoLogin(zhaoOptions.zhaoCredentials?.zhaoUsername || zhaoPrivateProperty(zhaoPrivate, 'zhao.bootstrap.username'), zhaoOptions.zhaoCredentials?.zhaoPassword || zhaoPrivateProperty(zhaoPrivate, 'zhao.bootstrap.password')); zhaoAssert.equal(zhaoAdmin.zhaoUser.zhaoRole, 'admin'); zhaoAdminToken = zhaoAdmin.zhaoToken;
     const zhaoEvents = await zhaoAll('events'), zhaoCategories = await zhaoAll('categories'), zhaoVenues = await zhaoAll('venues');
     const zhaoOriginalIds = [...zhaoEvents.filter(zhaoItem => !zhaoItem.zhaoId.startsWith('zhao-acceptance-')).map(zhaoItem => ['events', zhaoItem]), ...zhaoCategories.map(zhaoItem => ['categories', zhaoItem]), ...zhaoVenues.map(zhaoItem => ['venues', zhaoItem])];
-    const zhaoEnsure = async (zhaoEntity, zhaoBody, zhaoRows) => { const zhaoExisting = zhaoRows.find(zhaoItem => zhaoItem.zhaoId === zhaoBody.zhaoId); if (zhaoExisting) return zhaoExisting; const zhaoCreated = await zhaoApi('POST', '/api/admin/' + zhaoEntity, zhaoBody); zhaoRows.push(zhaoCreated); return zhaoCreated; };
+    const zhaoCovers = zhaoReadCovers(); zhaoValidateCovers(zhaoCovers);
+    const zhaoEnsure = async (zhaoEntity, zhaoBody, zhaoRows) => {
+      const zhaoExisting = zhaoRows.find(zhaoItem => zhaoItem.zhaoId === zhaoBody.zhaoId);
+      if (zhaoExisting) return zhaoExisting;
+      const zhaoCover = zhaoEntity === 'events' && zhaoCovers.zhaoRecords.find(zhaoItem => zhaoItem.zhaoId === zhaoBody.zhaoId);
+      const zhaoCreated = await zhaoApi('POST', '/api/admin/' + zhaoEntity, zhaoCover ? zhaoCoverPatch(zhaoCover, zhaoBody) : zhaoBody);
+      zhaoRows.push(zhaoCreated); return zhaoCreated;
+    };
     await zhaoEnsure('categories', { zhaoId: 'zhao-acceptance', zhaoName: '功能验收', zhaoSort: 1000 }, zhaoCategories);
     const zhaoTestSource = 'https://gitee.com/xiaozhaobb/zhaoshibo0205-gaowang/blob/main/docs/test-data-guide.md';
     const zhaoTestNames = ['预约提交与确认', '订单完成与评价', '取消预约与名额归还', '移动端账号与收藏'];
     for (const [zhaoIndex, zhaoName] of zhaoTestNames.entries()) await zhaoEnsure('events', { zhaoId: 'zhao-acceptance-session-' + (zhaoIndex + 1), zhaoTitle: '功能验收 · ' + zhaoName, zhaoCategory: 'zhao-acceptance', zhaoKind: 'event', zhaoTag: '功能验收 · 非演出', zhaoImage: 'zhao-art-stage.svg', zhaoPrice: 0, zhaoPriceKnown: true, zhaoCity: '', zhaoVenue: '本系统操作流程', zhaoDate: zhaoState.zhaoDate, zhaoSchedule: zhaoState.zhaoDate + ' 本机系统功能验收，不是演出档期', zhaoDescription: '由本项目管理员按用户授权执行的系统操作验收任务。名额仅为本系统联调并发上限，不是任何演出门票；免费且不收取费用，完成表示操作流程结束，不代表到场观演。', zhaoStock: 60, zhaoSaleEnabled: true, zhaoSourceUrl: zhaoTestSource, zhaoSourceNote: 'zhao-acceptance-v1；用户明确授权的功能验收任务，不是外部演出或实际观众交易。' }, zhaoEvents);
     for (const zhaoRow of zhaoManifest.zhaoRecords) {
       const zhaoItem = Object.fromEntries(zhaoManifest.zhaoColumns.map((zhaoKey, zhaoIndex) => [zhaoKey, zhaoRow[zhaoIndex]]));
+      if (zhaoEvents.some(zhaoRecord => zhaoRecord.zhaoId === 'zhao-public-' + zhaoItem.zhaoIdSuffix)) continue;
       const zhaoSource = zhaoManifest.zhaoSources[zhaoItem.zhaoSource];
       let zhaoVenue = zhaoVenues.find(zhaoRecord => zhaoRecord.zhaoName === zhaoItem.zhaoVenue && zhaoRecord.zhaoCity === zhaoItem.zhaoCity);
       if (zhaoItem.zhaoVenue && !zhaoVenue) zhaoVenue = await zhaoEnsure('venues', { zhaoId: 'zhao-public-venue-' + zhaoCrypto.createHash('sha256').update(zhaoItem.zhaoCity + zhaoItem.zhaoVenue).digest('hex').slice(0, 16), zhaoName: zhaoItem.zhaoVenue, zhaoCity: zhaoItem.zhaoCity, zhaoType: 'venue', zhaoAddress: '', zhaoDescription: '公开来源中列出的场所名称；仅保存可核实信息，详细地址、开放状态和票务须出行前再次核对。', zhaoSourceUrl: zhaoSource }, zhaoVenues);
