@@ -1,11 +1,13 @@
 <!-- 姓名：赵士渤；学号：24001050205；时间：2026-12-15 -->
-# 大麦Web开发课程接入说明
+# 大麦Web技术实现说明
+
+2026-12-16统一改造第3项起，两门课程只运行同一Spring Boot服务。唯一启动、配置与打包步骤以`docs/runtime-guide.md`为准；下方评分说明/历史数量仍待后续逐项校订，不据此恢复独立版本。
 
 当前正式验收入口：13前台/6后台，12表（10张正常业务/资源表+2张默认禁用样例表），OpenAPI为43业务路径/47操作；`zhao.examples-enabled=false`，前后台与Swagger均不提供样例专属功能。原样例数据保留，明确开启后才恢复53操作。后台鉴权已按Spring匹配路由修复编码/矩阵参数路径绕过，集成252细分断言通过。本轮视觉、报告及两门课待办见`docs/visual-upgrade.md`与`docs/dual-course-audit.md`；下文阶段数据保留历史上下文。
 
-## 1. 两门课程兼容，不覆盖原数据
+## 1. 两门课程同一服务，不覆盖原数据
 
-本次在原项目内增加`backend/java/`，沿用原HTML、共用CSS、本地图片和SVG图标，不改成Vue/React项目。原高级网页设计版本仍由Node.js + SQLite在3000端口独立运行；Web开发版本由Java在8081端口运行，使用独立MySQL数据库`zhao_damai_web`与`zhao:web:`前缀Redis键。两者不共用账号或订单，也不自动迁移旧演示内容。
+当前原项目沿用HTML、共用CSS、本地图片和SVG图标，不改成Vue/React项目。两个课程共用`backend/java/`唯一服务、8081入口、MySQL数据库`zhao_damai_web`及`zhao:web:`前缀Redis键，同一账号与业务数据。旧Node服务已移除，仅保留Git历史和本机备份，不自动迁移旧教学交易，不启动第二套后台。
 
 Web版实际运行链路：原生页面 → fetch JSON → Spring MVC Controller → DTO参数校验 → JWT与Redis会话/角色校验 → Service事务 → MyBatis-Plus BaseMapper/MyBatis行锁SQL → MySQL → 统一响应。
 

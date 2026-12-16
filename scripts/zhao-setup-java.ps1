@@ -1,4 +1,4 @@
-﻿# 姓名：赵士渤；学号：24001050205；时间：2026-12-15
+﻿# 姓名：赵士渤；学号：24001050205；时间：2026-12-16
 $ErrorActionPreference = 'Stop'
 $zhaoRoot = Split-Path -Parent $PSScriptRoot
 $zhaoConfig = Join-Path $zhaoRoot '.env.java.properties'
@@ -45,8 +45,8 @@ try {
     $zhaoIdentity = [Security.Principal.WindowsIdentity]::GetCurrent().Name
     & icacls $zhaoConfig /inheritance:r /grant:r "${zhaoIdentity}:(F)" | Out-Null
     if ($LASTEXITCODE -ne 0) { throw '配置已生成，但设置访问权限失败，请手动限制 .env.java.properties 的访问权限。' }
-    Write-Host '已创建独立数据库 zhao_damai_web，未修改原项目SQLite数据库。'
-    Write-Host '初始化配置已私密保存。请返回聊天告知“初始化完成”，不要发送配置内容。'
+    Write-Host '统一项目数据库 zhao_damai_web 与本机配置已准备。没有导入订单、评价或重置已有管理员。'
+    Write-Host '下一步运行 scripts/zhao-start-java.ps1；不要发送或提交本机配置内容。'
 } finally {
     [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($zhaoPointer)
     [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($zhaoAdminPointer)

@@ -1,35 +1,29 @@
-<!-- 姓名：赵士渤；学号：24001050205；时间：2026-12-15 -->
-# 大麦网移动端观演服务系统
+<!-- 姓名：赵士渤；学号：24001050205；时间：2026-12-16 -->
+# 同一项目的源码包与公开数据恢复
 
-## 最新素材补充
+赵士渤，24001050205；同一个项目满足《高级网页设计I》和《Web架构技术》，不分课程运行版本。
 
-2026-12-15保留全部原16张本地海报并恢复Java资料展示，现43内容（27公开目录+16海报档案）及4段有来源/使用限制的真实视频。V4增加价格核实状态，未知价格不展示免费或开放预约。已有库更新Java后自动迁移，勿重建库；新库按下方顺序启动Flyway后导入最新公开data.sql。可用`node scripts/zhao-import-media-library.js --apply`显式增量导入原海报及新增视频，已有ID/素材跳过，不覆盖后台修改，详见`docs/media-library.md`。查看本机MySQL表的步骤见`docs/workbench-guide.md`。
+运行、首次初始化、私有配置、端口及打包的唯一操作说明见`docs/runtime-guide.md`。源码包的根README与仓库README完全相同，不再通过打包脚本替换成另一份说明。不要从历史阶段文档执行旧3000端口命令。
 
-作者：赵士渤，学号24001050205；课程：高级网页设计I、Web架构技术。
+## 新电脑恢复公开资料
 
-本源码包为Java正式运行方式。13个原生HTML前台页、6个后台页，共用`css/zhaoshibo.css`，本地图片/SVG/视频；Spring Boot + MyBatis-Plus/MyBatis + MySQL + Redis提供JSON接口，JWT与BCrypt负责登录认证。无前端框架及CDN。不是大麦官方平台，不提供官方出票、支付或未经授权的活动库存。
+1. 解压到本人可读写的目录，按运行指南准备JDK17或以上、Maven、MySQL、Redis。
+2. 首次运行`scripts/zhao-setup-java.ps1`安全生成本机配置，再运行`scripts/zhao-start-java.ps1`。Flyway先执行V1—V4。已有库和已有配置不要重新初始化，不执行结构SQL覆盖现表。
+3. 只有全新建库且需要本包公开资料时，先停止应用，在MySQL客户端登录项目库`zhao_damai_web`，以UTF8执行以下命令，路径换为实际解压位置，建议使用无空格路径：
 
-## 本地运行
+```sql
+SOURCE E:/your-project/backend/java/database/zhao-public-data.sql;
+```
 
-1. 准备JDK17、Maven、MySQL、Redis，MySQL默认3306、Redis默认6379；命令行可运行`java`、`mvn`，MySQL安装路径不同需调整初始化脚本或工具环境。
-2. 在项目根目录运行`powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/zhao-setup-java.ps1`，在本机隐藏输入数据库管理密码、项目管理员用户名/密码，不要发到聊天或提交仓库。该脚本会创建独立库`zhao_damai_web`，已有本机配置不要重复初始化覆盖。
-3. 运行`powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/zhao-start-java.ps1`。首次启动Flyway按V1-V3建表；本地`.env.java.properties`不在源码包内。默认正式模式，不启用独立课程样例。
-4. 浏览器访问`http://127.0.0.1:8081`，后台`/admin/index.html`，Swagger`/swagger-ui.html`。管理员为自己刚设置的账号，没有公开默认密码。
-5. 全新建库并首次启动后，如需恢复本包公开演出资料，停止应用，在MySQL客户端连接刚创建的项目库，以UTF8执行`SOURCE E:/你的英文路径/backend/java/database/zhao-public-data.sql;`，随后重启。文件中的`INSERT IGNORE`保留既有稳定ID，不覆盖用户修改；请勿在未知旧库直接恢复。结构SQL供查阅，不要在Flyway已建表后再次执行CREATE TABLE。
-6. 公开SQL仅含分类、场馆、演出、轮播和有授权视频元数据。账号、密码哈希、订单/评价、上传记录和生成样例均不导出；真实订单为空时前台保持真实空态。
+4. 重新运行同一启动脚本，访问8081。`INSERT IGNORE`按已有稳定ID跳过，不覆盖后台修改，但仍应仅在确认的目标库执行，并先备份已有资料；不要在未知旧库盲目恢复。
+5. 结构文件`backend/java/database/zhao-public-schema.sql`用于查阅和独立审查，不在Flyway已建表之后重复执行。公开SQL不带本机用户、密码哈希、订单、评价、上传记录或历史样例行。
 
-模型密钥只在本机环境变量或私有配置中设置，按`docs/java-web-guide.md`配置服务端代理；前端不含密钥。邮箱目前为未验证联系信息，不提供邮件/短信找回。全新环境若尚未配置模型，助手如实显示未配置，不伪造答案。
+当前公开资料为43内容（27公开目录快照＋16原海报档案）、25场馆、3轮播、4视频。保留来源、日期和视频使用限制，未知票价不显示免费，原素材保留；见`docs/media-library.md`。未获组织授权的资料不开放预约，不代表官方库存、支付或出票。
 
-## 数据与验收
+## 范围与待办
 
-- 公开内容：27活动、25场馆、3轮播、1本地真实管乐视频；内容来源、采集日期和视频使用限制见`docs/damai-data.md`、`docs/showcase.md`。
-- 正式接口：43业务路径、47个HTTP操作，列表/详情/搜索/账号/订单/评价/管理/上传/统计等，响应格式统一。文档入口：根接口、数据库、提示词三份Markdown。
-- 业务链路：管理员录入有来源资料；仅有实际组织权限的活动可开放预约；登录用户创建、取消预约，管理员确认/完成后用户评价；库存和订单事务校验由服务端完成。
-- `mvn -f backend/java/pom.xml test`执行单元测试；实际MySQL/Redis集成测试另设`ZHAO_JAVA_INTEGRATION=true`与`ZHAO_JAVA_ROOT`，测试后清理夹具。
-- 更多双课程对照与未完成的人工交付项：`docs/dual-course-audit.md`；报告稿：`docs/project-report.md`；演示：`docs/defense-runbook.md`。
+源码包小于50MiB；不含`.env`、`.env.java.properties`、`node_modules`、`target`、`storage`、日志、运行数据库或本机上传。新电脑需要自行安全配置，不复制他人密钥。未配AI时如实显示不可用，本次打包不消耗模型额度。
 
-## 发布与提交边界
+包内保留原三份根文档，不在打包时暗中改写；根接口/数据库文档当前仍有旧主体待步骤5/6统一，现行接口与结构见`docs/java-api.md`、`docs/java-database.md`。历史说明/样例残留、真实模型调用证据与其他缺项见`docs/dual-course-audit.md`；不把此中间包说成全部要求通过。
 
-Gitee：`https://gitee.com/xiaozhaobb/zhaoshibo0205-gaowang.git`。原仓库保留旧Node课程历史；本包只提供当前Java运行链路，不包含Node服务或其教学数据。Git公开发布不等于公网部署。
-
-源码包不含`node_modules`、编译target、日志、私有配置、上传运行文件和本人演示MP4。报告稿需要本人依学校模板审核，演示视频必须本人真实语音/出镜录制；尚未完成这些步骤时不得宣称已完成最终提交或答辩。
+报告草稿待本人按学校模板审定，本人连续语音/出镜的1—3分钟MP4和答辩不能由演出视频或自动报告代替。学校不同课程的网盘外层文件名可按要求整理，但使用同一源码；完整历史证据在原Git仓库，包内仅选取当前设计/媒体/统一改造证据以控制体积。
