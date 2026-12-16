@@ -1,4 +1,4 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-14
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-16
 'use strict';
 
 const zhaoAiState = { zhaoConfiguration: null, zhaoHistory: [], zhaoController: null, zhaoBusy: false, zhaoLastQuestion: '', zhaoStatusVersion: 0 };
@@ -30,10 +30,12 @@ async function zhaoAiCheckStatus() {
   const zhaoTitle = zhaoUI.zhaoSelect('#zhao-ai-mode-title'), zhaoDescription = zhaoUI.zhaoSelect('#zhao-ai-mode-description');
   zhaoUI.zhaoSelect('#zhao-ai-refresh').disabled = true;
   try {
+    await zhaoUI.zhaoReady();
     const zhaoData = await zhaoUI.zhaoRequest('/api/ai/status');
     if (zhaoVersion !== zhaoAiState.zhaoStatusVersion) return;
     zhaoAiState.zhaoConfiguration = zhaoData;
-    zhaoTitle.textContent = zhaoData.zhaoMode === 'test' ? '测试模式 · 非真实AI' : zhaoData.zhaoConfigured ? '服务端已配置 · ' + zhaoData.zhaoModel : '待配置 · 当前仅为界面展示';
+    if (zhaoData.zhaoConfigured && zhaoData.zhaoMode !== 'llm') throw new Error('模型服务状态异常');
+    zhaoTitle.textContent = zhaoData.zhaoConfigured ? '服务端已配置 · ' + zhaoData.zhaoModel : '待配置 · 尚不能生成回答';
     zhaoDescription.textContent = zhaoData.zhaoNotice;
     zhaoUI.zhaoSelect('.zhao-ai-mode').classList.toggle('zhao-ai-is-configured', zhaoData.zhaoConfigured);
     zhaoUI.zhaoSelect('#zhao-ai-suggestions').replaceChildren(...(zhaoData.zhaoSuggestions || ['第一次看演出要注意什么？', '如何登录并收藏喜欢的演出？', '本系统如何提交和取消预约？']).map((zhaoQuestion) => zhaoUI.zhaoButton(zhaoQuestion + ' ↗', () => { zhaoAiInput.value = zhaoQuestion; zhaoAiInput.dispatchEvent(new Event('input')); zhaoAiInput.focus(); }, 'zhao-ai-suggestion')));
@@ -58,15 +60,16 @@ async function zhaoAiAsk(zhaoQuestion) {
     const zhaoHistory = zhaoAiState.zhaoHistory.slice(-8);
     while (zhaoHistory.length && zhaoQuestion.length + zhaoHistory.reduce((zhaoTotal, zhaoMessage) => zhaoTotal + zhaoMessage.zhaoContent.length, 0) > 9000) zhaoHistory.splice(0, 2);
     const zhaoData = await zhaoUI.zhaoRequest('/api/ai/chat', { method: 'POST', signal: zhaoController.signal, body: JSON.stringify({ zhaoMessage: zhaoQuestion, zhaoHistory }) });
+    if (zhaoData.zhaoMode !== 'llm') throw new Error('未收到真实模型模式的响应，请检查服务配置。');
     zhaoReply.zhaoCopy.querySelector('p').textContent = zhaoData.zhaoAnswer;
-    const zhaoMeta = zhaoUI.zhaoNode('small', '', (zhaoData.zhaoMode === 'test' ? '测试上游 · 非真实模型' : '模型返回 · ' + zhaoData.zhaoModel) + ' · ' + (zhaoData.zhaoDurationMs / 1000).toFixed(1) + '秒');
+    const zhaoMeta = zhaoUI.zhaoNode('small', '', '模型返回 · ' + zhaoData.zhaoModel + ' · ' + (zhaoData.zhaoDurationMs / 1000).toFixed(1) + '秒');
     zhaoReply.zhaoCopy.append(zhaoMeta);
     if (zhaoData.zhaoEvents.length) {
       const zhaoRecommendations = zhaoUI.zhaoNode('div', 'zhao-ai-recommendations');
       zhaoRecommendations.append(zhaoUI.zhaoNode('h4', '', '相关演出 · 数据库资料'));
       for (const zhaoEvent of zhaoData.zhaoEvents) {
         const zhaoLink = zhaoUI.zhaoNode('a', 'zhao-ai-event'); zhaoLink.href = 'detail.html?id=' + encodeURIComponent(zhaoEvent.zhaoId);
-        const zhaoCopy = zhaoUI.zhaoNode('span', '', zhaoEvent.zhaoTitle); zhaoCopy.append(zhaoUI.zhaoNode('small', '', (zhaoEvent.zhaoCity || '教学示例') + ' · ¥' + zhaoEvent.zhaoPrice + '起'));
+        const zhaoCopy = zhaoUI.zhaoNode('span', '', zhaoEvent.zhaoTitle); zhaoCopy.append(zhaoUI.zhaoNode('small', '', (zhaoEvent.zhaoCity || '城市待核实') + ' · ' + zhaoUI.zhaoPriceLabel(zhaoEvent)));
         zhaoLink.append(zhaoUI.zhaoImage(zhaoEvent), zhaoCopy, zhaoUI.zhaoNode('b', '', '›')); zhaoRecommendations.append(zhaoLink);
       }
       zhaoReply.zhaoCopy.append(zhaoRecommendations);
@@ -76,7 +79,7 @@ async function zhaoAiAsk(zhaoQuestion) {
     zhaoReply.zhaoCopy.append(zhaoDetails);
     zhaoAiState.zhaoHistory.push({ zhaoRole: 'user', zhaoContent: zhaoQuestion }, { zhaoRole: 'assistant', zhaoContent: zhaoData.zhaoAnswer.slice(0, 2000) });
     zhaoAiState.zhaoHistory = zhaoAiState.zhaoHistory.slice(-8);
-    zhaoUI.zhaoSelect('#zhao-ai-status').textContent = zhaoData.zhaoMode === 'test' ? '测试链路已返回，不是真实模型证据' : '本次模型请求完成';
+    zhaoUI.zhaoSelect('#zhao-ai-status').textContent = '本次模型请求完成';
     zhaoAiInput.value = ''; zhaoAiInput.dispatchEvent(new Event('input'));
   } catch (zhaoError) {
     const zhaoStopped = zhaoError.name === 'AbortError';

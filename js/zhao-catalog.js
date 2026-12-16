@@ -1,4 +1,4 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-16
 'use strict';
 
 const zhaoCatalogForm = zhaoUI.zhaoSelect('#zhao-catalog-form');
@@ -39,11 +39,13 @@ async function zhaoCatalogLoad(zhaoSaveHistory = false) {
   const zhaoParams = zhaoCatalogParams();
   history.replaceState(null, '', location.pathname + '?' + zhaoParams);
   zhaoStatus.textContent = '正在寻找热爱…'; zhaoStatus.hidden = false;
+  zhaoResults.replaceChildren();
   zhaoResults.setAttribute('aria-busy', 'true');
   zhaoUI.zhaoSelect('#zhao-pagination').replaceChildren();
   if (zhaoSaveHistory) zhaoRenderHistory(zhaoParams.get('kw') || '');
   try {
     const zhaoData = await zhaoUI.zhaoRequest('/api/events/search?' + zhaoParams, { signal: zhaoController.signal });
+    if (zhaoCatalogState.zhaoController !== zhaoController) return;
     if (zhaoCatalogState.zhaoPage > 1 && !zhaoData.zhaoList.length && zhaoData.zhaoTotal) {
       zhaoCatalogState.zhaoPage = Math.ceil(zhaoData.zhaoTotal / zhaoCatalogState.zhaoSize); return zhaoCatalogLoad();
     }
@@ -68,6 +70,7 @@ async function zhaoCatalogLoad(zhaoSaveHistory = false) {
 async function zhaoCatalogInit() {
   const zhaoStatus = zhaoUI.zhaoSelect('#zhao-catalog-status');
   try {
+    await zhaoUI.zhaoReady();
     const [zhaoCategories, zhaoHome] = await Promise.all([zhaoUI.zhaoRequest('/api/categories'), zhaoUI.zhaoRequest('/api/home')]);
     for (const zhaoCategory of zhaoCategories.zhaoList) {
       const zhaoOption = zhaoUI.zhaoNode('option', '', zhaoCategory.zhaoName); zhaoOption.value = zhaoCategory.zhaoId; zhaoCatalogForm.elements.category.append(zhaoOption);
@@ -77,7 +80,7 @@ async function zhaoCatalogInit() {
     }
     const zhaoParams = new URLSearchParams(location.search);
     const zhaoVenueId = zhaoParams.get('venue');
-    if (zhaoHome.zhaoPlatform === 'java' && zhaoVenueId && zhaoVenueId.length <= 60) {
+    if (zhaoVenueId && zhaoVenueId.length <= 60) {
       const zhaoVenueInput = zhaoUI.zhaoNode('input'); zhaoVenueInput.type = 'hidden'; zhaoVenueInput.name = 'venue'; zhaoVenueInput.value = zhaoVenueId; zhaoCatalogForm.append(zhaoVenueInput);
       const zhaoVenueFilter = zhaoUI.zhaoNode('div', 'zhao-venue-filter-note');
       zhaoVenueFilter.append(zhaoUI.zhaoNode('span', '', '正在查看该场馆的演出'), zhaoUI.zhaoButton('清除场馆筛选', () => { zhaoVenueInput.remove(); zhaoVenueFilter.remove(); zhaoCatalogState.zhaoPage = 1; zhaoCatalogLoad(); })); zhaoCatalogForm.append(zhaoVenueFilter);

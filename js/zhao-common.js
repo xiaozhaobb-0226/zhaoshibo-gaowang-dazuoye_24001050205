@@ -1,7 +1,41 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-16
 'use strict';
 
 const zhaoUI = {
+  async zhaoReady() {
+    if (!this.zhaoReadyPromise) {
+      this.zhaoReadyPromise = this.zhaoRequest('/api/system').then((zhaoSystem) => {
+        if (zhaoSystem?.zhaoPlatform !== 'java') throw new Error('请通过本项目统一服务访问页面。');
+        document.body.dataset.zhaoPlatform = 'java';
+        return zhaoSystem;
+      }).catch((zhaoError) => { this.zhaoReadyPromise = null; throw zhaoError; });
+    }
+    return this.zhaoReadyPromise;
+  },
+  zhaoLayout() {
+    if (document.body.hasAttribute('data-zhao-admin')) return;
+    const zhaoApp = this.zhaoSelect('.zhao-app');
+    if (!zhaoApp) return;
+    const zhaoRoute = location.pathname.split('/').pop() || 'index.html';
+    const zhaoParent = ['orders.html', 'login.html', 'register.html'].includes(zhaoRoute) ? 'profile.html' : ['list.html', 'search.html', 'detail.html', 'assistant.html'].includes(zhaoRoute) ? 'index.html' : zhaoRoute;
+    const zhaoNav = this.zhaoSelect('.zhao-bottom-nav') || this.zhaoNode('nav', 'zhao-bottom-nav');
+    zhaoNav.setAttribute('aria-label', '底部导航');
+    zhaoNav.replaceChildren(...[['index.html', '首页', 'icon-shouye'], ['venues.html', '影院 · 场馆', 'icon-dingwei'], ['vip.html', '大麦 VIP', 'icon-vip'], ['live.html', '现场', 'icon-faxian'], ['profile.html', '我的', 'icon-wode']].map(([zhaoHref, zhaoText, zhaoIcon]) => {
+      const zhaoLink = this.zhaoNode('a', 'zhao-bottom-item'); zhaoLink.href = zhaoHref;
+      if (zhaoHref === zhaoParent) { zhaoLink.classList.add('zhao-is-active'); zhaoLink.setAttribute('aria-current', zhaoRoute === zhaoHref ? 'page' : 'location'); }
+      const zhaoSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), zhaoUse = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      zhaoSvg.classList.add('zhao-bottom-icon'); zhaoSvg.setAttribute('aria-hidden', 'true');
+      zhaoUse.setAttribute('href', zhaoIcon === 'icon-vip' ? 'assests/fonts/zhao-navigation.svg#zhao-vip' : '#' + zhaoIcon);
+      zhaoSvg.append(zhaoUse); zhaoLink.append(zhaoSvg, this.zhaoNode('span', '', zhaoText)); return zhaoLink;
+    }));
+    if (!zhaoNav.isConnected) zhaoApp.append(zhaoNav);
+    zhaoApp.classList.add('zhao-has-bottom-nav');
+    const zhaoComposer = this.zhaoSelect('.zhao-ai-composer');
+    if (zhaoComposer) {
+      const zhaoResize = new ResizeObserver(() => zhaoApp.style.setProperty('--zhao-composer-height', zhaoComposer.getBoundingClientRect().height + 'px'));
+      zhaoResize.observe(zhaoComposer);
+    }
+  },
   zhaoSelect(zhaoSelector) { return document.querySelector(zhaoSelector); },
   zhaoNode(zhaoTag, zhaoClass = '', zhaoText = '') {
     const zhaoNode = document.createElement(zhaoTag);
@@ -114,7 +148,10 @@ const zhaoUI = {
     return zhaoCard;
   },
   zhaoPriceLabel(zhaoItem) {
-    return zhaoItem.zhaoPriceKnown === false ? '票价待核实' : '¥' + zhaoItem.zhaoPrice + ' 起';
+    return this.zhaoHasPrice(zhaoItem) ? '¥' + zhaoItem.zhaoPrice + ' 起' : '票价待核实';
+  },
+  zhaoHasPrice(zhaoItem) {
+    return zhaoItem.zhaoPriceKnown === true && Number.isFinite(zhaoItem.zhaoPrice) && zhaoItem.zhaoPrice >= 0;
   },
   zhaoError(zhaoTarget, zhaoError, zhaoRetry) {
     zhaoTarget.hidden = false;
@@ -135,6 +172,7 @@ const zhaoUI = {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
+  zhaoUI.zhaoLayout();
   document.querySelectorAll('use[href="#icon-vip"]').forEach((zhaoUse) => zhaoUse.setAttribute('href', (location.pathname.startsWith('/admin/') ? '../' : '') + 'assests/fonts/zhao-navigation.svg#zhao-vip'));
   const zhaoDialog = zhaoUI.zhaoSelect('#zhao-common-dialog');
   if (!zhaoDialog) return;

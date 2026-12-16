@@ -1,4 +1,4 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-16
 'use strict';
 const zhaoOrderState = { zhaoPage: 1, zhaoKeyword: '', zhaoBusy: false };
 const zhaoOrderLabels = { submitted: '待确认', confirmed: '已确认', completed: '已完成', cancelled: '已取消' };
@@ -22,9 +22,12 @@ async function zhaoOrdersLoad() {
   if (!zhaoUI.zhaoSession()) { zhaoUI.zhaoLogin(true); return; }
   if (zhaoOrderState.zhaoBusy) return; zhaoOrderState.zhaoBusy = true;
   const zhaoStatus = zhaoUI.zhaoSelect('#zhao-order-status'); zhaoStatus.textContent = '正在加载…';
+  const zhaoList = zhaoUI.zhaoSelect('#zhao-order-list'); zhaoList.replaceChildren(); zhaoList.setAttribute('aria-busy', 'true');
+  zhaoUI.zhaoSelect('#zhao-order-pages').replaceChildren();
   try {
+    await zhaoUI.zhaoReady();
     const zhaoData = await zhaoUI.zhaoRequest('/api/orders?' + new URLSearchParams({ kw: zhaoOrderState.zhaoKeyword, page: String(zhaoOrderState.zhaoPage), size: '6' }));
-    const zhaoList = zhaoUI.zhaoSelect('#zhao-order-list'); zhaoList.replaceChildren(); zhaoStatus.textContent = zhaoData.zhaoTotal ? '共 ' + zhaoData.zhaoTotal + ' 笔预约' : '暂无订单，可先到演出详情查看是否开放预约。';
+    zhaoStatus.textContent = zhaoData.zhaoTotal ? '共 ' + zhaoData.zhaoTotal + ' 笔预约' : '暂无订单，可先到演出详情查看是否开放预约。';
     for (const zhaoOrder of zhaoData.zhaoList) {
       const zhaoCard = zhaoUI.zhaoNode('article', 'zhao-surface zhao-order-card'); zhaoCard.dataset.zhaoId = zhaoOrder.zhaoId;
       const zhaoLink = zhaoUI.zhaoNode('a'); zhaoLink.href = 'detail.html?id=' + encodeURIComponent(zhaoOrder.zhaoEventId); zhaoLink.append(zhaoUI.zhaoImage(zhaoOrder), zhaoUI.zhaoNode('h2', '', zhaoOrder.zhaoTitle));
@@ -43,9 +46,8 @@ async function zhaoOrdersLoad() {
     const zhaoPrev = zhaoUI.zhaoButton('上一页', () => { zhaoOrderState.zhaoPage -= 1; zhaoOrdersLoad(); }); zhaoPrev.disabled = zhaoOrderState.zhaoPage === 1;
     const zhaoNext = zhaoUI.zhaoButton('下一页', () => { zhaoOrderState.zhaoPage += 1; zhaoOrdersLoad(); }); zhaoNext.disabled = zhaoOrderState.zhaoPage * 6 >= zhaoData.zhaoTotal;
     zhaoUI.zhaoSelect('#zhao-order-pages').replaceChildren(zhaoPrev, zhaoNext);
-  } catch (zhaoError) { if (zhaoError.zhaoStatus === 401) zhaoUI.zhaoLogin(true); else zhaoStatus.textContent = zhaoError.message; }
-  finally { zhaoOrderState.zhaoBusy = false; }
+  } catch (zhaoError) { if (zhaoError.zhaoStatus === 401) zhaoUI.zhaoLogin(true); else zhaoUI.zhaoError(zhaoStatus, zhaoError, zhaoOrdersLoad); }
+  finally { zhaoOrderState.zhaoBusy = false; zhaoList.setAttribute('aria-busy', 'false'); }
 }
 zhaoUI.zhaoSelect('#zhao-order-search').addEventListener('submit', (zhaoEvent) => { zhaoEvent.preventDefault(); zhaoOrderState.zhaoPage = 1; zhaoOrderState.zhaoKeyword = zhaoUI.zhaoSelect('#zhao-order-keyword').value.trim(); zhaoOrdersLoad(); });
 zhaoOrdersLoad();
-if (zhaoUI.zhaoSession()) zhaoShowcaseSamples(document.querySelector('main'), 'orders');

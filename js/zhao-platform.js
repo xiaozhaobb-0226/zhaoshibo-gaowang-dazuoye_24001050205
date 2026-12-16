@@ -1,11 +1,11 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-16
 'use strict';
 
 async function zhaoLoadPage(zhaoRender) {
   try {
-    const zhaoSystem = await zhaoUI.zhaoRequest('/api/system');
-    if (zhaoSystem.zhaoPlatform !== 'java') throw new Error('请通过本项目统一服务访问页面。');
+    await zhaoUI.zhaoReady();
     await zhaoRender();
+    if (/^#zhao-[A-Za-z0-9_-]+$/u.test(location.hash)) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'start' });
   } catch (zhaoError) {
     const zhaoMain = document.querySelector('main');
     zhaoMain.replaceChildren(zhaoUI.zhaoNode('section', 'zhao-surface'));
@@ -101,7 +101,7 @@ async function zhaoPlatformProfile() {
     zhaoFavoritesPanel.append(zhaoFavorites.zhaoTotal ? zhaoGrid : zhaoPlatformEmpty('还没有想看的演出', '点亮一颗想看，给下次出发一个理由。'));
     zhaoMain.append(zhaoSettings, zhaoFavoritesPanel);
     await zhaoPlatformRecommend(zhaoMain, '专属观演灵感');
-  } catch (zhaoError) { zhaoIdentity.append(zhaoUI.zhaoNode('p', '', zhaoError.message), zhaoPlatformLink('重新登录', 'login.html')); }
+  } catch (zhaoError) { if (zhaoError.zhaoStatus !== 401) zhaoUI.zhaoError(zhaoIdentity, zhaoError, () => zhaoLoadPage(zhaoPlatformProfile)); }
 }
 
 async function zhaoPlatformLive() {
@@ -122,7 +122,7 @@ async function zhaoPlatformLive() {
     for (const zhaoReview of zhaoData.zhaoList) {
       const zhaoArticle = zhaoUI.zhaoNode('article', 'zhao-review-card'); zhaoArticle.append(zhaoUI.zhaoNode('h3', '', zhaoReview.zhaoTitle), zhaoUI.zhaoNode('p', 'zhao-review-rating', '★'.repeat(zhaoReview.zhaoRating) + ' · ' + zhaoReview.zhaoAuthor), zhaoUI.zhaoNode('p', '', zhaoReview.zhaoContent), zhaoPlatformLink('查看内容', 'detail.html?id=' + encodeURIComponent(zhaoReview.zhaoEventId))); zhaoReviewPanel.append(zhaoArticle);
     }
-  } catch (zhaoError) { zhaoReviewPanel.append(zhaoUI.zhaoNode('p', '', zhaoError.message), zhaoUI.zhaoButton('重新加载', zhaoPlatformLive)); }
+  } catch (zhaoError) { zhaoReviewPanel.append(zhaoUI.zhaoNode('p', '', zhaoError.message), zhaoUI.zhaoButton('重新加载', () => zhaoLoadPage(zhaoPlatformLive))); }
 }
 
 async function zhaoPlatformVip() {
@@ -137,15 +137,33 @@ async function zhaoPlatformVip() {
   }
   zhaoServices.append(zhaoGrid); zhaoMain.append(zhaoServices);
   const zhaoNotice = zhaoUI.zhaoNode('aside', 'zhao-member-notice'); zhaoNotice.append(zhaoUI.zhaoNode('strong', '', '服务说明'), zhaoUI.zhaoNode('p', '', '当前提供账号与观演工具服务，尚未发行付费会员、积分、卡券或优先购权益，不提供充值。')); zhaoMain.append(zhaoNotice);
-  const zhaoRecommend = zhaoUI.zhaoNode('section', 'zhao-surface'); zhaoRecommend.append(zhaoPlatformHeading('发现你的下一场', '全部 ›', 'list.html')); zhaoMain.append(zhaoRecommend);
-  try { const zhaoData = await zhaoUI.zhaoRequest('/api/events?size=4'); const zhaoCards = zhaoUI.zhaoNode('div', 'zhao-catalog-grid'); zhaoCards.append(...zhaoData.zhaoList.map((zhaoItem) => zhaoUI.zhaoCard(zhaoItem))); zhaoRecommend.append(zhaoData.zhaoTotal ? zhaoCards : zhaoPlatformEmpty('演出资料正在整理', '稍后回来，或使用助手了解观演常识。')); }
-  catch (zhaoError) { zhaoRecommend.append(zhaoUI.zhaoNode('p', '', zhaoError.message), zhaoUI.zhaoButton('重新加载', zhaoPlatformVip)); }
+  await zhaoPlatformRecommend(zhaoMain, '发现你的下一场');
+}
+
+function zhaoPlatformVenueCard(zhaoVenue) {
+  const zhaoCard = zhaoUI.zhaoNode('article', 'zhao-venue-result');
+  const zhaoHeading = zhaoUI.zhaoNode('div', 'zhao-panel-heading'); zhaoHeading.append(zhaoUI.zhaoNode('h2', '', zhaoVenue.zhaoName), zhaoUI.zhaoNode('span', 'zhao-venue-city-badge', zhaoVenue.zhaoCity));
+  zhaoCard.append(zhaoHeading, zhaoUI.zhaoNode('p', 'zhao-muted', zhaoVenue.zhaoAddress || '详细地址待核实，出行前请查看官方说明。'), zhaoPlatformLink('查看这里的演出 ›', 'list.html?venue=' + encodeURIComponent(zhaoVenue.zhaoId)));
+  const zhaoSource = zhaoUI.zhaoNode('details', 'zhao-source-details'); zhaoSource.append(zhaoUI.zhaoNode('summary', '', '场馆资料与来源'), zhaoUI.zhaoNode('p', '', zhaoVenue.zhaoDescription), zhaoUI.zhaoNode('p', 'zhao-muted', '资料来源：' + (zhaoVenue.zhaoSourceUrl || '待补充'))); zhaoCard.append(zhaoSource);
+  return zhaoCard;
 }
 
 async function zhaoPlatformVenues() {
   const { zhaoMain } = zhaoPlatformPanel('影院 · 场馆', '一座城，一处舞台，一次相遇。');
   const zhaoHero = zhaoUI.zhaoNode('section', 'zhao-venue-hero');
   zhaoHero.append(zhaoPlatformIcon('icon-jingdian'), zhaoUI.zhaoNode('span', 'zhao-eyebrow', 'MEET YOUR NEXT STAGE'), zhaoUI.zhaoNode('h2', '', '好现场，从这里出发'), zhaoUI.zhaoNode('p', '', '按城市与类型寻找场馆，查看关联演出。')); zhaoMain.append(zhaoHero);
+  const zhaoVenueId = new URLSearchParams(location.search).get('id');
+  if (zhaoVenueId) {
+    const zhaoFocus = zhaoUI.zhaoNode('section', 'zhao-surface zhao-venue-focus'); zhaoFocus.setAttribute('aria-label', '所选场馆'); zhaoMain.append(zhaoFocus);
+    zhaoFocus.append(zhaoUI.zhaoNode('p', 'zhao-muted', '正在加载所选场馆…'));
+    try {
+      if (!/^[A-Za-z0-9_-]{1,60}$/u.test(zhaoVenueId)) throw new Error('场馆编号无效，请返回场馆列表。');
+      const zhaoVenue = await zhaoUI.zhaoRequest('/api/venues/' + encodeURIComponent(zhaoVenueId));
+      zhaoFocus.replaceChildren(zhaoPlatformHeading('你选择的场馆', '全部场馆 ›', 'venues.html'), zhaoPlatformVenueCard(zhaoVenue));
+    } catch (zhaoError) {
+      zhaoFocus.replaceChildren(zhaoUI.zhaoNode('p', '', zhaoError.zhaoStatus === 404 ? '该场馆不存在或已下架。' : zhaoError.message), zhaoPlatformLink('返回场馆列表', 'venues.html'));
+    }
+  }
   const zhaoSection = zhaoUI.zhaoNode('section', 'zhao-surface zhao-venue-browser'); zhaoMain.append(zhaoSection);
   const zhaoForm = zhaoUI.zhaoNode('form', 'zhao-venue-search'); zhaoForm.setAttribute('role', 'search');
   const zhaoLabel = zhaoUI.zhaoNode('label', '', '搜索场馆'); zhaoLabel.htmlFor = 'zhao-web-venue-search';
@@ -165,17 +183,14 @@ async function zhaoPlatformVenues() {
   const zhaoLoad = async () => {
     zhaoController?.abort(); const zhaoCurrent = new AbortController(); zhaoController = zhaoCurrent;
     zhaoSubmit.disabled = true; zhaoResults.setAttribute('aria-busy', 'true'); zhaoStatus.textContent = '正在寻找场馆…';
-    zhaoResults.querySelectorAll('button').forEach((zhaoButton) => { zhaoButton.disabled = true; });
+    zhaoResults.replaceChildren();
     try {
       const zhaoData = await zhaoUI.zhaoRequest('/api/venues?' + new URLSearchParams({ kw: zhaoInput.value.trim(), city: zhaoCity.value, type: zhaoType.value, page: String(zhaoPage), size: '6' }), { signal: zhaoCurrent.signal });
       if (zhaoController !== zhaoCurrent) return;
       zhaoStatus.textContent = '共 ' + zhaoData.zhaoTotal + ' 个场馆 · 第 ' + zhaoPage + ' 页'; zhaoResults.replaceChildren();
       if (!zhaoData.zhaoTotal) zhaoResults.append(zhaoPlatformEmpty('暂未找到相关场馆', '试试其他名称、城市或类型；影院数据尚未录入时不编造商家。'));
       for (const zhaoVenue of zhaoData.zhaoList) {
-        const zhaoCard = zhaoUI.zhaoNode('article', 'zhao-venue-result');
-        const zhaoHeading = zhaoUI.zhaoNode('div', 'zhao-panel-heading'); zhaoHeading.append(zhaoUI.zhaoNode('h2', '', zhaoVenue.zhaoName), zhaoUI.zhaoNode('span', 'zhao-venue-city-badge', zhaoVenue.zhaoCity));
-        zhaoCard.append(zhaoHeading, zhaoUI.zhaoNode('p', 'zhao-muted', zhaoVenue.zhaoAddress || '详细地址待核实，出行前请查看官方说明。'), zhaoPlatformLink('查看这里的演出 ›', 'list.html?venue=' + encodeURIComponent(zhaoVenue.zhaoId)));
-        const zhaoSource = zhaoUI.zhaoNode('details', 'zhao-source-details'); zhaoSource.append(zhaoUI.zhaoNode('summary', '', '场馆资料与来源'), zhaoUI.zhaoNode('p', '', zhaoVenue.zhaoDescription), zhaoUI.zhaoNode('p', 'zhao-muted', '资料来源：' + zhaoVenue.zhaoSourceUrl)); zhaoCard.append(zhaoSource); zhaoResults.append(zhaoCard);
+        zhaoResults.append(zhaoPlatformVenueCard(zhaoVenue));
       }
       const zhaoPrev = zhaoUI.zhaoButton('上一页', () => { zhaoPage -= 1; zhaoLoad(); }); zhaoPrev.disabled = zhaoPage === 1;
       const zhaoNext = zhaoUI.zhaoButton('下一页', () => { zhaoPage += 1; zhaoLoad(); }); zhaoNext.disabled = zhaoPage * 6 >= zhaoData.zhaoTotal;

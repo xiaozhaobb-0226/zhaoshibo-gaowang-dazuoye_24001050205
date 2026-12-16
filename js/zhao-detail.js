@@ -1,4 +1,4 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-16
 'use strict';
 
 const zhaoDetailId = new URLSearchParams(location.search).get('id');
@@ -31,12 +31,13 @@ async function zhaoDetailFavorite(zhaoButton) {
 async function zhaoDetailLoad() {
   const zhaoStatus = zhaoUI.zhaoSelect('#zhao-detail-status');
   const zhaoContent = zhaoUI.zhaoSelect('#zhao-detail-content');
-  zhaoContent.replaceChildren(); zhaoStatus.hidden = false;
+  zhaoContent.replaceChildren(); zhaoStatus.hidden = false; zhaoStatus.textContent = '正在加载演出资料…';
   if (!zhaoDetailId || !/^[A-Za-z0-9_-]{1,80}$/.test(zhaoDetailId)) {
     zhaoStatus.textContent = '缺少或无效的内容编号。';
     const zhaoLink = zhaoUI.zhaoNode('a', 'zhao-primary-button', '去挑选演出'); zhaoLink.href = 'list.html'; zhaoStatus.append(zhaoLink); return;
   }
   try {
+    await zhaoUI.zhaoReady();
     const zhaoItem = await zhaoUI.zhaoRequest('/api/events/' + encodeURIComponent(zhaoDetailId));
     document.title = zhaoItem.zhaoTitle + ' · 大麦';
     const zhaoHero = zhaoUI.zhaoNode('section', 'zhao-detail-hero');
@@ -46,7 +47,7 @@ async function zhaoDetailLoad() {
     const zhaoInfo = zhaoUI.zhaoNode('section', 'zhao-surface');
     zhaoInfo.append(zhaoUI.zhaoNode('h2', '', '场次与场馆'));
     const zhaoList = zhaoUI.zhaoNode('dl', 'zhao-info-list');
-    for (const [zhaoLabel, zhaoValue] of [['时间', zhaoItem.zhaoSchedule || zhaoItem.zhaoDate || '档期尚未确定，以官方公告为准'], ['城市', zhaoItem.zhaoCity || '以官方公告为准'], ['场馆', zhaoItem.zhaoVenue || '影院排片以官方为准']]) zhaoList.append(zhaoUI.zhaoNode('dt', '', zhaoLabel), zhaoUI.zhaoNode('dd', '', zhaoValue));
+    for (const [zhaoLabel, zhaoValue] of [['时间', zhaoItem.zhaoSchedule || zhaoItem.zhaoDate || '档期待核实，以官方公告为准'], ['城市', zhaoItem.zhaoCity || '以官方公告为准'], ['场馆', zhaoItem.zhaoVenue || (zhaoItem.zhaoKind === 'movie' ? '影院排片以官方为准' : '场馆待核实，以官方公告为准')]]) zhaoList.append(zhaoUI.zhaoNode('dt', '', zhaoLabel), zhaoUI.zhaoNode('dd', '', zhaoValue));
     zhaoInfo.append(zhaoList);
     if (zhaoItem.zhaoVenueId) {
       const zhaoVenueLink = zhaoUI.zhaoNode('a', 'zhao-secondary-button', '查看场馆及交通 ›'); zhaoVenueLink.href = 'venues.html?id=' + encodeURIComponent(zhaoItem.zhaoVenueId); zhaoInfo.append(zhaoVenueLink);
@@ -58,19 +59,14 @@ async function zhaoDetailLoad() {
     const zhaoNotice = zhaoUI.zhaoNode('section', 'zhao-surface');
     zhaoNotice.append(zhaoUI.zhaoNode('h2', '', '观演须知'));
     const zhaoNotices = zhaoUI.zhaoNode('ul', 'zhao-notices');
-    for (const zhaoText of ['本页面为课程设计，图片与资料仅用于教学展示；价格、日期、可售状态均不代表真实票务信息。', '本项目不提供支付、真实选座或订单服务；请勿在演示中提交身份证、银行卡等敏感资料。', '正式购票前请通过官方渠道核对实名要求、退改政策、入场时间和交通安排。']) zhaoNotices.append(zhaoUI.zhaoNode('li', '', zhaoText));
     zhaoNotice.append(zhaoNotices);
     const zhaoActions = zhaoUI.zhaoNode('div', 'zhao-detail-actions');
     const zhaoFavorite = zhaoUI.zhaoButton('♡ 想看', () => zhaoDetailFavorite(zhaoFavorite));
     zhaoFavorite.id = 'zhao-detail-favorite'; zhaoFavorite.setAttribute('aria-pressed', 'false');
     zhaoFavorite.disabled = Boolean(zhaoUI.zhaoSession());
-    zhaoActions.append(zhaoFavorite, zhaoUI.zhaoButton(zhaoItem.zhaoPresale ? '了解预售（演示）' : '选票体验（演示）', () => {
-      const zhaoBody = zhaoUI.zhaoNode('div');
-      zhaoBody.append(zhaoUI.zhaoNode('p', '', '这是课程演示，不创建订单、不锁定座位、不产生扣款。正式票价及售票时间请以官方平台为准。'), zhaoUI.zhaoButton('我知道了', () => zhaoUI.zhaoSelect('#zhao-common-dialog').close(), 'zhao-primary-button'));
-      zhaoUI.zhaoDialog('选票说明', zhaoBody);
-    }, 'zhao-primary-button'));
+    zhaoActions.append(zhaoFavorite);
     zhaoContent.append(zhaoHero, zhaoInfo, zhaoIntro, zhaoNotice, zhaoActions);
-    if (typeof zhaoCommerceDetail === 'function') await zhaoCommerceDetail(zhaoItem, zhaoContent, zhaoNotices, zhaoActions, zhaoFavorite);
+    await zhaoCommerceDetail(zhaoItem, zhaoContent, zhaoNotices, zhaoActions, zhaoFavorite);
     zhaoStatus.hidden = true;
     if (zhaoUI.zhaoSession()) {
       try {

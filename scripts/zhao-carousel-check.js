@@ -1,4 +1,4 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-16
 'use strict';
 const zhaoFs = require('node:fs');
 const zhaoPath = require('node:path');
@@ -65,6 +65,6 @@ async function zhaoRun() {
         } finally { await zhaoContext.close(); }
       } finally { await zhaoBrowser.close(); }
     }
-    zhaoFs.writeFileSync(zhaoPath.join(zhaoDirectory, 'zhao-results.json'), JSON.stringify({ zhaoMeta: { zhaoAuthor: '赵士渤', zhaoStudentId: '24001050205', zhaoDate: '2026-12-15' }, zhaoPassed: true, zhaoClock: '28项使用Playwright虚拟浏览器时钟验证6000ms周期；另外Chrome/Edge各1项用真实墙钟等待6.3秒播放及6.3秒暂停', zhaoRuntime: 'single Spring Boot service', zhaoChecks, zhaoCloudCalls: 0 }, null, 2) + '\n'); console.log('PASS ' + zhaoChecks.length + ' carousel control checks');
+    zhaoFs.writeFileSync(zhaoPath.join(zhaoDirectory, 'zhao-results.json'), JSON.stringify({ zhaoMeta: { zhaoAuthor: '赵士渤', zhaoStudentId: '24001050205', zhaoDate: new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()), zhaoExecutedAt: new Date().toISOString() }, zhaoPassed: true, zhaoClock: '28项使用Playwright虚拟浏览器时钟验证6000ms周期；另外Chrome/Edge各1项用真实墙钟等待6.3秒播放及6.3秒暂停', zhaoRuntime: 'single Spring Boot service', zhaoChecks, zhaoCloudCalls: 0 }, null, 2) + '\n'); console.log('PASS ' + zhaoChecks.length + ' carousel control checks');
 }
 zhaoRun().catch((zhaoError) => { console.error(zhaoError.stack); process.exitCode = 1; });

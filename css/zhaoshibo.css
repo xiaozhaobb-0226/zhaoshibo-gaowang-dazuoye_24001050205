@@ -1,4 +1,4 @@
-/* 姓名：赵士渤；学号：24001050205；时间：2026-12-15 */
+/* 姓名：赵士渤；学号：24001050205；时间：2026-12-16 */
 .zhao-web-main { padding: 18px; display: grid; gap: 16px; padding-bottom: 120px; }
 .zhao-web-header { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 20px; background: #fff4ed; }
 .zhao-web-header h1 { font-size: 22px; }
@@ -856,3 +856,13 @@ body { color: var(--zhao-ink); background: #eaeaf0; }
 @media (hover:hover) { .zhao-home-pick, .zhao-member-services > a, .zhao-live-entry, .zhao-profile-service-grid > a { transition: transform .2s ease, box-shadow .2s ease; }.zhao-home-pick:hover, .zhao-member-services > a:hover, .zhao-live-entry:hover { transform: translateY(-2px); box-shadow: 0 7px 18px #704f4210; } }
 @media (max-width:359px) { .zhao-refined-main { padding-inline: 10px; }.zhao-refined-main .zhao-surface { padding: 14px; }.zhao-account-hero { padding: 16px; gap: 12px; }.zhao-account-identity h2 { font-size: 21px; }[data-zhao-platform="java"] .zhao-banner-copy h2 { font-size: 16px; }.zhao-banner-copy .zhao-eyebrow { font-size: 8px; }.zhao-home-pick { padding: 12px 9px; }.zhao-home-pick h2 { font-size: 15px; }.zhao-home-pick p { font-size: 9px; } }
 @media (prefers-reduced-motion:reduce) { .zhao-banner-dot[aria-pressed="true"]::after { animation: none; }.zhao-home-pick, .zhao-member-services > a, .zhao-live-entry, .zhao-profile-service-grid > a { transition: none; } }
+:root { --zhao-navigation-height: 76px; }
+.zhao-has-bottom-nav .zhao-bottom-nav { height: calc(var(--zhao-navigation-height) + env(safe-area-inset-bottom)); }
+[data-zhao-home-state="loading"] #zhao-home-featured, [data-zhao-home-state="error"] #zhao-home-featured,
+[data-zhao-home-state="loading"] .zhao-shows, [data-zhao-home-state="error"] .zhao-shows,
+[data-zhao-home-state="loading"] .zhao-movies, [data-zhao-home-state="error"] .zhao-movies,
+[data-zhao-home-state="loading"] .zhao-discovery, [data-zhao-home-state="error"] .zhao-discovery { display: none; }
+.zhao-app.zhao-ai-app { padding-bottom: calc(var(--zhao-composer-height, 220px) + var(--zhao-navigation-height) + env(safe-area-inset-bottom) + 20px); }
+.zhao-ai-app .zhao-ai-composer { bottom: calc(var(--zhao-navigation-height) + env(safe-area-inset-bottom)); padding-bottom: 12px; }
+.zhao-ai-message { scroll-margin-bottom: calc(var(--zhao-composer-height, 220px) + var(--zhao-navigation-height) + env(safe-area-inset-bottom) + 20px); }
+.zhao-load-status.zhao-has-error, .zhao-refined-main [role="alert"] { overflow-wrap: anywhere; }

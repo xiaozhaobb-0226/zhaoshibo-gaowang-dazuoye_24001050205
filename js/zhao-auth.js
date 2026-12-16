@@ -1,4 +1,4 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-16
 'use strict';
 
 const zhaoAuthForm = zhaoUI.zhaoSelect('#zhao-auth-form');
@@ -19,6 +19,7 @@ zhaoUI.zhaoSelect('#zhao-password-toggle').addEventListener('click', (zhaoEvent)
   zhaoEvent.currentTarget.textContent = zhaoVisible ? '隐藏' : '显示';
   zhaoEvent.currentTarget.setAttribute('aria-pressed', String(zhaoVisible));
 });
+zhaoUI.zhaoReady().catch((zhaoError) => zhaoUI.zhaoError(zhaoAuthMessage, zhaoError, () => location.reload()));
 zhaoAuthForm.addEventListener('input', () => {
   zhaoAuthForm.querySelectorAll('input').forEach((zhaoInput) => zhaoInput.setCustomValidity(''));
   zhaoAuthMessage.textContent = '';
@@ -43,6 +44,7 @@ zhaoAuthForm.addEventListener('submit', async (zhaoEvent) => {
   zhaoBody.zhaoUsername = zhaoBody.zhaoUsername.trim();
   zhaoAuthSubmit.disabled = true; zhaoAuthMessage.textContent = '正在提交，请稍候…';
   try {
+    await zhaoUI.zhaoReady();
     const zhaoData = await zhaoUI.zhaoRequest('/api/auth/' + (zhaoAuthRegister ? 'register' : 'login'), { method: 'POST', body: JSON.stringify(zhaoBody) });
     zhaoAuthPassword.value = '';
     if (zhaoAuthRegister) { location.replace('login.html?registered=1&return=' + encodeURIComponent(zhaoAuthReturn)); return; }

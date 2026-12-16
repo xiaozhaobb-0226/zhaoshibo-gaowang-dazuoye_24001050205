@@ -37,8 +37,9 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/zhao-start-java.
 
 1. 中断现场恢复：已完成，保留原资料及账号。
 2. 两份指导书现状矩阵：已完成，20项网页设计评分、16项Web核验、11项整改清单，见`docs/dual-course-audit.md`。
-3. 唯一启动、配置及源码包：本轮统一，验证结果见`docs/unification-evidence/step-03/README.md`。
-4. 第4—10项页面、数据、接口、业务闭环、专项测试、动效/AI与最终交付：仍按计划推进，不因能启动就认定课程全部完成。
+3. 唯一启动、配置及源码包：已完成改造，冷启动受限仍待复核，见`docs/unification-evidence/step-03/README.md`。
+4. 前台页面与资料展示：已统一，191项Chrome/Edge前台及30项轮播检查；保留13页、71素材，未知票价/失败/空态如实展示，见`docs/frontend-unification.md`。
+5. 第5—10项数据、接口、业务闭环、专项测试、动效/真实AI与最终交付：仍按计划推进，不因前台可用就认定课程全部完成。
 
 根接口/数据库文档的旧主体待步骤5/6更新；当前Java接口/数据结构参考`docs/java-api.md`与`docs/java-database.md`。真实模型成功证据、最终报告、本人MP4、答辩和最终公开发布仍须据实验收。报告草稿不等于本人审定。
 

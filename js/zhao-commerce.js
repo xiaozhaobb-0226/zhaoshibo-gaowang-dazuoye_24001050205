@@ -1,17 +1,9 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-16
 'use strict';
 
 function zhaoCommerceHome(zhaoData) {
   document.body.dataset.zhaoPlatform = 'java';
-  document.querySelector('.zhao-promotions').hidden = true;
-  document.querySelector('.zhao-movie-offer').hidden = true;
-  document.querySelectorAll('.zhao-category-note').forEach((zhaoNode) => { zhaoNode.hidden = true; });
-  document.querySelectorAll('.zhao-category-tip').forEach((zhaoNode) => { zhaoNode.hidden = true; });
-  document.querySelector('#zhao-search-input').placeholder = '搜索演出、电影或场馆';
-  document.querySelector('#zhao-movies-heading > span').textContent = '电影资料';
   document.querySelector('.zhao-movies').hidden = !zhaoData.zhaoMovies.length;
-  document.querySelectorAll('.zhao-notification-dot').forEach((zhaoNode) => { zhaoNode.hidden = true; });
-  document.querySelector('.zhao-discovery-note').textContent = '保留本地海报资料与公开演出信息；未核实的票价、档期不作售票承诺。';
   const zhaoBannerSection = zhaoUI.zhaoNode('section', 'zhao-web-banners'); zhaoBannerSection.setAttribute('aria-label', '精选内容轮播');
   const zhaoBanners = zhaoData.zhaoBanners || [];
   if (!zhaoBanners.length) {
@@ -40,9 +32,9 @@ function zhaoCommerceHome(zhaoData) {
       zhaoUI.zhaoCarouselPlayback(zhaoBannerSection, zhaoPause, () => { zhaoIndex = (zhaoIndex + 1) % zhaoBanners.length; zhaoRender(); }, '精选轮播');
     }
   }
-  document.querySelector('.zhao-promotions').after(zhaoBannerSection);
+  document.querySelector('#zhao-home-featured').replaceChildren(zhaoBannerSection);
   const zhaoPicks = zhaoUI.zhaoNode('section', 'zhao-home-picks'); zhaoPicks.setAttribute('aria-label', '演出灵感');
-  const zhaoAffordable = [...zhaoData.zhaoEvents].filter((zhaoItem) => zhaoItem.zhaoPriceKnown !== false && zhaoItem.zhaoPrice > 0).sort((zhaoFirst, zhaoSecond) => zhaoFirst.zhaoPrice - zhaoSecond.zhaoPrice)[0];
+  const zhaoAffordable = [...zhaoData.zhaoEvents].filter((zhaoItem) => zhaoUI.zhaoHasPrice(zhaoItem)).sort((zhaoFirst, zhaoSecond) => zhaoFirst.zhaoPrice - zhaoSecond.zhaoPrice)[0];
   for (const [zhaoTitle, zhaoText, zhaoItem, zhaoHref] of [['精选现场', '下一场心动，即刻发现', zhaoData.zhaoEvents[0], 'list.html'], ['轻松观演', '按价格发现合适的演出', zhaoAffordable, 'list.html?sort=price']]) {
     if (!zhaoItem) continue;
     const zhaoLink = zhaoUI.zhaoNode('a', 'zhao-home-pick'); zhaoLink.href = zhaoHref;
@@ -55,9 +47,8 @@ function zhaoCommerceHome(zhaoData) {
 }
 
 async function zhaoCommerceDetail(zhaoItem, zhaoContent, zhaoNotices, zhaoActions, zhaoFavorite) {
-  if (!Object.hasOwn(zhaoItem, 'zhaoSourceUrl')) return;
   zhaoNotices.replaceChildren();
-  for (const zhaoText of ['资料来源：' + zhaoItem.zhaoSourceUrl, '来源说明：' + zhaoItem.zhaoSourceNote, '本系统仅记录预约；不提供官方门票、选座和资金结算。管理员只能为自己有权安排的活动开放预约。']) zhaoNotices.append(zhaoUI.zhaoNode('li', '', zhaoText));
+  for (const zhaoText of ['资料来源：' + (zhaoItem.zhaoSourceUrl || '来源待补充，请通过官方渠道核实'), '来源说明：' + (zhaoItem.zhaoSourceNote || '资料尚待完善'), '本系统仅记录预约；不提供官方门票、选座和资金结算。管理员只能为自己有权安排的活动开放预约。']) zhaoNotices.append(zhaoUI.zhaoNode('li', '', zhaoText));
   if (zhaoItem.zhaoOfficialUrl) {
     try {
       const zhaoUrl = new URL(zhaoItem.zhaoOfficialUrl);
@@ -67,7 +58,8 @@ async function zhaoCommerceDetail(zhaoItem, zhaoContent, zhaoNotices, zhaoAction
       }
     } catch { zhaoNotices.append(zhaoUI.zhaoNode('li', '', '官方详情链接格式异常，请自行前往来源网站核对。')); }
   }
-  const zhaoReserve = zhaoUI.zhaoButton(zhaoItem.zhaoSaleEnabled ? '提交预约' : '暂未开放预约', () => {
+  const zhaoCanReserve = zhaoItem.zhaoSaleEnabled && zhaoUI.zhaoHasPrice(zhaoItem) && zhaoItem.zhaoStock > 0;
+  const zhaoReserve = zhaoUI.zhaoButton(zhaoCanReserve ? '提交预约' : '暂未开放预约', () => {
     if (!zhaoUI.zhaoSession()) { zhaoUI.zhaoLogin(); return; }
     const zhaoForm = zhaoUI.zhaoNode('form', 'zhao-web-form');
     const zhaoQuantityLabel = zhaoUI.zhaoNode('label', '', '预约人数（1-6人）'), zhaoQuantity = zhaoUI.zhaoNode('input');
@@ -86,7 +78,7 @@ async function zhaoCommerceDetail(zhaoItem, zhaoContent, zhaoNotices, zhaoAction
     });
     zhaoUI.zhaoDialog('预约 ' + zhaoItem.zhaoTitle, zhaoForm);
   }, 'zhao-primary-button');
-  zhaoReserve.id = 'zhao-reserve'; zhaoReserve.disabled = !zhaoItem.zhaoSaleEnabled; zhaoActions.replaceChildren(zhaoFavorite, zhaoReserve);
+  zhaoReserve.id = 'zhao-reserve'; zhaoReserve.disabled = !zhaoCanReserve; zhaoActions.replaceChildren(zhaoFavorite, zhaoReserve);
   const zhaoReviews = zhaoUI.zhaoNode('section', 'zhao-surface'); zhaoReviews.append(zhaoUI.zhaoNode('h2', '', '观演评价')); zhaoContent.append(zhaoReviews);
   try {
     const zhaoData = await zhaoUI.zhaoRequest('/api/reviews?event=' + encodeURIComponent(zhaoItem.zhaoId));

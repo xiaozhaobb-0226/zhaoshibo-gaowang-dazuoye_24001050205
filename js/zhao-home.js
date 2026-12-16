@@ -1,8 +1,8 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-16
 'use strict';
 
 const zhaoSelect = (zhaoSelector) => document.querySelector(zhaoSelector);
-const zhaoState = { zhaoData: null, zhaoCategory: '', zhaoKeyword: '', zhaoCity: '大连', zhaoCityFilter: false, zhaoActiveItem: null, zhaoDiscovery: 'city' };
+const zhaoState = { zhaoData: null, zhaoCategory: '', zhaoKeyword: '', zhaoCity: '全国', zhaoCityFilter: false, zhaoActiveItem: null, zhaoDiscovery: 'city' };
 let zhaoToastTimer;
 
 function zhaoReadStorage(zhaoKey, zhaoFallback) {
@@ -81,10 +81,10 @@ function zhaoCreateCard(zhaoItem, zhaoIsMovie = false) {
   if (zhaoItem.zhaoWant) zhaoPoster.append(zhaoElement('span', 'zhao-movie-want', zhaoItem.zhaoWant));
   zhaoCard.append(zhaoPoster, zhaoButton('zhao-card-title', zhaoItem.zhaoTitle, () => zhaoShowDetails(zhaoItem.zhaoId)));
   if (zhaoIsMovie) {
-    zhaoCard.append(zhaoButton(`zhao-buy-button${zhaoItem.zhaoPresale ? ' zhao-presale' : ''}`, zhaoState.zhaoData.zhaoPlatform === 'java' ? '查看资料' : zhaoItem.zhaoAction, () => zhaoShowDetails(zhaoItem.zhaoId)));
+    zhaoCard.append(zhaoButton('zhao-buy-button', '查看资料', () => zhaoShowDetails(zhaoItem.zhaoId)));
   } else {
     const zhaoPrice = zhaoElement('div', 'zhao-card-price');
-    if (zhaoItem.zhaoPriceKnown === false) { zhaoPrice.classList.add('zhao-price-pending'); zhaoPrice.append(zhaoElement('strong', '', '票价待核实')); }
+    if (!zhaoUI.zhaoHasPrice(zhaoItem)) { zhaoPrice.classList.add('zhao-price-pending'); zhaoPrice.append(zhaoElement('strong', '', '票价待核实')); }
     else zhaoPrice.append(zhaoElement('span', '', '¥'), zhaoElement('strong', '', String(zhaoItem.zhaoPrice)), zhaoElement('small', '', '起'));
     if (zhaoItem.zhaoBadge) zhaoPrice.append(zhaoElement('em', '', zhaoItem.zhaoBadge));
     zhaoCard.append(zhaoPrice);
@@ -106,7 +106,7 @@ function zhaoMatchesSearch(zhaoItem) {
 
 function zhaoRenderDiscovery() {
   const zhaoMode = zhaoState.zhaoDiscovery;
-  const zhaoItems = zhaoState.zhaoData.zhaoEvents.filter((zhaoItem) => zhaoMode === 'city' ? zhaoItem.zhaoCity === zhaoState.zhaoCity : zhaoMode === 'budget' ? zhaoItem.zhaoPriceKnown !== false && zhaoItem.zhaoPrice > 0 && zhaoItem.zhaoPrice <= 100 : true);
+  const zhaoItems = zhaoState.zhaoData.zhaoEvents.filter((zhaoItem) => zhaoMode === 'city' ? zhaoItem.zhaoCity === zhaoState.zhaoCity : zhaoMode === 'budget' ? zhaoUI.zhaoHasPrice(zhaoItem) && zhaoItem.zhaoPrice <= 100 : true);
   zhaoItems.sort((zhaoFirst, zhaoSecond) => zhaoMode === 'budget' ? zhaoFirst.zhaoPrice - zhaoSecond.zhaoPrice : (zhaoFirst.zhaoDate || '9999').localeCompare(zhaoSecond.zhaoDate || '9999'));
   const zhaoCards = zhaoItems.slice(0, 4).map((zhaoItem) => {
     const zhaoCard = zhaoElement('a', 'zhao-discovery-card');
@@ -198,7 +198,7 @@ function zhaoHandleAction(zhaoAction) {
     return;
   }
   const zhaoMessages = {
-    scan: ['扫一扫', '当前为本地课程演示，暂未接入摄像头扫码。你可以通过搜索框查找演出、艺人或场馆。']
+    scan: ['扫一扫', '暂未接入摄像头扫码。你可以通过搜索框查找演出、艺人或场馆。']
   };
   if (zhaoMessages[zhaoAction]) zhaoOpenDialog(zhaoMessages[zhaoAction][0], zhaoElement('p', '', zhaoMessages[zhaoAction][1]));
 }
@@ -246,8 +246,6 @@ function zhaoBindEvents() {
   document.querySelectorAll('[data-zhao-action]').forEach((zhaoButtonNode) => zhaoButtonNode.addEventListener('click', () => zhaoHandleAction(zhaoButtonNode.dataset.zhaoAction)));
   document.querySelectorAll('[data-zhao-tab]').forEach((zhaoButtonNode) => zhaoButtonNode.addEventListener('click', () => zhaoHandleTab(zhaoButtonNode.dataset.zhaoTab)));
   zhaoSelect('#zhao-reset-filter').addEventListener('click', zhaoResetFilters);
-  zhaoSelect('#zhao-ticket-promo').addEventListener('click', () => zhaoShowDetails(zhaoState.zhaoData?.zhaoPromotions.zhaoTicketId));
-  zhaoSelect('#zhao-sale-promo').addEventListener('click', () => zhaoShowDetails(zhaoState.zhaoData?.zhaoPromotions.zhaoSaleId));
   zhaoSelect('.zhao-dialog-close').addEventListener('click', () => zhaoSelect('#zhao-dialog').close());
   zhaoSelect('#zhao-dialog').addEventListener('click', (zhaoEvent) => {
     if (zhaoEvent.target !== zhaoSelect('#zhao-dialog')) return;
@@ -267,40 +265,31 @@ function zhaoBindEvents() {
 async function zhaoLoadHome() {
   zhaoBindEvents();
   try {
-    const zhaoResponse = await fetch('/api/home');
-    if (!zhaoResponse.ok) throw new Error('接口请求失败');
-    const zhaoPayload = await zhaoResponse.json();
-    if (zhaoPayload.code !== 0 || !Array.isArray(zhaoPayload.data?.zhaoEvents) || !Array.isArray(zhaoPayload.data?.zhaoMovies) || !Array.isArray(zhaoPayload.data?.zhaoCities)) throw new Error('接口数据格式错误');
-    zhaoState.zhaoData = zhaoPayload.data;
-    if (zhaoPayload.data.zhaoPlatform === 'java') zhaoCommerceHome(zhaoPayload.data);
-    const zhaoSavedCity = zhaoReadStorage('zhao-city', '大连');
-    zhaoState.zhaoCity = zhaoState.zhaoData.zhaoCities.includes(zhaoSavedCity) ? zhaoSavedCity : (zhaoState.zhaoData.zhaoCities[0] || '大连');
+    await zhaoUI.zhaoReady();
+    const zhaoData = await zhaoUI.zhaoRequest('/api/home');
+    if (zhaoData?.zhaoPlatform !== 'java' || !Array.isArray(zhaoData.zhaoEvents) || !Array.isArray(zhaoData.zhaoMovies) || !Array.isArray(zhaoData.zhaoCities)) throw new Error('接口数据格式错误');
+    zhaoState.zhaoData = zhaoData;
+    zhaoCommerceHome(zhaoData);
+    const zhaoSavedCity = zhaoReadStorage('zhao-city', '');
+    zhaoState.zhaoCity = zhaoState.zhaoData.zhaoCities.includes(zhaoSavedCity) ? zhaoSavedCity : (zhaoState.zhaoData.zhaoCities[0] || '全国');
     zhaoState.zhaoCityFilter = zhaoReadStorage('zhao-city-filter', false) === true;
     zhaoSelect('#zhao-city-name').textContent = zhaoState.zhaoCity;
-    const zhaoTicket = zhaoState.zhaoData.zhaoEvents.find((zhaoItem) => zhaoItem.zhaoId === zhaoState.zhaoData.zhaoPromotions.zhaoTicketId);
-    const zhaoSale = zhaoState.zhaoData.zhaoEvents.find((zhaoItem) => zhaoItem.zhaoId === zhaoState.zhaoData.zhaoPromotions.zhaoSaleId);
-    if (zhaoTicket && zhaoSale) {
-      zhaoSelect('#zhao-ticket-image').src = `assests/images/${zhaoTicket.zhaoImage}`;
-      zhaoSelect('#zhao-ticket-image').alt = `${zhaoTicket.zhaoTitle}海报`;
-      zhaoSelect('#zhao-ticket-title').textContent = zhaoTicket.zhaoTitle;
-      zhaoSelect('#zhao-sale-image').src = `assests/images/${zhaoSale.zhaoImage}`;
-      zhaoSelect('#zhao-sale-image').alt = `${zhaoSale.zhaoTitle}海报`;
-      zhaoSelect('#zhao-sale-title').textContent = zhaoSale.zhaoTitle;
-      zhaoSelect('#zhao-sale-price').textContent = `¥${zhaoSale.zhaoPrice}`;
-    }
     zhaoSelect('#zhao-load-status').hidden = true;
     zhaoRenderHome();
+    document.body.dataset.zhaoHomeState = 'ready';
     const zhaoDetailId = new URLSearchParams(window.location.search).get('id');
     if (zhaoDetailId) zhaoShowDetails(zhaoDetailId);
     else {
       const zhaoInitialTab = new URLSearchParams(window.location.search).get('tab');
       if (['vip', 'live', 'profile'].includes(zhaoInitialTab)) zhaoHandleTab(zhaoInitialTab);
     }
-  } catch {
+  } catch (zhaoError) {
+    zhaoState.zhaoData = null;
+    document.body.dataset.zhaoHomeState = 'error';
     const zhaoStatus = zhaoSelect('#zhao-load-status');
     zhaoStatus.classList.add('zhao-has-error');
     zhaoSelect('#zhao-discovery-status').textContent = '精选内容暂不可用，请使用上方重新加载。';
-    zhaoStatus.replaceChildren(zhaoElement('p', '', '加载失败。请在项目根目录运行 scripts/zhao-start-java.ps1，并通过 http://127.0.0.1:8081 访问。'), zhaoButton('zhao-secondary-button', '重新加载', () => window.location.reload()));
+    zhaoStatus.replaceChildren(zhaoElement('p', '', '服务暂不可用：' + (zhaoError.message || '加载失败，请稍后重试。')), zhaoElement('p', '', '请在项目根目录运行 scripts/zhao-start-java.ps1，并通过统一服务访问页面。'), zhaoButton('zhao-secondary-button', '重新加载', () => window.location.reload()));
   }
 }
 
