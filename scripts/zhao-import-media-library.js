@@ -1,4 +1,4 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-16
 'use strict';
 const zhaoFs = require('node:fs');
 const zhaoPath = require('node:path');
@@ -6,6 +6,7 @@ const zhaoCrypto = require('node:crypto');
 const zhaoChild = require('node:child_process');
 const zhaoAssert = require('node:assert/strict');
 const { zhaoPrivateProperty } = require('./zhao-damai-utils');
+const { zhaoShanghaiDate } = require('./zhao-data-utils');
 const zhaoRoot = zhaoPath.resolve(__dirname, '..');
 function zhaoValidateLibrary(zhaoManifest) {
   zhaoAssert.equal(zhaoManifest.zhaoEvents.length, 16); zhaoAssert.equal(zhaoManifest.zhaoVideos.length, 3);
@@ -77,8 +78,8 @@ async function zhaoImportLibrary() {
       const zhaoAfter = await zhaoAll(zhaoEntity); zhaoCounts[zhaoEntity] = zhaoAfter.length; const zhaoById = new Map(zhaoAfter.map((zhaoItem) => [zhaoItem.zhaoId, zhaoItem]));
       for (const zhaoItem of zhaoBefore[zhaoEntity]) zhaoAssert.deepEqual(zhaoById.get(zhaoItem.zhaoId), zhaoItem, '原记录被改动：' + zhaoEntity);
     }
-    const zhaoDirectory = zhaoPath.resolve(process.env.ZHAO_EVIDENCE_DIR || zhaoPath.join(zhaoRoot, 'docs/media-library-evidence')); zhaoFs.mkdirSync(zhaoDirectory, { recursive: true });
-    zhaoFs.writeFileSync(zhaoPath.join(zhaoDirectory, 'zhao-import-' + Date.now() + '.json'), JSON.stringify({ zhaoMeta: { zhaoAuthor: '赵士渤', zhaoStudentId: '24001050205', zhaoDate: '2026-12-15', zhaoExecutedAt: new Date().toISOString() }, zhaoCreated, zhaoSkipped, zhaoBackupName, zhaoCounts, zhaoOriginalRecordsUnchanged: true, zhaoGeneratedOrdersReviews: 0, zhaoCloudCalls: 0 }, null, 2) + '\n');
+    const zhaoDirectory = zhaoPath.resolve(process.env.ZHAO_EVIDENCE_DIR || zhaoPath.join(zhaoRoot, 'backend/java/storage/import-evidence')); zhaoFs.mkdirSync(zhaoDirectory, { recursive: true });
+    zhaoFs.writeFileSync(zhaoPath.join(zhaoDirectory, 'zhao-import-' + Date.now() + '.json'), JSON.stringify({ zhaoMeta: { zhaoAuthor: '赵士渤', zhaoStudentId: '24001050205', zhaoDate: zhaoShanghaiDate(), zhaoExecutedAt: new Date().toISOString() }, zhaoCreated, zhaoSkipped, zhaoBackupName, zhaoCounts, zhaoOriginalRecordsUnchanged: true, zhaoGeneratedOrdersReviews: 0, zhaoCloudCalls: 0 }, null, 2) + '\n');
     console.log(JSON.stringify({ zhaoCreated, zhaoSkipped, zhaoCounts, zhaoOriginalRecordsUnchanged: true }));
   } finally { if (zhaoToken) await zhaoRequest('POST', '/api/auth/logout'); }
 }

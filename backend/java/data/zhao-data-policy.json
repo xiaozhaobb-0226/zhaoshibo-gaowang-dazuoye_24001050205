@@ -1,0 +1,32 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoNotice": "同一MySQL业务库的数据分类与公开交付规则；不是自动初始化业务的种子。"
+  },
+  "zhaoDatabase": "zhao_damai_web",
+  "zhaoActiveTables": ["zhao_users", "zhao_categories", "zhao_venues", "zhao_events", "zhao_banners", "zhao_orders", "zhao_reviews", "zhao_favorites", "zhao_files", "zhao_videos"],
+  "zhaoHistoricalTables": ["zhao_sample_orders", "zhao_sample_reviews"],
+  "zhaoPublicTables": ["zhao_categories", "zhao_venues", "zhao_events", "zhao_banners", "zhao_videos"],
+  "zhaoPrivateTables": ["zhao_users", "zhao_orders", "zhao_reviews", "zhao_favorites", "zhao_files"],
+  "zhaoMigrations": ["V1__zhao_business.sql", "V2__zhao_source_schedule.sql", "V3__zhao_media_examples.sql", "V4__zhao_price_availability.sql"],
+  "zhaoManifests": {
+    "zhaoPublicCards": "backend/java/data/zhao-damai-public.json",
+    "zhaoPosterArchives": "backend/java/data/zhao-media-library.json",
+    "zhaoPerformanceVideos": "backend/java/data/zhao-video-library.json"
+  },
+  "zhaoFields": {
+    "zhaoPriceKnown": "JSON boolean / MySQL zhao_price_known：已核实为采集来源的价格，不保证实时可售；false时0仅为数值占位。",
+    "zhaoPrice": "JSON number / MySQL DECIMAL(10,2)：来源采集时起价；必须结合zhaoPriceKnown，订单金额由服务端计算。",
+    "zhaoDate": "JSON YYYY-MM-DD或null / MySQL DATE：来源可解析的首日，不等于仍可售；未知留null。",
+    "zhaoSchedule": "JSON string / MySQL VARCHAR(200)：原始档期或明确的待核实文案，不从海报标题编造日期。",
+    "zhaoVenueId": "JSON string或null / MySQL外键：结构化关联；zhaoVenue和zhaoCity保留来源文字，不自动猜测地址或距离。",
+    "zhaoSaleEnabled": "JSON boolean：本系统预约开放状态，不是官方售票授权；现有公开快照与海报档案均false。",
+    "zhaoStock": "JSON integer：本系统可预约名额，不是官方库存；当前资料为0。",
+    "zhaoSourceUrl": "来源HTTPS地址，不能推导版权许可、支付能力或组织授权。",
+    "zhaoOfficialUrl": "原来源给出的官方卡片详情链接，可空串，不伪造链接。",
+    "zhaoSourceNote": "来源采集/核验时间、快照限制；与本系统创建时间分开。",
+    "zhaoLicense": "视频原来源标记及第三方音乐/肖像/非背书限制，不宣称全部素材可无限制再分发。"
+  }
+}

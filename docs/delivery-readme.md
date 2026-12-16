@@ -15,7 +15,7 @@
 SOURCE E:/your-project/backend/java/database/zhao-public-data.sql;
 ```
 
-4. 重新运行同一启动脚本，访问8081。`INSERT IGNORE`按已有稳定ID跳过，不覆盖后台修改，但仍应仅在确认的目标库执行，并先备份已有资料；不要在未知旧库盲目恢复。
+4. 重新运行同一启动脚本，访问8081。公开data保持外键和严格校验，重复键仅更新ID自身、不覆盖原行；不用`INSERT IGNORE`吞掉非法资料。仍应仅在确认的目标库执行，已有资料先私有备份；不要在未知旧库盲目恢复。
 5. 结构文件`backend/java/database/zhao-public-schema.sql`用于查阅和独立审查，不在Flyway已建表之后重复执行。公开SQL不带本机用户、密码哈希、订单、评价、上传记录或历史样例行。
 
 当前公开资料为43内容（27公开目录快照＋16原海报档案）、25场馆、3轮播、4视频。保留来源、日期和视频使用限制，未知票价不显示免费，原素材保留；见`docs/media-library.md`。未获组织授权的资料不开放预约，不代表官方库存、支付或出票。
@@ -24,6 +24,8 @@ SOURCE E:/your-project/backend/java/database/zhao-public-data.sql;
 
 源码包小于50MiB；不含`.env`、`.env.java.properties`、`node_modules`、`target`、`storage`、日志、运行数据库或本机上传。新电脑需要自行安全配置，不复制他人密钥。未配AI时如实显示不可用，本次打包不消耗模型额度。
 
-包内保留原三份根文档，不在打包时暗中改写；根接口/数据库文档当前仍有旧主体待步骤5/6统一，现行接口与结构见`docs/java-api.md`、`docs/java-database.md`。历史说明/样例残留、真实模型调用证据与其他缺项见`docs/dual-course-audit.md`；不把此中间包说成全部要求通过。
+包内保留原三份根文档，不在打包时暗中改写；数据库现行完整设计见根`24001050205-zhaoshibo-database.md`，第5项已统一。根接口文档旧主体留第6项修订，当前接口见`docs/java-api.md`。历史说明/样例残留、真实模型调用证据与其他缺项见`docs/dual-course-audit.md`；不把此中间包说成全部要求通过。
+
+公开导出数量及SHA256见`backend/java/database/zhao-public-export.json`。`node scripts/zhao-data-check.js`只读正式库并用独立临时MySQL验证恢复/重复导入/约束，本次31项通过；不是正式库写入或真实订单/上传证据。数据分类、价格状态和4视频清单见`docs/data-unification.md`。
 
 报告草稿待本人按学校模板审定，本人连续语音/出镜的1—3分钟MP4和答辩不能由演出视频或自动报告代替。学校不同课程的网盘外层文件名可按要求整理，但使用同一源码；完整历史证据在原Git仓库，包内仅选取当前设计/媒体/统一改造证据以控制体积。

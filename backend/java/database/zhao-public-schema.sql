@@ -1,7 +1,6 @@
--- 姓名：赵士渤；学号：24001050205；时间：2026-12-15
--- Public catalog snapshot only. No users, password hashes, orders, reviews, uploads or optional examples.
--- Create an EMPTY database and configure the application locally. Do not import into an existing user database.
--- Use Flyway on the empty database first, then import ONLY the data file below.
+-- 姓名：赵士渤；学号：24001050205；时间：2026-12-16
+-- Schema reference only: 10 active tables and 2 retained historical tables. No row data.
+-- For a new application database use Flyway V1-V4, then import only zhao-public-data.sql.
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;

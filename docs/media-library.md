@@ -70,3 +70,7 @@ node scripts/zhao-media-library-check.js
 ```
 
 需先启动Java8081，设置本机测试工具`ZHAO_PLAYWRIGHT_MODULE`，依赖不进入源码。数据库查看步骤另见`docs/workbench-guide.md`；公开SQL重新导出仍排除账号、订单/评价及样例行，包含新价格状态字段和资料清单，不替代私有运行库备份。
+
+## 2026-12-16统一数据口径
+
+第5项保留上述历史证据、不把旧Node回归当现行运行步骤；当前只有同一Java服务。4段既有真实影像集中于`backend/java/data/zhao-video-library.json`，逐项对照入库字段和8个资源哈希，不包含旧生成订单/评价，本次未新增/重新下载视频。27快照和16海报的来源/价格/档期规则见根`24001050205-zhaoshibo-database.md`及`docs/data-unification.md`；本次31项数据/隔离MySQL检查、71资源未改证据另存step-05，不覆盖此前播放截图或冒称重新验证授权。

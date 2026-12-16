@@ -1,10 +1,11 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-16
 'use strict';
 const zhaoFs = require('node:fs');
 const zhaoPath = require('node:path');
 const zhaoCrypto = require('node:crypto');
 const zhaoAssert = require('node:assert/strict');
 const { zhaoJsonp, zhaoStartDate, zhaoPrice, zhaoImageType, zhaoCategory } = require('./zhao-damai-utils');
+const { zhaoShanghaiDate } = require('./zhao-data-utils');
 const zhaoRoot = zhaoPath.resolve(__dirname, '..');
 const zhaoSource = 'https://www.damai.cn/';
 
@@ -87,7 +88,7 @@ async function zhaoCollect() {
       const zhaoArtists = String(zhaoRaw.artistName || '').split('\t').filter(Boolean).join('、');
       zhaoRecords.push({
         zhaoId: 'zhao-damai-' + zhaoVisibleItem.zhaoId, zhaoTitle: zhaoRaw.name.trim(), zhaoKind: 'event', zhaoCategory: zhaoCategoryId, zhaoTag,
-        zhaoImage, zhaoPrice: zhaoPrice(zhaoPriceRange), zhaoCity: zhaoRaw.venueCity.trim(), zhaoVenue: zhaoRaw.venueName.trim(),
+        zhaoImage, zhaoPrice: zhaoPrice(zhaoPriceRange), zhaoPriceKnown: true, zhaoCity: zhaoRaw.venueCity.trim(), zhaoVenue: zhaoRaw.venueName.trim(),
         zhaoDate: zhaoStartDate(zhaoSchedule), zhaoSchedule, zhaoDescription: [
           '资料整理自大麦公开首页的“' + zhaoVisibleItem.zhaoSection + '”推荐卡片。',
           '城市：' + zhaoRaw.venueCity.trim() + '。场馆：' + zhaoRaw.venueName.trim() + '。公开档期：' + (zhaoSchedule || '来源未提供') + '。',
@@ -101,7 +102,7 @@ async function zhaoCollect() {
     }
     zhaoAssert.ok(zhaoRecords.length > 0, '未得到可验证条目，不生成空白成功记录');
     zhaoFs.mkdirSync(zhaoOutputDirectory, { recursive: true });
-    const zhaoManifest = { zhaoMeta: { zhaoAuthor: '赵士渤', zhaoStudentId: '24001050205', zhaoDate: '2026-12-15', zhaoCollectedAt, zhaoSourceUrl: zhaoSource, zhaoSourceType: 'public-homepage-visible-cards', zhaoNotice: '只访问一个公开首页，不采集搜索站点、不登录、不逆向签名、不绕过验证码。海报为原页面公开图片，权利归原权利人，仅用于非商业课程展示，不代表获得再分发授权。' }, zhaoEvents: zhaoRecords, zhaoSkipped, zhaoWarnings };
+    const zhaoManifest = { zhaoMeta: { zhaoAuthor: '赵士渤', zhaoStudentId: '24001050205', zhaoDate: zhaoShanghaiDate(), zhaoCollectedAt, zhaoSourceUrl: zhaoSource, zhaoSourceType: 'public-homepage-visible-cards', zhaoNotice: '只访问一个公开首页，不采集搜索站点、不登录、不逆向签名、不绕过验证码。海报为原页面公开图片，权利归原权利人，仅用于非商业课程展示，不代表获得再分发授权。' }, zhaoEvents: zhaoRecords, zhaoSkipped, zhaoWarnings };
     zhaoFs.writeFileSync(zhaoPath.join(zhaoOutputDirectory, 'zhao-damai-public.json'), JSON.stringify(zhaoManifest, null, 2) + '\n');
     console.log('已保存可核验活动 ' + zhaoRecords.length + ' 条；过滤 ' + zhaoSkipped.length + ' 条；没有写入数据库、订单或评价。');
   } finally { await zhaoBrowser.close(); }

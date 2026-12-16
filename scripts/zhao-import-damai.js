@@ -1,4 +1,4 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-15
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-16
 'use strict';
 const zhaoFs = require('node:fs');
 const zhaoPath = require('node:path');
@@ -6,6 +6,7 @@ const zhaoCrypto = require('node:crypto');
 const zhaoChild = require('node:child_process');
 const zhaoAssert = require('node:assert/strict');
 const { zhaoPrice, zhaoStartDate, zhaoImageType, zhaoPrivateProperty } = require('./zhao-damai-utils');
+const { zhaoShanghaiDate } = require('./zhao-data-utils');
 const zhaoRoot = zhaoPath.resolve(__dirname, '..');
 const zhaoSourcePath = zhaoPath.join(zhaoRoot, 'backend/java/data/zhao-damai-public.json');
 const zhaoCategoryNames = { concert: '演唱会', theater: '话剧音乐剧', sport: '体育电竞', family: '儿童亲子', dance: '舞蹈舞剧' };
@@ -28,6 +29,7 @@ function zhaoValidateManifest(zhaoManifest) {
     zhaoAssert.equal(zhaoEvent.zhaoSchedule, zhaoEvidence.zhaoSchedule);
     zhaoAssert.equal(zhaoEvent.zhaoDate, zhaoStartDate(zhaoEvidence.zhaoSchedule));
     zhaoAssert.equal(zhaoEvent.zhaoPrice, zhaoPrice(zhaoEvidence.zhaoPriceRange));
+    zhaoAssert.equal(zhaoEvent.zhaoPriceKnown, true, '公开来源快照价格必须显式声明核实状态');
     zhaoAssert.equal(zhaoEvent.zhaoStock, 0); zhaoAssert.equal(zhaoEvent.zhaoSaleEnabled, false);
     zhaoAssert.ok(Object.hasOwn(zhaoCategoryNames, zhaoEvent.zhaoCategory));
     zhaoAssert.match(zhaoEvent.zhaoImage, /^zhao-damai-\d+-[a-f0-9]{12}\.(jpg|png|webp)$/u);
@@ -151,9 +153,9 @@ async function zhaoImport() {
       for (const zhaoKey of ['zhaoTitle', 'zhaoPrice', 'zhaoCity', 'zhaoVenue', 'zhaoSchedule', 'zhaoDate', 'zhaoOfficialUrl', 'zhaoImage']) zhaoAssert.equal(zhaoActual[zhaoKey], zhaoEntry[zhaoKey], '入库字段与来源不符：' + zhaoKey);
       zhaoAssert.equal(zhaoActual.zhaoStock, 0); zhaoAssert.equal(zhaoActual.zhaoSaleEnabled, false);
     }
-    const zhaoEvidenceDirectory = zhaoPath.join(zhaoRoot, 'docs/damai-data-evidence'); zhaoFs.mkdirSync(zhaoEvidenceDirectory, { recursive: true });
-    const zhaoResult = { zhaoMeta: { zhaoAuthor: '赵士渤', zhaoStudentId: '24001050205', zhaoDate: '2026-12-15', zhaoImportedAt: new Date().toISOString(), zhaoSourceCollectedAt: zhaoManifest.zhaoMeta.zhaoCollectedAt }, zhaoPassed: true, zhaoBackupFilename: zhaoBackupName, zhaoCreated, zhaoSkippedExisting: zhaoSkipped, zhaoRepairedPlaceholderImages: { zhaoEvents: [...zhaoImageRepairs.events.keys()], zhaoBanners: [...zhaoImageRepairs.banners.keys()] }, zhaoBeforeTotals: zhaoBeforeTotals.zhaoTotals, zhaoAfterTotals: zhaoAfterTotals.zhaoTotals, zhaoExistingRecordsUnchanged: !zhaoImageRepairs.events.size && !zhaoImageRepairs.banners.size, zhaoOtherExistingFieldsUnchanged: true, zhaoGeneratedUsersOrdersReviews: 0, zhaoCloudCalls: 0 };
-    const zhaoFilename = zhaoImageRepairs.events.size || zhaoImageRepairs.banners.size ? 'zhao-image-repair-result.json' : zhaoCreated.events.length ? 'zhao-import-result.json' : 'zhao-import-repeat-result.json';
+    const zhaoEvidenceDirectory = zhaoPath.resolve(process.env.ZHAO_EVIDENCE_DIR || zhaoPath.join(zhaoRoot, 'backend/java/storage/import-evidence')); zhaoFs.mkdirSync(zhaoEvidenceDirectory, { recursive: true });
+    const zhaoResult = { zhaoMeta: { zhaoAuthor: '赵士渤', zhaoStudentId: '24001050205', zhaoDate: zhaoShanghaiDate(), zhaoImportedAt: new Date().toISOString(), zhaoSourceCollectedAt: zhaoManifest.zhaoMeta.zhaoCollectedAt }, zhaoPassed: true, zhaoBackupFilename: zhaoBackupName, zhaoCreated, zhaoSkippedExisting: zhaoSkipped, zhaoRepairedPlaceholderImages: { zhaoEvents: [...zhaoImageRepairs.events.keys()], zhaoBanners: [...zhaoImageRepairs.banners.keys()] }, zhaoBeforeTotals: zhaoBeforeTotals.zhaoTotals, zhaoAfterTotals: zhaoAfterTotals.zhaoTotals, zhaoExistingRecordsUnchanged: !zhaoImageRepairs.events.size && !zhaoImageRepairs.banners.size, zhaoOtherExistingFieldsUnchanged: true, zhaoGeneratedUsersOrdersReviews: 0, zhaoCloudCalls: 0 };
+    const zhaoFilename = 'zhao-import-' + Date.now() + '.json';
     zhaoFs.writeFileSync(zhaoPath.join(zhaoEvidenceDirectory, zhaoFilename), JSON.stringify(zhaoResult, null, 2) + '\n');
     console.log('已完成真实资料导入：新增活动 ' + zhaoCreated.events.length + '、场馆 ' + zhaoCreated.venues.length + '、轮播 ' + zhaoCreated.banners.length + '；未覆盖其他原有资料。备份保存在Git忽略的本机storage目录。');
     if (zhaoImageRepairs.events.size || zhaoImageRepairs.banners.size) console.log('仅纠正来源通用占位图片：活动 ' + zhaoImageRepairs.events.size + ' 张、轮播 ' + zhaoImageRepairs.banners.size + ' 张；其他字段逐条验证保持不变。');

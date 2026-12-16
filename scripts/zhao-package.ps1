@@ -26,7 +26,7 @@ function zhaoAddTree([string]$zhaoRelative) {
 Get-ChildItem -LiteralPath $zhaoRoot -Filter '*.html' -File | ForEach-Object { zhaoAddFile $_.Name }
 foreach ($zhaoFolder in @('admin', 'css', 'js', 'assests', 'scripts', 'backend/java/src', 'backend/java/database', 'docs/references', 'docs/visual-upgrade-evidence/final', 'docs/media-library-evidence', 'docs/unification-evidence')) { zhaoAddTree $zhaoFolder }
 Get-ChildItem -LiteralPath (Join-Path $zhaoRoot 'docs') -Filter '*.md' -File | ForEach-Object { zhaoAddFile ('docs/' + $_.Name) }
-foreach ($zhaoFile in @('README.md', 'agents.md', '.gitignore', '.env.java.example', '.env.example', 'backend/java/pom.xml', 'backend/java/data/zhao-damai-public.json', 'backend/java/data/zhao-media-library.json', '24001050205-zhaoshibo-interface.md', '24001050205-zhaoshibo-database.md', '24001050205-zhaoshibo-prompt.md')) { zhaoAddFile $zhaoFile }
+foreach ($zhaoFile in @('README.md', 'agents.md', '.gitignore', '.gitattributes', '.env.java.example', '.env.example', 'backend/java/pom.xml', 'backend/java/data/zhao-damai-public.json', 'backend/java/data/zhao-media-library.json', 'backend/java/data/zhao-video-library.json', 'backend/java/data/zhao-data-policy.json', '24001050205-zhaoshibo-interface.md', '24001050205-zhaoshibo-database.md', '24001050205-zhaoshibo-prompt.md')) { zhaoAddFile $zhaoFile }
 $zhaoPrivateValues = [Collections.Generic.List[string]]::new()
 foreach ($zhaoPrivateFile in @('.env.java.properties', '.env')) {
     $zhaoPrivatePath = Join-Path $zhaoRoot $zhaoPrivateFile

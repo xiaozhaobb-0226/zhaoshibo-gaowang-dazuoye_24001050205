@@ -39,9 +39,10 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/zhao-start-java.
 2. 两份指导书现状矩阵：已完成，20项网页设计评分、16项Web核验、11项整改清单，见`docs/dual-course-audit.md`。
 3. 唯一启动、配置及源码包：已完成改造，冷启动受限仍待复核，见`docs/unification-evidence/step-03/README.md`。
 4. 前台页面与资料展示：已统一，191项Chrome/Edge前台及30项轮播检查；保留13页、71素材，未知票价/失败/空态如实展示，见`docs/frontend-unification.md`。
-5. 第5—10项数据、接口、业务闭环、专项测试、动效/真实AI与最终交付：仍按计划推进，不因前台可用就认定课程全部完成。
+5. 数据库/字段/来源：已统一根数据库设计、数据政策、4视频清单与严格公开导出；31项数据/隔离MySQL＋11项实际源码包检查通过，12正式表和71素材未改，见`docs/data-unification.md`。
+6. 第6—10项接口、业务闭环、专项测试、动效/真实AI与最终交付：仍按计划推进，不因前台可用就认定课程全部完成。
 
-根接口/数据库文档的旧主体待步骤5/6更新；当前Java接口/数据结构参考`docs/java-api.md`与`docs/java-database.md`。真实模型成功证据、最终报告、本人MP4、答辩和最终公开发布仍须据实验收。报告草稿不等于本人审定。
+现行数据库完整设计统一见`24001050205-zhaoshibo-database.md`；根接口文档旧主体留第6项，当前接口参考`docs/java-api.md`。真实模型成功证据、最终报告、本人MP4、答辩和最终公开发布仍须据实验收。报告草稿不等于本人审定。
 
 ## 一个源码包与验证
 

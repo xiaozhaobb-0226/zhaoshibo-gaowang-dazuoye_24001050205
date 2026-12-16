@@ -1,0 +1,114 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoNotice": "合并既有4段真实本地影像的来源与资源清单；不是重新采集，不包含生成订单或评价。来源标签不消除第三方音乐/肖像等限制。",
+    "zhaoSourceSnapshots": [
+      {
+        "zhaoSource": "原showcase阶段的视频部分",
+        "zhaoRecordedAt": "2026-12-15T09:52:04.591Z"
+      },
+      {
+        "zhaoSource": "原海报/影像阶段的视频部分",
+        "zhaoRecordedAt": "2026-12-15T14:01:18.658Z"
+      }
+    ]
+  },
+  "zhaoVideos": [
+    {
+      "zhaoId": "zhao-video-dvids-668714",
+      "zhaoTitle": "真实影像｜圣迭戈管乐团演奏片段",
+      "zhaoDescription": "原作：Marine Band San Diego。原来源记录为2019年3月26日的管乐演奏，非大麦在售活动现场，不关联本项目票务。仅作非商业课程影像欣赏。The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.",
+      "zhaoFilename": "zhao-dvids-668714.mp4",
+      "zhaoPoster": "zhao-dvids-668714.jpg",
+      "zhaoSourceUrl": "https://www.dvidshub.net/video/668714/marine-band-san-diego",
+      "zhaoCreator": "Sgt Shekinah Lowe / Marine Band San Diego；来源：DVIDS",
+      "zhaoLicense": "原页标记Public Domain；遵守来源非商业使用及非背书限制",
+      "zhaoLicenseUrl": "https://www.dvidshub.net/about/copyright",
+      "zhaoActive": true,
+      "zhaoSort": 1
+    },
+    {
+      "zhaoId": "zhao-video-dvids-703607",
+      "zhaoTitle": "音乐会影像｜管乐团与合唱舞台",
+      "zhaoFilename": "zhao-dvids-703607-mobile.mp4",
+      "zhaoPoster": "zhao-dvids-703607.jpg",
+      "zhaoSourceUrl": "https://www.dvidshub.net/video/703607/usaf-concert-band-and-singing-sergeants-b-roll",
+      "zhaoCreator": "Senior Master Sgt. Dennis Hoffmann / Joint Base Anacostia-Bolling；来源：DVIDS",
+      "zhaoLicense": "来源标记Public Domain；仅作非商业课程欣赏，保留第三方音乐/肖像权和禁止背书等限制",
+      "zhaoLicenseUrl": "https://www.dvidshub.net/about/copyright",
+      "zhaoActive": true,
+      "zhaoSort": 2,
+      "zhaoDescription": "原作USAF Concert Band and Singing Sergeants B-roll，记录管乐团与合唱团的排演和舞台片段。 完整片段经移动端压缩，未更换原声；非大麦在售活动现场，不关联本项目票务。仅作非商业课程影像欣赏，第三方音乐等权利不因原页标签而自动消失。The appearance of U.S. Department of War visual information does not imply or constitute endorsement."
+    },
+    {
+      "zhaoId": "zhao-video-dvids-826286",
+      "zhaoTitle": "节日音乐会｜西北管乐团舞台片段",
+      "zhaoFilename": "zhao-dvids-826286-mobile.mp4",
+      "zhaoPoster": "zhao-dvids-826286.jpg",
+      "zhaoSourceUrl": "https://www.dvidshub.net/video/826286/navy-band-northwests-christmas-concert-naval-base-kitsap-bangor-theater",
+      "zhaoCreator": "Petty Officer 2nd Class Emilia Hilliard / Navy Public Affairs Support Element, Det. Northwest；来源：DVIDS",
+      "zhaoLicense": "来源标记Public Domain；仅作非商业课程欣赏，保留第三方音乐/肖像权和禁止背书等限制",
+      "zhaoLicenseUrl": "https://www.dvidshub.net/about/copyright",
+      "zhaoActive": true,
+      "zhaoSort": 3,
+      "zhaoDescription": "原作Navy Band Northwest圣诞音乐会片段，地点为Bangor Theater。 完整片段经移动端压缩，未更换原声；非大麦在售活动现场，不关联本项目票务。仅作非商业课程影像欣赏，第三方音乐等权利不因原页标签而自动消失。The appearance of U.S. Department of War visual information does not imply or constitute endorsement."
+    },
+    {
+      "zhaoId": "zhao-video-dvids-991108",
+      "zhaoTitle": "音乐与合唱｜跨文化演出回顾",
+      "zhaoFilename": "zhao-dvids-991108-mobile.mp4",
+      "zhaoPoster": "zhao-dvids-991108.jpg",
+      "zhaoSourceUrl": "https://www.dvidshub.net/video/991108/usareur-af-band-chorus-social-media-reel",
+      "zhaoCreator": "Airman 1st Class Olivia Marino / Regional Media Center AFN Europe；来源：DVIDS",
+      "zhaoLicense": "来源标记Public Domain；仅作非商业课程欣赏，保留第三方音乐/肖像权和禁止背书等限制",
+      "zhaoLicenseUrl": "https://www.dvidshub.net/about/copyright",
+      "zhaoActive": true,
+      "zhaoSort": 4,
+      "zhaoDescription": "原作USAREUR-AF Band & Chorus Social Media Reel，记录真实乐团与合唱团表演。 完整片段经移动端压缩，未更换原声；非大麦在售活动现场，不关联本项目票务。仅作非商业课程影像欣赏，第三方音乐等权利不因原页标签而自动消失。The appearance of U.S. Department of War visual information does not imply or constitute endorsement."
+    }
+  ],
+  "zhaoAssets": [
+    {
+      "zhaoPath": "assests/videos/zhao-dvids-668714.mp4",
+      "zhaoBytes": 12293637,
+      "zhaoSha256": "af15e398cca8229c259e6e29822ccadb755df1606c80f89659d3f46879fb306c"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-dvids-668714.jpg",
+      "zhaoBytes": 58872,
+      "zhaoSha256": "91b45106d005078af74a36c1ffa80de419db459dc00b091ace38057ecb505ef0"
+    },
+    {
+      "zhaoPath": "assests/videos/zhao-dvids-703607-mobile.mp4",
+      "zhaoBytes": 1469960,
+      "zhaoSha256": "746f30322d65ed374a2186ba2862814b87bc97a2592bf53c4ae741ca83ee9036"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-dvids-703607.jpg",
+      "zhaoBytes": 83755,
+      "zhaoSha256": "513b54fc62269361374824b58c48cf2e1afee4f2022b1b769bf083f9207326e9"
+    },
+    {
+      "zhaoPath": "assests/videos/zhao-dvids-826286-mobile.mp4",
+      "zhaoBytes": 471988,
+      "zhaoSha256": "17809a6c0934cfe5b2fb3a46feb0caf30755292eebd801c075afda0aef8c3ba1"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-dvids-826286.jpg",
+      "zhaoBytes": 45948,
+      "zhaoSha256": "22dca5e3b0d91efdd5413274dd546f02c67fdc2ec244c7d428194f2a0dea7d31"
+    },
+    {
+      "zhaoPath": "assests/videos/zhao-dvids-991108-mobile.mp4",
+      "zhaoBytes": 865839,
+      "zhaoSha256": "16c9bfa7f3a651d6f99afc50b3bf53ae58d9bc8bf921f931e367633fcc282fbb"
+    },
+    {
+      "zhaoPath": "assests/images/zhao-dvids-991108.jpg",
+      "zhaoBytes": 41597,
+      "zhaoSha256": "0f36d838383ca8586826ed0fdced325fc6e0f9c61803d14da534e5f3ee559cf6"
+    }
+  ]
+}

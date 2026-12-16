@@ -1,0 +1,42 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-16",
+    "zhaoExportedAt": "2026-12-16T04:07:32.637Z"
+  },
+  "zhaoSchemaTables": [
+    "zhao_users",
+    "zhao_categories",
+    "zhao_venues",
+    "zhao_events",
+    "zhao_banners",
+    "zhao_orders",
+    "zhao_reviews",
+    "zhao_favorites",
+    "zhao_files",
+    "zhao_videos",
+    "zhao_sample_orders",
+    "zhao_sample_reviews"
+  ],
+  "zhaoPublicRows": {
+    "zhao_categories": 12,
+    "zhao_venues": 25,
+    "zhao_events": 43,
+    "zhao_banners": 3,
+    "zhao_videos": 4
+  },
+  "zhaoExcludedTables": [
+    "zhao_users",
+    "zhao_orders",
+    "zhao_reviews",
+    "zhao_favorites",
+    "zhao_files",
+    "zhao_sample_orders",
+    "zhao_sample_reviews"
+  ],
+  "zhaoSchemaSha256": "5a5866ac72fb02e36408760d8b4032157e67e2cf0b93939e75c174e884bd246a",
+  "zhaoDataSha256": "851e8030830e1be65af6ccdf97d30bbde7c346633e4b0c8a5342398b2f18439c",
+  "zhaoForeignKeysEnabledDuringDataRestore": true,
+  "zhaoDuplicateKeysPreserveExistingRows": true
+}
