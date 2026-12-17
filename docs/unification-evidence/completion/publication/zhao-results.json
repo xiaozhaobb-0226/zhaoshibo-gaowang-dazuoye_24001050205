@@ -1,0 +1,43 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-17"
+  },
+  "zhaoPassed": true,
+  "zhaoVerifiedRelease": "91a428a88c7bfb569bbae5832f8190b72db47f58",
+  "zhaoGit": {
+    "zhaoGiteeMain": "91a428a88c7bfb569bbae5832f8190b72db47f58",
+    "zhaoGitHubMain": "91a428a88c7bfb569bbae5832f8190b72db47f58",
+    "zhaoGitHubArchive": "808756e0dd3c210bc6d67d1777e0443a1180e502",
+    "zhaoArchiveBranch": "archive/pre-java-sync-20261217",
+    "zhaoForcePush": false
+  },
+  "zhaoNetlify": {
+    "zhaoMeta": {
+      "zhaoAuthor": "赵士渤",
+      "zhaoStudentId": "24001050205",
+      "zhaoDate": "2026-12-17"
+    },
+    "zhaoSiteId": "288e2d22-b6dc-49d3-8c17-703d37c2fc36",
+    "zhaoDeployId": "6b23942500203ef87ac23852",
+    "zhaoPreviousDeployId": "6b239330f1e1ec87856b5a12",
+    "zhaoState": "ready",
+    "zhaoUrl": "https://hilarious-tarsier-f9f4bd.netlify.app",
+    "zhaoRevision": "91a428a88c7bfb569bbae5832f8190b72db47f58",
+    "zhaoFileCount": 128,
+    "zhaoBackendAvailable": false,
+    "zhaoPrettyUrls": false,
+    "zhaoGitAutoDeployChanged": false
+  },
+  "zhaoOnlineChecks": 279,
+  "zhaoStaticFiles": 124,
+  "zhaoAssets": 83,
+  "zhaoLocalChecks": 191,
+  "zhaoBusinessTablesUnchanged": 12,
+  "zhaoAssetsUnchanged": 83,
+  "zhaoBackendAvailable": false,
+  "zhaoCloudCalls": 0,
+  "zhaoBusinessWrites": 0,
+  "zhaoScope": "Verified release snapshot; later documentation/packaging commits are ordinary subsequent updates. Static frontend only; no public Java backend, no true live-account transactions tested. HTML comparison excludes two recognized Netlify platform injections."
+}

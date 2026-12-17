@@ -21,6 +21,7 @@ $zhaoMap = [ordered]@{
     'README.md' = (Join-Path $zhaoRoot 'README.md')
     'agents.md' = (Join-Path $zhaoRoot 'agents.md')
     'submission-guide.md' = (Join-Path $zhaoRoot 'docs/submission-guide.md')
+    'publication-sync.md' = (Join-Path $zhaoRoot 'docs/publication-sync.md')
 }
 foreach ($zhaoName in $zhaoMap.Keys) {
     $zhaoFile = Join-Path $zhaoTarget $zhaoName

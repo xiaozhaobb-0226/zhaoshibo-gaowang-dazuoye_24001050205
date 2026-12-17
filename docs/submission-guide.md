@@ -26,6 +26,7 @@
 | 24001050205-赵士渤.sql | 无本机私有数据、不可登录导出账号的完整结构/来源/验收记录及真实Flyway历史 |
 | README.md / agents.md | 架构、唯一运行入口、发布链接、代码约定 |
 | delivery-manifest.json | 文件数量/字节/SHA256，不含口令 |
+| publication-sync.md | Gitee/GitHub同步、旧历史归档、Netlify静态部署边界及复现记录 |
 
 已存在且内容不同的同名交付文件先复制到项目私有storage备份，再更新；不删除桌面其他文件。源码包不包含报告草稿、本人视频、node_modules、target、storage、.env或本机口令。演出素材MP4属于网站原资源，不是本人演示视频，必须保留。
 

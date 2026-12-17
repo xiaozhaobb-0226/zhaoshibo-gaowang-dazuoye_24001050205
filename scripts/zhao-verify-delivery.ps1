@@ -9,7 +9,7 @@ if ($zhaoDesktop -notin $zhaoAllowed) { throw '只能核验本人指定的交付
 $zhaoManifest = Get-Content -LiteralPath (Join-Path $zhaoDesktop 'delivery-manifest.json') -Encoding UTF8 -Raw | ConvertFrom-Json
 $zhaoChecks = [Collections.Generic.List[string]]::new()
 function zhaoPass([bool]$zhaoOk, [string]$zhaoText) { if (!$zhaoOk) { throw $zhaoText }; $zhaoChecks.Add($zhaoText); Write-Output ('PASS ' + $zhaoText) }
-zhaoPass ($zhaoManifest.zhaoFiles.Count -eq 8) 'Eight source/material deliverables'
+zhaoPass ($zhaoManifest.zhaoFiles.Count -eq 9) 'Nine source/material deliverables including publication record'
 if ($zhaoManifest.zhaoReportsIncluded) {
     zhaoPass ($zhaoManifest.zhaoReportFiles.Count -gt 0) 'Existing reports inventoried without replacement; no content certification'
     foreach ($zhaoReport in $zhaoManifest.zhaoReportFiles) {
