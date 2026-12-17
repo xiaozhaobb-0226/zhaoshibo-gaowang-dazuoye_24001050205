@@ -1,0 +1,32 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-17",
+    "zhaoGitBase": "bb81f3b"
+  },
+  "zhaoPassed": true,
+  "zhaoBrowsers": ["Chrome", "Edge"],
+  "zhaoFrontendPages": 13,
+  "zhaoAdminPages": 6,
+  "zhaoSizes": [[280, 653], [320, 568], [360, 800], [390, 844], [430, 932], [540, 720], [600, 960], [673, 841], [768, 1024], [820, 1180], [912, 1368], [1024, 768], [1180, 820], [1366, 1024], [844, 390]],
+  "zhaoLayoutAssertions": 1791,
+  "zhaoFrontendRegressionAssertions": 191,
+  "zhaoFailures": [],
+  "zhaoBusinessTablesUnchanged": true,
+  "zhaoAssetsUnchanged": true,
+  "zhaoBusinessWrites": 0,
+  "zhaoCloudCalls": 0,
+  "zhaoServiceRestarted": false,
+  "zhaoSimulationScope": "真实Chrome/Edge移动视口；CDP铰链/安全区仿真；visualViewport键盘夹具。不是所有物理设备或Safari实机认证。",
+  "zhaoEvidence": [
+    {
+      "zhaoPath": "backend/java/storage/responsive-final-v3/zhao-results.json",
+      "zhaoSha256": "2a94a3548af780663f5bc66d0109783d40d849ed43cb1167169160ed91f3a3fd"
+    },
+    {
+      "zhaoPath": "backend/java/storage/responsive-regression-final-v3/zhao-results.json",
+      "zhaoSha256": "2f5279a0d8bef9584343862fd91e331646d263bbf4f1c33e03c3361470e4c622"
+    }
+  ]
+}

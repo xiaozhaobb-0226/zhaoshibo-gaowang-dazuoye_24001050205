@@ -1,4 +1,4 @@
-// 姓名：赵士渤；学号：24001050205；时间：2026-12-16
+// 姓名：赵士渤；学号：24001050205；时间：2026-12-17
 'use strict';
 
 const zhaoUI = {
@@ -34,6 +34,19 @@ const zhaoUI = {
     if (zhaoComposer) {
       const zhaoResize = new ResizeObserver(() => zhaoApp.style.setProperty('--zhao-composer-height', zhaoComposer.getBoundingClientRect().height + 'px'));
       zhaoResize.observe(zhaoComposer);
+      if (window.visualViewport) {
+        const zhaoViewport = window.visualViewport;
+        const zhaoKeyboard = () => {
+          const zhaoEditing = zhaoComposer.contains(document.activeElement);
+          const zhaoInset = zhaoEditing && zhaoViewport.scale === 1 ? Math.max(0, window.innerHeight - zhaoViewport.height - zhaoViewport.offsetTop) : 0;
+          zhaoApp.style.setProperty('--zhao-keyboard-inset', zhaoInset + 'px');
+        };
+        zhaoViewport.addEventListener('resize', zhaoKeyboard);
+        zhaoViewport.addEventListener('scroll', zhaoKeyboard);
+        zhaoComposer.addEventListener('focusin', zhaoKeyboard);
+        zhaoComposer.addEventListener('focusout', () => requestAnimationFrame(zhaoKeyboard));
+        zhaoKeyboard();
+      }
     }
   },
   zhaoSelect(zhaoSelector) { return document.querySelector(zhaoSelector); },
