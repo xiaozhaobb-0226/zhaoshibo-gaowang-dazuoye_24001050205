@@ -1,0 +1,63 @@
+{
+  "zhaoMeta": {
+    "zhaoAuthor": "赵士渤",
+    "zhaoStudentId": "24001050205",
+    "zhaoDate": "2026-12-17"
+  },
+  "zhaoPassed": true,
+  "zhaoChecks": [
+    "Eight source/material deliverables",
+    "Existing reports inventoried without replacement; no content certification",
+    "Report path stays in requested delivery directory",
+    "Report matches verified bytes and SHA256: 24001050205-赵士渤.docx",
+    "Video path stays in delivery directory",
+    "Existing video hash: 24001050205-赵士渤.mp4",
+    "Exact delivered bytes/hash: 24001050205-赵士渤.zip",
+    "Exact delivered bytes/hash: 24001050205-赵士渤-prompt.md",
+    "Exact delivered bytes/hash: 24001050205-赵士渤-interface.md",
+    "Exact delivered bytes/hash: 24001050205-赵士渤-database.md",
+    "Exact delivered bytes/hash: 24001050205-赵士渤.sql",
+    "Exact delivered bytes/hash: README.md",
+    "Exact delivered bytes/hash: agents.md",
+    "Exact delivered bytes/hash: submission-guide.md",
+    "Strict decimal 50MB limit passed",
+    "All 71 original assets retained with original SHA256",
+    "All twelve new source-backed covers retained",
+    "Runtime secrets and excluded reports absent",
+    "Every delivered ZIP entry matches current source SHA256",
+    "No exact current local configuration secrets or twelve acceptance passwords in ZIP",
+    "School-named SQL is the tested safe full-table export",
+    "Required project instructions exist at source archive root",
+    "Current responsive code, validation summary and reproduction instructions included"
+  ],
+  "zhaoSourceBytes": 36842802,
+  "zhaoSourceSha256": "d72eaa1677cf2d243e18f7f10ae7ecba8ed2a5c6bc55cc115b89611830bb9777",
+  "zhaoScope": "Actual desktop files and current source byte/secret comparison; no business writes, model calls or remote upload. Evidence is generated after package creation.",
+  "zhaoPreservedFiles": [
+    {
+      "zhaoName": "24001050205-赵士渤-database.md",
+      "zhaoHashUnchanged": true
+    },
+    {
+      "zhaoName": "24001050205-赵士渤-interface.md",
+      "zhaoHashUnchanged": true
+    },
+    {
+      "zhaoName": "24001050205-赵士渤.docx",
+      "zhaoHashUnchanged": true
+    },
+    {
+      "zhaoName": "24001050205-赵士渤.mp4",
+      "zhaoHashUnchanged": true
+    },
+    {
+      "zhaoName": "24001050205-赵士渤.sql",
+      "zhaoHashUnchanged": true
+    },
+    {
+      "zhaoName": "agents.md",
+      "zhaoHashUnchanged": true
+    }
+  ],
+  "zhaoMissingReportPdf": true
+}

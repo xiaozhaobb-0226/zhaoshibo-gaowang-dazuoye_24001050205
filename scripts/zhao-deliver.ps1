@@ -35,6 +35,12 @@ foreach ($zhaoName in $zhaoMap.Keys) {
     $zhaoItem = Get-Item -LiteralPath (Join-Path $zhaoTarget $zhaoName)
     $zhaoChecks += [ordered]@{ zhaoName = $zhaoName; zhaoBytes = $zhaoItem.Length; zhaoSha256 = (Get-FileHash -LiteralPath $zhaoItem.FullName -Algorithm SHA256).Hash.ToLowerInvariant() }
 }
-$zhaoResult = [ordered]@{ zhaoMeta = [ordered]@{ zhaoAuthor='赵士渤'; zhaoStudentId='24001050205'; zhaoDate='2026-12-16' }; zhaoFiles=$zhaoChecks; zhaoReportsAndPersonalVideoIncluded=$false; zhaoOriginalProjectUnmoved=$true }
+$zhaoReports = @()
+$zhaoVideos = @()
+foreach ($zhaoExisting in Get-ChildItem -LiteralPath $zhaoTarget -Recurse -File | Where-Object { $_.Extension -in @('.docx', '.pdf', '.mp4') }) {
+    $zhaoRecord = [ordered]@{ zhaoName=$zhaoExisting.FullName.Substring($zhaoTarget.Length + 1).Replace('\', '/'); zhaoBytes=$zhaoExisting.Length; zhaoSha256=(Get-FileHash -LiteralPath $zhaoExisting.FullName -Algorithm SHA256).Hash.ToLowerInvariant() }
+    if ($zhaoExisting.Extension -eq '.mp4') { $zhaoVideos += $zhaoRecord } else { $zhaoReports += $zhaoRecord }
+}
+$zhaoResult = [ordered]@{ zhaoMeta = [ordered]@{ zhaoAuthor='赵士渤'; zhaoStudentId='24001050205'; zhaoDate='2026-12-17' }; zhaoFiles=$zhaoChecks; zhaoReportsAndPersonalVideoIncluded=($zhaoReports.Count -gt 0 -and $zhaoVideos.Count -gt 0); zhaoOriginalProjectUnmoved=$true; zhaoReportFiles=$zhaoReports; zhaoReportsIncluded=($zhaoReports.Count -gt 0); zhaoPersonalVideoFiles=$zhaoVideos; zhaoPersonalVideoIncluded=($zhaoVideos.Count -gt 0); zhaoReportPdfIncluded=(@($zhaoReports | Where-Object { $_.zhaoName.EndsWith('.pdf') }).Count -gt 0); zhaoExistingMediaScope='Existing reports and videos are inventoried by bytes/hash only, not replaced or certified for content, duration or formatting.' }
 [IO.File]::WriteAllText((Join-Path $zhaoTarget 'delivery-manifest.json'), ($zhaoResult | ConvertTo-Json -Depth 8) + "`n", [Text.UTF8Encoding]::new($false))
 Write-Output ('Delivered ' + $zhaoMap.Count + ' files; source bytes=' + $zhaoPackage.Length + '; location=' + $zhaoTarget)

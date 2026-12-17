@@ -36,6 +36,7 @@ foreach ($zhaoFile in @('README.md', 'docs/zhao-unified.postman_collection.json'
 zhaoAddFile 'backend/java/data/zhao-catalog-enrichment.json'
 zhaoAddFile 'backend/java/data/zhao-real-covers.json'
 zhaoAddFile 'backend/java/data/zhao-original-assets.json'
+zhaoAddFile 'docs/responsive-evidence/zhao-results.json'
 $zhaoPrivateValues = [Collections.Generic.List[string]]::new()
 foreach ($zhaoPrivateFile in @('.env.java.properties', '.env')) {
     $zhaoPrivatePath = Join-Path $zhaoRoot $zhaoPrivateFile
