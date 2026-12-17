@@ -74,6 +74,14 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/zhao-deliver.ps1
 
 ## 仓库及历史
 
+当前同步位置：
+
+- Gitee：`https://gitee.com/xiaozhaobb/zhaoshibo0205-gaowang.git`。
+- GitHub：`https://github.com/xiaozhaobb-0226/zhaoshibo-gaowang-dazuoye_24001050205`。
+- Netlify前端：`https://hilarious-tarsier-f9f4bd.netlify.app`；**后端尚未公网部署，登录、管理、预约、数据库资料和AI暂不可用**，不能当作完整系统在线地址。
+
+历史归档、非强制同步、Netlify安全发布与本次嵌套交付目录见`docs/publication-sync.md`。Netlify仍保留原Git连接，此次为显式生产部署，不冒称已配置GitHub自动上线。
+
 Gitee仓库：`https://gitee.com/xiaozhaobb/zhaoshibo0205-gaowang.git`，沿用main及真实增量提交，不补造历史。公开Git不等于整个系统公网部署。
 
 旧Node/SQLite阶段成果仅在Git历史和`docs/stage-01-plan.md`、`docs/stage-02-summary.md`至`docs/stage-06-summary.md`等有日期记录中追溯；其中旧3000端口、已删除工具、旧测试数量不是当前操作步骤。不要恢复旧服务作为另一套课程版本。原素材、当前MySQL数据和本机历史备份均保留。

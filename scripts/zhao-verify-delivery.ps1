@@ -1,9 +1,11 @@
 ﻿# 姓名：赵士渤；学号：24001050205；时间：2026-12-16
 [CmdletBinding()]
-param()
+param([string]$zhaoDestination = (Join-Path ([Environment]::GetFolderPath('Desktop')) '24001050205-赵士渤'))
 $ErrorActionPreference = 'Stop'
 $zhaoRoot = [IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
-$zhaoDesktop = Join-Path ([Environment]::GetFolderPath('Desktop')) '24001050205-赵士渤'
+$zhaoDesktop = [IO.Path]::GetFullPath($zhaoDestination)
+$zhaoAllowed = @((Join-Path ([Environment]::GetFolderPath('Desktop')) '24001050205-赵士渤'), (Join-Path ([Environment]::GetFolderPath('Desktop')) '大麦网\高级网页设计\24001050205-赵士渤')) | ForEach-Object { [IO.Path]::GetFullPath($_) }
+if ($zhaoDesktop -notin $zhaoAllowed) { throw '只能核验本人指定的交付目录' }
 $zhaoManifest = Get-Content -LiteralPath (Join-Path $zhaoDesktop 'delivery-manifest.json') -Encoding UTF8 -Raw | ConvertFrom-Json
 $zhaoChecks = [Collections.Generic.List[string]]::new()
 function zhaoPass([bool]$zhaoOk, [string]$zhaoText) { if (!$zhaoOk) { throw $zhaoText }; $zhaoChecks.Add($zhaoText); Write-Output ('PASS ' + $zhaoText) }

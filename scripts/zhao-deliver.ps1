@@ -4,7 +4,8 @@ param([string]$zhaoDestination = (Join-Path ([Environment]::GetFolderPath('Deskt
 $ErrorActionPreference = 'Stop'
 $zhaoRoot = [IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
 $zhaoTarget = [IO.Path]::GetFullPath($zhaoDestination)
-if ($zhaoTarget -ne [IO.Path]::GetFullPath((Join-Path ([Environment]::GetFolderPath('Desktop')) '24001050205-赵士渤'))) { throw '仅允许用户指定的桌面交付目录，不移动或删除其他目录。' }
+$zhaoAllowed = @((Join-Path ([Environment]::GetFolderPath('Desktop')) '24001050205-赵士渤'), (Join-Path ([Environment]::GetFolderPath('Desktop')) '大麦网\高级网页设计\24001050205-赵士渤')) | ForEach-Object { [IO.Path]::GetFullPath($_) }
+if ($zhaoTarget -notin $zhaoAllowed) { throw '仅允许用户已指定的两个交付目录，不移动或删除其他目录。' }
 $zhaoRequired = @('backend/java/database/zhao-submission.sql', 'backend/java/database/zhao-submission-manifest.json', 'docs/submission-guide.md')
 foreach ($zhaoFile in $zhaoRequired) { if (!(Test-Path -LiteralPath (Join-Path $zhaoRoot $zhaoFile) -PathType Leaf)) { throw "缺少已验证交付物：$zhaoFile" } }
 & (Join-Path $PSScriptRoot 'zhao-package.ps1')

@@ -1,0 +1,25 @@
+# 姓名：赵士渤；学号：24001050205；时间：2026-12-17
+[build]
+  command = "node scripts/zhao-netlify-build.js"
+  publish = "backend/java/storage/netlify-public"
+
+[build.processing.html]
+  pretty_urls = false
+
+[[redirects]]
+  from = "/api/*"
+  to = "/zhao-backend-unavailable.json"
+  status = 503
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "same-origin"
+    X-Frame-Options = "SAMEORIGIN"
+
+[[headers]]
+  for = "/zhao-deployment.json"
+  [headers.values]
+    Cache-Control = "no-store"

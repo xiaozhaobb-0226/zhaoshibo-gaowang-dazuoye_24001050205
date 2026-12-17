@@ -203,6 +203,12 @@ const zhaoUI = {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
+  if (location.hostname === 'hilarious-tarsier-f9f4bd.netlify.app' || location.hostname.endsWith('--hilarious-tarsier-f9f4bd.netlify.app')) {
+    const zhaoNotice = zhaoUI.zhaoNode('aside', 'zhao-deployment-notice');
+    zhaoNotice.setAttribute('role', 'status');
+    zhaoNotice.append(zhaoUI.zhaoNode('strong', '', '静态前端已发布 · 后端未上线'), zhaoUI.zhaoNode('span', '', '登录、管理、预约、数据库资料和AI暂不可用；此站不使用虚构数据替代。完整功能请在已配置的本机8081服务中使用。'));
+    document.body.prepend(zhaoNotice);
+  }
   zhaoUI.zhaoLayout();
   document.querySelectorAll('use[href="#icon-vip"]').forEach((zhaoUse) => zhaoUse.setAttribute('href', (location.pathname.startsWith('/admin/') ? '../' : '') + 'assests/fonts/zhao-navigation.svg#zhao-vip'));
   const zhaoDialog = zhaoUI.zhaoSelect('#zhao-common-dialog');
